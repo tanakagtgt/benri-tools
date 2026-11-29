@@ -1,0 +1,168 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>投稿する｜知識共有SNS（試作）</title>
+<meta name="description" content="知識・ノウハウ・実体験を投稿します。">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=BIZ+UDPGothic:wght@400;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="style.css">
+<script src="app.js" defer></script>
+</head>
+<body>
+<div class="container">
+<header>
+<h1><a href="index.html">知識共有SNS（試作）</a></h1>
+<p class="subtitle">知識・ノウハウ・実体験を共有し、知恵を蓄積するSNSです。</p>
+<div class="header-auth" id="headerAuth"></div>
+</header>
+
+<div id="needLogin" hidden>
+<div class="card">
+<h2>ログインが必要です</h2>
+<p>投稿するにはログインが必要です。トップページからGoogleでログインしてください。</p>
+<p><a href="index.html">トップページへ戻る</a></p>
+</div>
+</div>
+
+<div class="card" id="formCard" hidden>
+<h2>投稿する</h2>
+<form id="postForm">
+<div class="field">
+<label for="categoryInput">カテゴリー</label>
+<select id="categoryInput">
+<option value="お金・投資">お金・投資</option>
+<option value="仕事・業務効率化">仕事・業務効率化</option>
+<option value="健康・運動">健康・運動</option>
+<option value="暮らし・生活">暮らし・生活</option>
+<option value="IT・テクノロジー">IT・テクノロジー</option>
+<option value="趣味・娯楽">趣味・娯楽</option>
+<option value="学習・教育">学習・教育</option>
+</select>
+</div>
+<div class="field">
+<label for="themeInput">投稿テーマ</label>
+<input type="text" id="themeInput" maxlength="100" placeholder="例：Excelで仕事を効率化する方法" autocomplete="off">
+<p class="count"><span id="themeCount">0</span> / 100文字</p>
+</div>
+<div class="field">
+<label for="titleInput">タイトル</label>
+<input type="text" id="titleInput" maxlength="100" placeholder="タイトルを入力してください" autocomplete="off">
+<p class="count"><span id="titleCount">0</span> / 100文字</p>
+</div>
+<div class="field">
+<label for="bodyInput">本文</label>
+<textarea id="bodyInput" maxlength="5000" placeholder="知識・ノウハウ・実体験を具体的に書いてください（5000文字まで）"></textarea>
+<p class="count"><span id="bodyCount">0</span> / 5000文字</p>
+</div>
+<div class="field">
+<label for="sourceInput">出典・参考URL（任意）</label>
+<input type="text" id="sourceInput" placeholder="例：https://example.com/..." autocomplete="off" inputmode="url">
+<p class="hint">参考にしたページがあれば入力してください。なくても投稿できます。</p>
+</div>
+<button type="submit" class="btn btn-block" id="submitBtn">投稿する</button>
+<p class="msg" id="formMsg"></p>
+</form>
+</div>
+
+<p class="back-link"><a href="index.html">← トップページへ戻る</a></p>
+
+<footer>
+<p>© 知識共有SNS（試作）</p>
+</footer>
+</div>
+
+<script>
+(function () {
+  var needLoginEl = document.getElementById('needLogin');
+  var formCard = document.getElementById('formCard');
+  var form = document.getElementById('postForm');
+  var submitBtn = document.getElementById('submitBtn');
+  var formMsg = document.getElementById('formMsg');
+
+  var categoryInput = document.getElementById('categoryInput');
+  var themeInput = document.getElementById('themeInput');
+  var titleInput = document.getElementById('titleInput');
+  var bodyInput = document.getElementById('bodyInput');
+  var sourceInput = document.getElementById('sourceInput');
+
+  function showMsg(text, kind) {
+    formMsg.textContent = text;
+    formMsg.className = 'msg ' + (kind || '');
+  }
+
+  /* 文字数カウンター */
+  function bindCount(input, countId) {
+    var el = document.getElementById(countId);
+    input.addEventListener('input', function () { el.textContent = String(input.value.length); });
+  }
+  bindCount(themeInput, 'themeCount');
+  bindCount(titleInput, 'titleCount');
+  bindCount(bodyInput, 'bodyCount');
+
+  /* ログイン必須：未ログインならフォームを出さず案内だけ表示する */
+  renderHeader();
+  getMe().then(function (user) {
+    if (!user) {
+      needLoginEl.hidden = false;
+    } else {
+      formCard.hidden = false;
+    }
+  });
+
+  form.addEventListener('submit', async function (e) {
+    e.preventDefault();
+    var category = categoryInput.value;
+    var theme = themeInput.value.trim();
+    var title = titleInput.value.trim();
+    var body = bodyInput.value.trim();
+    var sourceUrl = sourceInput.value.trim();
+
+    if (!CATEGORIES.includes(category)) { showMsg('カテゴリーを選んでください。', 'error'); return; }
+    if (!theme) { showMsg('投稿テーマを入力してください。', 'error'); return; }
+    if (theme.length > 100) { showMsg('投稿テーマは100文字までです。', 'error'); return; }
+    if (!title) { showMsg('タイトルを入力してください。', 'error'); return; }
+    if (title.length > 100) { showMsg('タイトルは100文字までです。', 'error'); return; }
+    if (!body) { showMsg('本文を入力してください。', 'error'); return; }
+    if (body.length > 5000) { showMsg('本文は5000文字までです。', 'error'); return; }
+
+    submitBtn.disabled = true;
+    showMsg('', '');
+    try {
+      var data = await api('/api/posts', {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({
+          category: category,
+          theme: theme,
+          title: title,
+          body: body,
+          source_url: sourceUrl
+        })
+      });
+      if (data === null) {
+        // 401：ログイン切れ
+        showMsg('ログインが必要です。トップページからもう一度ログインしてください。', 'error');
+      } else if (api.lastStatus === 201 && data.ok && data.post) {
+        window.location.href = 'detail.html?id=' + encodeURIComponent(data.post.id);
+      } else if (data.error === 'ai_rejected') {
+        // AIチェックで拒否：理由を表示し、入力内容は残して修正できるようにする
+        showMsg('AIチェックで投稿できませんでした。' + (data.reason ? '理由：' + data.reason : '内容を見直してください。'), 'error');
+      } else if (data.error === 'nickname_required') {
+        showMsg('ニックネームがまだ設定されていません。「ニックネーム設定」ページで設定してから投稿してください。', 'error');
+      } else if (api.lastStatus === 429) {
+        showMsg('投稿が集中しています。少し待ってからもう一度お試しください。', 'error');
+      } else {
+        showMsg('投稿できませんでした。入力内容を確認してください。', 'error');
+      }
+    } catch (err) {
+      showMsg('投稿できませんでした。時間をおいてもう一度お試しください。', 'error');
+    } finally {
+      submitBtn.disabled = false;
+    }
+  });
+})();
+</script>
+</body>
+</html>
