@@ -1,0 +1,192 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>知識共有SNS（試作）</title>
+<meta name="description" content="知識・ノウハウ・実体験を共有し、知恵を蓄積するSNS（試作）。閲覧は誰でもできます。投稿は会員限定です。">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=BIZ+UDPGothic:wght@400;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="style.css">
+<script src="app.js" defer></script>
+</head>
+<body>
+<div class="container">
+<header>
+<h1>知識共有SNS（試作）</h1>
+<p class="subtitle">知識・ノウハウ・実体験を共有し、知恵を蓄積するSNSです。<br>閲覧は誰でもできます。投稿するにはログインが必要です。</p>
+<div class="header-auth" id="headerAuth"></div>
+</header>
+
+<div class="search-row">
+<input type="text" id="searchInput" placeholder="キーワードで検索" autocomplete="off">
+<button type="button" class="btn" id="searchBtn">検索</button>
+</div>
+<div class="chips" id="categoryChips"></div>
+
+<h2 class="list-title">新着投稿</h2>
+<div id="postList"><p class="status-box">読み込み中…</p></div>
+<div class="load-more-wrap" id="loadMoreWrap" hidden>
+<button type="button" class="btn btn-secondary" id="loadMoreBtn">もっと見る</button>
+</div>
+
+<footer>
+<p>© 知識共有SNS（試作）</p>
+</footer>
+</div>
+
+<script>
+(function () {
+  var PAGE_SIZE = 20;
+  var listEl = document.getElementById('postList');
+  var chipsEl = document.getElementById('categoryChips');
+  var searchInput = document.getElementById('searchInput');
+  var searchBtn = document.getElementById('searchBtn');
+  var loadMoreWrap = document.getElementById('loadMoreWrap');
+  var loadMoreBtn = document.getElementById('loadMoreBtn');
+
+  var currentCategory = '';
+  var currentQuery = '';
+  var loadedCount = 0;
+  var totalCount = 0;
+  var loading = false;
+
+  /* カテゴリーのチップ（「すべて」＋7つ）を描画する */
+  function renderChips() {
+    chipsEl.textContent = '';
+    var all = [''].concat(CATEGORIES);
+    all.forEach(function (cat) {
+      var chip = document.createElement('button');
+      chip.type = 'button';
+      chip.className = 'chip' + (cat === currentCategory ? ' active' : '');
+      chip.textContent = cat === '' ? 'すべて' : cat;
+      chip.addEventListener('click', function () {
+        currentCategory = cat;
+        renderChips();
+        loadPosts(true);
+      });
+      chipsEl.appendChild(chip);
+    });
+  }
+
+  /* ai_status に応じた小さな表示を返す。'ok' のときは表示なし */
+  function aiNote(status) {
+    var span = document.createElement('span');
+    span.className = 'ai-note';
+    if (status === 'skipped') {
+      span.textContent = 'AIチェック未実施';
+      span.classList.add('warn');
+    } else if (status === 'error') {
+      span.textContent = 'AIチェックでエラー';
+      span.classList.add('warn');
+    } else {
+      return null;
+    }
+    return span;
+  }
+
+  /* 投稿1件をカードとして描画する。ユーザー入力は textContent のみで入れる */
+  function appendPostCard(post) {
+    var card = document.createElement('article');
+    card.className = 'post-card';
+
+    var badge = document.createElement('span');
+    badge.className = 'badge badge-cat';
+    badge.textContent = post.category || '';
+    card.appendChild(badge);
+
+    var theme = document.createElement('p');
+    theme.className = 'post-theme';
+    theme.textContent = post.theme || '';
+    card.appendChild(theme);
+
+    var h2 = document.createElement('h2');
+    var link = document.createElement('a');
+    link.href = 'detail.html?id=' + encodeURIComponent(post.id);
+    link.textContent = post.title || '';
+    h2.appendChild(link);
+    card.appendChild(h2);
+
+    var excerpt = document.createElement('p');
+    excerpt.className = 'post-excerpt';
+    var body = post.body || '';
+    excerpt.textContent = body.length > 120 ? body.slice(0, 120) + '…' : body;
+    card.appendChild(excerpt);
+
+    var meta = document.createElement('div');
+    meta.className = 'post-meta';
+    var nick = document.createElement('span');
+    nick.className = 'nickname';
+    nick.textContent = post.nickname || '';
+    meta.appendChild(nick);
+    var date = document.createElement('span');
+    date.textContent = fmtDate(post.created_at);
+    meta.appendChild(date);
+    var note = aiNote(post.ai_status);
+    if (note) meta.appendChild(note);
+    card.appendChild(meta);
+
+    listEl.appendChild(card);
+  }
+
+  function showStatus(text) {
+    listEl.textContent = '';
+    var p = document.createElement('p');
+    p.className = 'status-box';
+    p.textContent = text;
+    listEl.appendChild(p);
+  }
+
+  /* 投稿一覧を取得する。reset=true なら先頭から読み直す */
+  async function loadPosts(reset) {
+    if (loading) return;
+    loading = true;
+    if (reset) {
+      loadedCount = 0;
+      totalCount = 0;
+      showStatus('読み込み中…');
+      loadMoreWrap.hidden = true;
+    }
+    var params = new URLSearchParams();
+    if (currentQuery) params.set('q', currentQuery);
+    if (currentCategory) params.set('category', currentCategory);
+    params.set('limit', String(PAGE_SIZE));
+    params.set('offset', String(loadedCount));
+    try {
+      var data = await api('/api/posts?' + params.toString());
+      if (!data || !data.ok) throw new Error('load failed');
+      var posts = data.posts || [];
+      totalCount = typeof data.total === 'number' ? data.total : posts.length;
+      if (reset) listEl.textContent = '';
+      if (loadedCount === 0 && posts.length === 0) {
+        showStatus('まだ投稿がありません');
+      } else {
+        posts.forEach(appendPostCard);
+      }
+      loadedCount += posts.length;
+      loadMoreWrap.hidden = !(loadedCount < totalCount);
+    } catch (e) {
+      if (reset) showStatus('読み込めませんでした。時間をおいてもう一度お試しください。');
+    } finally {
+      loading = false;
+    }
+  }
+
+  function doSearch() {
+    currentQuery = searchInput.value.trim();
+    loadPosts(true);
+  }
+
+  searchBtn.addEventListener('click', doSearch);
+  searchInput.addEventListener('keydown', function (e) {
+    if (e.key === 'Enter') doSearch();
+  });
+  loadMoreBtn.addEventListener('click', function () { loadPosts(false); });
+
+  renderHeader();
+  renderChips();
+  loadPosts(true);
+})();
+</script>
+</body>
+</html>
