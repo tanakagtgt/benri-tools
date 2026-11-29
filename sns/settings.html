@@ -1,0 +1,121 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>ニックネーム設定｜知識共有SNS（試作）</title>
+<meta name="description" content="投稿に表示されるニックネームを設定します。">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=BIZ+UDPGothic:wght@400;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="style.css">
+<script src="app.js" defer></script>
+</head>
+<body>
+<div class="container">
+<header>
+<h1><a href="index.html">知識共有SNS（試作）</a></h1>
+<p class="subtitle">知識・ノウハウ・実体験を共有し、知恵を蓄積するSNSです。</p>
+<div class="header-auth" id="headerAuth"></div>
+</header>
+
+<div id="needLogin" hidden>
+<div class="card">
+<h2>ログインが必要です</h2>
+<p>ニックネームの設定にはログインが必要です。トップページからGoogleでログインしてください。</p>
+<p><a href="index.html">トップページへ戻る</a></p>
+</div>
+</div>
+
+<div class="card" id="formCard" hidden>
+<h2>ニックネーム設定</h2>
+<p id="firstMsg" hidden>はじめてのログインです。ニックネームを決めてください。</p>
+<p>現在のニックネーム：<strong id="currentNickname">—</strong></p>
+<form id="nicknameForm">
+<div class="field">
+<label for="nicknameInput">新しいニックネーム</label>
+<input type="text" id="nicknameInput" maxlength="20" placeholder="1〜20文字で入力してください" autocomplete="off">
+<p class="hint">投稿に表示される名前です。1〜20文字で決めてください。</p>
+</div>
+<button type="submit" class="btn btn-block" id="saveBtn">保存する</button>
+<p class="msg" id="formMsg"></p>
+<p class="msg ok" id="savedMsg" hidden>保存しました。 <a href="index.html">トップページへ戻る</a></p>
+</form>
+</div>
+
+<p class="back-link"><a href="index.html">← トップページへ戻る</a></p>
+
+<footer>
+<p>© 知識共有SNS（試作）</p>
+</footer>
+</div>
+
+<script>
+(function () {
+  var needLoginEl = document.getElementById('needLogin');
+  var formCard = document.getElementById('formCard');
+  var firstMsg = document.getElementById('firstMsg');
+  var currentNicknameEl = document.getElementById('currentNickname');
+  var form = document.getElementById('nicknameForm');
+  var nicknameInput = document.getElementById('nicknameInput');
+  var saveBtn = document.getElementById('saveBtn');
+  var formMsg = document.getElementById('formMsg');
+  var savedMsg = document.getElementById('savedMsg');
+
+  function showMsg(text, kind) {
+    formMsg.textContent = text;
+    formMsg.className = 'msg ' + (kind || '');
+  }
+
+  renderHeader();
+
+  /* ?first=1 のときは初回案内を出す */
+  if (new URLSearchParams(window.location.search).get('first') === '1') {
+    firstMsg.hidden = false;
+  }
+
+  /* ログイン必須：現在のニックネームを表示する */
+  getMe().then(function (user) {
+    if (!user) {
+      needLoginEl.hidden = false;
+    } else {
+      formCard.hidden = false;
+      currentNicknameEl.textContent = user.nickname || '（未設定）';
+      nicknameInput.value = user.nickname || '';
+    }
+  });
+
+  form.addEventListener('submit', async function (e) {
+    e.preventDefault();
+    var nickname = nicknameInput.value.trim();
+    if (!nickname) { showMsg('ニックネームを入力してください。', 'error'); return; }
+    if (nickname.length > 20) { showMsg('ニックネームは20文字までです。', 'error'); return; }
+
+    saveBtn.disabled = true;
+    showMsg('', '');
+    savedMsg.hidden = true;
+    try {
+      var data = await api('/api/me/nickname', {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({ nickname: nickname })
+      });
+      if (data === null) {
+        // 401：ログイン切れ
+        showMsg('ログインが必要です。トップページからもう一度ログインしてください。', 'error');
+      } else if (data.ok && data.user) {
+        currentNicknameEl.textContent = data.user.nickname || nickname;
+        savedMsg.hidden = false;
+        renderHeader();
+      } else {
+        showMsg('保存できませんでした。入力内容を確認してください。', 'error');
+      }
+    } catch (err) {
+      showMsg('保存できませんでした。時間をおいてもう一度お試しください。', 'error');
+    } finally {
+      saveBtn.disabled = false;
+    }
+  });
+})();
+</script>
+</body>
+</html>
