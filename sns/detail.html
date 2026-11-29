@@ -1,0 +1,156 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>投稿の詳細｜知識共有SNS（試作）</title>
+<meta name="description" content="投稿の詳細を表示します。">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=BIZ+UDPGothic:wght@400;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="style.css">
+<script src="app.js" defer></script>
+</head>
+<body>
+<div class="container">
+<header>
+<h1><a href="index.html">知識共有SNS（試作）</a></h1>
+<p class="subtitle">知識・ノウハウ・実体験を共有し、知恵を蓄積するSNSです。</p>
+<div class="header-auth" id="headerAuth"></div>
+</header>
+
+<div id="detailWrap"><p class="status-box">読み込み中…</p></div>
+
+<p class="back-link"><a href="index.html">← トップページへ戻る</a></p>
+
+<footer>
+<p>© 知識共有SNS（試作）</p>
+</footer>
+</div>
+
+<script>
+(function () {
+  var wrap = document.getElementById('detailWrap');
+
+  function showStatus(text, withTopLink) {
+    wrap.textContent = '';
+    var p = document.createElement('p');
+    p.className = 'status-box';
+    p.textContent = text;
+    wrap.appendChild(p);
+    if (withTopLink) {
+      var linkP = document.createElement('p');
+      linkP.className = 'back-link';
+      var a = document.createElement('a');
+      a.href = 'index.html';
+      a.textContent = 'トップページへ戻る';
+      linkP.appendChild(a);
+      wrap.appendChild(linkP);
+    }
+  }
+
+  /* ai_status の表示文言。'ok' は「AIチェック済み」と表示する */
+  function aiLabel(status) {
+    if (status === 'ok') return 'AIチェック済み';
+    if (status === 'skipped') return 'AIチェック未実施';
+    if (status === 'error') return 'AIチェックでエラー';
+    return '';
+  }
+
+  /* 出典URLは http(s) の場合だけリンクにする（それ以外はただの文字列） */
+  function isHttpUrl(url) {
+    try {
+      var u = new URL(url);
+      return u.protocol === 'http:' || u.protocol === 'https:';
+    } catch (e) {
+      return false;
+    }
+  }
+
+  function renderPost(post) {
+    wrap.textContent = '';
+    var card = document.createElement('article');
+    card.className = 'card post-detail';
+
+    var badge = document.createElement('span');
+    badge.className = 'badge badge-cat';
+    badge.textContent = post.category || '';
+    card.appendChild(badge);
+
+    var theme = document.createElement('p');
+    theme.className = 'post-theme';
+    theme.textContent = post.theme || '';
+    card.appendChild(theme);
+
+    var h2 = document.createElement('h2');
+    h2.textContent = post.title || '';
+    card.appendChild(h2);
+
+    var meta = document.createElement('div');
+    meta.className = 'post-meta';
+    var nick = document.createElement('span');
+    nick.className = 'nickname';
+    nick.textContent = post.nickname || '';
+    meta.appendChild(nick);
+    var date = document.createElement('span');
+    date.textContent = fmtDate(post.created_at);
+    meta.appendChild(date);
+    var label = aiLabel(post.ai_status);
+    if (label) {
+      var note = document.createElement('span');
+      note.className = 'ai-note' + (post.ai_status === 'ok' ? '' : ' warn');
+      note.textContent = label;
+      meta.appendChild(note);
+    }
+    card.appendChild(meta);
+
+    var body = document.createElement('div');
+    body.className = 'post-body';
+    body.textContent = post.body || '';
+    card.appendChild(body);
+
+    if (post.source_url) {
+      var src = document.createElement('p');
+      src.className = 'source';
+      src.textContent = '出典・参考URL：';
+      if (isHttpUrl(post.source_url)) {
+        var a = document.createElement('a');
+        a.href = post.source_url;
+        a.target = '_blank';
+        a.rel = 'noopener';
+        a.textContent = post.source_url;
+        src.appendChild(a);
+      } else {
+        var span = document.createElement('span');
+        span.textContent = post.source_url;
+        src.appendChild(span);
+      }
+      card.appendChild(src);
+    }
+
+    wrap.appendChild(card);
+  }
+
+  async function loadPost() {
+    var id = new URLSearchParams(window.location.search).get('id');
+    if (!id) {
+      showStatus('見つかりませんでした', true);
+      return;
+    }
+    try {
+      var data = await api('/api/posts/' + encodeURIComponent(id));
+      if (api.lastStatus === 404 || !data || !data.ok || !data.post) {
+        showStatus('見つかりませんでした', true);
+        return;
+      }
+      renderPost(data.post);
+    } catch (e) {
+      showStatus('読み込めませんでした。時間をおいてもう一度お試しください。', true);
+    }
+  }
+
+  renderHeader();
+  loadPost();
+})();
+</script>
+</body>
+</html>
