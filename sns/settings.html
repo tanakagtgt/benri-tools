@@ -94,7 +94,7 @@
     showMsg('', '');
     savedMsg.hidden = true;
     try {
-      var data = await api('/api/me/nickname', {
+      var data = await api('/api/me', {
         method: 'POST',
         headers: { 'Content-Type': 'application/json' },
         body: JSON.stringify({ nickname: nickname })
