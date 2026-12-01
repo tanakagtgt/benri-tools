@@ -1,4 +1,6 @@
-// Gemini 2.5 Flash-Lite による投稿チェック
+// Gemini Flash-Lite による投稿チェック
+// 注：gemini-2.5-flash-lite は新規プロジェクトでは提供終了（HTTP 404）となったため、
+// 後継の gemini-3.5-flash-lite を使う（2026-12-01 変更）。
 // 返す形:
 // { skipped: true} GEMINI_API_KEY 未設定（チェックなしで通す）
 // { ok: true, reason: string} 問題なし
@@ -38,7 +40,7 @@ const prompt = [
 let res;
 try {
 const url =
-'https://generativelanguage.googleapis.com/v1beta/models/gemini-2.5-flash-lite:generateContent?key='
+'https://generativelanguage.googleapis.com/v1beta/models/gemini-3.5-flash-lite:generateContent?key='
 + encodeURIComponent(env.GEMINI_API_KEY);
 res = await fetch(url, {
 method: 'POST',
