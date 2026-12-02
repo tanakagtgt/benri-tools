@@ -338,5 +338,15 @@
     "category": "fin",
     "desc": "保有株数と1株あたりの配当金から年間の配当収入を計算。税引き後・月あたり・配当利回りもまとめて確認できます。",
     "yomi": "はいとうきんけいさんつーる"
+  },
+  {
+    "id": "util-kouji-syasin",
+    "name": "工事写真帳ツール",
+    "url": "https://arigato-tools.com/util-kouji-syasin",
+    "file": "util-kouji-syasin.html",
+    "emoji": "📷",
+    "category": "util",
+    "desc": "工事写真をA4縦の写真台帳に割り付けて、コメント付きでPDF・JPEG出力。1ページ2〜4枚対応、写真は外部送信せずブラウザ内で処理します。",
+    "yomi": "こうじしゃしんちょうつーる"
   }
 ]
