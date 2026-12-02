@@ -20,6 +20,10 @@
 
 <div id="detailWrap"><p class="status-box">読み込み中…</p></div>
 
+<div id="helpfulWrap"></div>
+
+<div id="commentsWrap"></div>
+
 <p class="back-link"><a href="index.html">← トップページへ戻る</a></p>
 
 <footer>
@@ -190,9 +194,238 @@
         return;
       }
       renderPost(data.post);
+      setupHelpful(data.post);
+      loadComments(data.post);
     } catch (e) {
       showStatus('読み込めませんでした。時間をおいてもう一度お試しください。', true);
     }
+  }
+
+  /* ===== 第2段階：役立ったボタン ===== */
+  var helpfulWrap = document.getElementById('helpfulWrap');
+  var commentsWrap = document.getElementById('commentsWrap');
+
+  function setupHelpful(post) {
+    getMe().then(function (me) {
+      helpfulWrap.textContent = '';
+      var row = document.createElement('div');
+      row.className = 'helpful-row';
+      var btn = document.createElement('button');
+      btn.type = 'button';
+      var note = document.createElement('span');
+      note.className = 'helpful-note';
+      var state = { count: post.helpful_count || 0, active: !!post.helpful_active };
+      function paint() {
+        btn.className = state.active ? 'btn' : 'btn btn-secondary';
+        btn.textContent = (state.active ? '役立った！' : '役立った') + '（' + state.count + '）';
+      }
+      var isOwn = !!(me && post.user_id && me.id === post.user_id);
+      if (isOwn) {
+        btn.disabled = true;
+        note.textContent = '自分の投稿には押せません';
+      } else if (!me) {
+        note.textContent = 'ログインすると押せます';
+      }
+      btn.addEventListener('click', async function () {
+        if (!me) { note.textContent = 'ログインが必要です'; return; }
+        btn.disabled = true;
+        try {
+          var data = await api('/api/posts/' + encodeURIComponent(post.id) + '/helpful', { method: 'POST' });
+          if (data && data.ok) {
+            state.count = data.count;
+            state.active = data.active;
+            note.textContent = '';
+          } else if (api.lastStatus === 403) {
+            note.textContent = '自分の投稿には押せません';
+          } else {
+            note.textContent = 'うまくいきませんでした';
+          }
+        } catch (e) {
+          note.textContent = 'うまくいきませんでした。時間をおいてもう一度お試しください。';
+        }
+        btn.disabled = false;
+        paint();
+      });
+      paint();
+      row.appendChild(btn);
+      row.appendChild(note);
+      helpfulWrap.appendChild(row);
+    });
+  }
+
+  /* ===== 第2段階：コメント ===== */
+  function commentItem(comment, me, post) {
+    var item = document.createElement('div');
+    item.className = 'comment-item';
+    var meta = document.createElement('div');
+    meta.className = 'post-meta';
+    var nick = document.createElement('span');
+    nick.className = 'nickname';
+    nick.textContent = comment.nickname || '';
+    meta.appendChild(nick);
+    var date = document.createElement('span');
+    date.textContent = fmtDate(comment.created_at);
+    meta.appendChild(date);
+    item.appendChild(meta);
+    var body = document.createElement('div');
+    body.className = 'comment-body';
+    body.textContent = comment.body || '';
+    item.appendChild(body);
+    if (me && comment.user_id && me.id === comment.user_id) {
+      var delRow = document.createElement('p');
+      delRow.className = 'back-link';
+      var delBtn = document.createElement('button');
+      delBtn.type = 'button';
+      delBtn.className = 'btn-link';
+      delBtn.textContent = 'このコメントを削除';
+      delBtn.addEventListener('click', function () {
+        delRow.textContent = '';
+        var msg = document.createElement('span');
+        msg.textContent = '本当に削除しますか？ ';
+        var yes = document.createElement('button');
+        yes.type = 'button';
+        yes.className = 'btn btn-small';
+        yes.textContent = '削除する';
+        var no = document.createElement('button');
+        no.type = 'button';
+        no.className = 'btn btn-secondary btn-small';
+        no.textContent = 'やめる';
+        no.addEventListener('click', function () { loadComments(post); });
+        yes.addEventListener('click', async function () {
+          yes.disabled = true;
+          no.disabled = true;
+          try {
+            var data = await api('/api/comments/' + encodeURIComponent(comment.id), { method: 'DELETE' });
+            if (data && data.ok) { loadComments(post); return; }
+            msg.textContent = '削除できませんでした。 ';
+          } catch (e) {
+            msg.textContent = '削除できませんでした。時間をおいてもう一度お試しください。 ';
+          }
+          yes.disabled = false;
+          no.disabled = false;
+        });
+        delRow.appendChild(msg);
+        delRow.appendChild(yes);
+        delRow.appendChild(no);
+      });
+      delRow.appendChild(delBtn);
+      item.appendChild(delRow);
+    }
+    return item;
+  }
+
+  function renderCommentForm(post, me) {
+    var area = document.createElement('div');
+    if (!me) {
+      var p = document.createElement('p');
+      p.className = 'msg';
+      p.textContent = 'コメントするにはログインが必要です。';
+      area.appendChild(p);
+      return area;
+    }
+    if (!me.nickname) {
+      var p2 = document.createElement('p');
+      p2.className = 'msg';
+      p2.textContent = 'コメントするにはニックネームの設定が必要です。';
+      area.appendChild(p2);
+      var a = document.createElement('a');
+      a.href = 'settings.html';
+      a.textContent = 'ニックネーム設定へ';
+      area.appendChild(a);
+      return area;
+    }
+    var field = document.createElement('div');
+    field.className = 'field comment-form';
+    var ta = document.createElement('textarea');
+    ta.maxLength = 500;
+    ta.placeholder = 'コメントを書く（500文字まで）';
+    field.appendChild(ta);
+    area.appendChild(field);
+    var btn = document.createElement('button');
+    btn.type = 'button';
+    btn.className = 'btn';
+    btn.textContent = 'コメントする';
+    var msg = document.createElement('p');
+    msg.className = 'msg';
+    btn.addEventListener('click', async function () {
+      var text = ta.value.trim();
+      if (!text) {
+        msg.className = 'msg error';
+        msg.textContent = 'コメントを入力してください。';
+        return;
+      }
+      btn.disabled = true;
+      msg.textContent = '';
+      try {
+        var data = await api('/api/posts/' + encodeURIComponent(post.id) + '/comments', {
+          method: 'POST',
+          headers: { 'Content-Type': 'application/json' },
+          body: JSON.stringify({ body: text })
+        });
+        if (data && data.ok) { loadComments(post); return; }
+        msg.className = 'msg error';
+        if (data && data.error === 'ai_rejected') {
+          msg.textContent = 'AIチェックで投稿できませんでした：' + (data.reason || '');
+        } else if (api.lastStatus === 429) {
+          msg.textContent = '短い間隔で続けてコメントできません。少し待ってからお試しください。';
+        } else if (data && data.error === 'nickname_required') {
+          msg.textContent = 'ニックネームの設定が必要です。';
+        } else {
+          msg.textContent = 'コメントできませんでした。';
+        }
+      } catch (e) {
+        msg.className = 'msg error';
+        msg.textContent = 'コメントできませんでした。時間をおいてもう一度お試しください。';
+      }
+      btn.disabled = false;
+    });
+    area.appendChild(btn);
+    area.appendChild(msg);
+    return area;
+  }
+
+  async function loadComments(post) {
+    var me = await getMe();
+    commentsWrap.textContent = '';
+    var title = document.createElement('h2');
+    title.className = 'list-title';
+    title.textContent = 'コメント';
+    commentsWrap.appendChild(title);
+    var listBox = document.createElement('div');
+    listBox.className = 'card';
+    commentsWrap.appendChild(listBox);
+    var loading = document.createElement('p');
+    loading.className = 'msg';
+    loading.textContent = '読み込み中…';
+    listBox.appendChild(loading);
+    try {
+      var data = await api('/api/posts/' + encodeURIComponent(post.id) + '/comments');
+      listBox.textContent = '';
+      if (data && data.ok) {
+        var comments = data.comments || [];
+        title.textContent = 'コメント（' + comments.length + '件）';
+        if (comments.length === 0) {
+          var empty = document.createElement('p');
+          empty.className = 'msg';
+          empty.textContent = 'まだコメントがありません。';
+          listBox.appendChild(empty);
+        } else {
+          comments.forEach(function (c) { listBox.appendChild(commentItem(c, me, post)); });
+        }
+      } else {
+        var err = document.createElement('p');
+        err.className = 'msg error';
+        err.textContent = 'コメントを読み込めませんでした。';
+        listBox.appendChild(err);
+      }
+    } catch (e) {
+      listBox.textContent = '';
+      var err2 = document.createElement('p');
+      err2.className = 'msg error';
+      err2.textContent = 'コメントを読み込めませんでした。';
+      listBox.appendChild(err2);
+    }
+    commentsWrap.appendChild(renderCommentForm(post, me));
   }
 
   renderHeader();
