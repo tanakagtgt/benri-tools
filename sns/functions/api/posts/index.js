@@ -10,6 +10,11 @@ const CATEGORIES = ['お金・投資', '仕事・業務効率化', '健康・運
 
 const POST_COLUMNS = 'id, user_id, nickname, category, theme, title, body, source_url, ai_status, ai_reason, created_at';
 
+// 一覧用：役立った件数とコメント件数を付けた列
+const LIST_COLUMNS = POST_COLUMNS
+  + ', (SELECT COUNT(*) FROM helpful_votes WHERE post_id = posts.id) AS helpful_count'
+  + ', (SELECT COUNT(*) FROM comments WHERE post_id = posts.id AND deleted = 0) AS comment_count';
+
 function json(body, status = 200) {
   return new Response(JSON.stringify(body), {
     status,
@@ -58,7 +63,7 @@ async function listPosts(request, env) {
   const total = totalRow ? Number(totalRow.n) : 0;
 
   const { results } = await env.CHISHIKI_DB.prepare(
-    'SELECT ' + POST_COLUMNS + ' FROM posts ' + where + ' ORDER BY id DESC LIMIT ? OFFSET ?'
+    'SELECT ' + LIST_COLUMNS + ' FROM posts ' + where + ' ORDER BY id DESC LIMIT ? OFFSET ?'
   ).bind(...params, limit, offset).all();
 
   return json({ ok: true, posts: results || [], total });
