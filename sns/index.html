@@ -124,6 +124,16 @@
     meta.appendChild(date);
     var note = aiNote(post.ai_status);
     if (note) meta.appendChild(note);
+    if (post.helpful_count) {
+      var h = document.createElement('span');
+      h.textContent = '役立った ' + post.helpful_count;
+      meta.appendChild(h);
+    }
+    if (post.comment_count) {
+      var c = document.createElement('span');
+      c.textContent = 'コメント ' + post.comment_count;
+      meta.appendChild(c);
+    }
     card.appendChild(meta);
 
     listEl.appendChild(card);
