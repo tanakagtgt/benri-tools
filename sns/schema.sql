@@ -36,3 +36,26 @@ CREATE TABLE IF NOT EXISTS posts (
 CREATE INDEX IF NOT EXISTS idx_posts_user_created ON posts(user_id, created_at);
 CREATE INDEX IF NOT EXISTS idx_posts_deleted_id ON posts(deleted, id);
 CREATE INDEX IF NOT EXISTS idx_sessions_user ON sessions(user_id);
+
+-- 第2段階（交流機能）で追加：役立った・コメント
+CREATE TABLE IF NOT EXISTS helpful_votes (
+  post_id INTEGER NOT NULL,
+  user_id TEXT NOT NULL,
+  created_at TEXT,
+  PRIMARY KEY (post_id, user_id)
+);
+
+CREATE TABLE IF NOT EXISTS comments (
+  id INTEGER PRIMARY KEY AUTOINCREMENT,
+  post_id INTEGER NOT NULL,
+  user_id TEXT,
+  nickname TEXT,
+  body TEXT,
+  ai_status TEXT DEFAULT 'skipped',
+  ai_reason TEXT,
+  created_at TEXT,
+  deleted INTEGER DEFAULT 0
+);
+
+CREATE INDEX IF NOT EXISTS idx_helpful_post ON helpful_votes(post_id);
+CREATE INDEX IF NOT EXISTS idx_comments_post ON comments(post_id, deleted, id);
