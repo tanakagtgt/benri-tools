@@ -31,68 +31,59 @@ gtag('config', 'G-NXJCSR0EX1');
 <link rel="stylesheet" href="/common.css">
 <style>
 /* =====================================================
-   工事写真帳ツール 固有CSS
-   ・色は基本 var(--color-*)。ただし「A4用紙プレビュー(.page)」は
-     紙の再現のためダークモードでも白／黒固定（QR枠と同じ扱い）
+   工事写真帳ツール 固有CSS（Excel風ツールバー＋広いキャンバス）
+   ・用紙(.page)は紙の再現のためダークモードでも白／黒固定
    ===================================================== */
-.container{max-width:860px} /* A4(210mm≒794px)が入る幅に拡張 */
-.btn-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:8px}
-.btn-grid.two{grid-template-columns:repeat(2,1fr)}
-.btn-action.btn-warn{background:var(--color-warn-bg);border-color:var(--color-warn-border);color:var(--color-warn-text)}
-.btn-action.btn-warn:hover{background:var(--color-warn-hover)}
-.info{font-size:12px;color:var(--color-text-muted);margin-top:10px;line-height:1.6}
-details.card summary.section-title{cursor:pointer;min-height:30px;display:flex;align-items:center;margin-bottom:0}
-details.card[open] summary.section-title{margin-bottom:10px}
-.sub-label{font-size:11px;font-weight:700;color:var(--color-text-sub);letter-spacing:.08em;margin-bottom:5px}
-/* ラジオ：トグルボタン風（既存JSのinput[name=n]/[name=mode]をそのまま利用） */
-.seg{display:flex;gap:8px;margin-bottom:14px}
-.seg label{flex:1;position:relative;cursor:pointer}
-.seg input{position:absolute;opacity:0;pointer-events:none}
-.seg span{display:flex;align-items:center;justify-content:center;min-height:44px;padding:4px;text-align:center;border:2px solid var(--color-border-input);border-radius:var(--radius-input);background:var(--color-input-bg);font-size:14px;font-weight:700;color:var(--color-text-sub);transition:all .15s}
-.seg input:checked+span{border-color:var(--color-primary);background:var(--color-primary-bg);color:var(--color-primary)}
-.seg input:focus-visible+span{outline:2px solid var(--color-primary)}
-.checks{display:flex;flex-wrap:wrap;gap:0 18px;margin-bottom:6px}
-.preview-note{font-size:11px;color:var(--color-text-muted);margin:0 0 8px}
-/* プレビュー領域（横スクロール可） */
-#pagesWrap{width:100%;overflow-x:auto;background:var(--color-border);border:1px solid var(--color-border-input);border-radius:var(--radius-card);margin-bottom:14px}
-#pages{zoom:var(--z,1);display:flex;flex-direction:column;gap:10px;padding:10px}
-/* ---- A4用紙（固定色：紙の再現） ---- */
-.page{position:relative;width:210mm;height:297mm;margin:0 auto;flex-shrink:0;background:#fff;box-shadow:0 0 6px #000;overflow:hidden;color:#000;color-scheme:light}
-.page *{box-sizing:border-box}
-.slot{position:absolute}
-.box{position:absolute;background:#fff}
-.bd .box{border:.35mm solid #000}
-.lb{display:flex;align-items:center;justify-content:center;font-size:10pt;background:#eee}
-.hi{width:100%;height:100%;border:0;outline:0;background:transparent;color:#000;font-size:11pt;padding:0 2mm;font-family:inherit}
-.pbox canvas{width:100%;height:100%;display:block}
-.cbox textarea{position:absolute;left:0;top:0;width:100%;height:100%;border:0;outline:0;resize:none;overflow:hidden;background:transparent;padding:0 1.5mm;margin:0;color:#000;font-family:inherit}
-.rl{position:absolute;left:0;right:0;border-top:.25mm solid #666;pointer-events:none}
-.handle{position:absolute;top:-3mm;height:3mm;width:20mm;font-size:7pt;line-height:3mm;text-align:center;background:#468;color:#fff;cursor:grab;user-select:none;z-index:3}
-.ph{position:absolute;left:0;top:0;right:0;bottom:0;display:flex;align-items:center;justify-content:center;text-align:center;color:#888;font-size:12px;cursor:pointer;border:1px dashed #aaa;white-space:pre-line;padding:4px}
-.tools{position:absolute;right:1mm;bottom:1mm;display:flex;gap:2px;z-index:3}
-.tools button{font-size:11px;padding:1px 5px;opacity:.85;cursor:pointer}
-.dropping{outline:3px solid #2a7;outline-offset:-3px}
-.over{box-shadow:inset 0 0 0 .6mm #e33}
-.foot{position:absolute;left:0;width:210mm;top:283mm;text-align:center;font-size:9pt}
+.container{max-width:860px}
+#kojiApp{width:100vw;margin-left:calc(50% - 50vw);background:#888;font-family:Meiryo,'Yu Gothic',sans-serif;padding-bottom:14px;overflow-x:clip}
+html[data-theme="dark"] #kojiApp{background:#17181a}
+#kojiApp .toolbar{position:sticky;top:0;z-index:60;background:#f3f3f3;border-bottom:1px solid #999;padding:6px 10px;font-size:13px;display:flex;flex-wrap:wrap;gap:6px 16px;align-items:center;color:#222}
+html[data-theme="dark"] #kojiApp .toolbar{background:#26262b;border-bottom-color:#444;color:#eee}
+#kojiApp .grp{display:flex;gap:6px;align-items:center;flex-wrap:wrap}
+#kojiApp .toolbar button{cursor:pointer;padding:3px 8px}
+#kojiApp .toolbar .tbtn{display:inline-block;padding:3px 8px;border:1px solid #767676;border-radius:3px;background:#f0f0f0;color:#222;text-decoration:none;cursor:pointer;font-size:13px}
+html[data-theme="dark"] #kojiApp .toolbar button,html[data-theme="dark"] #kojiApp .toolbar select,html[data-theme="dark"] #kojiApp .toolbar input[type="number"]{background:#3a3a40;color:#eee;border:1px solid #666;border-radius:3px}
+html[data-theme="dark"] #kojiApp .toolbar .tbtn{background:#3a3a40;color:#eee;border-color:#666}
+#kojiApp #info{font-size:12px;color:#555}
+html[data-theme="dark"] #kojiApp #info{color:#aaa}
+#kojiApp .preview-note{color:#f5f5f5;font-size:12px;text-align:center;margin:10px 0 0;padding:0 10px}
+#kojiApp #pages{zoom:var(--z,1);display:flex;flex-direction:column;align-items:center;gap:10px;padding:10px 0}
+#kojiApp .page{position:relative;width:210mm;height:297mm;background:#fff;box-shadow:0 0 6px #000;overflow:hidden;color:#000}
+#kojiApp .page *{box-sizing:border-box}
+#kojiApp .slot{position:absolute}
+#kojiApp .box{position:absolute;background:#fff}
+#kojiApp .bd .box{border:.35mm solid #000}
+#kojiApp .lb{display:flex;align-items:center;justify-content:center;font-size:10pt;background:#eee}
+#kojiApp .hi{width:100%;height:100%;border:0;outline:0;background:transparent;font-size:11pt;padding:0 2mm;font-family:inherit}
+#kojiApp .pbox canvas{width:100%;height:100%;display:block}
+#kojiApp .cbox textarea{position:absolute;left:0;top:0;width:100%;height:100%;border:0;outline:0;resize:none;overflow:hidden;background:transparent;padding:0 1.5mm;margin:0;color:#000;font-family:inherit}
+#kojiApp .rl{position:absolute;left:0;right:0;border-top:.25mm solid #666;pointer-events:none}
+#kojiApp .handle{position:absolute;top:-3mm;height:3mm;width:20mm;font-size:7pt;line-height:3mm;text-align:center;background:#468;color:#fff;cursor:grab;user-select:none;z-index:3}
+#kojiApp .ph{position:absolute;left:0;top:0;right:0;bottom:0;display:flex;align-items:center;justify-content:center;text-align:center;color:#888;font-size:12px;cursor:pointer;border:1px dashed #aaa;white-space:pre-line;padding:4px}
+#kojiApp .tools{position:absolute;right:1mm;bottom:1mm;display:flex;gap:2px;z-index:3}
+#kojiApp .tools button{font-size:11px;padding:1px 5px;opacity:.85;cursor:pointer}
+#kojiApp .dropping{outline:3px solid #2a7;outline-offset:-3px}
+#kojiApp .over{box-shadow:inset 0 0 0 .6mm #e33}
+#kojiApp .foot{position:absolute;left:0;width:210mm;top:283mm;text-align:center;font-size:9pt}
 /* ---- 解説文 ---- */
 .tool-desc{background:var(--color-card);border:1px solid var(--color-border);border-radius:var(--radius-card);padding:18px 20px;margin-bottom:14px;font-size:13px;line-height:1.9;color:var(--color-text-sub)}
 .tool-desc h2{font-size:15px;color:var(--color-text);margin-bottom:8px}
 .tool-desc h3{font-size:13px;color:var(--color-text);margin:12px 0 4px}
 .tool-desc p{margin-bottom:6px}
-@media(max-width:480px){.btn-grid{grid-template-columns:1fr}}
-/* ---- 印刷：A4プレビューだけを出力 ---- */
 @media print{
-body{background:#fff;padding:0;display:block;min-height:0}
+body{background:#fff!important}
 body > *:not(.container){display:none!important}
 .container{max-width:none;width:auto}
-.container > *:not(#pagesWrap){display:none!important}
+.container > *:not(#kojiApp){display:none!important}
+#kojiApp{width:auto;margin:0;background:#fff;padding:0;overflow:visible}
+#kojiApp .toolbar,#kojiApp .preview-note{display:none!important}
 #pagesWrap{overflow:visible;border:0;border-radius:0;background:none;margin:0}
 .no-print{display:none!important}
-#pages{zoom:1!important;display:block;padding:0;gap:0}
-.page{box-shadow:none;height:296.5mm;margin:0;break-after:page;page-break-after:always}
-.page:last-child{break-after:auto;page-break-after:auto}
-.over{box-shadow:none!important}
-.dropping{outline:none!important}
+#kojiApp #pages{zoom:1!important;display:block;padding:0;gap:0}
+#kojiApp .page{box-shadow:none;height:296.5mm;margin:0;break-after:page;page-break-after:always}
+#kojiApp .page:last-child{break-after:auto;page-break-after:auto}
+#kojiApp .over{box-shadow:none!important}
+#kojiApp .dropping{outline:none!important}
 *{-webkit-print-color-adjust:exact;print-color-adjust:exact}
 @page{size:A4 portrait;margin:0}
 }
@@ -107,68 +98,25 @@ body > *:not(.container){display:none!important}
   <p class="subtitle">工事写真をA4縦の写真台帳に割り付けて、コメント付きでPDF・JPEG出力<br>写真は外部送信せず、ブラウザ内だけで処理します</p>
 </header>
 
-<!-- ① 画像・ページ -->
-<div class="card">
-  <div class="section-title">① 画像・ページ</div>
-  <div class="btn-grid">
-    <button class="btn-action" id="bAdd">🖼 画像を追加</button>
-    <button class="btn-action" id="bPage">＋ ページ追加</button>
-    <button class="btn-action btn-warn" id="bDelPage">最終ページ削除</button>
-  </div>
-  <div id="info" class="info"></div>
-  <input type="file" id="picker" multiple accept="image/*" hidden>
-  <input type="file" id="jsonIn" accept=".json,application/json" hidden>
+<div id="kojiApp">
+<div class="toolbar no-print">
+<div class="grp"><a class="tbtn" href="/">← 一覧に戻る</a><button type="button" id="themeToggle">🌙 ダーク</button></div>
+<div class="grp"><button id="bAdd">画像を追加</button><button id="bPage">＋ページ追加</button><button id="bDelPage">最終ページ削除</button></div>
+<div class="grp">写真枚数：<label><input type="radio" name="n" value="2">2</label><label><input type="radio" name="n" value="3">3</label><label><input type="radio" name="n" value="4">4</label></div>
+<div class="grp">並び替え：<label><input type="radio" name="mode" value="pair">ペア</label><label><input type="radio" name="mode" value="photo">写真のみ</label><label><input type="radio" name="mode" value="comment">コメントのみ</label></div>
+<div class="grp"><label><input type="checkbox" id="cHdr">ヘッダー</label><label><input type="checkbox" id="cBd">黒枠</label><label><input type="checkbox" id="cRl">罫線</label>
+<select id="sFont"><option value="mincho">明朝</option><option value="gothic">ゴシック</option></select>
+<input type="number" id="nFs" min="7" max="20" step="0.5" style="width:52px">pt</div>
+<div class="grp">写真の初期表示：<select id="sFit"><option value="contain">全体表示</option><option value="cover">枠いっぱい</option></select><button id="bFitAll">全写真に適用</button></div>
+<div class="grp">倍率：<select id="sZoom"><option value="0.4">40%</option><option value="0.5">50%</option><option value="0.75">75%</option><option value="1">100%</option></select></div>
+<div class="grp"><button id="bPrint">PDF保存(印刷)</button><button id="bJpg">JPEG出力</button><button id="bSave">設定保存(JSON)</button><button id="bLoad">設定読込</button><button id="bNew">新規</button></div>
+<div id="info"></div>
+<input type="file" id="picker" multiple accept="image/*" hidden>
+<input type="file" id="jsonIn" accept=".json,application/json" hidden>
 </div>
-
-<!-- ② レイアウト設定 -->
-<details class="card" id="settingsCard" open>
-  <summary class="section-title">② レイアウト設定（タップで開閉）</summary>
-  <div class="sub-label">1ページの写真枚数</div>
-  <div class="seg">
-    <label><input type="radio" name="n" value="2"><span>2枚</span></label>
-    <label><input type="radio" name="n" value="3"><span>3枚</span></label>
-    <label><input type="radio" name="n" value="4"><span>4枚</span></label>
-  </div>
-  <div class="sub-label">並び替え（ドラッグ）の対象</div>
-  <div class="seg">
-    <label><input type="radio" name="mode" value="pair"><span>ペア</span></label>
-    <label><input type="radio" name="mode" value="photo"><span>写真のみ</span></label>
-    <label><input type="radio" name="mode" value="comment"><span>コメントのみ</span></label>
-  </div>
-  <div class="checks">
-    <label class="checkbox-item"><input type="checkbox" id="cHdr">ヘッダー</label>
-    <label class="checkbox-item"><input type="checkbox" id="cBd">黒枠</label>
-    <label class="checkbox-item"><input type="checkbox" id="cRl">罫線</label>
-  </div>
-  <div class="input-grid">
-    <div class="input-group" style="margin-bottom:0"><label for="sFont">フォント</label>
-      <select id="sFont"><option value="mincho">明朝</option><option value="gothic">ゴシック</option></select></div>
-    <div class="input-group" style="margin-bottom:0"><label for="nFs">文字サイズ(pt)</label>
-      <input type="number" id="nFs" min="7" max="20" step="0.5" inputmode="decimal"></div>
-  </div>
-  <div class="input-grid" style="margin-top:14px">
-    <div class="input-group" style="margin-bottom:0"><label for="sFit">写真の初期表示</label>
-      <select id="sFit"><option value="contain">全体表示</option><option value="cover">枠いっぱい</option></select></div>
-    <div class="input-group" style="margin-bottom:0"><label for="sZoom">プレビュー倍率</label>
-      <select id="sZoom"><option value="0.4">40%</option><option value="0.5">50%</option><option value="0.75">75%</option><option value="1">100%</option></select></div>
-  </div>
-  <button class="btn-action" id="bFitAll" style="width:100%;margin-top:12px">全写真に初期表示を適用</button>
-</details>
-
-<!-- ③ 出力・保存 -->
-<div class="card">
-  <div class="section-title">③ 出力・保存</div>
-  <div class="btn-grid two">
-    <button class="btn-action" id="bPrint">🖨 PDF保存(印刷)</button>
-    <button class="btn-action" id="bJpg">JPEG出力</button>
-    <button class="btn-action" id="bSave">💾 設定保存(JSON)</button>
-    <button class="btn-action" id="bLoad">📂 設定読込</button>
-  </div>
-</div>
-
-<!-- プレビュー（A4用紙） -->
 <p class="preview-note">▼ プレビュー（用紙イメージのためダークモードでも白地で表示されます）</p>
 <div id="pagesWrap"><div id="pages"></div></div>
+</div>
 
 <section class="tool-desc">
   <h2>工事写真帳ツールの使い方・仕様</h2>
@@ -470,11 +418,22 @@ try{const d=JSON.parse(await f.text());if(d.app!=='koji-photo')throw 0;applySnap
 window.addEventListener('dragover',e=>{if(isFiles(e))e.preventDefault()});
 window.addEventListener('drop',e=>{if(isFiles(e)){e.preventDefault();addFiles(e.dataTransfer.files,-1)}});
 
+/* ---------- 追加ボタン（新規／テーマ切替） ---------- */
+$('bNew').onclick=()=>{
+if(!confirm('現在の内容（写真の割当・コメント・ヘッダー）をすべてクリアします。先に「設定保存」しましたか？'))return;
+photos=[];comments=[];pool.forEach(v=>URL.revokeObjectURL(v.url));pool.clear();
+S.pages=1;S.title=S.place=S.date='';S.createdAt=new Date().toISOString();save();syncUI();render();
+};
+const themeBtn=$('themeToggle');
+function syncThemeBtn(){themeBtn.textContent=document.documentElement.getAttribute('data-theme')==='dark'?'☀️ ライト':'🌙 ダーク'}
+themeBtn.onclick=()=>{setTheme(document.documentElement.getAttribute('data-theme')==='dark'?'light':'dark');syncThemeBtn()};
+new MutationObserver(syncThemeBtn).observe(document.documentElement,{attributes:true,attributeFilter:['data-theme']});
+syncThemeBtn();
+
 /* ---------- 起動 ---------- */
 // 画面幅に収まる最大のプレビュー倍率を選ぶ（A4≒794px）
 function autoZoom(){const w=window.innerWidth-28;for(const z of [1,0.75,0.5,0.4])if(794*z<=w)return z;return 0.4}
 (function init(){
-if(window.innerWidth<700)$('settingsCard').open=false; // スマホでは設定を閉じて開始
 try{const raw=localStorage.getItem(KEY);if(raw){const d=JSON.parse(raw);if(d.app==='koji-photo'){applySnapshot(d);return}}}catch(e){}
 S.zoom=autoZoom();S.createdAt=new Date().toISOString();syncUI();render();
 })();
