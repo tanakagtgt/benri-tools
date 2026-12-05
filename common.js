@@ -53,6 +53,10 @@ function updateThemeButtons(theme) {
   const darkBtn = document.getElementById('themeBtnDark');
   if (lightBtn) lightBtn.classList.toggle('active', theme === 'light');
   if (darkBtn) darkBtn.classList.toggle('active', theme === 'dark');
+  const lightBtn2 = document.getElementById('themeBtnLight2');
+  const darkBtn2 = document.getElementById('themeBtnDark2');
+  if (lightBtn2) lightBtn2.classList.toggle('active', theme === 'light');
+  if (darkBtn2) darkBtn2.classList.toggle('active', theme === 'dark');
 }
 
 function setTheme(theme) {
@@ -112,6 +116,83 @@ function setNavState(state) {
 }
 
 /* =====================================================
+   ハンバーガーメニュー（右上の「☰ メニュー」から開くパネル）
+   - 中身：一覧に戻る／テーマ切替／シェア／リセット／
+           タイトル表示トグル／ナビの収納・表示
+   - パネル外クリックで閉じる
+   ===================================================== */
+function toggleNavMenu() {
+  const panel = document.getElementById('navMenuPanel');
+  if (!panel) return;
+  const willOpen = panel.style.display === 'none';
+  panel.style.display = willOpen ? '' : 'none';
+  if (willOpen) syncNavMenu();
+}
+
+function closeNavMenu() {
+  const panel = document.getElementById('navMenuPanel');
+  if (panel) panel.style.display = 'none';
+}
+
+function syncNavMenu() {
+  // リセット項目は、このページにリセットボタンがある時だけ出す
+  const resetItem = document.getElementById('navMenuReset');
+  if (resetItem) resetItem.style.display = document.querySelector('.btn-reset') ? '' : 'none';
+  // タイトル表示トグルは、ヘッダーがあるページだけ出す
+  const headerRow = document.getElementById('headerToggleRow');
+  if (headerRow) headerRow.style.display = document.querySelector('header') ? '' : 'none';
+  const tgl = document.getElementById('headerToggle');
+  if (tgl) tgl.checked = getHeaderVisible();
+  // 収納・表示のラベルは現在の状態に合わせる
+  const col = document.getElementById('navMenuCollapse');
+  if (col) col.textContent = getNavState() === 'closed' ? '☰ ナビを表示する' : '✕ ナビを収納する';
+}
+
+function navMenuCollapse() {
+  setNavState(getNavState() === 'closed' ? 'open' : 'closed');
+  closeNavMenu();
+}
+
+// パネル外をクリックしたら閉じる（☰ボタン自体のクリックはtoggleNavMenuに任せる）
+document.addEventListener('click', (e) => {
+  const panel = document.getElementById('navMenuPanel');
+  if (!panel || panel.style.display === 'none') return;
+  if (e.target.closest('#navMenuPanel') || e.target.closest('.nav-menu-btn')) return;
+  closeNavMenu();
+});
+
+/* =====================================================
+   タイトル＋説明（ページヘッダー）の表示・非表示
+   - 既定は表示。隠した場合だけ localStorage に保存する
+   - 保存キー: HEADER_STORAGE_KEY（'hidden' のときだけ隠す）
+   ===================================================== */
+const HEADER_STORAGE_KEY = 'arigato_header';
+
+function getHeaderVisible() {
+  try {
+    return localStorage.getItem(HEADER_STORAGE_KEY) !== 'hidden';
+  } catch (e) {
+    return true;
+  }
+}
+
+function applyHeaderVisible() {
+  const header = document.querySelector('header');
+  if (header) header.style.display = getHeaderVisible() ? '' : 'none';
+  const tgl = document.getElementById('headerToggle');
+  if (tgl) tgl.checked = getHeaderVisible();
+}
+
+function setHeaderVisible(visible) {
+  try {
+    localStorage.setItem(HEADER_STORAGE_KEY, visible ? 'shown' : 'hidden');
+  } catch (e) {
+    // 保存できなくても表示切替自体は行う
+  }
+  applyHeaderVisible();
+}
+
+/* =====================================================
    状態管理（トグルの現在値）
    ===================================================== */
 let currentToggle = 'A';
@@ -122,6 +203,7 @@ let currentToggle = 'A';
 document.addEventListener('DOMContentLoaded', () => {
   injectCommonUI(); // 共通UIブロック（ナビ/広告/シェア/リセット/QR/フッター）を注入
   applyNavState(getNavState()); // 上部ナビの開閉状態（収納したかどうか）を復元
+  applyHeaderVisible(); // タイトル＋説明の表示状態を復元
   updateThemeButtons(getPreferredTheme()); // テーマボタンの見た目を現在のテーマに同期
   loadRecommends();  // おすすめツールを非同期で読み込む
   restoreInputs();   // LocalStorageから入力値を復元
@@ -152,10 +234,33 @@ function injectCommonUI() {
     <button type="button" class="theme-btn" id="themeBtnLight" onclick="setTheme('light')">☀️ ライト</button>
     <button type="button" class="theme-btn" id="themeBtnDark" onclick="setTheme('dark')">🌙 ダーク</button>
   </div>
-  <button type="button" class="nav-collapse-btn" onclick="setNavState('closed')" aria-label="上部ナビを収納する">✕ 収納</button>
+  <button type="button" class="nav-burger-btn nav-menu-btn" onclick="toggleNavMenu()" aria-label="メニューを開く">☰ メニュー</button>
 </div>
 <div class="nav-burger-wrap" id="navBurger" style="display:none">
-  <button type="button" class="nav-burger-btn" onclick="setNavState('open')" aria-label="上部ナビを開く">☰ メニュー</button>
+  <button type="button" class="nav-burger-btn nav-menu-btn" onclick="toggleNavMenu()" aria-label="メニューを開く">☰ メニュー</button>
+</div>
+<div class="nav-menu-panel" id="navMenuPanel" style="display:none">
+  <a class="nav-menu-item" href="/index.html">← 一覧に戻る</a>
+  <div class="nav-menu-row">
+    <span class="nav-menu-label">表示テーマ</span>
+    <span class="theme-toggle-wrap nav-menu-themes">
+      <button type="button" class="theme-btn" id="themeBtnLight2" onclick="setTheme('light')">☀️ ライト</button>
+      <button type="button" class="theme-btn" id="themeBtnDark2" onclick="setTheme('dark')">🌙 ダーク</button>
+    </span>
+  </div>
+  <div class="nav-menu-sep"></div>
+  <button type="button" class="nav-menu-item" onclick="closeNavMenu();shareUrl()">🔗 URLをコピー</button>
+  <button type="button" class="nav-menu-item" onclick="closeNavMenu();shareX()">𝕏 ポストする</button>
+  <button type="button" class="nav-menu-item" onclick="closeNavMenu();shareLine()">💬 LINEで送る</button>
+  <button type="button" class="nav-menu-item" onclick="closeNavMenu();showQr()">📷 QRコード</button>
+  <button type="button" class="nav-menu-item" id="navMenuReset" onclick="closeNavMenu();handleReset()">🔄 入力値をリセット</button>
+  <div class="nav-menu-sep"></div>
+  <label class="nav-menu-row" id="headerToggleRow">
+    <span class="nav-menu-label">タイトルと説明</span>
+    <input type="checkbox" id="headerToggle" class="nav-toggle-input" onchange="setHeaderVisible(this.checked)">
+    <span class="nav-toggle-track"><span class="nav-toggle-thumb"></span></span>
+  </label>
+  <button type="button" class="nav-menu-item" id="navMenuCollapse" onclick="navMenuCollapse()">✕ ナビを収納する</button>
 </div>`;
 
   const bottomNav = document.getElementById('bottomNavSlot');
