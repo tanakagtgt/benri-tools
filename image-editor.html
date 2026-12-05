@@ -270,6 +270,13 @@ footer { margin-top:40px; text-align:center; font-size:11px; color:#aaa; }
   .format-grid { grid-template-columns:repeat(3,1fr); }
   .tabs-wrap .tab-btn { font-size:11px; padding:6px 8px; }
 }
+
+/* ===== アプリ型レイアウト（工事写真帳・PDF結合方式：広いグレーの作業領域＋サイドバーのスティッキー化） ===== */
+#ieApp { width:100vw; margin-left:calc(50% - 50vw); background:#888; font-family:Meiryo,'Yu Gothic',sans-serif; padding:14px 12px 12px; box-sizing:border-box; overflow-x:clip; }
+html[data-theme="dark"] #ieApp { background:#17181a; }
+@media (min-width: 900px) {
+  .sidebar { position:sticky; top:12px; }
+}
 </style>
 <style>
 /* ダークモード追随（共通枠組み導入に伴う表面色） */
@@ -329,6 +336,7 @@ html[data-theme="dark"] .seo-section p{color:#9aa0a6}
     </p>
   </header>
 
+  <div id="ieApp">
   <div class="main-layout">
 
     <!-- 左：プレビューエリア -->
@@ -466,6 +474,7 @@ html[data-theme="dark"] .seo-section p{color:#9aa0a6}
 
     </div>
   </div>
+  </div><!-- /#ieApp -->
 
   <!-- SEOテキスト -->
   <div class="seo-section">
