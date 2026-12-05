@@ -9,8 +9,8 @@
 <script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-2195458991382480" crossorigin="anonymous"></script>
 <link rel="canonical" href="https://arigato-tools.com/util-pdf-editor">
 <!-- gtag：★測定IDを既存ツールと同じものに差し替えてね -->
-<script async src="https://www.googletagmanager.com/gtag/js?id=G-XXXXXXXXXX"></script>
-<script>window.dataLayer=window.dataLayer||[];function gtag(){dataLayer.push(arguments);}gtag('js',new Date());gtag('config','G-XXXXXXXXXX');</script>
+<script async src="https://www.googletagmanager.com/gtag/js?id=G-NXJCSR0EX1"></script>
+<script>window.dataLayer=window.dataLayer||[];function gtag(){dataLayer.push(arguments);}gtag('js',new Date());gtag('config','G-NXJCSR0EX1');</script>
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>PDF編集ツール｜ハイライト・図形・文字・フォーム入力をブラウザで（無料）</title>
 <meta name="description" content="PDFにハイライト・下線・図形・吹き出し・文字・コメント・手書きを追加し、入力欄にも記入して保存できる無料ツール。ファイルは外部に送信されず端末内で処理。保存したPDFはこのツールで再編集も可能。">
@@ -194,6 +194,10 @@ body.pe-focus .back-to-index, body.pe-focus header { display:none; }
 }
 .tool-desc h2 { font-size:15px; color:var(--color-text); margin-bottom:8px; }
 .tool-desc h3 { font-size:13px; color:var(--color-text); margin:12px 0 4px; }
+
+/* ===== アプリ型レイアウト（工事写真帳方式：操作バーをスティッキーツールバー化） ===== */
+.pe-toolbar { position:sticky; top:0; z-index:60; background:#f3f3f3; border-bottom:1px solid #999; padding:8px 10px 2px; margin:-8px -8px 8px; }
+html[data-theme="dark"] .pe-toolbar { background:#26262b; border-bottom-color:#444; }
 </style>
 </head>
 <body>
@@ -208,6 +212,7 @@ body.pe-focus .back-to-index, body.pe-focus header { display:none; }
 
 <!-- ===== ツール本体 ===== -->
 <div class="card pe-card">
+  <div class="pe-toolbar">
   <!-- 行1：ファイル・ページ・ズーム -->
   <div class="pe-bar">
     <label class="pe-btn primary" for="fileInput">📂 PDFを開く</label>
@@ -325,6 +330,7 @@ body.pe-focus .back-to-index, body.pe-focus header { display:none; }
 
   <div class="pe-status" id="peStatus"></div>
   <div class="error-msg" id="errorMsg"></div>
+  </div><!-- /.pe-toolbar -->
 
   <div class="pe-main" id="peMain">
     <aside class="pe-side">
