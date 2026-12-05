@@ -18,6 +18,7 @@
 <title>無料画像編集ツール｜ブラウザだけで加工・変換・圧縮</title>
 <meta name="description" content="インストール不要・スマホ対応・画像をサーバー送信しない完全無料の画像編集ツール。回転・反転・白黒化・PNG/JPG変換をブラウザだけで。">
 <link href="https://fonts.googleapis.com/css2?family=BIZ+UDPGothic:wght@400;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="/common.css">
 <style>
 * { box-sizing: border-box; margin: 0; padding: 0; }
 body {
@@ -270,9 +271,53 @@ footer { margin-top:40px; text-align:center; font-size:11px; color:#aaa; }
   .tabs-wrap .tab-btn { font-size:11px; padding:6px 8px; }
 }
 </style>
+<style>
+/* ダークモード追随（共通枠組み導入に伴う表面色） */
+html[data-theme="dark"] body{background:#17181c;color:#e8eaed}
+html[data-theme="dark"] h1{color:#8ab4ff}
+html[data-theme="dark"] .subtitle{color:#9aa0a6}
+html[data-theme="dark"] .subtitle span{background:#26314a;color:#8ab4ff}
+html[data-theme="dark"] .card{background:#232529}
+html[data-theme="dark"] .upload-zone{background:#232529}
+html[data-theme="dark"] .upload-zone:hover,html[data-theme="dark"] .upload-zone.drag-over{background:#26314a;color:#8ab4ff}
+html[data-theme="dark"] .upload-text{color:#c9ced6}
+html[data-theme="dark"] .upload-sub{color:#9aa0a6}
+html[data-theme="dark"] .upload-formats{color:#777}
+html[data-theme="dark"] .canvas-container{background:#2a2a2e}
+html[data-theme="dark"] .ba-btn{background:#2a2d33;color:#9aa0a6}
+html[data-theme="dark"] .ba-btn.active{background:#26314a;color:#8ab4ff}
+html[data-theme="dark"] .img-info{color:#9aa0a6}
+html[data-theme="dark"] .tab-btn{background:#2a2d33;color:#9aa0a6}
+html[data-theme="dark"] .input-group label{color:#9aa0a6}
+html[data-theme="dark"] .input-group input,html[data-theme="dark"] .input-group select{background:#2e3138;color:#eee}
+html[data-theme="dark"] .checkbox-item{color:#ddd}
+html[data-theme="dark"] .section-title{color:#9aa0a6}
+html[data-theme="dark"] .btn-action{background:#2a2d33;color:#ddd}
+html[data-theme="dark"] .btn-action:hover{background:#26314a;color:#8ab4ff}
+html[data-theme="dark"] .btn-danger{background:#2a2d33;color:#f3a6a6}
+html[data-theme="dark"] .btn-danger:hover{background:#3a2326}
+html[data-theme="dark"] .btn-download{background:#22382a;color:#7fd6a8}
+html[data-theme="dark"] .btn-download:hover{background:#2a4a35}
+html[data-theme="dark"] .error-msg{background:#3a2326;color:#f3a6a6}
+html[data-theme="dark"] .history-item{background:#2a2d33}
+html[data-theme="dark"] .history-item .h-label{color:#ddd}
+html[data-theme="dark"] .history-item .h-time{color:#777}
+html[data-theme="dark"] .h-btn{background:#33363c;color:#c9ced6}
+html[data-theme="dark"] .history-empty{color:#777}
+html[data-theme="dark"] .format-btn{background:#2a2d33;color:#9aa0a6}
+html[data-theme="dark"] .format-btn.active{background:#26314a;color:#8ab4ff}
+html[data-theme="dark"] .btn-undo-redo{background:#2a2d33;color:#9aa0a6}
+html[data-theme="dark"] .badge-ok{background:#22382a;color:#7fd6a8}
+html[data-theme="dark"] .badge-ng{background:#3a2326;color:#f3a6a6}
+html[data-theme="dark"] .loading-overlay{background:rgba(20,20,24,0.8)}
+html[data-theme="dark"] .seo-section h2{color:#8ab4ff}
+html[data-theme="dark"] .seo-section p{color:#9aa0a6}
+</style>
+
 </head>
 <body>
 <div class="container">
+<div id="topNavSlot"></div>
 
   <header>
     <h1>🖼️ 無料画像編集ツール｜ブラウザだけで加工・変換・圧縮</h1>
@@ -441,8 +486,35 @@ footer { margin-top:40px; text-align:center; font-size:11px; color:#aaa; }
   </div>
 
 </div>
-<footer>© 2025 無料画像編集ツール — ブラウザ完結・プライバシー安全</footer>
+<div style="max-width:600px;margin:0 auto;">
+<div id="shareAreaSlot"></div>
+<div id="bottomNavSlot"></div>
+<div id="adAreaSlot"></div>
+<div id="qrModalSlot"></div>
+<div id="footerSlot"></div>
+</div>
 
+<script src="https://cdnjs.cloudflare.com/ajax/libs/qrcodejs/1.0.0/qrcode.min.js"></script>
+<script src="/common.js"></script>
+<script>
+/* =====================================================
+   common.js から参照される必須定義
+   ※計算はツール独自方式のため、共通の計算系はダミー（null返し）。
+     シェアは固定文言で上書きする
+   ===================================================== */
+const CURRENT_TOOL_ID = 'image-editor';
+const STORAGE_KEY = 'imgEditorCommonV1';
+const STORAGE_FIELDS = [];
+const INPUT_LABELS = {};
+const RESULT_LABELS = { main: '' };
+function calculateInputs(){ return null; }
+function calculateResult(inputs){ return null; }
+function displayResult(result){}
+function buildShareText(result){ return '🖌️ 画像編集ツール：画像のリサイズ・トリミング・回転などをブラウザ上で簡単編集。登録不要・サーバー送信なし。完全無料。（無料）'; }
+function buildShareUrl(){ return 'https://arigato-tools.com/image-editor'; }
+function shareX(){ window.open('https://twitter.com/intent/tweet?text='+encodeURIComponent(buildShareText()+'\n'+buildShareUrl()),'_blank'); }
+function shareLine(){ window.open('https://line.me/R/msg/text/'+encodeURIComponent(buildShareText()+'\n'+buildShareUrl()),'_blank'); }
+</script>
 <script>
 /* =============================================
    STATE MANAGEMENT
