@@ -19,6 +19,7 @@
 <meta name="description" content="登録不要・無料の伝言板。名前とメッセージを書くだけで、誰でも気軽に書き込めます。感想や要望、ちょっとした一言をどうぞ。">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=BIZ+UDPGothic:wght@400;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="/common.css">
 <style>
 * { box-sizing: border-box; margin: 0; padding: 0; }
 body {
@@ -101,9 +102,25 @@ h1 {
 .desc-card a { color: #1a56db; }
 footer { text-align: center; font-size: 11px; color: #999; margin-top: 8px; }
 </style>
+<style>
+/* ダークモード追随（共通枠組み導入に伴う表面色。投稿カードの紙色はレトロ感を保つため共通） */
+html[data-theme="dark"] body{background:#17181c;color:#e8eaed}
+html[data-theme="dark"] h1{color:#8ab4ff}
+html[data-theme="dark"] .subtitle{color:#9aa0a6}
+html[data-theme="dark"] .form-card{background:#232529;border-color:#3a3f47}
+html[data-theme="dark"] .form-card input[type="text"],html[data-theme="dark"] .form-card input[type="password"],html[data-theme="dark"] .form-card textarea{background:#2e3138;border-color:#4a4f58;color:#eee}
+html[data-theme="dark"] .form-hint{color:#9aa0a6}
+html[data-theme="dark"] .board-title{color:#8ab4ff}
+html[data-theme="dark"] .board-empty,html[data-theme="dark"] .board-status{background:#232529;border-color:#3a3f47;color:#9aa0a6}
+html[data-theme="dark"] .desc-card{background:#232529;border-color:#3a3f47;color:#e8eaed}
+html[data-theme="dark"] .desc-card h2{color:#8ab4ff}
+html[data-theme="dark"] .desc-card a{color:#8ab4ff}
+</style>
+
 </head>
 <body>
 <div class="container">
+<div id="topNavSlot"></div>
 <header>
 <h1>💬 伝言板</h1>
 <p class="subtitle">古き良きネットの伝言板。登録不要・無料で、誰でも気軽に書き込めます</p>
@@ -135,11 +152,34 @@ footer { text-align: center; font-size: 11px; color: #999; margin-top: 8px; }
 <p>書き込みは誰でも見ることができます。住所・電話番号・メールアドレスなどの個人情報は書かないでください。不適切な書き込みは管理者が削除します。投稿は管理者の判断で削除されることがあります。削除してほしい書き込みがある場合は、<a href="https://docs.google.com/forms/d/e/1FAIpQLSfUe9UzcRcIRFb4TmDAYKsZ75CcGRjF8Z7Ar_u7a4KgyyNyzQ/viewform?usp=publish-editor" target="_blank" rel="noopener">お問い合わせフォーム</a>からご連絡ください。</p>
 </div>
 
-<footer>
-<p>© 伝言板</p>
-</footer>
+<div id="shareAreaSlot"></div>
+<div id="bottomNavSlot"></div>
+<div id="adAreaSlot"></div>
+<div id="qrModalSlot"></div>
+<div id="footerSlot"></div>
 </div>
 
+<script src="https://cdnjs.cloudflare.com/ajax/libs/qrcodejs/1.0.0/qrcode.min.js"></script>
+<script src="/common.js"></script>
+<script>
+/* =====================================================
+   common.js から参照される必須定義
+   ※計算系ツールではないため、共通の計算系はダミー（null返し）。
+     シェアは固定文言で上書きする
+   ===================================================== */
+const CURRENT_TOOL_ID = 'dengonban';
+const STORAGE_KEY = 'boardCommonV1';
+const STORAGE_FIELDS = [];
+const INPUT_LABELS = {};
+const RESULT_LABELS = { main: '' };
+function calculateInputs(){ return null; }
+function calculateResult(inputs){ return null; }
+function displayResult(result){}
+function buildShareText(result){ return '💬 伝言板：誰でも気軽に書き込める、昔ながらの伝言板。感想や要望をどうぞ。（無料）'; }
+function buildShareUrl(){ return 'https://arigato-tools.com/dengonban'; }
+function shareX(){ window.open('https://twitter.com/intent/tweet?text='+encodeURIComponent(buildShareText()+'\n'+buildShareUrl()),'_blank'); }
+function shareLine(){ window.open('https://line.me/R/msg/text/'+encodeURIComponent(buildShareText()+'\n'+buildShareUrl()),'_blank'); }
+</script>
 <script>
 const listEl = document.getElementById('boardList');
 const formMsg = document.getElementById('formMsg');
