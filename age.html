@@ -19,6 +19,7 @@
 <meta name="description" content="生年月日を入力するだけで現在の年齢を自動計算。○歳○ヶ月○日・曜日・星座・十二支（干支）を表示。西暦・和暦（令和・平成・昭和）どちらでも入力OK。5人まで同時計算できる無料ツール。">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=BIZ+UDPGothic:wght@400;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="/common.css">
 <style>
 /* ============================================================
    リセット・ベース
@@ -246,9 +247,41 @@ footer { margin-top: 30px; text-align: center; font-size: 11px; color: #aaa; }
   .input-row.wareki-row .era-group { grid-column: 1/-1; }
 }
 </style>
+<style>
+/* ダークモード追随（共通枠組み導入に伴い、ページ表面色をテーマに合わせる） */
+html[data-theme="dark"] body{background:#17181c;color:#e8eaed}
+html[data-theme="dark"] h1{color:#8ab4ff}
+html[data-theme="dark"] .subtitle{color:#9aa0a6}
+html[data-theme="dark"] .person-card,html[data-theme="dark"] .summary-card{background:#232529;border-color:#3a3f47;box-shadow:none}
+html[data-theme="dark"] .person-name-input{color:#eee;border-bottom-color:#4a4f58}
+html[data-theme="dark"] .person-name-input::placeholder{color:#777}
+html[data-theme="dark"] .btn-clear-person:hover{background:#3a2326}
+html[data-theme="dark"] .mode-tab-bar{background:#2a2d33}
+html[data-theme="dark"] .mode-tab-btn{color:#9aa0a6}
+html[data-theme="dark"] .mode-tab-btn.active{background:#3a3f47;color:#8ab4ff}
+html[data-theme="dark"] .input-label{color:#9aa0a6}
+html[data-theme="dark"] select,html[data-theme="dark"] input[type="number"]{background-color:#2e3138;color:#eee;border-color:#4a4f58}
+html[data-theme="dark"] select:focus,html[data-theme="dark"] input[type="number"]:focus{background-color:#2e3138;border-color:#8ab4ff}
+html[data-theme="dark"] .error-msg{background:#3a2326;border-color:#7f3a3a;color:#f3a6a6}
+html[data-theme="dark"] .result-block{background:#232a35;border-color:#3a4a66}
+html[data-theme="dark"] .result-age-main{color:#f1f3f5}
+html[data-theme="dark"] .result-age-main span.accent{color:#8ab4ff}
+html[data-theme="dark"] .tag{background:#2e3138;border-color:#4a4f58;color:#ddd}
+html[data-theme="dark"] .tag .tag-label{color:#9aa0a6}
+html[data-theme="dark"] .summary-title{color:#8ab4ff;border-bottom-color:#3a4a66}
+html[data-theme="dark"] .summary-row{border-bottom-color:#33363c}
+html[data-theme="dark"] .summary-name{color:#e8eaed}
+html[data-theme="dark"] .summary-age{color:#8ab4ff}
+html[data-theme="dark"] .summary-sub{color:#9aa0a6}
+html[data-theme="dark"] .btn-copy{background:#2a3242;border-color:#3a4a66;color:#8ab4ff}
+html[data-theme="dark"] .desc-box{background:#232529!important;border-color:#3a3f47!important;color:#e8eaed!important;box-shadow:none!important}
+html[data-theme="dark"] .desc-box h2{color:#8ab4ff!important}
+</style>
+
 </head>
 <body>
 <div class="container">
+<div id="topNavSlot"></div>
 
 <header>
   <h1>年齢計算ツール</h1>
@@ -270,7 +303,7 @@ footer { margin-top: 30px; text-align: center; font-size: 11px; color: #aaa; }
   <button class="btn-copy" onclick="copySummary()">📋 結果をコピー</button>
 </div>
 
-<div style="background:#fff;border:1px solid #dde3ee;border-radius:10px;padding:18px;margin-bottom:14px;box-shadow:0 1px 4px rgba(0,0,0,0.06);font-size:14px;line-height:1.8;color:#222;">
+<div class="desc-box" style="background:#fff;border:1px solid #dde3ee;border-radius:10px;padding:18px;margin-bottom:14px;box-shadow:0 1px 4px rgba(0,0,0,0.06);font-size:14px;line-height:1.8;color:#222;">
 <h2 style="font-size:16px;color:#1a56db;margin:0 0 10px;">年齢計算ツールの使い方</h2>
 <p style="margin:0 0 10px;">
 生年月日を西暦または和暦で入力すると、現在の満年齢を「歳・ヶ月・日」まで自動で計算します。和暦・星座・干支もあわせて表示され、最大5人まで同時に計算できるので、家族全員の年齢確認にも使えます。
@@ -300,11 +333,34 @@ A. できます。5人まで同時に入力でき、結果は一覧で表示さ�
 </p>
 </div>
 
-<footer>
-  <p>© 年齢計算ツール</p>
-</footer>
+<div id="shareAreaSlot"></div>
+<div id="bottomNavSlot"></div>
+<div id="adAreaSlot"></div>
+<div id="qrModalSlot"></div>
+<div id="footerSlot"></div>
 </div>
 
+<script src="https://cdnjs.cloudflare.com/ajax/libs/qrcodejs/1.0.0/qrcode.min.js"></script>
+<script src="/common.js"></script>
+<script>
+/* =====================================================
+   common.js から参照される必須定義
+   ※計算はツール独自方式のため、共通の計算系はダミー（null返し）。
+     シェアは固定文言で上書きする
+   ===================================================== */
+const CURRENT_TOOL_ID = 'age';
+const STORAGE_KEY = 'ageCommonV1';
+const STORAGE_FIELDS = [];
+const INPUT_LABELS = {};
+const RESULT_LABELS = { main: '' };
+function calculateInputs(){ return null; }
+function calculateResult(inputs){ return null; }
+function displayResult(result){}
+function buildShareText(result){ return '🎂 年齢計算ツール：生年月日から現在の年齢を自動計算（○歳○ヶ月○日・曜日・星座・干支も表示）'; }
+function buildShareUrl(){ return 'https://arigato-tools.com/age'; }
+function shareX(){ window.open('https://twitter.com/intent/tweet?text='+encodeURIComponent(buildShareText()+'\n'+buildShareUrl()),'_blank'); }
+function shareLine(){ window.open('https://line.me/R/msg/text/'+encodeURIComponent(buildShareText()+'\n'+buildShareUrl()),'_blank'); }
+</script>
 <script>
 /* ============================================================
    定数・マスタ
