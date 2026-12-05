@@ -228,17 +228,7 @@ document.addEventListener('DOMContentLoaded', () => {
 function injectCommonUI() {
   const topNav = document.getElementById('topNavSlot');
   if (topNav) topNav.outerHTML = `
-<div class="back-to-index" id="topNavBar">
-  <a class="btn-back" href="/index.html">← 一覧に戻る</a>
-  <div class="theme-toggle-wrap" role="group" aria-label="表示テーマ切替">
-    <button type="button" class="theme-btn" id="themeBtnLight" onclick="setTheme('light')">☀️ ライト</button>
-    <button type="button" class="theme-btn" id="themeBtnDark" onclick="setTheme('dark')">🌙 ダーク</button>
-  </div>
-  <button type="button" class="nav-burger-btn nav-menu-btn" onclick="toggleNavMenu()" aria-label="メニューを開く">☰ メニュー</button>
-</div>
-<div class="nav-burger-wrap" id="navBurger" style="display:none">
-  <button type="button" class="nav-burger-btn nav-menu-btn" onclick="toggleNavMenu()" aria-label="メニューを開く">☰ メニュー</button>
-</div>
+<button type="button" class="nav-float-btn nav-menu-btn" onclick="toggleNavMenu()" aria-label="メニューを開く">☰ メニュー</button>
 <div class="nav-menu-panel" id="navMenuPanel" style="display:none">
   <a class="nav-menu-item" href="/index.html">← 一覧に戻る</a>
   <div class="nav-menu-row">
@@ -260,7 +250,6 @@ function injectCommonUI() {
     <input type="checkbox" id="headerToggle" class="nav-toggle-input" onchange="setHeaderVisible(this.checked)">
     <span class="nav-toggle-track"><span class="nav-toggle-thumb"></span></span>
   </label>
-  <button type="button" class="nav-menu-item" id="navMenuCollapse" onclick="navMenuCollapse()">✕ ナビを収納する</button>
 </div>`;
 
   const bottomNav = document.getElementById('bottomNavSlot');
