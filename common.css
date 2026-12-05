@@ -247,6 +247,79 @@ body {
 .nav-burger-btn:hover { background: var(--color-chip-hover); }
 
 /* =====================================================
+   ハンバーガーメニュー（右上から開くパネル）
+   ===================================================== */
+.back-to-index .nav-menu-btn { margin-left: auto; }
+.nav-menu-panel {
+  position: fixed;
+  top: 64px;
+  right: 12px;
+  width: 252px;
+  max-width: calc(100vw - 24px);
+  background: var(--color-card);
+  border: 1px solid var(--color-border);
+  border-radius: 12px;
+  box-shadow: 0 10px 30px rgba(0, 0, 0, 0.20);
+  padding: 8px;
+  z-index: 1200;
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+}
+.nav-menu-item {
+  display: block;
+  width: 100%;
+  text-align: left;
+  font-family: 'BIZ UDPGothic', sans-serif;
+  font-size: 13px;
+  font-weight: 700;
+  color: var(--color-text);
+  background: none;
+  border: none;
+  border-radius: 8px;
+  padding: 10px 12px;
+  cursor: pointer;
+  text-decoration: none;
+}
+.nav-menu-item:hover { background: var(--color-primary-bg); }
+.nav-menu-row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  padding: 6px 12px;
+}
+.nav-menu-label { font-size: 12px; font-weight: 700; color: var(--color-text-muted); }
+.nav-menu-themes { border-left: none; padding-left: 0; }
+.nav-menu-sep { height: 1px; background: var(--color-border); margin: 6px 4px; }
+/* トグルスイッチ（タイトル表示のON/OFF） */
+.nav-toggle-input { display: none; }
+.nav-toggle-track {
+  width: 40px;
+  height: 22px;
+  border-radius: 99px;
+  background: var(--color-border-input);
+  position: relative;
+  transition: background 0.15s;
+  flex: none;
+  cursor: pointer;
+}
+.nav-toggle-thumb {
+  position: absolute;
+  top: 3px;
+  left: 3px;
+  width: 16px;
+  height: 16px;
+  border-radius: 50%;
+  background: #fff;
+  box-shadow: 0 1px 3px rgba(0, 0, 0, 0.3);
+  transition: left 0.15s;
+}
+.nav-toggle-input:checked + .nav-toggle-track { background: var(--color-primary); }
+.nav-toggle-input:checked + .nav-toggle-track .nav-toggle-thumb { left: 21px; }
+
+
+/* =====================================================
    広告エリア（CLS対策：高さを固定で事前確保）
    ===================================================== */
 .ad-area {
