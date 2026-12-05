@@ -9,8 +9,8 @@
 <script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-2195458991382480" crossorigin="anonymous"></script>
 <link rel="canonical" href="https://arigato-tools.com/util-pdf-merge">
 <!-- gtag：★測定IDを既存ツールと同じものに差し替えてね -->
-<script async src="https://www.googletagmanager.com/gtag/js?id=G-XXXXXXXXXX"></script>
-<script>window.dataLayer=window.dataLayer||[];function gtag(){dataLayer.push(arguments);}gtag('js',new Date());gtag('config','G-XXXXXXXXXX');</script>
+<script async src="https://www.googletagmanager.com/gtag/js?id=G-NXJCSR0EX1"></script>
+<script>window.dataLayer=window.dataLayer||[];function gtag(){dataLayer.push(arguments);}gtag('js',new Date());gtag('config','G-NXJCSR0EX1');</script>
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>PDF結合・ページ整理ツール｜並べ替え・削除・抽出をブラウザで（無料）</title>
 <meta name="description" content="複数のPDFを1つに結合し、ページの並べ替え・削除・回転・白紙挿入・抽出（分割）ができる無料ツール。ドラッグでもボタンでも移動でき、iPadでも使えます。ファイルは外部に送信されず端末内で処理。">
@@ -125,6 +125,16 @@ body.mg-dragging { -webkit-user-select:none; user-select:none; cursor:grabbing; 
 .tool-desc h2 { font-size:15px; color:var(--color-text); margin-bottom:8px; }
 .tool-desc h3 { font-size:13px; color:var(--color-text); margin:12px 0 4px; }
 .tool-desc a { color:var(--color-primary); font-weight:700; }
+
+/* ===== アプリ型レイアウト（工事写真帳方式：スティッキーツールバー＋広い作業領域） ===== */
+#mgApp { width:100vw; margin-left:calc(50% - 50vw); background:#888; font-family:Meiryo,'Yu Gothic',sans-serif; padding-bottom:10px; overflow-x:clip; }
+html[data-theme="dark"] #mgApp { background:#17181a; }
+.mg-toolbar { position:sticky; top:0; z-index:60; background:#f3f3f3; border-bottom:1px solid #999; padding:8px 12px 2px; }
+html[data-theme="dark"] .mg-toolbar { background:#26262b; border-bottom-color:#444; }
+#mgApp .mg-list { max-height:calc(100dvh - 208px); min-height:320px; background:transparent; border:none; border-radius:0; padding:14px; gap:12px; grid-template-columns:repeat(auto-fill, minmax(180px, 1fr)); }
+#mgApp .mg-list.dragover { background:var(--color-primary-bg); outline:3px solid var(--color-primary); outline-offset:-3px; }
+#mgApp .mg-empty { color:#f5f5f5; }
+#mgApp #mgCount { color:#f0f0f0; text-align:center; margin:8px 0 2px; }
 </style>
 </head>
 <body>
@@ -138,7 +148,8 @@ body.mg-dragging { -webkit-user-select:none; user-select:none; cursor:grabbing; 
 </header>
 
 <!-- ===== ツール本体 ===== -->
-<div class="card">
+<div id="mgApp">
+  <div class="mg-toolbar">
   <!-- 行1：ファイルの追加・保存・戻す／進む・編集ツールへの導線 -->
   <div class="mg-bar">
     <label class="mg-btn primary" for="fileInput" id="lblAdd">📂 PDFを追加</label>
@@ -152,9 +163,6 @@ body.mg-dragging { -webkit-user-select:none; user-select:none; cursor:grabbing; 
     <button class="mg-btn" id="btnExtract" disabled>✂ 選択を抽出して保存</button>
     <button class="mg-btn" id="btnUndo" disabled>↩ 戻す</button>
     <button class="mg-btn" id="btnRedo" disabled>↪ やり直す</button>
-    <span class="mg-spacer"></span>
-    <!-- 最初に作ったPDF編集ツールへの誘導ボタン -->
-    <a class="mg-btn" href="/util-pdf-editor" id="linkEditor">🖊 文字・図形を書き込む → PDF編集ツール</a>
   </div>
   <!-- 行2：ページの一括操作（選択したページが対象） -->
   <div class="mg-bar">
@@ -165,6 +173,8 @@ body.mg-dragging { -webkit-user-select:none; user-select:none; cursor:grabbing; 
     <button class="mg-btn" id="btnRotSel" disabled>↻ 選択を回転</button>
     <button class="mg-btn" id="btnBlank">＋ 白紙を挿入</button>
     <button class="mg-btn" id="btnDelSel" disabled>🗑 選択を削除</button>
+    <span class="mg-spacer"></span>
+    <a class="mg-btn" href="/util-pdf-editor" id="linkEditor">🖊 文字・図形を書き込む → PDF編集ツール</a>
   </div>
 
   <div class="mg-status" id="mgStatus"></div>
@@ -176,12 +186,13 @@ body.mg-dragging { -webkit-user-select:none; user-select:none; cursor:grabbing; 
   </div>
   <div class="mg-files" id="mgFiles"></div>
 
+  </div><!-- /.mg-toolbar -->
   <!-- ページ一覧。PDFファイルをここへドラッグ&ドロップして追加もできる -->
   <div class="mg-list-wrap">
     <div class="mg-list" id="mgList"></div>
     <div class="mg-empty" id="mgEmpty">「📂 PDFを追加」から複数のPDFを選ぶか、<br>ここにPDFファイルをドラッグ&ドロップしてください。<br>ページが一覧に並びます。</div>
   </div>
-  <div class="mg-status" id="mgCount" style="margin:6px 0 0"></div>
+  <div class="mg-status" id="mgCount"></div>
 </div>
 <div class="mg-drop" id="mgDrop"></div>
 
