@@ -80,6 +80,38 @@ if (window.matchMedia) {
 }
 
 /* =====================================================
+   上部ナビの開閉（ユーザーが任意でハンバーガーに収納できる）
+   - 既定は「開いた状態」。閉じた場合だけ localStorage に保存する
+   - 保存キー: NAV_STORAGE_KEY（'closed' のときだけ閉じる）
+   ===================================================== */
+const NAV_STORAGE_KEY = 'arigato_nav';
+
+function getNavState() {
+  try {
+    return localStorage.getItem(NAV_STORAGE_KEY) === 'closed' ? 'closed' : 'open';
+  } catch (e) {
+    // プライベートモード等でlocalStorageが使えない場合は開いた状態
+    return 'open';
+  }
+}
+
+function applyNavState(state) {
+  const nav = document.getElementById('topNavBar');
+  const burger = document.getElementById('navBurger');
+  if (nav) nav.style.display = state === 'closed' ? 'none' : '';
+  if (burger) burger.style.display = state === 'closed' ? '' : 'none';
+}
+
+function setNavState(state) {
+  try {
+    localStorage.setItem(NAV_STORAGE_KEY, state);
+  } catch (e) {
+    // 保存できなくても開閉自体は行う
+  }
+  applyNavState(state);
+}
+
+/* =====================================================
    状態管理（トグルの現在値）
    ===================================================== */
 let currentToggle = 'A';
@@ -89,6 +121,7 @@ let currentToggle = 'A';
    ===================================================== */
 document.addEventListener('DOMContentLoaded', () => {
   injectCommonUI(); // 共通UIブロック（ナビ/広告/シェア/リセット/QR/フッター）を注入
+  applyNavState(getNavState()); // 上部ナビの開閉状態（収納したかどうか）を復元
   updateThemeButtons(getPreferredTheme()); // テーマボタンの見た目を現在のテーマに同期
   loadRecommends();  // おすすめツールを非同期で読み込む
   restoreInputs();   // LocalStorageから入力値を復元
@@ -113,12 +146,16 @@ document.addEventListener('DOMContentLoaded', () => {
 function injectCommonUI() {
   const topNav = document.getElementById('topNavSlot');
   if (topNav) topNav.outerHTML = `
-<div class="back-to-index">
+<div class="back-to-index" id="topNavBar">
   <a class="btn-back" href="/index.html">← 一覧に戻る</a>
   <div class="theme-toggle-wrap" role="group" aria-label="表示テーマ切替">
     <button type="button" class="theme-btn" id="themeBtnLight" onclick="setTheme('light')">☀️ ライト</button>
     <button type="button" class="theme-btn" id="themeBtnDark" onclick="setTheme('dark')">🌙 ダーク</button>
   </div>
+  <button type="button" class="nav-collapse-btn" onclick="setNavState('closed')" aria-label="上部ナビを収納する">✕ 収納</button>
+</div>
+<div class="nav-burger-wrap" id="navBurger" style="display:none">
+  <button type="button" class="nav-burger-btn" onclick="setNavState('open')" aria-label="上部ナビを開く">☰ メニュー</button>
 </div>`;
 
   const bottomNav = document.getElementById('bottomNavSlot');
