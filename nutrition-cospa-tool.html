@@ -19,6 +19,7 @@
 <title>栄養コスパ比較ツール｜タンパク質など栄養素1gあたりの単価を比較</title>
 <meta name="description" content="食品の価格と栄養成分を入力すると、タンパク質・食物繊維・ビタミンなど栄養素1gあたりの単価を計算し、一番安く栄養を摂れる食品を比較できる無料ツールです。鶏むね肉とプロテインのコスパ比較などに。">
 <link href="https://fonts.googleapis.com/css2?family=BIZ+UDPGothic:wght@400;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="/common.css">
 <style>
 :root{--blue:#1a56db;--blue-light:#e8f0fe;--green:#059669;--green-light:#d1fae5;--red:#dc2626;--red-light:#fee2e2;--bg:#f0f4f9;--card:#ffffff;--border:#dde3ee;--text:#1a1f2e;--text-mute:#6b7280;--text-small:#9ca3af;--radius:10px;--radius-sm:7px;--shadow:0 1px 4px rgba(0,0,0,0.07);}
 *{box-sizing:border-box;margin:0;padding:0;}
@@ -93,9 +94,26 @@ h1{font-size:clamp(18px,5vw,24px);font-weight:700;color:var(--blue);margin-botto
 .notice{background:#fffbeb;border:1px solid #fcd34d;border-radius:var(--radius-sm);padding:12px 14px;font-size:11px;color:#92400e;line-height:1.8;margin-bottom:12px;}
 footer{margin-top:24px;text-align:center;font-size:11px;color:var(--text-small);}
 </style>
+<style>
+/* ダークモード追随（共通枠組み導入に伴い、自前変数を暗色に切り替える） */
+html[data-theme="dark"]{--bg:#17181c;--card:#232529;--border:#3a3f47;--text:#e8eaed;--text-mute:#9aa0a6;--text-small:#8a8f98;--blue-light:#26314a;--green-light:#22382a;--red-light:#3a2326;--shadow:none}
+html[data-theme="dark"] .input-table input{background:#2e3138;border-color:#4a4f58}
+html[data-theme="dark"] .metric-box{background:#2a2d33}
+html[data-theme="dark"] .btn-share{background:#2a2d33}
+html[data-theme="dark"] .badge-a{background:#26314a;color:#8ab4ff;border-color:#3a4a66}
+html[data-theme="dark"] .badge-b{background:#22382a;color:#7fd6a8;border-color:#3f6b4c}
+html[data-theme="dark"] .badge-c{background:#3a3223;color:#f3cd8a;border-color:#6b5a3f}
+html[data-theme="dark"] .rank-badge.r1{background:#3a3223;color:#f3cd8a}
+html[data-theme="dark"] .rank-badge.r2{background:#33363c;color:#c9ced6}
+html[data-theme="dark"] .rank-badge.r3{background:#3a3223;color:#f3cd8a}
+html[data-theme="dark"] .notice{background:#33301f;border-color:#6b5a3f;color:#f3cd8a}
+html[data-theme="dark"] .desc-box{background:#232529!important;border-color:#3a3f47!important;color:#e8eaed!important}
+</style>
+
 </head>
 <body>
 <div class="container">
+<div id="topNavSlot"></div>
   <header>
     <h1>🥗 栄養コスパ比較ツール</h1>
     <p class="subtitle">タンパク質・食物繊維・ビタミンなどを<br>最も安く摂れる食品がひと目でわかる</p>
@@ -165,12 +183,6 @@ footer{margin-top:24px;text-align:center;font-size:11px;color:var(--text-small);
     </div>
     <div class="section-title" style="padding:0 4px;">▶ コスパランキング</div>
     <div class="ranking-list" id="rankingList"></div>
-    <div class="share-area">
-      <div class="share-title">▶ 結果をシェア</div>
-      <div class="share-btns">
-        <button class="btn-share" id="btnCopyUrl" onclick="copyUrl()">🔗 URLをコピー</button>
-        <button class="btn-share" onclick="shareX()">𝕏 ポストする</button>
-      </div>
     </div>
   </div>
 
@@ -178,7 +190,7 @@ footer{margin-top:24px;text-align:center;font-size:11px;color:var(--text-small);
 
   <div class="faq-section">
     <div class="section-title" style="padding:0 4px;">▶ このツールの使い方</div>
-    <div style="background:#fff;border:1px solid #e2e8f0;border-radius:10px;padding:14px;margin:8px 0 16px;font-size:14px;line-height:1.8;">
+    <div class="desc-box" style="background:#fff;border:1px solid #e2e8f0;border-radius:10px;padding:14px;margin:8px 0 16px;font-size:14px;line-height:1.8;">
       <p style="margin:0 0 8px;">比較したい食品（最大3つ）について、価格・内容量と、栄養成分表示に書かれた栄養量を入力すると、タンパク質・食物繊維・ビタミンなど、栄養素1gあたりの単価を自動で計算してランキング表示します。「値段は高いけど栄養が多い食品」と「安いけど栄養が少ない食品」を、同じ物差しで比べられます。</p>
       <p style="margin:0;">具体例：鶏むね肉100g（タンパク質23g入り）が100円なら、タンパク質1gあたり約4.3円。ホエイプロテイン1kg・4,000円（タンパク質の含有量750g）なら1gあたり約5.3円となり、この条件では鶏むね肉の方がお得、というように判断できます（価格は一例です）。</p>
     </div>
@@ -205,8 +217,31 @@ footer{margin-top:24px;text-align:center;font-size:11px;color:var(--text-small);
     </div>
   </div>
 </div>
-<footer>© 2025 栄養コスパ比較ツール</footer>
+<div id="shareAreaSlot"></div>
+<div id="bottomNavSlot"></div>
+<div id="adAreaSlot"></div>
+<div id="qrModalSlot"></div>
+<div id="footerSlot"></div>
 
+<script src="https://cdnjs.cloudflare.com/ajax/libs/qrcodejs/1.0.0/qrcode.min.js"></script>
+<script src="/common.js"></script>
+<script>
+/* =====================================================
+   common.js から参照される必須定義
+   ※計算・buildShareUrl・shareXはツール自前定義（この後ろのスクリプト）を使う。
+     共通側が呼ぶ計算系はダミー（null返し）、shareLineのみ固定文言で用意する
+   ===================================================== */
+const CURRENT_TOOL_ID = 'nutrition-cospa-tool';
+const STORAGE_KEY = 'nutritionCommonV1';
+const STORAGE_FIELDS = [];
+const INPUT_LABELS = {};
+const RESULT_LABELS = { main: '' };
+function calculateInputs(){ return null; }
+function calculateResult(inputs){ return null; }
+function displayResult(result){}
+function buildShareText(result){ return '🥦 栄養コスパ比較ツール：たんぱく質・カロリーなどをコスパで比較。食費を抑えながら栄養バランスを整えたい人に。（無料）'; }
+function shareLine(){ window.open('https://line.me/R/msg/text/'+encodeURIComponent(buildShareText()+'\n'+buildShareUrl()),'_blank'); }
+</script>
 <script>
 const PRODUCT_LABELS=['商品A','商品B','商品C'];
 let debounceTimer=null;
