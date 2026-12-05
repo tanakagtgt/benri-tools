@@ -207,6 +207,46 @@ body {
 }
 
 /* =====================================================
+   上部ナビの収納（ハンバーガー化）
+   - 「✕ 収納」で .back-to-index を隠し、右上に「☰ メニュー」だけ残す
+   - 開閉状態は common.js が localStorage(arigato_nav) で保持する
+   ===================================================== */
+.nav-collapse-btn {
+  font-family: 'BIZ UDPGothic', sans-serif;
+  font-size: 11px;
+  font-weight: 700;
+  color: var(--color-text-muted);
+  background: var(--color-input-bg);
+  border: 1px solid var(--color-border-input);
+  border-radius: var(--radius-input);
+  padding: 6px 10px;
+  cursor: pointer;
+  transition: all 0.15s;
+  min-height: 30px;
+  margin-left: auto; /* ナビ行の右端に寄せる */
+}
+.nav-collapse-btn:hover { background: var(--color-primary-bg); }
+.nav-burger-wrap {
+  display: flex;
+  justify-content: flex-end;
+  margin-bottom: 14px;
+}
+.nav-burger-btn {
+  font-family: 'BIZ UDPGothic', sans-serif;
+  font-size: 12px;
+  font-weight: 700;
+  color: var(--color-primary);
+  background: var(--color-chip-bg);
+  border: 1px solid var(--color-primary-border);
+  border-radius: var(--radius-input);
+  padding: 7px 13px;
+  cursor: pointer;
+  transition: background 0.15s;
+  min-height: 30px;
+}
+.nav-burger-btn:hover { background: var(--color-chip-hover); }
+
+/* =====================================================
    広告エリア（CLS対策：高さを固定で事前確保）
    ===================================================== */
 .ad-area {
