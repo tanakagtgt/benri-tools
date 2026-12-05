@@ -581,10 +581,11 @@ function calcAge(by,bm,bd){
   let months=(tm-bm+12)%12;
   if(td<bd) months=(months-1+12)%12;
 
-  // 経過日
-  const lastBirthday=new Date(ty+(tm<bm||(tm===bm&&td<bd)?-1:0),bm-1,bd);
-  const diffMs=today-lastBirthday;
-  const days=Math.floor(diffMs/(1000*60*60*24))%31;
+  // 経過日（誕生日＋age年＋monthsヶ月後の日付から今日までの日数）
+  let base=new Date(by+age,bm-1+months,bd);
+  const today0=new Date(ty,tm-1,td);
+  if(base>today0){ months=(months-1+12)%12; base=new Date(by+age,bm-1+months,bd); }
+  const days=Math.round((today0-base)/(1000*60*60*24));
 
   return { age, months, days };
 }
