@@ -100,7 +100,6 @@ body > *:not(.container){display:none!important}
 
 <div id="kojiApp">
 <div class="toolbar no-print">
-<div class="grp"><a class="tbtn" href="/">← 一覧に戻る</a><button type="button" id="themeToggle">🌙 ダーク</button></div>
 <div class="grp"><button id="bAdd">画像を追加</button><button id="bPage">＋ページ追加</button><button id="bDelPage">最終ページ削除</button></div>
 <div class="grp">写真枚数：<label><input type="radio" name="n" value="2">2</label><label><input type="radio" name="n" value="3">3</label><label><input type="radio" name="n" value="4">4</label></div>
 <div class="grp">並び替え：<label><input type="radio" name="mode" value="pair">ペア</label><label><input type="radio" name="mode" value="photo">写真のみ</label><label><input type="radio" name="mode" value="comment">コメントのみ</label></div>
@@ -424,11 +423,6 @@ if(!confirm('現在の内容（写真の割当・コメント・ヘッダー）�
 photos=[];comments=[];pool.forEach(v=>URL.revokeObjectURL(v.url));pool.clear();
 S.pages=1;S.title=S.place=S.date='';S.createdAt=new Date().toISOString();save();syncUI();render();
 };
-const themeBtn=$('themeToggle');
-function syncThemeBtn(){themeBtn.textContent=document.documentElement.getAttribute('data-theme')==='dark'?'☀️ ライト':'🌙 ダーク'}
-themeBtn.onclick=()=>{setTheme(document.documentElement.getAttribute('data-theme')==='dark'?'light':'dark');syncThemeBtn()};
-new MutationObserver(syncThemeBtn).observe(document.documentElement,{attributes:true,attributeFilter:['data-theme']});
-syncThemeBtn();
 
 /* ---------- 起動 ---------- */
 // 画面幅に収まる最大のプレビュー倍率を選ぶ（A4≒794px）
