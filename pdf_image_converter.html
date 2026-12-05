@@ -26,6 +26,7 @@
 <script src="https://cdnjs.cloudflare.com/ajax/libs/jspdf/2.5.1/jspdf.umd.min.js"></script>
 <!-- heic2any（HEIC読み込み用） -->
 <script src="https://cdn.jsdelivr.net/npm/heic2any@0.0.4/dist/heic2any.min.js"></script>
+<link rel="stylesheet" href="/common.css">
 <style>
 :root {
   --color-primary:       #1a56db;
@@ -245,20 +246,39 @@ footer { margin-top:30px; text-align:center; font-size:11px; color:#aaa; }
 .preview-grid { grid-template-columns:repeat(2,1fr); }
 }
 </style>
+<style>
+/* ダークモード追随（共通枠組み導入に伴う表面色） */
+html[data-theme="dark"] body{background:#17181c;color:#e8eaed}
+html[data-theme="dark"] h1{color:#8ab4ff}
+html[data-theme="dark"] .subtitle{color:#9aa0a6}
+html[data-theme="dark"] .card{background:#232529;border-color:#3a3f47}
+html[data-theme="dark"] .tabs{border-color:#3a4a66}
+html[data-theme="dark"] .tab-btn{background:#2a2d33;color:#9aa0a6}
+html[data-theme="dark"] .tab-btn.active{background:#1a56db;color:#fff}
+html[data-theme="dark"] .tab-btn:not(:last-child){border-right-color:#3a4a66}
+html[data-theme="dark"] .dropzone{background:#232529;border-color:#3a4a66}
+html[data-theme="dark"] .dropzone:hover,html[data-theme="dark"] .dropzone.dragover{background:#26314a;border-color:#8ab4ff}
+html[data-theme="dark"] .drop-title{color:#e8eaed}
+html[data-theme="dark"] .drop-sub,html[data-theme="dark"] .option-desc,html[data-theme="dark"] .note{color:#9aa0a6}
+html[data-theme="dark"] .option-label{color:#e8eaed}
+html[data-theme="dark"] select{background:#2e3138;color:#eee;border-color:#4a4f58}
+html[data-theme="dark"] .error-msg{background:#3a2326;border-color:#7f3a3a;color:#f3a6a6}
+html[data-theme="dark"] .result-header,html[data-theme="dark"] .progress-text{color:#9aa0a6}
+html[data-theme="dark"] .preview-item img{border-color:#3a3f47}
+html[data-theme="dark"] .preview-item .preview-label{color:#9aa0a6}
+html[data-theme="dark"] .btn-dl{background:#22382a;border-color:#3f6b4c;color:#9fd8ae}
+html[data-theme="dark"] .btn-dl:hover{background:#2a4a35}
+html[data-theme="dark"] .file-list li{background:#2a2d33;border-color:#3a3f47}
+html[data-theme="dark"] .file-list-empty{color:#777}
+html[data-theme="dark"] .progress-bar-bg{background:#33363c}
+</style>
+
 </head>
 <body>
 <div class="container">
 
-  <!-- ナビ -->
-  <div class="back-to-index">
-    <a class="btn-back" href="/index.html">← ツール一覧に戻る</a>
-    <div class="recommend-wrap">
-      <span class="recommend-label">おすすめ：</span>
-      <span id="recommendLinks">読み込み中…</span>
-    </div>
-  </div>
-
-<header>
+  <div id="topNavSlot"></div>
+  <header>
 <h1>🔄 PDF⇔画像 変換ツール</h1>
 <p class="subtitle">
 ※ PDFを画像（JPG/PNG）に変換・複数画像をPDF1枚にまとめる<br>
@@ -466,43 +486,42 @@ footer { margin-top:30px; text-align:center; font-size:11px; color:#aaa; }
 
 </div>
 
-  <!-- 広告エリア（CLS対策：height固定） -->
-  <div class="ad-area">
-    <div class="ad-area-label">スポンサー</div>
+  <div id="shareAreaSlot"></div>
+  <div id="bottomNavSlot"></div>
+  <div id="adAreaSlot"></div>
+  <div id="qrModalSlot"></div>
+  <div id="footerSlot"></div>
     <!-- ここにAdSenseコードを貼る -->
   </div>
 
 </div><!-- /.container -->
 
+<script src="https://cdnjs.cloudflare.com/ajax/libs/qrcodejs/1.0.0/qrcode.min.js"></script>
+<script src="/common.js"></script>
+<script>
+/* =====================================================
+   common.js から参照される必須定義
+   ※計算はツール独自方式のため、共通の計算系はダミー（null返し）。
+     シェアは固定文言で上書きする
+   ===================================================== */
+const CURRENT_TOOL_ID = 'pdf_image_converter';
+const STORAGE_KEY = 'pdfConvCommonV1';
+const STORAGE_FIELDS = [];
+const INPUT_LABELS = {};
+const RESULT_LABELS = { main: '' };
+function calculateInputs(){ return null; }
+function calculateResult(inputs){ return null; }
+function displayResult(result){}
+function buildShareText(result){ return '🖼️ PDF⇔画像 変換ツール：PDFを画像（JPG/PNG）に変換・複数画像をPDF1枚にまとめる。ファイルはブラウザ内で処理、サーバー送信なし。（無料）'; }
+function buildShareUrl(){ return 'https://arigato-tools.com/pdf_image_converter'; }
+function shareX(){ window.open('https://twitter.com/intent/tweet?text='+encodeURIComponent(buildShareText()+'\n'+buildShareUrl()),'_blank'); }
+function shareLine(){ window.open('https://line.me/R/msg/text/'+encodeURIComponent(buildShareText()+'\n'+buildShareUrl()),'_blank'); }
+</script>
 <script>
 // PDF.js workerパス設定
 pdfjsLib.GlobalWorkerOptions.workerSrc =
 'https://cdnjs.cloudflare.com/ajax/libs/pdf.js/3.11.174/pdf.worker.min.js';
 
-// ============================================================
-// おすすめツール読み込み
-// ============================================================
-const CURRENT_TOOL_ID = 'pdf-image-converter';
-
-document.addEventListener('DOMContentLoaded', () => {
-  loadRecommends();
-});
-
-async function loadRecommends() {
-  try {
-    const res = await fetch('/tools.json');
-    const tools = await res.json();
-    const others = tools.filter(t => t.id !== CURRENT_TOOL_ID);
-    const picks = others.sort(() => Math.random() - 0.5).slice(0, 2);
-    const wrap = document.getElementById('recommendLinks');
-    if (picks.length === 0) { wrap.textContent = ''; return; }
-    wrap.innerHTML = picks.map(t =>
-      `<a class="recommend-link" href="${t.url}">${t.emoji} ${t.name}</a>`
-    ).join('');
-  } catch (e) {
-    document.getElementById('recommendLinks').textContent = '';
-  }
-}
 
 // ============================================================
 // 状態管理
@@ -1024,8 +1043,6 @@ document.getElementById(textId).textContent=txt;
 function hideProgress(wrapId){ document.getElementById(wrapId).classList.remove('show'); }
 </script>
 
-<footer>© 2025 PDF⇔画像 変換ツール<br>
-  <a class="footer-back" href="/index.html">← ツール一覧に戻る</a>
-</footer>
+
 </body>
 </html>
