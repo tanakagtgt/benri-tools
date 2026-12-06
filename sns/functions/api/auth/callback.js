@@ -15,6 +15,20 @@ function clearStateCookie() {
   return 'chishiki_oauth_state=; HttpOnly; Secure; SameSite=Lax; Path=/; Max-Age=0; Expires=Thu, 01 Jan 1970 00:00:00 GMT';
 }
 
+
+function clearReturnCookie() {
+  return 'chishiki_oauth_return=; HttpOnly; Secure; SameSite=Lax; Path=/; Max-Age=0; Expires=Thu, 01 Jan 1970 00:00:00 GMT';
+}
+
+function isValidReturnUrl(value) {
+  try {
+    const u = new URL(value);
+    return u.protocol === 'https:' && (u.hostname === 'arigato-tools.com' || u.hostname === 'sns.arigato-tools.com');
+  } catch {
+    return false;
+  }
+}
+
 export async function onRequest(context) {
   const { request, env } = context;
   try {
@@ -87,10 +101,15 @@ export async function onRequest(context) {
     }
 
     const { token } = await createSession(env, user.id);
-    const location = user.nickname ? '/' : '/settings.html?first=1';
-    // Set-Cookie はカンマ結合できない（Expires にカンマを含む）ため append で2本に分ける
+    // 本体サイト等からログインに来ていた場合は、元のページへ戻す
+    let location = user.nickname ? '/' : '/settings.html?first=1';
+    if (cookies.chishiki_oauth_return && isValidReturnUrl(cookies.chishiki_oauth_return)) {
+      location = cookies.chishiki_oauth_return;
+    }
+    // Set-Cookie はカンマ結合できない（Expires にカンマを含む）ため append で分ける
     const headers = new Headers();
     headers.append('Set-Cookie', clearStateCookie());
+    headers.append('Set-Cookie', clearReturnCookie());
     headers.append('Set-Cookie', sessionCookie(token));
     headers.set('Location', location);
     headers.set('Cache-Control', 'no-store');
