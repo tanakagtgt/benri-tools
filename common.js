@@ -209,6 +209,7 @@ document.addEventListener('DOMContentLoaded', () => {
   restoreInputs();   // LocalStorageから入力値を復元
   setCopyrightYear(); // フッターの©年号を自動表示
   recordRecentTool(); // 「最近使ったツール」に自ツールを記録（トップ画面で表示）
+  initAccountSync(); // ログイン状態の確認と設定同期（未ログイン時は何もしない）
 });
 
 /* =====================================================
@@ -250,6 +251,8 @@ function injectCommonUI() {
     <input type="checkbox" id="headerToggle" class="nav-toggle-input" onchange="setHeaderVisible(this.checked)">
     <span class="nav-toggle-track"><span class="nav-toggle-thumb"></span></span>
   </label>
+  <div class="nav-menu-sep"></div>
+  <div id="navAccountArea"></div>
 </div>`;
 
   const bottomNav = document.getElementById('bottomNavSlot');
@@ -742,4 +745,103 @@ function hideQr() {
 
 function closeQrOnOverlay(e) {
   if (e.target === document.getElementById('qrModalOverlay')) hideQr();
+}
+
+/* =====================================================
+   アカウント連携（試作）：Googleログイン＋設定のブラウザ間同期
+   - ログインは任意。未ログイン時は従来どおり端末内だけで完結する
+   - 認証と保存は知識共有SNS（sns.arigato-tools.com）の仕組みを共用する
+   - 同期対象は SYNC_KEYS のみ。保存したらサーバーへ送り、
+     ページ表示時はサーバーの内容を読み込んで反映する（サーバー優先）
+   ===================================================== */
+const SYNC_API_BASE = 'https://sns.arigato-tools.com';
+const SYNC_KEYS = ['arigato_theme', 'arigato_header', 'arigato_favorites', 'arigato_recent', 'arigato_sort', 'task_manager_tasks_v1', 'task_manager_list_sort_v1'];
+let arigatoSyncUser = null;
+const __syncOrigSetItem = Storage.prototype.setItem;
+const __syncOrigRemoveItem = Storage.prototype.removeItem;
+const __syncPushTimers = {};
+
+function syncPushKey(key) {
+  if (!arigatoSyncUser) return;
+  clearTimeout(__syncPushTimers[key]);
+  __syncPushTimers[key] = setTimeout(() => {
+    try {
+      fetch(SYNC_API_BASE + '/api/sync/settings', {
+        method: 'PUT',
+        credentials: 'include',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({ key: key, value: localStorage.getItem(key) }),
+      }).catch(() => {});
+    } catch (e) {}
+  }, 700);
+}
+
+Storage.prototype.setItem = function (key, value) {
+  __syncOrigSetItem.call(this, key, value);
+  try { if (this === window.localStorage && SYNC_KEYS.indexOf(key) >= 0) syncPushKey(key); } catch (e) {}
+};
+Storage.prototype.removeItem = function (key) {
+  __syncOrigRemoveItem.call(this, key);
+  try { if (this === window.localStorage && SYNC_KEYS.indexOf(key) >= 0) syncPushKey(key); } catch (e) {}
+};
+
+function arigatoLogin() {
+  location.href = SYNC_API_BASE + '/api/auth/login?return=' + encodeURIComponent(location.href);
+}
+
+function arigatoLogout() {
+  fetch(SYNC_API_BASE + '/api/auth/logout', { method: 'POST', credentials: 'include' })
+    .catch(() => {})
+    .finally(() => { arigatoSyncUser = null; renderAccountArea(); });
+}
+
+function renderAccountArea() {
+  const area = document.getElementById('navAccountArea');
+  if (!area) return;
+  if (arigatoSyncUser) {
+    const name = String(arigatoSyncUser.nickname || 'ログイン中')
+      .replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;');
+    area.innerHTML =
+      '<div class="nav-menu-row"><span class="nav-menu-label">👤 ' + name + ' でログイン中</span></div>' +
+      '<button type="button" class="nav-menu-item" onclick="arigatoLogout()">↩️ ログアウト</button>';
+  } else {
+    area.innerHTML =
+      '<button type="button" class="nav-menu-item" onclick="arigatoLogin()">👤 Googleでログイン（設定を同期）</button>';
+  }
+}
+
+async function initAccountSync() {
+  renderAccountArea();
+  let data;
+  try {
+    const res = await fetch(SYNC_API_BASE + '/api/sync/settings', { credentials: 'include' });
+    if (!res.ok) return;
+    data = await res.json();
+  } catch (e) { return; }
+  if (!data || !data.ok || !data.user) return;
+  arigatoSyncUser = data.user;
+  renderAccountArea();
+  const changed = [];
+  try {
+    for (const key of SYNC_KEYS) {
+      const s = data.settings ? data.settings[key] : null;
+      const local = localStorage.getItem(key);
+      if (s && s.value !== null && s.value !== local) {
+        __syncOrigSetItem.call(localStorage, key, s.value);
+        changed.push(key);
+      } else if (!s && local !== null) {
+        syncPushKey(key); // 初回ログイン時：この端末の内容をサーバーへ送る
+      }
+    }
+  } catch (e) {}
+  if (!changed.length) return;
+  try { applyTheme(getPreferredTheme()); updateThemeButtons(getPreferredTheme()); } catch (e) {}
+  try { applyHeaderVisible(); } catch (e) {}
+  // 表示中ツールの保存データが差し替わったら、1回だけ再読み込みして反映する
+  try {
+    if (typeof STORAGE_KEY !== 'undefined' && changed.indexOf(STORAGE_KEY) >= 0 && !sessionStorage.getItem('arigato_sync_reloaded')) {
+      sessionStorage.setItem('arigato_sync_reloaded', '1');
+      location.reload();
+    }
+  } catch (e) {}
 }
