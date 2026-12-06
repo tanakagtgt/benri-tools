@@ -301,6 +301,10 @@ html[data-theme="dark"] #ieApp .section-title { color:#bbb; }
 /* ===== ツールバー固定の確実化：ブロック配置＋パネルのカード見た目を外す ===== */
 #ieApp .main-layout { display:block; }
 #ieApp .tab-content.card { background:transparent; border:none; box-shadow:none; border-radius:0; padding:2px 0 0; margin:0; }
+
+/* ===== ツールバーを #ieApp 直下に置いて固定を効かせる（工事写真帳と同じ構造） ===== */
+#ieApp .sidebar { margin:0; }
+#ieApp .preview-area { padding:12px 12px 0; }
 </style>
 <style>
 /* ダークモード追随（共通枠組み導入に伴う表面色） */
@@ -361,10 +365,7 @@ html[data-theme="dark"] .seo-section p{color:#9aa0a6}
   </header>
 
   <div id="ieApp">
-  <div class="main-layout">
-
-    <!-- 左：プレビューエリア -->
-    <div class="sidebar">
+  <div class="sidebar">
 
       <!-- Undo / Redo -->
       <div class="undo-redo">
@@ -495,10 +496,6 @@ html[data-theme="dark"] .seo-section p{color:#9aa0a6}
 
       </div>
     </div>
-
-    <!-- 右：サイドバー（編集タブ） -->
-    
-  </div>
   </div><!-- /#ieApp -->
 
   <!-- SEOテキスト -->
