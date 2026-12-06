@@ -277,6 +277,26 @@ html[data-theme="dark"] #ieApp { background:#17181a; }
 @media (min-width: 900px) {
   .sidebar { position:sticky; top:12px; }
 }
+
+/* ===== 工事写真帳方式：サイドバーを上部スティッキーツールバー化 ===== */
+#ieApp { padding:0 0 12px; }
+#ieApp .main-layout { display:flex; flex-direction:column; gap:0; }
+#ieApp .sidebar { order:0; position:sticky; top:0; z-index:60; background:#f3f3f3; border-bottom:1px solid #999; padding:8px 12px 10px; display:flex; flex-wrap:wrap; align-items:flex-start; gap:6px 16px; }
+html[data-theme="dark"] #ieApp .sidebar { background:#26262b; border-bottom-color:#444; }
+#ieApp .undo-redo { margin:0; flex:0 0 auto; }
+#ieApp .btn-undo-redo { flex:0 0 auto; padding:6px 12px; }
+#ieApp .tabs-wrap { margin:0; flex:0 0 auto; align-items:center; }
+#ieApp .tab-content.active { display:flex; flex-wrap:wrap; gap:6px 18px; align-items:center; flex:1 1 100%; }
+#ieApp .tab-content .section-title { flex:1 1 100%; margin:4px 0 0; }
+#ieApp .slider-wrap { flex:0 0 auto; margin:0; }
+#ieApp .slider-wrap input[type=range] { flex:0 0 110px; width:110px; }
+#ieApp .btn-row { flex:0 0 auto; margin:0; }
+#ieApp .btn-action { flex:0 0 auto; min-width:0; padding:7px 12px; }
+#ieApp .preview-area { order:1; padding:12px 12px 0; }
+html[data-theme="dark"] #ieApp .tab-btn { background:#3a3a40; color:#eee; border-color:#666; }
+html[data-theme="dark"] #ieApp .tab-btn.active { background:var(--color-primary); border-color:var(--color-primary); color:#fff; }
+html[data-theme="dark"] #ieApp .btn-action, html[data-theme="dark"] #ieApp .btn-undo-redo { background:#3a3a40; color:#eee; border-color:#666; }
+html[data-theme="dark"] #ieApp .section-title { color:#bbb; }
 </style>
 <style>
 /* ダークモード追随（共通枠組み導入に伴う表面色） */
