@@ -297,6 +297,10 @@ html[data-theme="dark"] #ieApp .tab-btn { background:#3a3a40; color:#eee; border
 html[data-theme="dark"] #ieApp .tab-btn.active { background:var(--color-primary); border-color:var(--color-primary); color:#fff; }
 html[data-theme="dark"] #ieApp .btn-action, html[data-theme="dark"] #ieApp .btn-undo-redo { background:#3a3a40; color:#eee; border-color:#666; }
 html[data-theme="dark"] #ieApp .section-title { color:#bbb; }
+
+/* ===== ツールバー固定の確実化：ブロック配置＋パネルのカード見た目を外す ===== */
+#ieApp .main-layout { display:block; }
+#ieApp .tab-content.card { background:transparent; border:none; box-shadow:none; border-radius:0; padding:2px 0 0; margin:0; }
 </style>
 <style>
 /* ダークモード追随（共通枠組み導入に伴う表面色） */
@@ -360,39 +364,6 @@ html[data-theme="dark"] .seo-section p{color:#9aa0a6}
   <div class="main-layout">
 
     <!-- 左：プレビューエリア -->
-    <div class="preview-area">
-      <div class="card">
-
-        <!-- アップロードゾーン -->
-        <div id="uploadZone" class="upload-zone"
-          onclick="document.getElementById('fileInput').click()"
-          ondragover="onDragOver(event)" ondragleave="onDragLeave(event)" ondrop="onDrop(event)">
-          <div class="upload-icon">📂</div>
-          <div class="upload-text">クリックまたはドラッグ＆ドロップで画像をアップロード</div>
-          <div class="upload-sub">コピー貼り付け（Ctrl+V）にも対応</div>
-          <div class="upload-formats">PNG / JPG / JPEG / WEBP / GIF / BMP / ICO / AVIF</div>
-        </div>
-        <input type="file" id="fileInput" accept="image/*" style="display:none" onchange="loadFile(this.files[0])">
-
-        <!-- キャンバスプレビュー -->
-        <div id="canvasWrap" class="canvas-wrap">
-          <div class="ba-toggle">
-            <button class="ba-btn active" id="btnAfter" onclick="setView('after')">編集後</button>
-            <button class="ba-btn" id="btnBefore" onclick="setView('before')">元画像</button>
-          </div>
-          <div class="canvas-container">
-            <canvas id="mainCanvas"></canvas>
-            <div class="loading-overlay" id="loadingOverlay">
-              <div class="spinner"></div>
-            </div>
-          </div>
-          <div class="img-info" id="imgInfo"></div>
-        </div>
-
-      </div>
-    </div>
-
-    <!-- 右：サイドバー（編集タブ） -->
     <div class="sidebar">
 
       <!-- Undo / Redo -->
@@ -493,6 +464,40 @@ html[data-theme="dark"] .seo-section p{color:#9aa0a6}
       </div>
 
     </div>
+<div class="preview-area">
+      <div class="card">
+
+        <!-- アップロードゾーン -->
+        <div id="uploadZone" class="upload-zone"
+          onclick="document.getElementById('fileInput').click()"
+          ondragover="onDragOver(event)" ondragleave="onDragLeave(event)" ondrop="onDrop(event)">
+          <div class="upload-icon">📂</div>
+          <div class="upload-text">クリックまたはドラッグ＆ドロップで画像をアップロード</div>
+          <div class="upload-sub">コピー貼り付け（Ctrl+V）にも対応</div>
+          <div class="upload-formats">PNG / JPG / JPEG / WEBP / GIF / BMP / ICO / AVIF</div>
+        </div>
+        <input type="file" id="fileInput" accept="image/*" style="display:none" onchange="loadFile(this.files[0])">
+
+        <!-- キャンバスプレビュー -->
+        <div id="canvasWrap" class="canvas-wrap">
+          <div class="ba-toggle">
+            <button class="ba-btn active" id="btnAfter" onclick="setView('after')">編集後</button>
+            <button class="ba-btn" id="btnBefore" onclick="setView('before')">元画像</button>
+          </div>
+          <div class="canvas-container">
+            <canvas id="mainCanvas"></canvas>
+            <div class="loading-overlay" id="loadingOverlay">
+              <div class="spinner"></div>
+            </div>
+          </div>
+          <div class="img-info" id="imgInfo"></div>
+        </div>
+
+      </div>
+    </div>
+
+    <!-- 右：サイドバー（編集タブ） -->
+    
   </div>
   </div><!-- /#ieApp -->
 
