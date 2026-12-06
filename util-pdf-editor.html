@@ -198,6 +198,21 @@ body.pe-focus .back-to-index, body.pe-focus header { display:none; }
 /* ===== アプリ型レイアウト（工事写真帳方式：操作バーをスティッキーツールバー化） ===== */
 .pe-toolbar { position:sticky; top:0; z-index:60; background:#f3f3f3; border-bottom:1px solid #999; padding:8px 10px 2px; margin:-8px -8px 8px; }
 html[data-theme="dark"] .pe-toolbar { background:#26262b; border-bottom-color:#444; }
+
+/* ===== 工事写真帳方式：グレーの作業領域＋Excel風ツールバー ===== */
+#peApp { width:100vw; margin-left:calc(50% - 50vw); background:#888; font-family:Meiryo,'Yu Gothic',sans-serif; padding:0 12px 12px; box-sizing:border-box; overflow-x:clip; }
+html[data-theme="dark"] #peApp { background:#17181a; }
+#peApp .pe-card { background:transparent; border:none; box-shadow:none; border-radius:0; padding:0; margin:0; }
+#peApp .pe-toolbar { margin:0 -12px 10px; padding:8px 12px 2px; }
+#peApp .pe-btn { min-height:32px; padding:0 9px; background:#f0f0f0; border:1px solid #767676; border-radius:3px; color:#222; }
+#peApp .pe-btn:hover { background:#e2e2e2; }
+#peApp .pe-btn.primary { background:var(--color-primary); border-color:var(--color-primary); color:#fff; }
+#peApp .pe-btn.primary:hover { background:var(--color-primary-hover); }
+#peApp .pe-btn.active { background:var(--color-primary-bg); border:2px solid var(--color-primary); color:var(--color-primary); }
+#peApp .pe-label { color:#333; }
+html[data-theme="dark"] #peApp .pe-btn { background:#3a3a40; color:#eee; border-color:#666; }
+html[data-theme="dark"] #peApp .pe-btn.primary { background:var(--color-primary); border-color:var(--color-primary); color:#fff; }
+html[data-theme="dark"] #peApp .pe-label { color:#ccc; }
 </style>
 </head>
 <body>
@@ -211,6 +226,7 @@ html[data-theme="dark"] .pe-toolbar { background:#26262b; border-bottom-color:#4
 </header>
 
 <!-- ===== ツール本体 ===== -->
+<div id="peApp">
 <div class="card pe-card">
   <div class="pe-toolbar">
   <!-- 行1：ファイル・ページ・ズーム -->
@@ -386,6 +402,7 @@ html[data-theme="dark"] .pe-toolbar { background:#26262b; border-bottom-color:#4
     </div>
   </div>
 </div>
+</div><!-- /#peApp -->
 
 <div id="shareAreaSlot"></div>
 <div id="resetBtnSlot"></div>
