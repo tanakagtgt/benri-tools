@@ -53,10 +53,10 @@ function updateThemeButtons(theme) {
   const darkBtn = document.getElementById('themeBtnDark');
   if (lightBtn) lightBtn.classList.toggle('active', theme === 'light');
   if (darkBtn) darkBtn.classList.toggle('active', theme === 'dark');
-  const lightBtn2 = document.getElementById('themeBtnLight2');
-  const darkBtn2 = document.getElementById('themeBtnDark2');
-  if (lightBtn2) lightBtn2.classList.toggle('active', theme === 'light');
-  if (darkBtn2) darkBtn2.classList.toggle('active', theme === 'dark');
+  const themeTgl = document.getElementById('themeToggle');
+  if (themeTgl) themeTgl.checked = theme === 'dark';
+  const mpThemeTgl = document.getElementById('mpThemeToggle');
+  if (mpThemeTgl) mpThemeTgl.checked = theme === 'dark';
 }
 
 function setTheme(theme) {
@@ -271,13 +271,7 @@ function injectCommonUI() {
 <button type="button" class="nav-float-btn nav-menu-btn" onclick="toggleNavMenu()" aria-label="メニューを開く">☰ メニュー</button>
 <div class="nav-menu-panel" id="navMenuPanel" style="display:none">
   <a class="nav-menu-item" href="/index.html">← 一覧に戻る</a>
-  <div class="nav-menu-row">
-    <span class="nav-menu-label">表示テーマ</span>
-    <span class="theme-toggle-wrap nav-menu-themes">
-      <button type="button" class="theme-btn" id="themeBtnLight2" onclick="setTheme('light')">☀️ ライト</button>
-      <button type="button" class="theme-btn" id="themeBtnDark2" onclick="setTheme('dark')">🌙 ダーク</button>
-    </span>
-  </div>
+  <a class="nav-menu-item" href="/mypage">⚙️ マイページ（設定・保存データ）</a>
   <div class="nav-menu-sep"></div>
   <button type="button" class="nav-menu-item" onclick="closeNavMenu();shareUrl()">🔗 URLをコピー</button>
   <button type="button" class="nav-menu-item" onclick="closeNavMenu();shareX()">𝕏 ポストする</button>
@@ -285,6 +279,11 @@ function injectCommonUI() {
   <button type="button" class="nav-menu-item" onclick="closeNavMenu();showQr()">📷 QRコード</button>
   <button type="button" class="nav-menu-item" id="navMenuReset" onclick="closeNavMenu();handleReset()">🔄 入力値をリセット</button>
   <div class="nav-menu-sep"></div>
+  <label class="nav-menu-row" id="themeToggleRow">
+    <span class="nav-menu-label">ダークテーマ</span>
+    <input type="checkbox" id="themeToggle" class="nav-toggle-input" onchange="setTheme(this.checked ? 'dark' : 'light')">
+    <span class="nav-toggle-track"><span class="nav-toggle-thumb"></span></span>
+  </label>
   <label class="nav-menu-row" id="headerToggleRow">
     <span class="nav-menu-label">タイトルと説明</span>
     <input type="checkbox" id="headerToggle" class="nav-toggle-input" onchange="setHeaderVisible(this.checked)">
