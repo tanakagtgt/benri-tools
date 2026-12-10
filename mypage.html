@@ -1,0 +1,350 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="UTF-8">
+<link rel="icon" type="image/png" sizes="32x32" href="/icons/mypage-32.png">
+<link rel="icon" type="image/png" sizes="192x192" href="/icons/mypage-192.png">
+<link rel="apple-touch-icon" href="/icons/mypage-180.png">
+<script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-2195458991382480" crossorigin="anonymous"></script>
+<link rel="canonical" href="https://arigato-tools.com/mypage">
+<meta name="robots" content="noindex">
+<!-- Google tag (gtag.js) -->
+<script async src="https://www.googletagmanager.com/gtag/js?id=G-NXJCSR0EX1"></script>
+<script>
+  window.dataLayer = window.dataLayer || [];
+  function gtag(){dataLayer.push(arguments);}
+  gtag('js', new Date());
+  gtag('config', 'G-NXJCSR0EX1');
+</script>
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>マイページ（設定・保存データ）｜ありがとうツールズ</title>
+<meta name="description" content="ありがとうツールズの各ツールの設定と保存データを一覧で確認・削除・バックアップできるマイページです。">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=BIZ+UDPGothic:wght@400;700&display=swap" rel="stylesheet">
+<script src="https://cdnjs.cloudflare.com/ajax/libs/qrcodejs/1.0.0/qrcode.min.js"></script>
+<link rel="stylesheet" href="/common.css">
+<style>
+  .mp-card {
+    background: var(--color-card);
+    border: 1px solid var(--color-border);
+    border-radius: var(--radius-card);
+    padding: 16px 18px;
+    margin-bottom: 14px;
+    box-shadow: 0 1px 4px rgba(0,0,0,0.06);
+  }
+  .mp-card h2 { font-size: 15px; color: var(--color-text); margin: 0 0 10px; }
+  .mp-note { font-size: 12px; line-height: 1.8; color: var(--color-text-muted); margin: 8px 0 0; }
+  .mp-row {
+    display: flex; align-items: center; justify-content: space-between; gap: 12px;
+    padding: 10px 0; border-bottom: 1px solid var(--color-border);
+    font-size: 14px; color: var(--color-text);
+  }
+  .mp-row:last-child { border-bottom: none; }
+  .mp-row .sub { font-size: 12px; color: var(--color-text-muted); }
+  .mp-btn {
+    padding: 7px 14px; border: 1px solid var(--color-border); border-radius: 8px;
+    background: var(--color-card); color: var(--color-text); font-size: 13px; cursor: pointer;
+    white-space: nowrap; min-height: 38px;
+  }
+  .mp-btn.primary { background: var(--color-primary); border-color: var(--color-primary); color: #fff; }
+  .mp-btn.danger { color: #c0392b; border-color: #e0b4ae; }
+  .tool-row { padding: 10px 0; border-bottom: 1px solid var(--color-border); }
+  .tool-row:last-child { border-bottom: none; }
+  .tool-head { display: flex; align-items: center; gap: 10px; flex-wrap: wrap; }
+  .tool-name { font-size: 14px; font-weight: 700; color: var(--color-text); text-decoration: none; }
+  .tool-name:hover { text-decoration: underline; }
+  .badge { font-size: 11px; padding: 2px 8px; border-radius: 999px; background: var(--color-primary-bg); color: var(--color-primary); border: 1px solid var(--color-primary-border); }
+  .badge.none { background: transparent; color: var(--color-text-muted); border-color: var(--color-border); }
+  .tool-actions { margin-left: auto; display: flex; gap: 6px; }
+  .tool-actions .mp-btn { padding: 5px 10px; min-height: 32px; font-size: 12px; }
+  .tool-detail { display: none; margin-top: 8px; }
+  .tool-detail.open { display: block; }
+  .tool-detail pre {
+    background: var(--color-input-bg); border: 1px solid var(--color-border); border-radius: 8px;
+    padding: 10px; font-size: 11px; line-height: 1.6; color: var(--color-text-sub);
+    overflow-x: auto; white-space: pre-wrap; word-break: break-all; max-height: 320px; overflow-y: auto;
+  }
+  .tool-detail .key-label { font-size: 11px; color: var(--color-text-muted); margin: 8px 0 4px; }
+  .status-msg { font-size: 13px; color: var(--color-text-sub); margin: 0 0 12px; min-height: 1em; }
+
+  /* 解説文（.tool-desc）: 直近ツールと共通の表示 */
+  .tool-desc {
+    background: var(--color-card);
+    border: 1px solid var(--color-border);
+    border-radius: var(--radius-card);
+    padding: 16px 18px;
+    margin-bottom: 14px;
+    font-size: 13px;
+    line-height: 1.8;
+    color: var(--color-text-sub);
+    box-shadow: 0 1px 4px rgba(0,0,0,0.06);
+  }
+  .tool-desc h2 { font-size: 15px; color: var(--color-text); margin-bottom: 8px; }
+  .tool-desc h3 { font-size: 13px; color: var(--color-text); margin: 14px 0 4px; }
+  .tool-desc p { margin-bottom: 6px; }
+  .tool-desc ul { padding-left: 18px; }
+  .tool-desc li { margin-bottom: 2px; }
+</style>
+</head>
+<body>
+<div class="container">
+
+  <div id="topNavSlot"></div>
+
+  <header>
+    <h1>⚙️ マイページ</h1>
+    <p class="subtitle">各ツールの設定と保存データを一覧で確認できます。データはこの端末のブラウザ内に保存されています。</p>
+  </header>
+
+  <p class="status-msg" id="statusMsg"></p>
+
+  <div class="mp-card">
+    <h2>アカウントと設定同期</h2>
+    <div class="mp-row">
+      <div><div id="accountStatus">確認中…</div><div class="sub">ログインすると、テーマ・お気に入り・タスクなどの設定が端末間で同期されます。</div></div>
+      <button type="button" class="mp-btn primary" id="accountBtn" style="display:none"></button>
+    </div>
+  </div>
+
+  <div class="mp-card">
+    <h2>サイト共通設定</h2>
+    <label class="mp-row">
+      <span>ダークテーマ</span>
+      <span>
+        <input type="checkbox" id="mpThemeToggle" class="nav-toggle-input" onchange="setTheme(this.checked ? 'dark' : 'light')">
+        <span class="nav-toggle-track"><span class="nav-toggle-thumb"></span></span>
+      </span>
+    </label>
+    <label class="mp-row">
+      <span>タイトルと説明</span>
+      <span>
+        <input type="checkbox" id="mpHeaderToggle" class="nav-toggle-input" onchange="setHeaderVisible(this.checked)">
+        <span class="nav-toggle-track"><span class="nav-toggle-thumb"></span></span>
+      </span>
+    </label>
+    <label class="mp-row">
+      <span>解説文</span>
+      <span>
+        <input type="checkbox" id="mpDescToggle" class="nav-toggle-input" onchange="setDescVisible(this.checked)">
+        <span class="nav-toggle-track"><span class="nav-toggle-thumb"></span></span>
+      </span>
+    </label>
+    <div class="mp-row">
+      <span>お気に入り <span class="sub" id="favCount"></span></span>
+      <button type="button" class="mp-btn danger" onclick="clearCommon('arigato_favorites', 'お気に入り')">削除</button>
+    </div>
+    <div class="mp-row">
+      <span>最近使ったツール <span class="sub" id="recentCount"></span></span>
+      <button type="button" class="mp-btn danger" onclick="clearCommon('arigato_recent', '最近使ったツール')">削除</button>
+    </div>
+  </div>
+
+  <div class="mp-card">
+    <h2>ツールごとの保存データ</h2>
+    <div id="toolList"></div>
+    <p class="mp-note">「保存あり」はこの端末にそのツールの入力値や設定が残っている状態です。削除すると次回そのツールを開いたとき初期状態に戻ります。</p>
+  </div>
+
+  <div class="mp-card">
+    <h2>バックアップ</h2>
+    <div class="mp-row">
+      <span>全設定をエクスポート<div class="sub">この端末の保存データをJSONファイルに書き出します。</div></span>
+      <button type="button" class="mp-btn" onclick="exportAll()">書き出す</button>
+    </div>
+    <div class="mp-row">
+      <span>インポート<div class="sub">書き出したJSONを読み込んで復元します（同じ項目は上書き）。</div></span>
+      <button type="button" class="mp-btn" onclick="document.getElementById('importFile').click()">読み込む</button>
+      <input type="file" id="importFile" accept=".json,application/json" style="display:none">
+    </div>
+    <div class="mp-row">
+      <span>全データを削除<div class="sub">この端末の全ツールの保存データを消します。ログイン中は同期先のデータも消えます。</div></span>
+      <button type="button" class="mp-btn danger" onclick="clearAll()">全て削除</button>
+    </div>
+  </div>
+
+  <section class="tool-desc">
+    <h2>マイページについて</h2>
+    <p>ありがとうツールズの各ツールは、入力値や設定をお使いのブラウザ内（localStorage）に保存します。このページでは、その保存内容をツールごとに一覧表示し、確認・削除・バックアップができます。</p>
+    <h3>データの保存場所</h3>
+    <ul>
+      <li>既定では、データはこの端末のブラウザの中だけに保存され、サーバーには送信されません。</li>
+      <li>Googleログインで設定同期を有効にした場合のみ、テーマ・お気に入り・タスク管理の内容などが同期用サーバーにも保存されます。</li>
+      <li>ブラウザの履歴・サイトデータ削除を行うと、保存データも消えます。大事なデータはエクスポートでバックアップしてください。</li>
+    </ul>
+    <h3>よくある質問</h3>
+    <p><strong>Q. 削除したデータは戻せますか？</strong><br>A. 戻せません。削除前にエクスポートしておくと、インポートで復元できます。</p>
+    <p><strong>Q. 別のスマホやパソコンに引き継げますか？</strong><br>A. エクスポートしたJSONを別端末でインポートするか、Googleログインの設定同期（対応項目のみ）で引き継げます。</p>
+  </section>
+
+  <div id="shareAreaSlot"></div>
+  <div id="resetBtnSlot"></div>
+  <div id="bottomNavSlot"></div>
+  <div id="adAreaSlot"></div>
+
+</div>
+
+<div id="qrModalSlot"></div>
+<div id="footerSlot"></div>
+
+<script src="/common.js"></script>
+<script>
+const CURRENT_TOOL_ID = 'mypage';
+const $ = id => document.getElementById(id);
+const TOOLS = [{"id": "util-task-manager", "name": "タスク管理ツール", "url": "https://arigato-tools.com/util-task-manager", "keys": ["task_manager_tasks_v1", "task_manager_list_sort_v1", "task_manager_settings_v1", "task_manager_active_tab_v1", "task_manager_whiteboard_v1"]}, {"id": "wareki", "name": "年齢西暦和暦変換ツール", "url": "https://arigato-tools.com/wareki", "keys": ["wareki_inputs", "wareki_columns"]}, {"id": "age", "name": "年齢計算ツール", "url": "https://arigato-tools.com/age", "keys": ["ageCommonV1"]}, {"id": "calc-eigyobi-count", "name": "営業日計算ツール", "url": "https://arigato-tools.com/calc-eigyobi-count", "keys": ["calc-eigyobi-count_inputs"]}, {"id": "debt-repayment-simulator", "name": "借金返済シミュレーションツール", "url": "https://arigato-tools.com/debt-repayment-simulator", "keys": ["debt-repayment-simulator_inputs"]}, {"id": "jyutakuro-n", "name": "住宅ローン算定ツール", "url": "https://arigato-tools.com/jyutakuro-n", "keys": ["jyutakuro-n_inputs"]}, {"id": "chintai-sougaku", "name": "賃貸総額シミュレーター", "url": "https://arigato-tools.com/chintai-sougaku", "keys": ["chintai-sougaku_inputs"]}, {"id": "nisa", "name": "積立NISAシミュレーター", "url": "https://arigato-tools.com/nisa", "keys": ["nisa_inputs"]}, {"id": "pdf_image_converter", "name": "PDF⇔画像 変換ツール", "url": "https://arigato-tools.com/pdf_image_converter", "keys": ["pdfConvCommonV1"]}, {"id": "image-editor", "name": "画像編集ツール", "url": "https://arigato-tools.com/image-editor", "keys": ["imgEditorCommonV1"]}, {"id": "unit-price-compare", "name": "単価比較ツール", "url": "https://arigato-tools.com/unit-price-compare", "keys": ["unitprice_v2_inputs"]}, {"id": "nutrition-cospa-tool", "name": "栄養コスパ比較ツール", "url": "https://arigato-tools.com/nutrition-cospa-tool", "keys": ["nutritionCospa_v3", "nutritionCommonV1"]}, {"id": "calorie-consumption", "name": "消費カロリー計算ツール（TDEE・基礎代謝）", "url": "https://arigato-tools.com/calorie-consumption", "keys": ["calorie-consumption_inputs"]}, {"id": "coffee-calculator", "name": "コーヒー豆とお湯計算ツール", "url": "https://arigato-tools.com/coffee-calculator", "keys": ["coffee-calculator_inputs"]}, {"id": "jikyu-calculator", "name": "実質時給計算ツール", "url": "https://arigato-tools.com/jikyu-calculator", "keys": ["jikyu-calculator_inputs"]}, {"id": "jidouteate-calculator", "name": "児童手当計算ツール", "url": "https://arigato-tools.com/jidouteate-calculator", "keys": ["jidouteate-calculator_inputs"]}, {"id": "mitumorisho-seikyuusho", "name": "見積書・請求書 作成ツール", "url": "https://arigato-tools.com/mitumorisho-seikyuusho", "keys": ["mitumorisho_inputs"]}, {"id": "qrcode-creator", "name": "QRコード作成ツール", "url": "https://arigato-tools.com/qrcode-creator", "keys": ["qrcode-creator_inputs"]}, {"id": "util-audio-cutter", "name": "音声カット・分割ツール", "url": "https://arigato-tools.com/util-audio-cutter", "keys": ["util_audio_cutter_settings", "util_audio_cutter_mode"]}, {"id": "calc-function-calculator", "name": "関数電卓", "url": "https://arigato-tools.com/calc-function-calculator", "keys": ["arigato_calc_function_calculator"]}, {"id": "fin-money-fire-sim", "name": "FIREできるかシミュレーター", "url": "https://arigato-tools.com/fin-money-fire-sim", "keys": ["fireSimInputs_v1"]}, {"id": "fin-income-tracker", "name": "収支記録カレンダー", "url": "https://arigato-tools.com/fin-income-tracker", "keys": ["fin-income-tracker-ui"]}, {"id": "fin-household-budget", "name": "家計簿", "url": "https://arigato-tools.com/fin-household-budget", "keys": ["fin-household-budget-ui"]}, {"id": "calc-pregnancy-week", "name": "妊娠週数・出産予定日計算", "url": "https://arigato-tools.com/calc-pregnancy-week", "keys": ["arigato_calc_pregnancy_week"]}, {"id": "util-speed-reader", "name": "速読トレーナー（RSVP）", "url": "https://arigato-tools.com/util-speed-reader", "keys": ["util-speed-reader_inputs"]}, {"id": "fin-shift-pay", "name": "シフト給料カレンダー", "url": "https://arigato-tools.com/fin-shift-pay", "keys": ["fin-shift-pay-ui"]}, {"id": "conv-bunsho-henkan", "name": "文章変換ツール", "url": "https://arigato-tools.com/conv-bunsho-henkan", "keys": ["conv-bunsho-henkan_inputs", "bunsho-henkan-kaiseki_inputs"]}, {"id": "util-order-decider", "name": "順番決めツール", "url": "https://arigato-tools.com/util-order-decider", "keys": ["util_order_decider_v1"]}, {"id": "util-pdf-editor", "name": "PDF編集ツール", "url": "https://arigato-tools.com/util-pdf-editor", "keys": ["arigato_util-pdf-editor"]}, {"id": "util-pdf-merge", "name": "PDF結合・ページ整理", "url": "https://arigato-tools.com/util-pdf-merge", "keys": ["arigato_util-pdf-merge"]}, {"id": "doc-ui-glossary", "name": "UI用語図鑑", "url": "https://arigato-tools.com/doc-ui-glossary", "keys": ["doc-ui-glossary_v1"]}, {"id": "util-led-sign", "name": "スマホ電光掲示板", "url": "https://arigato-tools.com/util-led-sign", "keys": ["util-led-sign"]}, {"id": "dengonban", "name": "伝言板", "url": "https://arigato-tools.com/dengonban", "keys": ["boardCommonV1"]}, {"id": "dividend-calculator", "name": "配当金計算ツール", "url": "https://arigato-tools.com/dividend-calculator", "keys": ["dividend-calculator_inputs"]}, {"id": "util-kouji-syasin", "name": "工事写真帳ツール", "url": "https://arigato-tools.com/util-kouji-syasin", "keys": ["kojiPhotoV1"]}, {"id": "util-wav-mp3", "name": "WAV→MP3変換ツール", "url": "https://arigato-tools.com/util-wav-mp3", "keys": ["util_wav_mp3_settings"]}];
+
+function setStatus(msg) { $('statusMsg').textContent = msg || ''; }
+function fmtSize(bytes) {
+  if (bytes < 1024) return bytes + ' B';
+  if (bytes < 1024 * 1024) return (bytes / 1024).toFixed(1) + ' KB';
+  return (bytes / (1024 * 1024)).toFixed(2) + ' MB';
+}
+function byteLen(s) { return new Blob([s]).size; }
+function esc(s) {
+  return String(s).replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;');
+}
+function prettyValue(v) {
+  try { return JSON.stringify(JSON.parse(v), null, 2); } catch (e) { return v; }
+}
+
+/* ---------- アカウント状態 ---------- */
+async function loadAccount() {
+  const st = $('accountStatus');
+  const btn = $('accountBtn');
+  try {
+    const res = await fetch('https://sns.arigato-tools.com/api/sync/settings', { credentials: 'include' });
+    if (res.ok) {
+      const data = await res.json();
+      st.textContent = '👤 ' + ((data.user && data.user.nickname) || 'ログイン中') + ' でログイン中（設定同期ON）';
+      btn.textContent = 'ログアウト';
+      btn.className = 'mp-btn';
+      btn.onclick = () => { if (typeof arigatoLogout === 'function') arigatoLogout(); };
+    } else {
+      st.textContent = '未ログイン（設定はこの端末のみに保存）';
+      btn.textContent = 'Googleでログイン';
+      btn.onclick = () => { if (typeof arigatoLogin === 'function') arigatoLogin(); };
+    }
+  } catch (e) {
+    st.textContent = 'ログイン状態を確認できませんでした';
+    btn.style.display = 'none';
+    return;
+  }
+  btn.style.display = '';
+}
+
+/* ---------- 共通設定 ---------- */
+function syncCommonToggles() {
+  $('mpThemeToggle').checked = getPreferredTheme() === 'dark';
+  $('mpHeaderToggle').checked = getHeaderVisible();
+  $('mpDescToggle').checked = getDescVisible();
+  const count = key => {
+    try {
+      const v = JSON.parse(localStorage.getItem(key) || '[]');
+      return Array.isArray(v) ? v.length : 0;
+    } catch (e) { return 0; }
+  };
+  $('favCount').textContent = count('arigato_favorites') + '件';
+  $('recentCount').textContent = count('arigato_recent') + '件';
+}
+function clearCommon(key, label) {
+  if (!confirm(label + 'を削除しますか？')) return;
+  localStorage.removeItem(key);
+  syncCommonToggles();
+  setStatus(label + 'を削除しました。');
+}
+
+/* ---------- ツールごとの保存データ ---------- */
+function renderTools() {
+  const wrap = $('toolList');
+  wrap.innerHTML = '';
+  for (const tool of TOOLS) {
+    const present = tool.keys.filter(k => localStorage.getItem(k) !== null);
+    const total = present.reduce((sum, k) => sum + byteLen(localStorage.getItem(k)), 0);
+    const row = document.createElement('div');
+    row.className = 'tool-row';
+    const badge = present.length
+      ? '<span class="badge">保存あり ' + fmtSize(total) + '</span>'
+      : '<span class="badge none">保存なし</span>';
+    row.innerHTML =
+      '<div class="tool-head">' +
+        '<a class="tool-name" href="' + tool.url + '">' + esc(tool.name) + '</a>' + badge +
+        '<span class="tool-actions">' +
+          (present.length ? '<button type="button" class="mp-btn act-view">中身を見る</button>' +
+                            '<button type="button" class="mp-btn danger act-del">削除</button>' : '') +
+        '</span>' +
+      '</div>' +
+      '<div class="tool-detail"></div>';
+    if (present.length) {
+      const detail = row.querySelector('.tool-detail');
+      row.querySelector('.act-view').addEventListener('click', () => {
+        if (!detail.innerHTML) {
+          detail.innerHTML = present.map(k => {
+            let v = prettyValue(localStorage.getItem(k));
+            if (v.length > 4000) v = v.slice(0, 4000) + '\n…（以下省略）';
+            return '<div class="key-label">' + esc(k) + '</div><pre>' + esc(v) + '</pre>';
+          }).join('');
+        }
+        detail.classList.toggle('open');
+      });
+      row.querySelector('.act-del').addEventListener('click', () => {
+        if (!confirm('「' + tool.name + '」の保存データを削除しますか？')) return;
+        tool.keys.forEach(k => localStorage.removeItem(k));
+        renderTools();
+        setStatus('「' + tool.name + '」の保存データを削除しました。');
+      });
+    }
+    wrap.appendChild(row);
+  }
+}
+
+/* ---------- バックアップ ---------- */
+function exportAll() {
+  const data = {};
+  for (let i = 0; i < localStorage.length; i++) {
+    const k = localStorage.key(i);
+    data[k] = localStorage.getItem(k);
+  }
+  const payload = { app: 'arigato-tools', exported_at: new Date().toISOString(), data };
+  const blob = new Blob([JSON.stringify(payload, null, 2)], { type: 'application/json' });
+  const a = document.createElement('a');
+  a.href = URL.createObjectURL(blob);
+  a.download = 'arigato-tools-settings.json';
+  a.click();
+  setTimeout(() => URL.revokeObjectURL(a.href), 1000);
+  setStatus(Object.keys(data).length + '件のデータを書き出しました。');
+}
+$('importFile').addEventListener('change', async (e) => {
+  const f = e.target.files[0];
+  e.target.value = '';
+  if (!f) return;
+  try {
+    const payload = JSON.parse(await f.text());
+    const data = payload && payload.data ? payload.data : payload;
+    const keys = Object.keys(data || {});
+    if (!keys.length) { setStatus('読み込めるデータがありませんでした。'); return; }
+    if (!confirm(keys.length + '件のデータを読み込みます。同じ項目は上書きされます。よろしいですか？')) return;
+    keys.forEach(k => localStorage.setItem(k, String(data[k])));
+    setStatus(keys.length + '件のデータを読み込みました。再読み込みします…');
+    setTimeout(() => location.reload(), 800);
+  } catch (err) {
+    setStatus('ファイルの読み込みに失敗しました（JSON形式か確認してください）。');
+  }
+});
+function clearAll() {
+  if (!confirm('この端末の全ツールの保存データを削除します。よろしいですか？')) return;
+  if (!confirm('本当に削除しますか？この操作は取り消せません。')) return;
+  const keys = [];
+  for (let i = 0; i < localStorage.length; i++) keys.push(localStorage.key(i));
+  keys.forEach(k => localStorage.removeItem(k));
+  setStatus('全データを削除しました。再読み込みします…');
+  setTimeout(() => location.reload(), 800);
+}
+
+document.addEventListener('DOMContentLoaded', () => {
+  loadAccount();
+  syncCommonToggles();
+  renderTools();
+});
+</script>
+</body>
+</html>
