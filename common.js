@@ -143,6 +143,11 @@ function syncNavMenu() {
   if (headerRow) headerRow.style.display = document.querySelector('header') ? '' : 'none';
   const tgl = document.getElementById('headerToggle');
   if (tgl) tgl.checked = getHeaderVisible();
+  // 解説文トグルは、解説文があるページだけ出す
+  const descRow = document.getElementById('descToggleRow');
+  if (descRow) descRow.style.display = document.querySelector('.tool-desc') ? '' : 'none';
+  const dtgl = document.getElementById('descToggle');
+  if (dtgl) dtgl.checked = getDescVisible();
   // 収納・表示のラベルは現在の状態に合わせる
   const col = document.getElementById('navMenuCollapse');
   if (col) col.textContent = getNavState() === 'closed' ? '☰ ナビを表示する' : '✕ ナビを収納する';
@@ -193,6 +198,39 @@ function setHeaderVisible(visible) {
 }
 
 /* =====================================================
+   解説文（.tool-desc）の表示・非表示
+   - 既定は表示（SEO・AdSense対策）。隠した場合だけ保存する
+   - 文章自体はHTML内に残り、display:none で隠すだけ
+   ===================================================== */
+const DESC_STORAGE_KEY = 'arigato_desc';
+
+function getDescVisible() {
+  try {
+    return localStorage.getItem(DESC_STORAGE_KEY) !== 'hidden';
+  } catch (e) {
+    return true;
+  }
+}
+
+function applyDescVisible() {
+  const visible = getDescVisible();
+  document.querySelectorAll('.tool-desc').forEach(el => {
+    el.style.display = visible ? '' : 'none';
+  });
+  const tgl = document.getElementById('descToggle');
+  if (tgl) tgl.checked = visible;
+}
+
+function setDescVisible(visible) {
+  try {
+    localStorage.setItem(DESC_STORAGE_KEY, visible ? 'shown' : 'hidden');
+  } catch (e) {
+    // 保存できなくても表示切替自体は行う
+  }
+  applyDescVisible();
+}
+
+/* =====================================================
    状態管理（トグルの現在値）
    ===================================================== */
 let currentToggle = 'A';
@@ -204,6 +242,7 @@ document.addEventListener('DOMContentLoaded', () => {
   injectCommonUI(); // 共通UIブロック（ナビ/広告/シェア/リセット/QR/フッター）を注入
   applyNavState(getNavState()); // 上部ナビの開閉状態（収納したかどうか）を復元
   applyHeaderVisible(); // タイトル＋説明の表示状態を復元
+  applyDescVisible(); // 解説文の表示状態を復元
   updateThemeButtons(getPreferredTheme()); // テーマボタンの見た目を現在のテーマに同期
   loadRecommends();  // おすすめツールを非同期で読み込む
   restoreInputs();   // LocalStorageから入力値を復元
@@ -249,6 +288,11 @@ function injectCommonUI() {
   <label class="nav-menu-row" id="headerToggleRow">
     <span class="nav-menu-label">タイトルと説明</span>
     <input type="checkbox" id="headerToggle" class="nav-toggle-input" onchange="setHeaderVisible(this.checked)">
+    <span class="nav-toggle-track"><span class="nav-toggle-thumb"></span></span>
+  </label>
+  <label class="nav-menu-row" id="descToggleRow">
+    <span class="nav-menu-label">解説文</span>
+    <input type="checkbox" id="descToggle" class="nav-toggle-input" onchange="setDescVisible(this.checked)">
     <span class="nav-toggle-track"><span class="nav-toggle-thumb"></span></span>
   </label>
   <div class="nav-menu-sep"></div>
@@ -755,7 +799,7 @@ function closeQrOnOverlay(e) {
      ページ表示時はサーバーの内容を読み込んで反映する（サーバー優先）
    ===================================================== */
 const SYNC_API_BASE = 'https://sns.arigato-tools.com';
-const SYNC_KEYS = ['arigato_theme', 'arigato_header', 'arigato_favorites', 'arigato_recent', 'arigato_sort', 'task_manager_tasks_v1', 'task_manager_list_sort_v1'];
+const SYNC_KEYS = ['arigato_theme', 'arigato_header', 'arigato_desc', 'arigato_favorites', 'arigato_recent', 'arigato_sort', 'task_manager_tasks_v1', 'task_manager_list_sort_v1'];
 let arigatoSyncUser = null;
 const __syncOrigSetItem = Storage.prototype.setItem;
 const __syncOrigRemoveItem = Storage.prototype.removeItem;
@@ -837,6 +881,7 @@ async function initAccountSync() {
   if (!changed.length) return;
   try { applyTheme(getPreferredTheme()); updateThemeButtons(getPreferredTheme()); } catch (e) {}
   try { applyHeaderVisible(); } catch (e) {}
+  try { applyDescVisible(); } catch (e) {}
   // 表示中ツールの保存データが差し替わったら、1回だけ再読み込みして反映する
   try {
     if (typeof STORAGE_KEY !== 'undefined' && changed.indexOf(STORAGE_KEY) >= 0 && !sessionStorage.getItem('arigato_sync_reloaded')) {
