@@ -348,5 +348,15 @@
     "category": "util",
     "desc": "工事写真をA4縦の写真台帳に割り付けて、コメント付きでPDF・JPEG出力。1ページ2〜4枚対応、写真は外部送信せずブラウザ内で処理します。",
     "yomi": "こうじしゃしんちょうつーる"
+  },
+  {
+    "id": "util-wav-mp3",
+    "name": "WAV→MP3変換ツール",
+    "url": "https://arigato-tools.com/util-wav-mp3",
+    "file": "util-wav-mp3.html",
+    "emoji": "🎧",
+    "category": "conv",
+    "desc": "WAVファイルをMP3に変換。ビットレート選択・複数ファイル・ZIP保存対応",
+    "yomi": "うぇぶえむぴーすりーへんかんつーる"
   }
 ]
