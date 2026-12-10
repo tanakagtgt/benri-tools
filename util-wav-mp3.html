@@ -132,6 +132,7 @@
     <div class="bitrate-row">
       <label for="bitrate">ビットレート</label>
       <select id="bitrate">
+        <option value="64">64 kbps（音声・最小容量）</option>
         <option value="96">96 kbps（容量優先・音声メモ向け）</option>
         <option value="128">128 kbps（標準）</option>
         <option value="192" selected>192 kbps（おすすめ・高音質）</option>
@@ -171,6 +172,7 @@
     <p>ビットレートは1秒あたりのデータ量で、大きいほど高音質・大容量になります。会話や会議の録音なら96〜128kbpsで十分聞き取れます。音楽や音質を重視する場合は192kbps以上がおすすめで、320kbpsがMP3の最高品質です。目安として、192kbpsでは1分あたり約1.4MB、128kbpsでは約0.96MBになります。元のWAV（CD音質で1分あたり約10MB）と比べると、192kbpsでも容量は約7分の1になります。</p>
     <h3>よくある質問</h3>
     <p><strong>Q. ファイルがサーバーに送信されることはありますか？</strong><br>A. ありません。読み込みから変換・保存まで、すべてお使いのブラウザの中で処理されます。会議の録音など、外部に出したくない音声でも安心して使えます。</p>
+    <p><strong>Q. 変換したら容量が増えました</strong><br>A. 元のWAVが音声録音などの低ビットレートの場合、MP3のビットレート設定が元より大きいと容量が増えます。ファイル一覧に表示される「元の容量換算」より小さいビットレート（64〜96kbpsなど）を選んでください。</p>
     <p><strong>Q. 音質は劣化しますか？</strong><br>A. MP3は圧縮形式のため、元のWAVと比べるとわずかに劣化します。ただし192kbps以上であれば、通常の再生では違いが分からない程度の品質です。元のWAVは変換後もそのまま残ります。</p>
     <p><strong>Q. WAV以外のファイルも変換できますか？</strong><br>A. ブラウザで再生できる音声形式（M4A・OGGなど）であれば読み込める場合があります。ただし本ツールはWAV→MP3変換を想定しているため、形式によっては失敗することがあります。</p>
     <p><strong>Q. 長い音声でも使えますか？</strong><br>A. 使えますが、変換中はブラウザのメモリを使います。1時間を超えるような長尺ファイルは、パソコンでの利用をおすすめします。変換には再生時間の数分の一程度の時間がかかります。</p>
@@ -306,9 +308,11 @@ function renderList() {
     if (item.status === 'loading') meta = '読み込み中…';
     else if (item.status === 'error') meta = '<span class="err">' + item.error + '</span>';
     else {
+      const srcKbps = item.duration > 0 ? Math.round(item.size * 8 / item.duration / 1000) : 0;
       meta = '再生時間 ' + fmtTime(item.duration) + ' ／ ' + fmtSize(item.size) +
              ' ／ ' + (item.channels === 1 ? 'モノラル' : 'ステレオ') +
-             ' ／ ' + item.sampleRate + 'Hz';
+             ' ／ ' + item.sampleRate + 'Hz' +
+             ' ／ 元の容量換算 約' + srcKbps + 'kbps';
       if (item.status === 'converting') meta += '<br>変換中…';
       if (item.status === 'done' && item.mp3Blob) {
         const ratio = Math.round((1 - item.mp3Blob.size / item.size) * 100);
@@ -445,7 +449,12 @@ async function convertOne(item) {
     item.mp3Blob = await encodeMp3(item, bitrate);
     item.mp3Name = item.name.replace(/\.[^.]+$/, '') + '.mp3';
     item.status = 'done';
-    setStatus('「' + item.mp3Name + '」に変換しました（' + fmtSize(item.mp3Blob.size) + '）。');
+    if (item.mp3Blob.size > item.size) {
+      const srcKbps = item.duration > 0 ? Math.round(item.size * 8 / item.duration / 1000) : 0;
+      setStatus('「' + item.mp3Name + '」に変換しました（' + fmtSize(item.mp3Blob.size) + '）。元のファイル（約' + srcKbps + 'kbps）より選択中の' + bitrate + 'kbpsが大きいため容量が増えています。ビットレートを下げると小さくなります。');
+    } else {
+      setStatus('「' + item.mp3Name + '」に変換しました（' + fmtSize(item.mp3Blob.size) + '）。');
+    }
   } catch (e) {
     item.status = 'error';
     item.error = '変換に失敗しました。ファイルが大きすぎる可能性があります。';
