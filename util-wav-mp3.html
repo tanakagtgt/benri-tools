@@ -138,8 +138,11 @@
         <option value="256">256 kbps（高音質）</option>
         <option value="320">320 kbps（最高音質）</option>
       </select>
+      <label for="mono" style="font-weight:400; display:flex; align-items:center; gap:6px; min-height:44px; cursor:pointer;">
+        <input type="checkbox" id="mono" style="width:20px; height:20px;"> モノラルに変換（音声向け）
+      </label>
     </div>
-    <p class="bitrate-note">※ 数字が大きいほど高音質で、ファイルも大きくなります。目安：192kbpsで1分あたり約1.4MB。迷ったら192kbpsがおすすめです。</p>
+    <p class="bitrate-note">※ 数字が大きいほど高音質で、ファイルも大きくなります。目安：192kbpsで1分あたり約1.4MB。迷ったら192kbpsがおすすめです。モノラル変換は左右の音を1つにまとめるもので、会議・講義などの音声ではビットレートを下げても聞き取りやすさを保てます（同じビットレートでは容量は変わりません）。</p>
 
     <div class="file-list" id="fileList"></div>
     <p class="empty-note" id="emptyNote">ファイルを選ぶと、ここに一覧が表示されます。</p>
@@ -156,7 +159,7 @@
        ===================================================== -->
   <section class="tool-desc">
     <h2>WAV→MP3変換ツールの使い方</h2>
-    <p>WAVファイルをドラッグ＆ドロップ（またはタップして選択）し、ビットレートを選んで「変換」ボタンを押すと、MP3ファイルが作られてダウンロードできます。複数ファイルをまとめて変換し、ZIPで一括保存することもできます。変換はすべてお使いのブラウザの中で行われ、ファイルがサーバーに送信されることはありません。</p>
+    <p>WAVファイルをドラッグ＆ドロップ（またはタップして選択）し、ビットレートを選んで「変換」ボタンを押すと、MP3ファイルが作られてダウンロードできます。複数ファイルをまとめて変換し、ZIPで一括保存することもできます。元のサンプルレート（44.1kHz・48kHzなど）はそのまま維持され、モノラルへの変換も選べます。変換はすべてお使いのブラウザの中で行われ、ファイルがサーバーに送信されることはありません。</p>
     <h3>こんな場面で使えます</h3>
     <ul>
       <li>録音したWAVが大きすぎて、メールやチャットで送れないとき</li>
@@ -208,12 +211,45 @@ let nextId = 1;
 let busy = false;
 let audioCtx = null;
 
+const LAME_RATES = [8000, 11025, 12000, 16000, 22050, 24000, 32000, 44100, 48000];
+
 function getCtx() {
   if (!audioCtx) {
     const AC = window.AudioContext || window.webkitAudioContext;
     audioCtx = new AC();
   }
   return audioCtx;
+}
+
+// WAVヘッダからサンプルレートを読む（WAV以外はnull）
+function readWavRate(buf) {
+  try {
+    const dv = new DataView(buf);
+    if (dv.getUint32(0, false) !== 0x52494646) return null; // "RIFF"
+    let p = 12;
+    while (p + 8 <= dv.byteLength) {
+      const id = dv.getUint32(p, false);
+      const size = dv.getUint32(p + 4, true);
+      if (id === 0x666d7420) return dv.getUint32(p + 12, true); // "fmt "
+      p += 8 + size + (size & 1);
+    }
+  } catch (e) { /* 無視 */ }
+  return null;
+}
+
+// 元のサンプルレートを維持してデコードする
+// （MP3非対応レートの場合は44.1kHzへ変換）
+async function decodePreservingRate(buf) {
+  const rate = readWavRate(buf);
+  if (rate && LAME_RATES.includes(rate)) {
+    const off = new OfflineAudioContext(2, 1, rate);
+    return await off.decodeAudioData(buf);
+  }
+  if (rate) {
+    const off = new OfflineAudioContext(2, 1, 44100);
+    return await off.decodeAudioData(buf);
+  }
+  return await getCtx().decodeAudioData(buf);
 }
 
 function fmtSize(bytes) {
@@ -243,7 +279,7 @@ async function addFiles(fileList) {
     renderList();
     try {
       const buf = await f.arrayBuffer();
-      const audio = await getCtx().decodeAudioData(buf);
+      const audio = await decodePreservingRate(buf);
       item.buffer = audio;
       item.duration = audio.duration;
       item.sampleRate = audio.sampleRate;
@@ -338,7 +374,6 @@ function setProgress(item, ratio) {
 }
 
 /* ---------- MP3エンコード ---------- */
-const LAME_RATES = [8000, 11025, 12000, 16000, 22050, 24000, 32000, 44100, 48000];
 
 async function resampleIfNeeded(buffer) {
   if (LAME_RATES.includes(buffer.sampleRate)) return buffer;
@@ -363,9 +398,17 @@ function floatToInt16(floats) {
 
 async function encodeMp3(item, bitrate) {
   const buffer = await resampleIfNeeded(item.buffer);
-  const channels = Math.min(2, buffer.numberOfChannels);
+  const forceMono = $('mono').checked;
+  const channels = forceMono ? 1 : Math.min(2, buffer.numberOfChannels);
   const encoder = new lamejs.Mp3Encoder(channels, buffer.sampleRate, bitrate);
-  const left = floatToInt16(buffer.getChannelData(0));
+  let leftFloat = buffer.getChannelData(0);
+  if (forceMono && buffer.numberOfChannels > 1) {
+    const r = buffer.getChannelData(1);
+    const mixed = new Float32Array(leftFloat.length);
+    for (let i = 0; i < mixed.length; i++) mixed[i] = (leftFloat[i] + r[i]) / 2;
+    leftFloat = mixed;
+  }
+  const left = floatToInt16(leftFloat);
   const right = channels === 2 ? floatToInt16(buffer.getChannelData(1)) : null;
   const chunks = [];
   const BLOCK = 16384;
