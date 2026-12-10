@@ -7,7 +7,7 @@
 
 import { getSessionUser } from '../../lib/auth.js';
 
-const ALLOWED_KEYS = ['arigato_theme', 'arigato_header', 'arigato_favorites', 'arigato_recent', 'arigato_sort', 'task_manager_tasks_v1', 'task_manager_list_sort_v1'];
+const ALLOWED_KEYS = ['arigato_theme', 'arigato_header', 'arigato_desc', 'arigato_favorites', 'arigato_recent', 'arigato_sort', 'task_manager_tasks_v1', 'task_manager_list_sort_v1'];
 const ALLOWED_ORIGINS = ['https://arigato-tools.com'];
 const MAX_VALUE_LENGTH = 512 * 1024;
 
