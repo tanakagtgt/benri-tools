@@ -1,0 +1,516 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="UTF-8">
+<link rel="icon" type="image/png" sizes="32x32" href="/icons/util-wav-mp3-32.png">
+<link rel="icon" type="image/png" sizes="192x192" href="/icons/util-wav-mp3-192.png">
+<link rel="apple-touch-icon" href="/icons/util-wav-mp3-180.png">
+<script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-2195458991382480" crossorigin="anonymous"></script>
+<link rel="canonical" href="https://arigato-tools.com/util-wav-mp3">
+<!-- Google tag (gtag.js) -->
+<script async src="https://www.googletagmanager.com/gtag/js?id=G-NXJCSR0EX1"></script>
+<script>
+  window.dataLayer = window.dataLayer || [];
+  function gtag(){dataLayer.push(arguments);}
+  gtag('js', new Date());
+  gtag('config', 'G-NXJCSR0EX1');
+</script>
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>WAV→MP3変換ツール｜WAVファイルをMP3に変換（ブラウザ完結）</title>
+<meta name="description" content="WAVファイルをMP3に変換できる無料ツール。ビットレート（128〜320kbps）を選べて、複数ファイルの一括変換・ZIP保存にも対応。ファイルは送信されずブラウザ内で処理します。">
+<meta property="og:title" content="WAV→MP3変換ツール｜WAVファイルをMP3に変換（ブラウザ完結）">
+<meta property="og:description" content="WAVをMP3に変換。ビットレート選択・複数ファイル対応・ZIP一括保存。完全無料・登録不要・ブラウザ内で完結。">
+<meta property="og:url" content="https://arigato-tools.com/util-wav-mp3">
+<meta property="og:image" content="https://arigato-tools.com/images/util-wav-mp3-ogp.png">
+<meta property="og:type" content="website">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=BIZ+UDPGothic:wght@400;700&display=swap" rel="stylesheet">
+<!-- QRコード生成ライブラリ（common.jsのshowQr＝シェア用QRで使用） -->
+<script src="https://cdnjs.cloudflare.com/ajax/libs/qrcodejs/1.0.0/qrcode.min.js"></script>
+<!-- MP3エンコードライブラリ -->
+<script src="https://cdnjs.cloudflare.com/ajax/libs/lamejs/1.2.1/lame.min.js"></script>
+<!-- ZIP作成ライブラリ（複数ファイルをまとめて保存する時に使用） -->
+<script src="https://cdnjs.cloudflare.com/ajax/libs/jszip/3.10.1/jszip.min.js"></script>
+<!-- 共通CSS（色・レイアウト・ボタン・ダークモード等） -->
+<link rel="stylesheet" href="/common.css">
+<style>
+  /* ---- ファイルドロップゾーン ---- */
+  .file-dropzone {
+    border: 2px dashed var(--color-border-input);
+    background: var(--color-input-bg);
+    border-radius: var(--radius-card);
+    padding: 26px 16px;
+    text-align: center;
+    cursor: pointer;
+    transition: all 0.2s ease;
+    margin-bottom: 12px;
+  }
+  .file-dropzone.dragover { border-color: var(--color-primary); background: var(--color-primary-bg); }
+  .file-dropzone .icon { font-size: 30px; }
+  .file-dropzone p { margin: 8px 0 0; font-size: 14px; color: var(--color-text-sub); }
+  .file-dropzone .sub { font-size: 11px; color: var(--color-text-muted); }
+
+  /* ---- ビットレート選択 ---- */
+  .bitrate-row { display: flex; align-items: center; gap: 10px; flex-wrap: wrap; margin-bottom: 4px; }
+  .bitrate-row label { font-size: 14px; font-weight: 700; color: var(--color-text-sub); }
+  .bitrate-row select {
+    font-family: 'BIZ UDPGothic', sans-serif;
+    font-size: 15px;
+    padding: 8px 10px;
+    border: 1px solid var(--color-border-input);
+    border-radius: var(--radius-btn);
+    background: var(--color-input-bg);
+    color: var(--color-text);
+    min-height: 44px;
+  }
+  .bitrate-note { font-size: 12px; color: var(--color-text-muted); line-height: 1.7; margin: 6px 0 0; }
+
+  /* ---- ファイル一覧 ---- */
+  .file-list { display: flex; flex-direction: column; gap: 10px; margin-top: 12px; }
+  .file-item {
+    border: 1px solid var(--color-border-input);
+    border-radius: var(--radius-card);
+    padding: 12px;
+    background: var(--color-input-bg);
+  }
+  .file-item .fname {
+    font-size: 14px; font-weight: 700; color: var(--color-text);
+    word-break: break-all; margin-bottom: 4px;
+  }
+  .file-item .fmeta { font-size: 12px; color: var(--color-text-muted); line-height: 1.7; }
+  .file-item .fmeta .done { color: var(--color-primary); font-weight: 700; }
+  .file-item .fmeta .err { color: #d32f2f; font-weight: 700; }
+  .progress-wrap {
+    height: 8px; border-radius: 4px; overflow: hidden;
+    background: var(--color-chip-bg); margin: 8px 0; display: none;
+  }
+  .progress-bar { height: 100%; width: 0%; background: var(--color-primary); transition: width 0.15s ease; }
+  .file-actions { display: flex; gap: 8px; flex-wrap: wrap; margin-top: 8px; }
+  .file-actions button { flex: 1; min-width: 130px; }
+  .btn-remove {
+    background: none; border: 1px solid var(--color-border-input);
+    border-radius: var(--radius-btn); color: var(--color-text-muted);
+    font-family: 'BIZ UDPGothic', sans-serif; font-size: 13px;
+    min-height: 44px; padding: 0 14px; cursor: pointer;
+  }
+  .empty-note { font-size: 13px; color: var(--color-text-muted); text-align: center; padding: 8px 0 0; }
+</style>
+</head>
+<body>
+<div class="container">
+
+  <!-- 上部ナビ（共通・触らない） -->
+  <div id="topNavSlot"></div>
+
+  <header>
+    <h1>🎧 WAV→MP3変換ツール</h1>
+    <p class="subtitle">
+      ※ WAVファイルをMP3に変換して容量を小さくします<br>
+      ※ 処理はすべてブラウザ内で完結（ファイルは送信されません）
+    </p>
+  </header>
+
+  <!-- ===== ① ファイル選択 ===== -->
+  <div class="card">
+    <div class="section-title">▶ ① WAVファイルを選ぶ（複数OK）</div>
+    <div class="file-dropzone" id="dropzone">
+      <div class="icon">🎵</div>
+      <p><strong>ここにWAVファイルをドラッグ＆ドロップ</strong></p>
+      <p class="sub">またはここをタップして選択（.wav）</p>
+      <input type="file" id="audioFile" accept=".wav,audio/wav,audio/x-wav,audio/*" multiple style="display:none;">
+    </div>
+    <div class="status-msg" id="statusMsg"></div>
+    <!-- エラー表示（common.jsのshowErrorが使う #errorMsg） -->
+    <div class="error-msg" id="errorMsg"></div>
+  </div>
+
+  <!-- ===== ② ビットレート＋変換 ===== -->
+  <div class="card">
+    <div class="section-title">▶ ② ビットレートを選んで変換</div>
+    <div class="bitrate-row">
+      <label for="bitrate">ビットレート</label>
+      <select id="bitrate">
+        <option value="96">96 kbps（容量優先・音声メモ向け）</option>
+        <option value="128">128 kbps（標準）</option>
+        <option value="192" selected>192 kbps（おすすめ・高音質）</option>
+        <option value="256">256 kbps（高音質）</option>
+        <option value="320">320 kbps（最高音質）</option>
+      </select>
+    </div>
+    <p class="bitrate-note">※ 数字が大きいほど高音質で、ファイルも大きくなります。目安：192kbpsで1分あたり約1.4MB。迷ったら192kbpsがおすすめです。</p>
+
+    <div class="file-list" id="fileList"></div>
+    <p class="empty-note" id="emptyNote">ファイルを選ぶと、ここに一覧が表示されます。</p>
+
+    <div style="margin-top:16px; display:flex; flex-direction:column; gap:8px;">
+      <button type="button" class="btn-calc" id="btnConvertAll" disabled>🔄 まとめてMP3に変換</button>
+      <button type="button" class="btn-action" id="btnZip" disabled>📦 変換済みをZIPでまとめて保存</button>
+    </div>
+  </div>
+
+  <!-- =====================================================
+       解説文（AdSense有用性対策：使い方／利用シーン／仕様／FAQ）
+       ★ツール本体の直後・各Slotの前に置く
+       ===================================================== -->
+  <section class="tool-desc">
+    <h2>WAV→MP3変換ツールの使い方</h2>
+    <p>WAVファイルをドラッグ＆ドロップ（またはタップして選択）し、ビットレートを選んで「変換」ボタンを押すと、MP3ファイルが作られてダウンロードできます。複数ファイルをまとめて変換し、ZIPで一括保存することもできます。変換はすべてお使いのブラウザの中で行われ、ファイルがサーバーに送信されることはありません。</p>
+    <h3>こんな場面で使えます</h3>
+    <ul>
+      <li>録音したWAVが大きすぎて、メールやチャットで送れないとき</li>
+      <li>文字起こしツールやアップロード先にファイル容量の上限があるとき</li>
+      <li>スマホやカーオーディオで再生できる形式にしたいとき</li>
+      <li>保管用に、音質を保ちながら容量を減らしたいとき</li>
+    </ul>
+    <h3>ビットレートの選び方</h3>
+    <p>ビットレートは1秒あたりのデータ量で、大きいほど高音質・大容量になります。会話や会議の録音なら96〜128kbpsで十分聞き取れます。音楽や音質を重視する場合は192kbps以上がおすすめで、320kbpsがMP3の最高品質です。目安として、192kbpsでは1分あたり約1.4MB、128kbpsでは約0.96MBになります。元のWAV（CD音質で1分あたり約10MB）と比べると、192kbpsでも容量は約7分の1になります。</p>
+    <h3>よくある質問</h3>
+    <p><strong>Q. ファイルがサーバーに送信されることはありますか？</strong><br>A. ありません。読み込みから変換・保存まで、すべてお使いのブラウザの中で処理されます。会議の録音など、外部に出したくない音声でも安心して使えます。</p>
+    <p><strong>Q. 音質は劣化しますか？</strong><br>A. MP3は圧縮形式のため、元のWAVと比べるとわずかに劣化します。ただし192kbps以上であれば、通常の再生では違いが分からない程度の品質です。元のWAVは変換後もそのまま残ります。</p>
+    <p><strong>Q. WAV以外のファイルも変換できますか？</strong><br>A. ブラウザで再生できる音声形式（M4A・OGGなど）であれば読み込める場合があります。ただし本ツールはWAV→MP3変換を想定しているため、形式によっては失敗することがあります。</p>
+    <p><strong>Q. 長い音声でも使えますか？</strong><br>A. 使えますが、変換中はブラウザのメモリを使います。1時間を超えるような長尺ファイルは、パソコンでの利用をおすすめします。変換には再生時間の数分の一程度の時間がかかります。</p>
+    <p><strong>Q. スマホでも使えますか？</strong><br>A. ブラウザで動作するため、スマホでも使えます。ただし大きなファイルの変換はメモリを多く使うため、安定して処理したい場合はパソコンでの利用をおすすめします。</p>
+  </section>
+
+  <!-- シェアエリア（共通・触らない） -->
+  <div id="shareAreaSlot"></div>
+  <!-- リセットボタン（共通・触らない） -->
+  <div id="resetBtnSlot"></div>
+  <!-- 下部ナビ（共通・触らない） -->
+  <div id="bottomNavSlot"></div>
+  <!-- 広告エリア（共通・触らない） -->
+  <div id="adAreaSlot"></div>
+
+</div><!-- /.container -->
+
+<!-- QRコードモーダル（共通・触らない） -->
+<div id="qrModalSlot"></div>
+<!-- フッター（共通・触らない） -->
+<div id="footerSlot"></div>
+
+<!-- 共通JS（テーマ／シェア／保存復元／リセット等） -->
+<script src="/common.js"></script>
+
+<script>
+/* =====================================================
+   WAV→MP3変換ツール
+   - decodeAudioDataでデコードし、lamejsでMP3エンコード
+   - すべてブラウザ内処理（外部送信なし）
+   ===================================================== */
+const CURRENT_TOOL_ID = 'util-wav-mp3';
+const STORAGE_KEY = 'util_wav_mp3_settings';
+
+const $ = id => document.getElementById(id);
+const files = []; // {id, file, name, size, duration, sampleRate, channels, buffer, status, mp3Blob, mp3Name, error}
+let nextId = 1;
+let busy = false;
+let audioCtx = null;
+
+function getCtx() {
+  if (!audioCtx) {
+    const AC = window.AudioContext || window.webkitAudioContext;
+    audioCtx = new AC();
+  }
+  return audioCtx;
+}
+
+function fmtSize(bytes) {
+  if (bytes < 1024) return bytes + ' B';
+  if (bytes < 1024 * 1024) return (bytes / 1024).toFixed(1) + ' KB';
+  return (bytes / (1024 * 1024)).toFixed(2) + ' MB';
+}
+function fmtTime(sec) {
+  if (!isFinite(sec)) return '-';
+  const m = Math.floor(sec / 60);
+  const s = Math.floor(sec % 60);
+  return m + ':' + String(s).padStart(2, '0');
+}
+function setStatus(msg) { $('statusMsg').textContent = msg || ''; }
+
+/* ---------- ファイル追加 ---------- */
+async function addFiles(fileList) {
+  const list = Array.from(fileList || []);
+  if (!list.length) return;
+  for (const f of list) {
+    const item = {
+      id: nextId++, file: f, name: f.name, size: f.size,
+      duration: null, sampleRate: null, channels: null,
+      buffer: null, status: 'loading', mp3Blob: null, mp3Name: null, error: null,
+    };
+    files.push(item);
+    renderList();
+    try {
+      const buf = await f.arrayBuffer();
+      const audio = await getCtx().decodeAudioData(buf);
+      item.buffer = audio;
+      item.duration = audio.duration;
+      item.sampleRate = audio.sampleRate;
+      item.channels = audio.numberOfChannels;
+      item.status = 'ready';
+    } catch (e) {
+      item.status = 'error';
+      item.error = '音声として読み込めませんでした（WAVファイルか確認してください）';
+    }
+    renderList();
+  }
+  setStatus(files.length + '件のファイルがあります。');
+}
+
+/* ---------- 一覧描画 ---------- */
+function renderList() {
+  const wrap = $('fileList');
+  wrap.innerHTML = '';
+  $('emptyNote').style.display = files.length ? 'none' : 'block';
+  for (const item of files) {
+    const div = document.createElement('div');
+    div.className = 'file-item';
+    let meta = '';
+    if (item.status === 'loading') meta = '読み込み中…';
+    else if (item.status === 'error') meta = '<span class="err">' + item.error + '</span>';
+    else {
+      meta = '再生時間 ' + fmtTime(item.duration) + ' ／ ' + fmtSize(item.size) +
+             ' ／ ' + (item.channels === 1 ? 'モノラル' : 'ステレオ') +
+             ' ／ ' + item.sampleRate + 'Hz';
+      if (item.status === 'converting') meta += '<br>変換中…';
+      if (item.status === 'done' && item.mp3Blob) {
+        const ratio = Math.round((1 - item.mp3Blob.size / item.size) * 100);
+        meta += '<br><span class="done">変換完了：MP3 ' + fmtSize(item.mp3Blob.size) +
+                '（元の' + (100 - ratio) + '%、' + ratio + '%削減）</span>';
+      }
+    }
+    div.innerHTML =
+      '<div class="fname"></div>' +
+      '<div class="fmeta">' + meta + '</div>' +
+      '<div class="progress-wrap"><div class="progress-bar"></div></div>' +
+      '<div class="file-actions"></div>';
+    div.querySelector('.fname').textContent = item.name;
+    const actions = div.querySelector('.file-actions');
+    if (item.status === 'ready' || item.status === 'done') {
+      const btn = document.createElement('button');
+      btn.type = 'button';
+      btn.className = 'btn-calc';
+      btn.textContent = item.status === 'done' ? '🔄 もう一度変換' : '🔄 MP3に変換';
+      btn.disabled = busy;
+      btn.addEventListener('click', () => convertOne(item));
+      actions.appendChild(btn);
+    }
+    if (item.status === 'done' && item.mp3Blob) {
+      const dl = document.createElement('button');
+      dl.type = 'button';
+      dl.className = 'btn-action';
+      dl.textContent = '⬇ MP3を保存';
+      dl.addEventListener('click', () => downloadBlob(item.mp3Blob, item.mp3Name));
+      actions.appendChild(dl);
+    }
+    const rm = document.createElement('button');
+    rm.type = 'button';
+    rm.className = 'btn-remove';
+    rm.textContent = '削除';
+    rm.disabled = busy || item.status === 'converting';
+    rm.addEventListener('click', () => {
+      const i = files.indexOf(item);
+      if (i >= 0) files.splice(i, 1);
+      renderList();
+    });
+    actions.appendChild(rm);
+    item._el = div;
+    wrap.appendChild(div);
+  }
+  updateButtons();
+}
+
+function updateButtons() {
+  const ready = files.some(f => f.status === 'ready' || f.status === 'done');
+  const done = files.some(f => f.status === 'done' && f.mp3Blob);
+  $('btnConvertAll').disabled = busy || !ready;
+  $('btnZip').disabled = busy || !done;
+}
+
+function setProgress(item, ratio) {
+  if (!item._el) return;
+  const wrap = item._el.querySelector('.progress-wrap');
+  const bar = item._el.querySelector('.progress-bar');
+  if (!wrap || !bar) return;
+  wrap.style.display = ratio >= 0 && ratio < 1 ? 'block' : 'none';
+  bar.style.width = Math.round(ratio * 100) + '%';
+}
+
+/* ---------- MP3エンコード ---------- */
+const LAME_RATES = [8000, 11025, 12000, 16000, 22050, 24000, 32000, 44100, 48000];
+
+async function resampleIfNeeded(buffer) {
+  if (LAME_RATES.includes(buffer.sampleRate)) return buffer;
+  const targetRate = 44100;
+  const len = Math.ceil(buffer.duration * targetRate);
+  const off = new OfflineAudioContext(Math.min(2, buffer.numberOfChannels), len, targetRate);
+  const src = off.createBufferSource();
+  src.buffer = buffer;
+  src.connect(off.destination);
+  src.start();
+  return await off.startRendering();
+}
+
+function floatToInt16(floats) {
+  const out = new Int16Array(floats.length);
+  for (let i = 0; i < floats.length; i++) {
+    let s = Math.max(-1, Math.min(1, floats[i]));
+    out[i] = s < 0 ? s * 0x8000 : s * 0x7FFF;
+  }
+  return out;
+}
+
+async function encodeMp3(item, bitrate) {
+  const buffer = await resampleIfNeeded(item.buffer);
+  const channels = Math.min(2, buffer.numberOfChannels);
+  const encoder = new lamejs.Mp3Encoder(channels, buffer.sampleRate, bitrate);
+  const left = floatToInt16(buffer.getChannelData(0));
+  const right = channels === 2 ? floatToInt16(buffer.getChannelData(1)) : null;
+  const chunks = [];
+  const BLOCK = 16384;
+  const total = left.length;
+  for (let i = 0; i < total; i += BLOCK) {
+    const l = left.subarray(i, i + BLOCK);
+    let data;
+    if (channels === 2) {
+      const r = right.subarray(i, i + BLOCK);
+      data = encoder.encodeBuffer(l, r);
+    } else {
+      data = encoder.encodeBuffer(l);
+    }
+    if (data.length) chunks.push(new Uint8Array(data));
+    if ((i / BLOCK) % 8 === 0) {
+      setProgress(item, i / total);
+      await new Promise(r => setTimeout(r, 0)); // UIを固まらせない
+    }
+  }
+  const end = encoder.flush();
+  if (end.length) chunks.push(new Uint8Array(end));
+  setProgress(item, 1);
+  return new Blob(chunks, { type: 'audio/mpeg' });
+}
+
+async function convertOne(item) {
+  if (busy || !item.buffer) return;
+  busy = true;
+  item.status = 'converting';
+  item.mp3Blob = null;
+  renderList();
+  try {
+    const bitrate = parseInt($('bitrate').value, 10) || 192;
+    item.mp3Blob = await encodeMp3(item, bitrate);
+    item.mp3Name = item.name.replace(/\.[^.]+$/, '') + '.mp3';
+    item.status = 'done';
+    setStatus('「' + item.mp3Name + '」に変換しました（' + fmtSize(item.mp3Blob.size) + '）。');
+  } catch (e) {
+    item.status = 'error';
+    item.error = '変換に失敗しました。ファイルが大きすぎる可能性があります。';
+  }
+  busy = false;
+  renderList();
+}
+
+async function convertAll() {
+  if (busy) return;
+  const targets = files.filter(f => f.status === 'ready' || f.status === 'done');
+  for (const item of targets) {
+    await convertOne(item);
+  }
+  setStatus('変換が終わりました。「MP3を保存」またはZIPで保存できます。');
+}
+
+function downloadBlob(blob, name) {
+  const url = URL.createObjectURL(blob);
+  const a = document.createElement('a');
+  a.href = url;
+  a.download = name;
+  document.body.appendChild(a);
+  a.click();
+  a.remove();
+  setTimeout(() => URL.revokeObjectURL(url), 4000);
+}
+
+async function downloadZip() {
+  const done = files.filter(f => f.status === 'done' && f.mp3Blob);
+  if (!done.length) return;
+  const zip = new JSZip();
+  const used = {};
+  for (const item of done) {
+    let name = item.mp3Name;
+    if (used[name]) {
+      const base = name.replace(/\.mp3$/, '');
+      let n = 2;
+      while (used[base + '_' + n + '.mp3']) n++;
+      name = base + '_' + n + '.mp3';
+    }
+    used[name] = true;
+    zip.file(name, item.mp3Blob);
+  }
+  const blob = await zip.generateAsync({ type: 'blob' });
+  downloadBlob(blob, 'mp3_files.zip');
+}
+
+/* ---------- イベント ---------- */
+const dropzone = $('dropzone');
+dropzone.addEventListener('click', () => $('audioFile').click());
+$('audioFile').addEventListener('change', e => {
+  addFiles(e.target.files);
+  e.target.value = '';
+});
+['dragenter', 'dragover'].forEach(ev => dropzone.addEventListener(ev, e => {
+  e.preventDefault();
+  dropzone.classList.add('dragover');
+}));
+['dragleave', 'drop'].forEach(ev => dropzone.addEventListener(ev, e => {
+  e.preventDefault();
+  dropzone.classList.remove('dragover');
+}));
+dropzone.addEventListener('drop', e => addFiles(e.dataTransfer.files));
+$('btnConvertAll').addEventListener('click', convertAll);
+$('btnZip').addEventListener('click', downloadZip);
+
+/* =====================================================
+   common.js連携（呼び出し契約）
+   - calculateInputsはページ読込時にも呼ばれる
+     → alertは出さず、未読込ならnullを返す
+   ===================================================== */
+function calculateInputs() {
+  return files.length ? {} : null;
+}
+function calculateResult(inputs) {
+  if (!inputs) return null;
+  return { main: files.filter(f => f.status === 'done').length };
+}
+// 結果パネルを持たないツールのため表示処理は不要
+function displayResult(result) {}
+
+function buildShareText(result) {
+  return '「WAV→MP3変換ツール」WAVをMP3に変換して容量削減！ブラウザ完結で安全 #WAV変換';
+}
+function buildShareUrl() {
+  return location.href.split('?')[0];
+}
+
+// common.jsのshareX/shareLineは結果がnullだと何もしないため、ツール紹介用に上書き
+function shareX() {
+  const text = buildShareText(null) + '\n' + buildShareUrl();
+  window.open(`https://twitter.com/intent/tweet?text=${encodeURIComponent(text)}`, '_blank');
+}
+function shareLine() {
+  const text = buildShareText(null) + '\n' + buildShareUrl();
+  window.open(`https://line.me/R/msg/text/${encodeURIComponent(text)}`, '_blank');
+}
+
+// リセットボタン拡張（common.jsのhandleResetから自動で呼ばれる）
+function onResetExtra() {
+  files.length = 0;
+  setStatus('');
+  $('errorMsg').classList.remove('show');
+  renderList();
+}
+
+renderList();
+</script>
+</body>
+</html>
