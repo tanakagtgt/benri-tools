@@ -150,7 +150,8 @@ def build_sitemap_xml(tools) -> str:
     lines = ['<?xml version="1.0" encoding="UTF-8"?>']
     lines.append('<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">')
     lines.append(f"  <url><loc>{DOMAIN}/</loc></url>")
-    for path in ["/updates", "/guide", "/about.html", "/privacy-policy.html", "/terms.html"]:
+    for path in ["/updates", "/guide", "/about.html", "/privacy-policy.html", "/terms.html",
+                 "/en/", "/en/util-wav-mp3", "/en/util-pdf-merge", "/en/image-editor", "/en/util-audio-cutter"]:
         lines.append(f"  <url><loc>{DOMAIN}{path}</loc></url>")
     for t in tools:
         lines.append(f"  <url><loc>{escape(t['url'])}</loc></url>")
