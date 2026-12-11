@@ -19,10 +19,10 @@
 <link rel="apple-touch-icon" href="/apple-touch-icon.png">
 
 <title>無料計算ツール集｜年齢・営業日・住宅ローン・NISA・配当金</title>
-<meta name="description" content="年齢・営業日・住宅ローン・NISA・配当金・FIRE・PDF変換など34の無料ツールをまとめて公開中。登録不要ですぐ使えます。">
+<meta name="description" content="年齢・営業日・住宅ローン・NISA・配当金・FIRE・PDF変換など36の無料ツールをまとめて公開中。登録不要ですぐ使えます。">
 
 <meta property="og:title" content="無料計算ツール集｜年齢・営業日・住宅ローン・NISA・配当金">
-<meta property="og:description" content="年齢・営業日・住宅ローン・NISA・配当金・FIRE・PDF変換など34の無料ツールをまとめて公開中。登録不要ですぐ使えます。">
+<meta property="og:description" content="年齢・営業日・住宅ローン・NISA・配当金・FIRE・PDF変換など36の無料ツールをまとめて公開中。登録不要ですぐ使えます。">
 <meta property="og:url" content="https://arigato-tools.com/">
 <meta property="og:image" content="https://arigato-tools.com/ogp-default.png">
 <meta property="og:type" content="website">
@@ -273,17 +273,12 @@
 <body>
 <div class="container">
 
-  <!-- テーマ切替（common.jsのsetTheme／updateThemeButtonsがid経由で操作する） -->
-  <div class="back-to-index top-theme-bar">
-    <div class="theme-toggle-wrap" role="group" aria-label="表示テーマ切替">
-      <button type="button" class="theme-btn" id="themeBtnLight" onclick="setTheme('light')">☀️ ライト</button>
-      <button type="button" class="theme-btn" id="themeBtnDark" onclick="setTheme('dark')">🌙 ダーク</button>
-    </div>
-  </div>
+  <!-- ☰メニュー（common.jsが注入：テーマ／マイページ／表示トグル等） -->
+  <div id="topNavSlot"></div>
 
   <header>
     <h1>便利ツール集</h1>
-    <p class="subtitle">年齢・営業日・住宅ローン・NISAなど34の無料ツール。登録不要ですぐ使えます。</p>
+    <p class="subtitle">年齢・営業日・住宅ローン・NISAなど<span id="toolCount">36</span>の無料ツール。登録不要ですぐ使えます。</p>
   </header>
 
   <!-- =====================================================
@@ -653,6 +648,9 @@ function initTop() {
   applySort();
   applyFilter();
   renderRecent();
+  // サブタイトルのツール数を実数に合わせる（増減時の更新漏れ防止）
+  const tc = document.getElementById('toolCount');
+  if (tc) tc.textContent = toolItems.length;
   loadToolMeta(); // 非同期：絵文字・追加日を補完してNEWバッジ／新着順に反映
 }
 
@@ -894,7 +892,7 @@ function applyFilter() {
   let visibleCount = 0;
   toolItems.forEach(item => {
     const desc = item.li.querySelector('.desc')?.textContent.toLowerCase() || '';
-    const hitKeyword = !keyword || item.name.toLowerCase().includes(keyword) || desc.includes(keyword);
+    const hitKeyword = !keyword || item.name.toLowerCase().includes(keyword) || desc.includes(keyword) || (item.yomi && item.yomi.includes(keyword));
     const hitFav = !favOnly || favIds.includes(item.id);
     const show = hitKeyword && hitFav;
     item.li.style.display = show ? '' : 'none';
@@ -959,7 +957,7 @@ function buildShareUrl() {
   return location.href.split('?')[0];
 }
 function buildShareText() {
-  return '無料計算ツール集｜年齢・営業日・住宅ローン・NISA・配当金\n年齢・営業日・住宅ローン・NISA・配当金・FIRE・PDF変換など34の無料ツールをまとめて公開中！';
+  return '無料計算ツール集｜年齢・営業日・住宅ローン・NISA・配当金\n年齢・営業日・住宅ローン・NISA・配当金・FIRE・PDF変換など36の無料ツールをまとめて公開中！';
 }
 </script>
 </body>
