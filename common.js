@@ -360,6 +360,8 @@ function injectCommonUI() {
   <nav class="footer-links">
     <a class="footer-back" href="https://x.com/arigaitsu">𝕏(Twitter)</a>
     <a class="footer-back" href="/about.html">このサイトについて</a>
+    <a class="footer-back" href="/updates">更新情報</a>
+    <a class="footer-back" href="/guide">利用ガイド</a>
     <a class="footer-back" href="/privacy-policy.html">プライバシーポリシー</a>
     <a class="footer-back" href="/terms.html">利用規約</a>
     <a class="footer-back" href="https://docs.google.com/forms/d/e/1FAIpQLSfUe9UzcRcIRFb4TmDAYKsZ75CcGRjF8Z7Ar_u7a4KgyyNyzQ/viewform?usp=publish-editor" target="_blank" rel="noopener">お問い合わせ</a>
