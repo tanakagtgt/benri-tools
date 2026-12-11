@@ -1,0 +1,1300 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<link rel="icon" type="image/png" sizes="32x32" href="/icons/util-audio-cutter-32.png">
+<link rel="icon" type="image/png" sizes="192x192" href="/icons/util-audio-cutter-192.png">
+<link rel="apple-touch-icon" href="/icons/util-audio-cutter-180.png">
+<script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-2195458991382480" crossorigin="anonymous"></script>
+<link rel="canonical" href="https://arigato-tools.com/en/util-audio-cutter">
+<link rel="alternate" hreflang="ja" href="https://arigato-tools.com/util-audio-cutter">
+<link rel="alternate" hreflang="en" href="https://arigato-tools.com/en/util-audio-cutter">
+<link rel="alternate" hreflang="x-default" href="https://arigato-tools.com/util-audio-cutter">
+<!-- Google tag (gtag.js) -->
+<script async src="https://www.googletagmanager.com/gtag/js?id=G-NXJCSR0EX1"></script>
+<script>
+  window.dataLayer = window.dataLayer || [];
+  function gtag(){dataLayer.push(arguments);}
+  gtag('js', new Date());
+  gtag('config', 'G-NXJCSR0EX1');
+</script>
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Audio Cutter – Trim & Split MP3/WAV Online, Free</title>
+<meta name="description" content="Split MP3, WAV and M4A audio files into multiple parts at any position, free in your browser. Add or remove split points and download everything as a ZIP. Files are never uploaded.">
+<meta property="og:title" content="Audio Cutter – Trim & Split MP3/WAV Online, Free">
+<meta property="og:description" content="Split audio files into multiple parts at any position. Add or remove split points and save as ZIP. Free, no sign-up, runs entirely in your browser.">
+<meta property="og:url" content="https://arigato-tools.com/en/util-audio-cutter">
+<meta property="og:image" content="https://arigato-tools.com/images/util-audio-cutter-ogp.png">
+<meta property="og:type" content="website">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=BIZ+UDPGothic:wght@400;700&display=swap" rel="stylesheet">
+<!-- QRコード生成ライブラリ（common.jsのshowQr＝シェア用QRで使用） -->
+<script src="https://cdnjs.cloudflare.com/ajax/libs/qrcodejs/1.0.0/qrcode.min.js"></script>
+<!-- ZIP作成ライブラリ（複数ファイルをまとめて保存する時に使用） -->
+<script src="https://cdnjs.cloudflare.com/ajax/libs/jszip/3.10.1/jszip.min.js"></script>
+<!-- 共通CSS（色・レイアウト・ボタン・ダークモード等） -->
+<link rel="stylesheet" href="/common.css">
+<!-- =====================================================
+     ★このツール固有の追加スタイル
+     - common.cssに無いパーツだけ。色は必ずCSS変数(--color-*)を使う
+     ===================================================== -->
+<style>
+  /* ---- 処理方式の説明文 ---- */
+  .mode-note { font-size: 12px; color: var(--color-text-muted); line-height: 1.7; }
+  /* 準備中ボタン（グレーアウト） */
+  .toggle-btn:disabled { opacity: 0.45; cursor: not-allowed; }
+
+  /* ---- ファイルドロップゾーン ---- */
+  .file-dropzone {
+    border: 2px dashed var(--color-border-input);
+    background: var(--color-input-bg);
+    border-radius: var(--radius-card);
+    padding: 26px 16px;
+    text-align: center;
+    cursor: pointer;
+    transition: all 0.2s ease;
+    margin-bottom: 12px;
+  }
+  .file-dropzone.dragover { border-color: var(--color-primary); background: var(--color-primary-bg); }
+  .file-dropzone .icon { font-size: 30px; }
+  .file-dropzone p { margin: 8px 0 0; font-size: 14px; color: var(--color-text-sub); }
+  .file-dropzone .sub { font-size: 11px; color: var(--color-text-muted); }
+
+  /* ---- 読み込み済みファイルのチップ（複数ファイル切替） ---- */
+  .file-chips { display: none; flex-wrap: wrap; gap: 8px; margin-bottom: 12px; }
+  .file-chip {
+    display: inline-flex; align-items: center;
+    max-width: 100%;
+    background: var(--color-chip-bg);
+    border: 1px solid var(--color-primary-border);
+    border-radius: var(--radius-btn);
+    min-height: 44px;
+  }
+  .file-chip.active { background: var(--color-primary-bg); border-color: var(--color-primary); }
+  .chip-name {
+    font-family: 'BIZ UDPGothic', sans-serif;
+    font-size: 13px; font-weight: 700;
+    color: var(--color-primary);
+    background: none; border: none;
+    padding: 0 6px 0 12px;
+    min-height: 44px;
+    max-width: 220px;
+    overflow: hidden; text-overflow: ellipsis; white-space: nowrap;
+    cursor: pointer;
+  }
+  .chip-x {
+    font-size: 12px; color: var(--color-text-muted);
+    background: none; border: none;
+    width: 36px; min-height: 44px;
+    cursor: pointer;
+  }
+  .chip-x:hover { color: var(--color-error-text); }
+
+  /* ---- 状態メッセージ ---- */
+  .status-msg { font-size: 13px; color: var(--color-text-sub); min-height: 20px; margin-top: 6px; word-break: break-all; }
+
+  /* ---- ファイル情報 ---- */
+  .audio-info table { width: 100%; border-collapse: collapse; font-size: 13px; }
+  .audio-info td { padding: 4px 0; word-break: break-all; color: var(--color-text); }
+  .audio-info td:first-child { width: 84px; font-weight: 700; color: var(--color-text-sub); word-break: normal; }
+
+  /* ---- 作業エリア（読込完了まで非表示） ---- */
+  #workArea { display: none; }
+
+  /* ---- プレーヤー ---- */
+  .player-time-display {
+    display: flex; justify-content: space-between;
+    font-size: 13px; font-family: monospace; color: var(--color-text-sub);
+  }
+  .player-seekbar { width: 100%; height: 28px; cursor: pointer; accent-color: var(--color-primary); }
+  /* シークバー下の分割点マーカー（波形の代わり） */
+  .marker-track { position: relative; height: 10px; margin: 0 0 2px; }
+  .marker-tick {
+    position: absolute; top: 0;
+    width: 3px; height: 10px; margin-left: -1px;
+    background: #f59e0b; /* 分割線はオレンジ固定（ライト/ダーク両方で見える） */
+    border-radius: 1px;
+  }
+  .player-controls { display: flex; justify-content: center; gap: 10px; margin: 10px 0 12px; }
+  /* 再生速度・音量（2列） */
+  .sub-controls { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; margin-bottom: 14px; }
+  .sc-item label { display: block; font-size: 11px; font-weight: 700; color: var(--color-text-sub); letter-spacing: 0.08em; margin-bottom: 4px; }
+  .sc-item select {
+    width: 100%;
+    border: 1px solid var(--color-border-input);
+    border-radius: var(--radius-input);
+    background: var(--color-input-bg);
+    color: var(--color-text);
+    font-family: 'BIZ UDPGothic', sans-serif;
+    font-size: 16px; /* iPhoneの自動ズーム防止 */
+    padding: 10px; min-height: 44px; outline: none;
+  }
+  .sc-item select:focus { border-color: var(--color-primary); }
+  .sc-item input[type="range"] { width: 100%; height: 44px; cursor: pointer; accent-color: var(--color-primary); }
+  .player-btn {
+    background: var(--color-card);
+    border: 1px solid var(--color-border-input);
+    border-radius: 50%;
+    width: 44px; height: 44px;
+    display: flex; align-items: center; justify-content: center;
+    font-size: 16px; cursor: pointer; transition: background 0.2s;
+  }
+  .player-btn:hover { background: var(--color-chip-hover); }
+
+  /* ---- 分割点の手動入力 ---- */
+  .manual-row { display: flex; gap: 8px; margin: 12px 0; }
+  .manual-row input {
+    flex: 1; min-width: 0;
+    border: 1px solid var(--color-border-input);
+    border-radius: var(--radius-input);
+    background: var(--color-input-bg);
+    color: var(--color-text);
+    font-family: 'BIZ UDPGothic', sans-serif;
+    font-size: 16px; /* iPhoneの自動ズーム防止 */
+    padding: 10px; min-height: 44px; outline: none;
+  }
+  .manual-row input:focus { border-color: var(--color-primary); }
+  .manual-row .btn-action { flex: 0 0 auto; padding: 10px 18px; }
+
+  /* ---- 分割点一覧 ---- */
+  .split-summary { font-size: 12px; color: var(--color-text-muted); margin-bottom: 8px; }
+  .table-wrap {
+    max-height: 220px; overflow-y: auto;
+    border: 1px solid var(--color-border);
+    border-radius: var(--radius-btn);
+    margin-bottom: 14px;
+  }
+  .splits-table { width: 100%; border-collapse: collapse; font-size: 14px; }
+  .splits-table th, .splits-table td { padding: 8px 10px; border-bottom: 1px solid var(--color-border); text-align: left; }
+  .splits-table th { background: var(--color-input-bg); font-size: 11px; color: var(--color-text-sub); position: sticky; top: 0; }
+  .splits-table tbody tr { cursor: pointer; }
+  .splits-table tbody tr:hover { background: var(--color-primary-bg); }
+  .splits-table td.empty { text-align: center; color: var(--color-text-muted); cursor: default; }
+  .btn-del {
+    font-family: 'BIZ UDPGothic', sans-serif;
+    font-size: 12px; font-weight: 700;
+    color: var(--color-error-text);
+    background: var(--color-error-bg);
+    border: 1px solid var(--color-error-border);
+    border-radius: var(--radius-input);
+    padding: 6px 12px; min-height: 36px; cursor: pointer;
+  }
+  .export-note { font-size: 11px; color: var(--color-text-muted); line-height: 1.7; margin-top: 4px; }
+  #btnZip:disabled, #btnIndividual:disabled { opacity: 0.5; cursor: not-allowed; }
+
+  /* =====================================================
+     解説文（.tool-desc）AdSenseの有用性判定対策の独自コンテンツ領域
+     ===================================================== */
+  .tool-desc {
+    background: var(--color-card);
+    border: 1px solid var(--color-border);
+    border-radius: var(--radius-card);
+    padding: 16px 18px;
+    margin-bottom: 14px;
+    font-size: 13px; line-height: 1.8;
+    color: var(--color-text-sub);
+    box-shadow: 0 1px 4px rgba(0,0,0,0.06);
+  }
+  .tool-desc h2 { font-size: 15px; color: var(--color-text); margin-bottom: 8px; }
+  .tool-desc h3 { font-size: 13px; color: var(--color-text); margin: 14px 0 4px; }
+  .tool-desc ul { padding-left: 18px; }
+  .tool-desc li { margin-bottom: 2px; }
+</style>
+</head>
+<body>
+<div class="container">
+
+  <!-- 上部ナビ（共通・触らない） -->
+  <div id="topNavSlot"></div>
+
+  <header>
+    <h1>✂️ Audio Cutter & Splitter</h1>
+    <p class="subtitle">
+      Place split points anywhere and cut audio into multiple files<br>
+      Everything runs in your browser (files are never uploaded)
+    </p>
+  </header>
+
+  <!-- ===== ① 処理方式＋ファイル選択 ===== -->
+  <div class="card">
+    <div class="section-title">▶ ① Processing mode</div>
+    <div class="toggle-wrap">
+      <button type="button" class="toggle-btn" id="modePrecise">🎯 Precise</button>
+      <button type="button" class="toggle-btn" id="modeFast" title="For WAV and MP3. Lossless and lightweight">⚡ Fast</button>
+    </div>
+    <p class="mode-note" id="modeNote"></p>
+
+    <div class="section-title" style="margin-top:16px;">▶ ② Choose files (multiple OK)</div>
+    <div class="file-dropzone" id="dropzone">
+      <div class="icon">🎵</div>
+      <p><strong>Drag & drop audio files here</strong></p>
+      <p class="sub">or tap here to select (MP3 / WAV / M4A, etc.)</p>
+      <input type="file" id="audioFile" accept="audio/*,.mp3,.wav,.m4a,.aac,.ogg,.flac" multiple style="display:none;">
+    </div>
+    <div class="file-chips" id="fileChips"></div>
+    <div class="status-msg" id="statusMsg"></div>
+    <!-- エラー表示（common.jsのshowErrorが使う #errorMsg） -->
+    <div class="error-msg" id="errorMsg"></div>
+  </div>
+
+  <!-- ===== 作業エリア（デコード完了後に表示） ===== -->
+  <div id="workArea">
+
+    <!-- ③ 再生して分割点を決める -->
+    <div class="card">
+      <div class="section-title">▶ ③ Play and place split points</div>
+      <div class="audio-info" style="margin-bottom:12px;">
+        <table>
+          <tr><td>File name</td><td id="infoName">-</td></tr>
+          <tr><td>Duration</td><td id="infoDuration">-</td></tr>
+          <tr><td>Size</td><td id="infoSize">-</td></tr>
+          <tr><td>Mode</td><td id="infoEngine">-</td></tr>
+        </table>
+      </div>
+
+      <input type="range" id="seekBar" class="player-seekbar" value="0" min="0" step="0.1">
+      <!-- 分割点マーカー（オレンジの縦線） -->
+      <div class="marker-track" id="markerTrack"></div>
+      <div class="player-time-display">
+        <span id="timeCurrent">0:00.0</span>
+        <span id="timeTotal">0:00.0</span>
+      </div>
+      <!-- 順番：停止／10秒戻る／再生⇔一時停止／10秒進む -->
+      <div class="player-controls">
+        <button type="button" class="player-btn" id="btnStop" title="Stop">⏹</button>
+        <button type="button" class="player-btn" id="btnRewind" title="Back 10 seconds">⏪</button>
+        <button type="button" class="player-btn" id="btnPlay" title="Play / Pause">▶️</button>
+        <button type="button" class="player-btn" id="btnForward" title="Forward 10 seconds">⏩</button>
+      </div>
+      <!-- 再生速度・音量 -->
+      <div class="sub-controls">
+        <div class="sc-item">
+          <label for="rateSelect">Playback speed</label>
+          <select id="rateSelect">
+            <option value="0.5">0.5x</option>
+            <option value="0.75">0.75x</option>
+            <option value="1" selected>1.0x (normal)</option>
+            <option value="1.25">1.25x</option>
+            <option value="1.5">1.5x</option>
+            <option value="2">2.0x</option>
+          </select>
+        </div>
+        <div class="sc-item">
+          <label for="volumeSlider">Volume</label>
+          <input type="range" id="volumeSlider" min="0" max="1" step="0.05" value="1">
+        </div>
+      </div>
+
+      <button type="button" class="btn-calc" id="btnAddSplit">✂️ Add split point at current position</button>
+
+      <div class="manual-row">
+        <input type="text" id="manualTime" placeholder="Enter a time, e.g. 1:20 / 0:35.250 / 83.5" autocomplete="off" inputmode="text">
+        <button type="button" class="btn-action" id="btnManualAdd">Add</button>
+      </div>
+    </div>
+
+    <!-- ④ 分割点一覧＋保存 -->
+    <div class="card">
+      <div class="section-title">▶ ④ Review split points & save</div>
+      <div class="split-summary" id="splitSummary"></div>
+      <div class="table-wrap">
+        <table class="splits-table">
+          <thead><tr><th>No</th><th>Position</th><th>Action</th></tr></thead>
+          <tbody id="splitsBody"></tbody>
+        </table>
+      </div>
+      <button type="button" class="btn-calc" id="btnZip" style="margin-bottom:8px;">📦 Save all as ZIP</button>
+      <button type="button" class="btn-action" id="btnIndividual" style="width:100%;">⬇ Save files one by one</button>
+      <p class="export-note">Output format: Fast mode keeps the original format (WAV→WAV, MP3→MP3); Precise mode saves as WAV. Saving one by one may make your browser ask permission for multiple downloads.</p>
+    </div>
+  </div>
+
+  <!-- =====================================================
+       解説文（AdSense有用性対策：使い方／利用シーン／仕様／FAQ）
+       ★ツール本体の直後・各Slotの前に置く
+       ===================================================== -->
+  <section class="tool-desc">
+    <h2>How to use the Audio Cutter & Splitter</h2>
+    <p>Load an audio file (MP3, WAV, M4A, etc.), play it back, and press "Add split point" wherever you want to cut. The file is split into (number of split points + 1) parts. You can also add split points by typing a time such as "1:20" or "83.5". Split points can be removed from the list, and playback speed and volume are adjustable. Save everything as a ZIP or download parts one by one. Multiple files can be switched between with tabs.</p>
+    <h3>When it helps</h3>
+    <ul>
+      <li>Saving processing time in AI or transcription tools</li>
+      <li>Splitting long meeting or lecture recordings by agenda item</li>
+      <li>Cutting radio or stream recordings into segments</li>
+      <li>Slicing language-learning audio into single sentences for practice</li>
+      <li>Fixing a WAV file that a transcription tool could not load</li>
+    </ul>
+    <h3>Processing modes and specs</h3>
+    <p>"Fast" mode cuts the original WAV/MP3 data as-is, with no decoding, so even long recordings stay light and the sound quality is unchanged (the output format stays the same, too). MP3 files are cut in units of about 26 milliseconds, and tag information such as the track title is not carried over. M4A and other formats automatically switch to "Precise" mode, which decodes the audio in your browser and saves it as 16-bit WAV. Precise mode uses a lot of memory (about 2.4 GB for 2 hours of stereo) and may fail on some devices. Your audio is never sent anywhere.</p>
+    <h3>FAQ</h3>
+    <p><strong>Q. The beginning of a cut MP3 is silent for a moment.</strong><br>A. MP3 compression sometimes borrows data from the preceding part, so cutting there can disturb the first few dozen milliseconds. If it bothers you, try Precise mode.</p>
+      <p><strong>Q. Are my audio files uploaded to a server?</strong><br>A. No. Everything from loading to splitting and saving happens inside your browser, so even confidential meeting recordings are safe to use.</p>
+    <p><strong>Q. Which file formats are supported?</strong><br>A. MP3, WAV, M4A and more. Fast mode can cut WAV and MP3 as-is; M4A and other formats automatically switch to Precise mode and are saved as WAV.</p>
+    <p><strong>Q. Does the sound quality degrade?</strong><br>A. Fast mode cuts the original data as-is, so there is no degradation. Precise mode saves audio as 16-bit WAV, which is good enough that any difference is not noticeable in practice.</p>
+    <p><strong>Q. Can I use it with long audio?</strong><br>A. Fast mode does not decode, so even long recordings are handled lightly. Precise mode uses a lot of memory (about 2.4 GB for 2 hours of stereo) and may fail on some devices, so Fast mode is recommended for long files.</p>
+    <p><strong>Q. Does it work on a smartphone?</strong><br>A. Yes, it runs in the browser. However, Precise mode and long files use a lot of memory, so a computer is recommended for stable processing.</p>
+    <p><strong>Q. A transcription tool cannot load my WAV file. Can this help?</strong><br>A. Running it through this tool sometimes fixes it. In Fast mode, the audio data itself stays lossless while the WAV header (the part describing the file format) is rewritten in a standard form. Some recorders and apps write headers in unusual ways that other tools cannot handle; normalizing the header can make the file readable. If the format itself does not fit, you can also try Precise mode to convert it to 16-bit WAV.</p>
+</section>
+
+  <!-- シェアエリア（共通・触らない） -->
+  <div id="shareAreaSlot"></div>
+  <!-- リセットボタン（共通・触らない） -->
+  <div id="resetBtnSlot"></div>
+  <!-- 下部ナビ（共通・触らない） -->
+  <div id="bottomNavSlot"></div>
+  <!-- 広告エリア（共通・触らない） -->
+  <div id="adAreaSlot"></div>
+
+</div><!-- /.container -->
+
+<!-- QRコードモーダル（共通・触らない） -->
+<div id="qrModalSlot"></div>
+<!-- フッター（共通・触らない） -->
+<div id="footerSlot"></div>
+
+<!-- 再生用の隠しaudio要素（プレーヤーUIから操作する） -->
+<audio id="hiddenAudio" preload="metadata" style="display:none;"></audio>
+
+<!-- 共通JS（テーマ／シェア／保存復元／リセット等） -->
+<script src="/common.js"></script>
+
+<!-- =====================================================
+     ★ここから下だけがツール固有部分
+     構成：①設定 ②処理エンジン ③状態 ④UI描画 ⑤ファイル読込 ⑥プレーヤー
+           ⑦分割点操作 ⑧書き出し ⑨common.js連携
+     ★機能追加の入口：処理エンジンは Engines に足すだけ（②参照）
+     ===================================================== -->
+<script>
+/* =====================================================
+   ① 設定（common.jsが呼び出し前提にしている定数）
+   ===================================================== */
+const CURRENT_TOOL_ID = 'util-audio-cutter';
+const STORAGE_KEY = 'util_audio_cutter_settings';
+// ※本ツールは数値入力の保存対象なし（音声ファイル自体は保存できないため）
+const STORAGE_FIELDS = [];
+const INPUT_LABELS = {};
+const RESULT_LABELS = { main: 'Number of output files' };
+
+// 初回の処理方式（利用者が手動で切り替えた選択は localStorage に保存して優先する）
+const DEFAULT_MODE = 'fast';
+const MODE_STORAGE_KEY = 'util_audio_cutter_mode';
+// 長尺警告のしきい値（秒）。丁寧モードはデコードでメモリを食うため
+const LONG_AUDIO_SEC = 30 * 60;
+
+/* =====================================================
+   ② 処理エンジン
+   - 各エンジンは { label, ready, note, prepare(file, onProgress), cut(data, start, end) } を持つ
+   - prepare : ファイルを読んで { duration, ext, data } を返す
+               （ext＝出力の拡張子、dataは後でcutに渡す）
+   - cut     : 指定区間をBlobにして返す
+   - 未対応のファイルは prepare が unsupported エラーを投げる
+     → 呼び出し側(selectFile)が検知して丁寧モードへ自動で切り替える
+   ===================================================== */
+
+/* ---- 高速モード(WAV)：デコードせず、WAVの元データをそのまま切り出す（無劣化・軽量） ----
+   ・ファイル先頭のヘッダ(fmt/dataチャンク)だけ読み、区間ごとにヘッダを付け直す
+   ・本体データは file.slice() の参照のままBlobにするため、長時間でもメモリをほぼ使わない
+   ・対応：PCM(整数)／IEEE float／WAVE_FORMAT_EXTENSIBLE */
+const FastWav = {
+  async prepare(file) {
+    const unsupported = (msg) => { const e = new Error(msg); e.unsupported = true; return e; };
+    const read = (s, e) => file.slice(s, e).arrayBuffer();
+    const tag = (dv, o) => String.fromCharCode(dv.getUint8(o), dv.getUint8(o + 1), dv.getUint8(o + 2), dv.getUint8(o + 3));
+
+    if (file.size < 44) throw unsupported('This file is not a WAV file');
+    // チャンクを順にたどって fmt と data の位置を探す（LIST等の他チャンクは読み飛ばす）
+    let pos = 12, fmt = null, dataOffset = -1, dataSize = 0;
+    while (pos + 8 <= file.size) {
+      const ch = new DataView(await read(pos, pos + 8));
+      const id = tag(ch, 0);
+      const size = ch.getUint32(4, true);
+      if (id === 'fmt ') {
+        if (size < 16 || size > 256) throw unsupported('This WAV has an unusual header that Fast mode does not support');
+        fmt = await read(pos + 8, pos + 8 + size);
+      } else if (id === 'data') {
+        dataOffset = pos + 8;
+        // サイズ0／0xFFFFFFFF／ファイル超過（ストリーム録音など）は残り全部をデータとみなす
+        dataSize = (size === 0 || size === 0xFFFFFFFF || dataOffset + size > file.size) ? file.size - dataOffset : size;
+        break;
+      }
+      pos += 8 + size + (size & 1); // チャンクは偶数バイト境界に詰められる
+    }
+    if (!fmt || dataOffset < 0) throw unsupported('No audio data was found in this WAV');
+
+    const fv = new DataView(fmt);
+    const formatTag = fv.getUint16(0, true);
+    const channels = fv.getUint16(2, true);
+    const sampleRate = fv.getUint32(4, true);
+    const blockAlign = fv.getUint16(12, true);
+    if (![1, 3, 0xFFFE].includes(formatTag) || !channels || !sampleRate || !blockAlign) {
+      throw unsupported('This WAV uses a compressed format that Fast mode does not support');
+    }
+    const frames = Math.floor(dataSize / blockAlign);
+    if (frames <= 0) throw unsupported('The audio data in this WAV is empty');
+
+    const duration = frames / sampleRate;
+    return { duration, ext: 'wav', data: { kind: 'wav', file, fmt, sampleRate, blockAlign, dataOffset, frames, duration } };
+  },
+  cut(d, startSec, endSec) {
+    // 区間→フレーム位置。終端は丸め誤差で最後の1フレームを落とさないよう全体長に固定
+    const sf = Math.max(0, Math.round(startSec * d.sampleRate));
+    const ef = endSec >= d.duration - 1e-9 ? d.frames : Math.min(d.frames, Math.round(endSec * d.sampleRate));
+    if (ef <= sf) throw new Error('The segment length is zero');
+
+    const dataBytes = (ef - sf) * d.blockAlign;
+    const fmtLen = d.fmt.byteLength;
+    const fmtPad = fmtLen & 1;
+    const dataPad = dataBytes & 1;
+    const riffSize = 4 + (8 + fmtLen + fmtPad) + (8 + dataBytes + dataPad);
+    if (riffSize > 0xFFFFFFFF) throw new Error('The output would exceed 4 GB. Please add more split points');
+
+    // ヘッダ組み立て：RIFF(12) + fmt(元のfmtをそのまま) + dataヘッダ(8)
+    const hdr = new ArrayBuffer(12 + 8 + fmtLen + fmtPad + 8);
+    const v = new DataView(hdr);
+    const w = (off, s) => { for (let i = 0; i < 4; i++) v.setUint8(off + i, s.charCodeAt(i)); };
+    w(0, 'RIFF'); v.setUint32(4, riffSize, true); w(8, 'WAVE');
+    w(12, 'fmt '); v.setUint32(16, fmtLen, true);
+    new Uint8Array(hdr, 20, fmtLen).set(new Uint8Array(d.fmt));
+    const dataHead = 20 + fmtLen + fmtPad;
+    w(dataHead, 'data'); v.setUint32(dataHead + 4, dataBytes, true);
+
+    const parts = [hdr, d.file.slice(d.dataOffset + sf * d.blockAlign, d.dataOffset + ef * d.blockAlign)];
+    if (dataPad) parts.push(new Uint8Array(1));
+    return new Blob(parts, { type: 'audio/wav' });
+  }
+};
+
+/* ---- 高速モード(MP3)：デコードせず、MP3のフレーム単位でそのまま切り出す（無劣化・軽量） ----
+   ・MP3は「フレーム」(1152サンプル≒26ms)が並んだ構造。全フレームの位置を先に調べて(索引)、
+     区間ごとに必要なフレームだけを file.slice() の参照でつなぐ → 再エンコード不要
+   ・切り位置はフレーム単位（約26ms）に丸められる
+   ・先頭のXing/Info/VBRIフレーム（再生時間の目印）は除外。元がVBRなら、出力ごとにXingを付け直す
+   ・ID3タグ(曲名等)は引き継がない
+   ・制限：直前のフレームのデータを借りて圧縮されている箇所（ビットリザーバ）が先頭に来ると、
+     切り出しファイルの冒頭で数十msの無音／ノイズになることがある
+   ・対応：MPEG-1/2/2.5 Layer III（CBR/VBR）。Layer I/II・フリーフォーマットは未対応 */
+const FastMp3 = {
+  BR1: [0, 32, 40, 48, 56, 64, 80, 96, 112, 128, 160, 192, 224, 256, 320],      // MPEG-1 Layer III (kbps)
+  BR2: [0, 8, 16, 24, 32, 40, 48, 56, 64, 80, 96, 112, 128, 144, 160],           // MPEG-2/2.5 Layer III (kbps)
+  SR: { 3: [44100, 48000, 32000], 2: [22050, 24000, 16000], 0: [11025, 12000, 8000] }, // キー＝バージョンビット
+
+  // 4バイトのフレームヘッダを解析（不正ならnull）
+  parseHeader(b0, b1, b2, b3) {
+    if (b0 !== 0xFF || (b1 & 0xE0) !== 0xE0) return null;     // 同期ワード(11bit)
+    const ver = (b1 >> 3) & 3, layer = (b1 >> 1) & 3;
+    if (ver === 1 || layer !== 1) return null;                 // 予約値／Layer III以外
+    const brIdx = b2 >> 4, srIdx = (b2 >> 2) & 3;
+    if (brIdx === 0 || brIdx === 15 || srIdx === 3) return null; // フリーフォーマット／不正値
+    const mpeg1 = ver === 3;
+    const bitrate = (mpeg1 ? this.BR1 : this.BR2)[brIdx] * 1000;
+    const sr = this.SR[ver][srIdx];
+    const pad = (b2 >> 1) & 1;
+    const mono = (b3 >> 6) === 3;
+    return {
+      ver, sr, bitrate, mono, pad,
+      len: Math.floor((mpeg1 ? 144 : 72) * bitrate / sr) + pad,   // フレームのバイト数
+      crc: (b1 & 1) === 0,                                         // CRC有り
+      si: mpeg1 ? (mono ? 17 : 32) : (mono ? 9 : 17),              // サイドインフォのバイト数
+      spf: mpeg1 ? 1152 : 576                                      // 1フレームのサンプル数
+    };
+  },
+
+  async prepare(file, onProgress) {
+    const unsupported = (msg) => { const e = new Error(msg); e.unsupported = true; return e; };
+    if (file.size < 128) throw unsupported('This file is not a WAV or MP3 file');
+
+    // 4MBずつ読み進める窓（ファイル全体をメモリに載せない）
+    const CHUNK = 4 * 1024 * 1024;
+    let base = 0, buf = new Uint8Array(0);
+    const ensure = async (pos, n) => {            // [pos, pos+n) がbufに載っているか確認（無ければ読み直す）
+      if (pos >= base && pos + n <= base + buf.length) return true;
+      if (pos + n > file.size) return false;
+      base = pos;
+      buf = new Uint8Array(await file.slice(pos, Math.min(file.size, pos + CHUNK)).arrayBuffer());
+      return buf.length >= n;
+    };
+    const at = (p) => buf[p - base];
+
+    // 先頭のID3v2タグを読み飛ばす
+    let pos = 0;
+    while ((await ensure(pos, 10)) && at(pos) === 0x49 && at(pos + 1) === 0x44 && at(pos + 2) === 0x33) {
+      const flags = at(pos + 5);
+      const size = ((at(pos + 6) & 0x7F) << 21) | ((at(pos + 7) & 0x7F) << 14) | ((at(pos + 8) & 0x7F) << 7) | (at(pos + 9) & 0x7F);
+      pos += 10 + size + ((flags & 0x10) ? 10 : 0);
+    }
+
+    // 全フレームの位置と長さを索引にする
+    const offs = [], lens = [];
+    let ref = null;           // 形式の基準（最初に見つけたフレーム）
+    let firstAudio = null;    // 最初の音声フレーム（ヘッダ4バイトとbitrate）
+    let rawHdr = null;
+    let vbr = false, tagChecked = false;
+    let midSkip = 0, skipRun = 0, lastReport = 0;
+
+    while (pos + 4 <= file.size) {
+      if (!(await ensure(pos, 4))) break;
+      const hd = this.parseHeader(at(pos), at(pos + 1), at(pos + 2), at(pos + 3));
+      let ok = false, isTagFrame = false;
+
+      if (hd && pos + hd.len <= file.size && (!ref || (hd.ver === ref.ver && hd.sr === ref.sr && hd.mono === ref.mono))) {
+        // 最初のフレームがXing/Info/VBRI（再生時間の目印）かどうか
+        if (!tagChecked && hd.len >= 40 && await ensure(pos, hd.len)) {
+          tagChecked = true;
+          const xo = pos + 4 + (hd.crc ? 2 : 0) + hd.si;
+          const t1 = String.fromCharCode(at(xo), at(xo + 1), at(xo + 2), at(xo + 3));
+          const t2 = String.fromCharCode(at(pos + 36), at(pos + 37), at(pos + 38), at(pos + 39));
+          isTagFrame = (t1 === 'Xing' || t1 === 'Info' || t2 === 'VBRI');
+        }
+        // 次のフレームも妥当なら本物と判断（偶然の0xFFE…を誤検出しないため）
+        const np = pos + hd.len;
+        if (np + 4 > file.size) {
+          ok = true; // ファイル末尾の最後のフレーム
+        } else if (await ensure(np, 4)) {
+          const nh = this.parseHeader(at(np), at(np + 1), at(np + 2), at(np + 3));
+          ok = !!nh && nh.ver === hd.ver && nh.sr === hd.sr && nh.mono === hd.mono;
+          if (!ok && np >= file.size - 400) ok = true; // 末尾付近のタグ(ID3v1/APE)の手前
+        }
+      }
+
+      if (ok) {
+        if (!ref) ref = hd;
+        if (!isTagFrame) {
+          if (!(await ensure(pos, 4))) break;
+          if (!firstAudio) {
+            firstAudio = hd;
+            rawHdr = [at(pos), at(pos + 1), at(pos + 2), at(pos + 3)];
+          } else {
+            if (hd.bitrate !== firstAudio.bitrate) vbr = true;
+            midSkip += skipRun;     // フレームの間に挟まっていたゴミのバイト数
+          }
+          offs.push(pos);
+          lens.push(hd.len);
+        }
+        skipRun = 0;
+        pos += hd.len;
+      } else {
+        pos++;
+        skipRun++;
+      }
+
+      // 進捗表示（長いファイルでも画面が固まらないよう、たまに描画に譲る）
+      if (onProgress && pos - lastReport > 8 * 1024 * 1024) {
+        lastReport = pos;
+        onProgress(`🔎 Analyzing MP3… ${Math.min(99, Math.floor(pos / file.size * 100))}%`);
+        await new Promise(r => setTimeout(r, 0));
+      }
+    }
+
+    const N = offs.length;
+    if (N < 8 || !firstAudio) throw unsupported('This file is not a WAV or MP3 file');
+    if (midSkip > 65536 + file.size * 0.01) throw unsupported('This MP3 has an irregular structure that Fast mode does not support');
+
+    const duration = N * ref.spf / ref.sr;
+    return {
+      duration, ext: 'mp3',
+      data: {
+        kind: 'mp3', file, offs, lens, N, spf: ref.spf, sr: ref.sr, duration,
+        vbr, hdr: rawHdr, si: firstAudio.si,
+        xingLen: firstAudio.len - firstAudio.pad  // Xingフレーム用の長さ（パディングなし）
+      }
+    };
+  },
+
+  // 出力MP3の先頭に置くXingフレーム（VBR用：総フレーム数を書いて、再生時間を正しく表示させる）
+  xingFrame(d, frames) {
+    const o = 4 + d.si;
+    if (d.xingLen < o + 12) return null; // フレームが小さすぎて載せられない
+    const f = new Uint8Array(d.xingLen);
+    f[0] = d.hdr[0]; f[1] = d.hdr[1] | 1; f[2] = d.hdr[2] & ~0x02; f[3] = d.hdr[3]; // CRCなし・パディングなしに
+    f.set([0x58, 0x69, 0x6E, 0x67], o);   // "Xing"
+    f[o + 7] = 1;                         // フラグ：フレーム数あり
+    f[o + 8] = (frames >>> 24) & 255; f[o + 9] = (frames >>> 16) & 255;
+    f[o + 10] = (frames >>> 8) & 255; f[o + 11] = frames & 255;
+    return f;
+  },
+
+  cut(d, startSec, endSec) {
+    // 区間→フレーム番号。隣り合う区間は同じフレーム番号で接するため、隙間も重複も出ない
+    const fi = Math.max(0, Math.round(startSec * d.sr / d.spf));
+    const ei = endSec >= d.duration - 1e-9 ? d.N : Math.min(d.N, Math.round(endSec * d.sr / d.spf));
+    if (ei <= fi) throw new Error('The segment is too short (MP3 can only be cut in units of about 26 ms)');
+
+    const parts = [];
+    if (d.vbr) { const x = this.xingFrame(d, ei - fi); if (x) parts.push(x); }
+    // 連続しているフレームは1つのslice参照にまとめる（間にゴミがあれば分ける）
+    let runStart = d.offs[fi], runEnd = runStart + d.lens[fi];
+    for (let i = fi + 1; i < ei; i++) {
+      if (d.offs[i] === runEnd) {
+        runEnd += d.lens[i];
+      } else {
+        parts.push(d.file.slice(runStart, runEnd));
+        runStart = d.offs[i];
+        runEnd = runStart + d.lens[i];
+      }
+    }
+    parts.push(d.file.slice(runStart, runEnd));
+    return new Blob(parts, { type: 'audio/mpeg' });
+  }
+};
+
+const Engines = {
+  // ---- 丁寧モード：デコード→サンプル単位で切り出し→16bit WAV ----
+  precise: {
+    label: 'Precise',
+    ready: true,
+    note: '🎯 Precise: decodes the audio and cuts it exactly, saving as WAV (works with any format / uses more memory).',
+    ctx: null,
+    async prepare(file) {
+      // AudioContextは初回のみ生成（ユーザー操作後に作る方が安全）
+      if (!this.ctx) this.ctx = new (window.AudioContext || window.webkitAudioContext)();
+      const arrayBuffer = await file.arrayBuffer();
+      const buffer = await this.ctx.decodeAudioData(arrayBuffer);
+      return { duration: buffer.duration, ext: 'wav', data: buffer };
+    },
+    cut(buffer, startSec, endSec) {
+      return audioBufferToWav(buffer, startSec, endSec);
+    }
+  },
+  // ---- 高速モード：WAV／MP3を元データのまま切り出す（無劣化・軽量） ----
+  fast: {
+    label: 'Fast',
+    ready: true,
+    note: '⚡ Fast: cuts the original data without decoding (lossless and lightweight / WAV and MP3). MP3 is cut in units of about 26 ms.',
+    async prepare(file, onProgress) {
+      // 中身で判定する（拡張子は信用しない）。RIFF/WAVEならWAV、それ以外はMP3として調べる
+      const head = new Uint8Array(await file.slice(0, 12).arrayBuffer());
+      const s4 = (o) => String.fromCharCode(head[o], head[o + 1], head[o + 2], head[o + 3]);
+      if (head.length >= 12 && s4(0) === 'RIFF' && s4(8) === 'WAVE') return FastWav.prepare(file);
+      return FastMp3.prepare(file, onProgress);   // 非対応なら unsupported エラー
+    },
+    cut(d, startSec, endSec) {
+      return d.kind === 'mp3' ? FastMp3.cut(d, startSec, endSec) : FastWav.cut(d, startSec, endSec);
+    }
+  }
+};
+
+/**
+ * AudioBufferの指定区間を16bit PCM WAVのBlobにする
+ * ・チャンネル数に依存しない書き方（モノラル／ステレオ／多チャンネル対応）
+ * ・中間の大きなFloat32Arrayを作らず、直接DataViewへ書いてメモリを節約
+ */
+function audioBufferToWav(buffer, startSec, endSec) {
+  const sampleRate = buffer.sampleRate;
+  const channels = buffer.numberOfChannels;
+  const startFrame = Math.max(0, Math.round(startSec * sampleRate));
+  const endFrame = Math.min(buffer.length, Math.round(endSec * sampleRate));
+  const frames = endFrame - startFrame;
+  if (frames <= 0) throw new Error('The segment length is zero');
+
+  const dataBytes = frames * channels * 2;
+  const ab = new ArrayBuffer(44 + dataBytes);
+  const v = new DataView(ab);
+  const writeStr = (off, s) => { for (let i = 0; i < s.length; i++) v.setUint8(off + i, s.charCodeAt(i)); };
+
+  // RIFF/WAVEヘッダ
+  writeStr(0, 'RIFF');
+  v.setUint32(4, 36 + dataBytes, true);
+  writeStr(8, 'WAVE');
+  writeStr(12, 'fmt ');
+  v.setUint32(16, 16, true);                      // fmtチャンク長
+  v.setUint16(20, 1, true);                       // PCM
+  v.setUint16(22, channels, true);
+  v.setUint32(24, sampleRate, true);
+  v.setUint32(28, sampleRate * channels * 2, true); // byteRate
+  v.setUint16(32, channels * 2, true);              // blockAlign
+  v.setUint16(34, 16, true);                        // bit深度
+  writeStr(36, 'data');
+  v.setUint32(40, dataBytes, true);
+
+  // サンプル本体（フレームごとに全チャンネルを交互に書く）
+  const chData = [];
+  for (let c = 0; c < channels; c++) chData.push(buffer.getChannelData(c));
+  let off = 44;
+  for (let i = startFrame; i < endFrame; i++) {
+    for (let c = 0; c < channels; c++) {
+      let x = chData[c][i];
+      x = x < -1 ? -1 : (x > 1 ? 1 : x);
+      v.setInt16(off, x < 0 ? x * 0x8000 : x * 0x7FFF, true);
+      off += 2;
+    }
+  }
+  return new Blob([ab], { type: 'audio/wav' });
+}
+
+/* =====================================================
+   ③ 状態
+   ===================================================== */
+const $ = (id) => document.getElementById(id);
+const files = [];        // 読み込んだファイル [{id, file, splits[]}]
+let nextId = 1;          // ファイル固有ID（同名ファイルでも衝突しない）
+let currentId = null;    // 選択中ファイルのID
+let preferredMode = loadPreferredMode(); // 利用者が選んでいる方式
+let activeKey = null;    // 今開いているファイルで実際に使っている方式（未対応なら自動で丁寧に切替）
+let prepared = null;     // 選択中ファイルのデコード結果 {duration, data}
+let duration = 0;        // 選択中ファイルの長さ（秒）
+let loadToken = 0;       // 読込の世代番号（古い読込結果を捨てるため）
+let busy = false;        // 書き出し中フラグ
+let audioUrl = null;     // 再生用ObjectURL（切替時に解放）
+let seekDragging = false;
+let errTimer = null;
+
+const cur = () => files.find(f => f.id === currentId) || null;
+
+// 方式の選択を保存／復元（手動で切り替えた場合のみ保存）
+function loadPreferredMode() {
+  try {
+    const m = localStorage.getItem(MODE_STORAGE_KEY);
+    if (m === 'fast' || m === 'precise') return m;
+  } catch (e) { /* プライベートモード等は無視 */ }
+  return DEFAULT_MODE;
+}
+function savePreferredMode(m) {
+  try { localStorage.setItem(MODE_STORAGE_KEY, m); } catch (e) { /* 無視 */ }
+}
+
+/* =====================================================
+   ④ UI描画
+   ===================================================== */
+// 時間表示：m:ss.mmm（digits桁だけ小数を残す）
+function formatTime(sec, digits = 3) {
+  const totalMs = Math.round(Math.max(0, sec) * 1000);
+  const m = Math.floor(totalMs / 60000);
+  const s = Math.floor((totalMs % 60000) / 1000);
+  const ms = String(totalMs % 1000).padStart(3, '0').slice(0, digits);
+  return `${m}:${String(s).padStart(2, '0')}${digits > 0 ? '.' + ms : ''}`;
+}
+
+function setStatus(msg) { $('statusMsg').textContent = msg || ''; }
+
+// エラー表示（common.jsのshowErrorを使い、5秒で自動で消す）
+function showErr(msg) {
+  showError(msg);
+  clearTimeout(errTimer);
+  errTimer = setTimeout(() => $('errorMsg').classList.remove('show'), 5000);
+}
+
+function renderMode() {
+  // ボタンは「利用者が選んだ方式」を常に強調（ファイルによる自動切替でボタンの表示は変えない）
+  // 実際に使った方式は、情報欄の「処理方式」とステータス表示で知らせる
+  $('modePrecise').classList.toggle('active', preferredMode === 'precise');
+  $('modeFast').classList.toggle('active', preferredMode === 'fast');
+  $('modeNote').textContent = Engines[preferredMode].note;
+}
+
+function renderTabs() {
+  const box = $('fileChips');
+  box.innerHTML = '';
+  files.forEach(it => {
+    const chip = document.createElement('div');
+    chip.className = 'file-chip' + (it.id === currentId ? ' active' : '');
+    const name = document.createElement('button');
+    name.type = 'button';
+    name.className = 'chip-name';
+    name.textContent = it.file.name;
+    name.title = it.file.name;
+    name.addEventListener('click', () => selectFile(it.id));
+    const x = document.createElement('button');
+    x.type = 'button';
+    x.className = 'chip-x';
+    x.textContent = '✕';
+    x.setAttribute('aria-label', 'Remove ' + it.file.name + ' from the list');
+    x.addEventListener('click', (e) => { e.stopPropagation(); removeFile(it.id); });
+    chip.append(name, x);
+    box.appendChild(chip);
+  });
+  box.style.display = files.length ? 'flex' : 'none';
+}
+
+// 分割点一覧
+function renderSplits() {
+  const it = cur();
+  const body = $('splitsBody');
+  body.innerHTML = '';
+  if (!it || it.splits.length === 0) {
+    body.innerHTML = '<tr><td class="empty" colspan="3">No split points yet</td></tr>';
+  } else {
+    it.splits.forEach((t, i) => {
+      const tr = document.createElement('tr');
+      const tdNo = document.createElement('td');
+      tdNo.textContent = String(i + 1).padStart(2, '0');
+      const tdTime = document.createElement('td');
+      tdTime.textContent = formatTime(t, 3);
+      const tdAct = document.createElement('td');
+      const del = document.createElement('button');
+      del.type = 'button';
+      del.className = 'btn-del';
+      del.textContent = 'Delete';
+      del.addEventListener('click', (e) => { e.stopPropagation(); deleteSplit(i); });
+      tdAct.appendChild(del);
+      tr.append(tdNo, tdTime, tdAct);
+      tr.addEventListener('click', () => seekTo(t)); // 行タップでその位置へジャンプ
+      body.appendChild(tr);
+    });
+  }
+  const n = it ? it.splits.length : 0;
+  $('splitSummary').textContent = it ? `${n} split point${n === 1 ? '' : 's'} → will be split into ${n + 1} files` : '';
+}
+
+// シークバー下のオレンジ線
+function renderMarkers() {
+  const track = $('markerTrack');
+  track.innerHTML = '';
+  const it = cur();
+  if (!it || !duration) return;
+  it.splits.forEach(t => {
+    const tick = document.createElement('div');
+    tick.className = 'marker-tick';
+    // つまみの余白(約8px)を考慮した位置
+    tick.style.left = `calc(8px + (100% - 16px) * ${t / duration})`;
+    track.appendChild(tick);
+  });
+}
+
+function refreshSplitUI() {
+  renderSplits();
+  renderMarkers();
+}
+
+function setBusy(flag) {
+  busy = flag;
+  $('btnZip').disabled = flag;
+  $('btnIndividual').disabled = flag;
+}
+
+/* =====================================================
+   ⑤ ファイル読込・切替・削除
+   ===================================================== */
+const dropzone = $('dropzone');
+const fileInput = $('audioFile');
+const hiddenAudio = $('hiddenAudio');
+
+dropzone.addEventListener('click', () => fileInput.click());
+dropzone.addEventListener('dragover', (e) => { e.preventDefault(); dropzone.classList.add('dragover'); });
+dropzone.addEventListener('dragleave', () => dropzone.classList.remove('dragover'));
+dropzone.addEventListener('drop', (e) => {
+  e.preventDefault();
+  dropzone.classList.remove('dragover');
+  handleFiles(Array.from(e.dataTransfer.files));
+});
+fileInput.addEventListener('change', (e) => {
+  const list = Array.from(e.target.files);
+  e.target.value = ''; // 同じファイルをもう一度選べるようにする
+  handleFiles(list);
+});
+
+function isAudioFile(f) {
+  return f.type.startsWith('audio/') || /\.(mp3|wav|m4a|aac|ogg|flac)$/i.test(f.name);
+}
+
+function handleFiles(list) {
+  if (busy) return;
+  const ok = list.filter(isAudioFile);
+  if (ok.length < list.length) showErr('Some files could not be loaded because they are not audio files.');
+  if (ok.length === 0) return;
+  const added = ok.map(file => {
+    const it = { id: nextId++, file, splits: [] };
+    files.push(it);
+    return it;
+  });
+  selectFile(added[0].id); // 追加した先頭のファイルを開く
+}
+
+async function selectFile(id) {
+  if (busy) return;
+  const it = files.find(f => f.id === id);
+  if (!it) return;
+  if (id === currentId && prepared) return; // すでに開いている
+
+  const token = ++loadToken;
+  hiddenAudio.pause();
+  prepared = null;
+  duration = 0;
+  activeKey = null;
+  currentId = id;
+  $('workArea').style.display = 'none';
+  renderTabs();
+  renderMode();
+  setStatus(`🔄 Loading "${it.file.name}"… (long audio in Precise mode may take a while)`);
+
+  try {
+    if (audioUrl) URL.revokeObjectURL(audioUrl);
+    audioUrl = URL.createObjectURL(it.file);
+    hiddenAudio.src = audioUrl;
+    hiddenAudio.load();
+    applyPlayback(); // 再生速度・音量を新しいファイルにも引き継ぐ
+
+    // 選択中の方式で読み込み。高速が未対応(unsupported)なら丁寧へ自動で切り替える
+    const onProgress = (m) => { if (token === loadToken) setStatus(m); };
+    let key = preferredMode;
+    let notice = '';
+    let p;
+    try {
+      p = await Engines[key].prepare(it.file, onProgress);
+    } catch (err) {
+      if (!err.unsupported || key === 'precise') throw err;
+      notice = `ℹ️ ${err.message}, so it was opened in Precise mode.`;
+      key = 'precise';
+      p = await Engines.precise.prepare(it.file);
+    }
+    if (token !== loadToken) return; // 読込中に別ファイルへ切り替えられた
+    activeKey = key;
+    prepared = p;
+    duration = p.duration;
+
+    $('infoName').textContent = it.file.name;
+    $('infoDuration').textContent = `${formatTime(duration, 2)} (${duration.toFixed(2)} sec)`;
+    $('infoSize').textContent = (it.file.size / (1024 * 1024)).toFixed(2) + ' MB';
+    $('infoEngine').textContent = Engines[key].label + (key !== preferredMode ? ' (auto-switched)' : '');
+    $('seekBar').max = duration;
+    $('seekBar').value = 0;
+    $('timeTotal').textContent = formatTime(duration, 1);
+    $('timeCurrent').textContent = formatTime(0, 1);
+    $('workArea').style.display = 'block';
+    refreshSplitUI();
+
+    const warn = (key === 'precise' && duration > LONG_AUDIO_SEC)
+      ? '⚠️ This is a long audio file. Precise mode uses a lot of memory, so saving may fail.'
+      : '';
+    setStatus([notice, warn].filter(Boolean).join(' '));
+  } catch (err) {
+    if (token !== loadToken) return;
+    console.error(err);
+    setStatus('');
+    showErr('Failed to load the audio. The file may be corrupted or in an unsupported format.');
+  }
+}
+
+function removeFile(id) {
+  if (busy) return;
+  const idx = files.findIndex(f => f.id === id);
+  if (idx < 0) return;
+  files.splice(idx, 1);
+  if (id !== currentId) { renderTabs(); return; }
+  if (files.length > 0) {
+    currentId = null; // 強制的に読み直す
+    selectFile(files[Math.min(idx, files.length - 1)].id);
+  } else {
+    clearWorkspace();
+  }
+}
+
+// 全クリア（ファイルなしの初期状態へ）
+function clearWorkspace() {
+  loadToken++;
+  hiddenAudio.pause();
+  hiddenAudio.removeAttribute('src');
+  hiddenAudio.load();
+  if (audioUrl) { URL.revokeObjectURL(audioUrl); audioUrl = null; }
+  prepared = null;
+  duration = 0;
+  activeKey = null;
+  currentId = null;
+  $('workArea').style.display = 'none';
+  setStatus('');
+  renderTabs();
+  renderMode();
+  refreshSplitUI();
+}
+
+/* =====================================================
+   ⑥ プレーヤー
+   ===================================================== */
+const seekBar = $('seekBar');
+
+// 再生速度・音量を<audio>に反映（ファイルを切り替えるとリセットされるため、都度かけ直す）
+function applyPlayback() {
+  const rate = parseFloat($('rateSelect').value) || 1;
+  hiddenAudio.defaultPlaybackRate = rate;
+  hiddenAudio.playbackRate = rate;
+  hiddenAudio.volume = parseFloat($('volumeSlider').value);
+}
+$('rateSelect').addEventListener('change', applyPlayback);
+$('volumeSlider').addEventListener('input', applyPlayback);
+hiddenAudio.addEventListener('loadedmetadata', applyPlayback);
+
+function updateSeekUI() {
+  seekBar.value = hiddenAudio.currentTime;
+  $('timeCurrent').textContent = formatTime(hiddenAudio.currentTime, 1);
+}
+function seekTo(sec) {
+  if (!prepared) return;
+  hiddenAudio.currentTime = Math.min(Math.max(0, sec), duration);
+  updateSeekUI();
+}
+
+$('btnPlay').addEventListener('click', () => {
+  if (!prepared) return;
+  if (hiddenAudio.paused) hiddenAudio.play().catch(() => {});
+  else hiddenAudio.pause();
+});
+$('btnStop').addEventListener('click', () => { hiddenAudio.pause(); seekTo(0); });
+$('btnRewind').addEventListener('click', () => seekTo(hiddenAudio.currentTime - 10));
+$('btnForward').addEventListener('click', () => seekTo(hiddenAudio.currentTime + 10));
+
+// 再生状態に合わせてボタン表示を同期
+hiddenAudio.addEventListener('play', () => { $('btnPlay').textContent = '⏸'; });
+hiddenAudio.addEventListener('pause', () => { $('btnPlay').textContent = '▶️'; });
+hiddenAudio.addEventListener('timeupdate', () => { if (!seekDragging) updateSeekUI(); });
+
+// シークバー操作（ドラッグ中は再生側からの更新を止める）
+seekBar.addEventListener('pointerdown', () => { seekDragging = true; });
+window.addEventListener('pointerup', () => { seekDragging = false; });
+window.addEventListener('pointercancel', () => { seekDragging = false; });
+seekBar.addEventListener('input', () => {
+  hiddenAudio.currentTime = parseFloat(seekBar.value);
+  $('timeCurrent').textContent = formatTime(seekBar.value, 1);
+});
+
+/* =====================================================
+   ⑦ 分割点の追加・削除・Undo/Redo
+   ===================================================== */
+function addSplit(t) {
+  const it = cur();
+  if (!it || !prepared) return false;
+  t = Math.round(t * 1000) / 1000; // ミリ秒に丸めて重複判定を安定させる
+  if (t <= 0.001 || t >= duration - 0.001) {
+    showErr('Split points must be after 0 seconds and before the end of the file.');
+    return false;
+  }
+  if (it.splits.includes(t)) {
+    showErr('There is already a split point at that position.');
+    return false;
+  }
+  it.splits.push(t);
+  it.splits.sort((a, b) => a - b);
+  refreshSplitUI();
+  return true;
+}
+
+function deleteSplit(index) {
+  const it = cur();
+  if (!it) return;
+  it.splits.splice(index, 1);
+  refreshSplitUI();
+}
+
+// 時間文字列→秒。対応：「1:20」「0:35.250」「1:02:03」「83.5」（全角もOK）。不正ならnull
+function parseTime(str) {
+  str = str.trim()
+    .replace(/[０-９]/g, c => String.fromCharCode(c.charCodeAt(0) - 0xFEE0))
+    .replace(/[：]/g, ':')
+    .replace(/[．]/g, '.');
+  if (!str) return null;
+  const parts = str.split(':');
+  if (parts.length > 3) return null;
+  if (!parts.every(p => /^\d+(\.\d+)?$/.test(p))) return null;
+  // 小数が許されるのは最後（秒）だけ
+  for (let i = 0; i < parts.length - 1; i++) if (parts[i].includes('.')) return null;
+  return parts.reduce((acc, p) => acc * 60 + parseFloat(p), 0);
+}
+
+function handleManualAdd() {
+  const input = $('manualTime');
+  const sec = parseTime(input.value);
+  if (sec === null) {
+    showErr('Invalid time format. Examples: 1:20 / 0:35.250 / 83.5');
+    return;
+  }
+  if (addSplit(sec)) input.value = '';
+}
+
+$('btnAddSplit').addEventListener('click', () => addSplit(hiddenAudio.currentTime));
+$('btnManualAdd').addEventListener('click', handleManualAdd);
+$('manualTime').addEventListener('keydown', (e) => { if (e.key === 'Enter') handleManualAdd(); });
+
+/* =====================================================
+   ⑧ 書き出し（ZIP／個別）
+   ・[0, 分割点…, 終端] の隣同士を1区間として順番にWAV化
+   ・区間の境目は同じサンプル位置になるため、隙間も重複も出ない
+   ===================================================== */
+const sleep = (ms) => new Promise(r => setTimeout(r, ms));
+
+// ---- ZIP内の日本語ファイル名対策 ----
+// ZIPの標準的な読み方（Windowsの解凍など）は、UTF-8の印が無い名前をShift-JIS(CP932)として読む。
+// そこで名前をCP932のバイト列で書き込む（JSZipが同時にUnicode名の拡張情報も付けるため、
+// 対応ソフトではUnicode名で読まれる）。TextDecoderの'shift_jis'を逆引きして変換表を作る。
+let cp932Map = null;
+function buildCp932Map() {
+  const dec = new TextDecoder('shift_jis');
+  const map = new Map();
+  for (let b = 0x20; b <= 0x7E; b++) map.set(String.fromCharCode(b), [b]);           // ASCII
+  for (let b = 0xA1; b <= 0xDF; b++) {                                                  // 半角カナ
+    const c = dec.decode(new Uint8Array([b]));
+    if (c.length === 1 && c !== '\uFFFD' && !map.has(c)) map.set(c, [b]);
+  }
+  for (let lead = 0x81; lead <= 0xFC; lead++) {                                         // 2バイト文字
+    if (lead > 0x9F && lead < 0xE0) continue;
+    for (let trail = 0x40; trail <= 0xFC; trail++) {
+      if (trail === 0x7F) continue;
+      const s = dec.decode(new Uint8Array([lead, trail]));
+      if (s.length === 1 && s !== '\uFFFD' && !map.has(s)) map.set(s, [lead, trail]);
+    }
+  }
+  // 見た目が同じで文字コード上は別の記号（波ダッシュ等）をCP932側の文字に寄せる
+  const alias = { '〜': '～', '−': '－', '‖': '∥', '—': '―', '¢': '￠', '£': '￡', '¬': '￢' };
+  for (const [from, to] of Object.entries(alias)) if (!map.has(from) && map.has(to)) map.set(from, map.get(to));
+  return map;
+}
+// 文字列→CP932のバイト列（変換できない文字(絵文字等)は _ にする）
+function encodeCp932(str) {
+  if (!cp932Map) cp932Map = buildCp932Map();
+  const out = [];
+  for (const ch of str) out.push(...(cp932Map.get(ch) || [0x5F]));
+  return new Uint8Array(out);
+}
+// 変換表が使えない環境（TextDecoderがshift_jis非対応）用の保険：ASCIIだけの名前にする
+function asciiSafeName(name) {
+  return name.replace(/[^\x20-\x7E]/g, '').replace(/\s+/g, '_').replace(/^[_.\-]+|[_.\-]+$/g, '') || 'audio';
+}
+function canEncodeCp932() {
+  try { encodeCp932('\u3042'); return true; } catch (e) { return false; }
+}
+
+function downloadBlob(blob, fileName) {
+  const url = URL.createObjectURL(blob);
+  const a = document.createElement('a');
+  a.href = url;
+  a.download = fileName;
+  document.body.appendChild(a);
+  a.click();
+  document.body.removeChild(a);
+  setTimeout(() => URL.revokeObjectURL(url), 10000);
+}
+
+async function exportFiles(asZip) {
+  const it = cur();
+  if (!it || !prepared || busy) return;
+  if (it.splits.length === 0) {
+    showErr('No split points yet. Press "Add split point" at the playback position.');
+    return;
+  }
+  if (asZip && typeof JSZip === 'undefined') {
+    showErr('Could not load the ZIP library. Please try "Save files one by one".');
+    return;
+  }
+
+  // 大きいファイルをZIPにすると、ZIP作成時にメモリを大きく使うため確認する
+  if (asZip && it.file.size > 1024 * 1024 * 1024 &&
+      !confirm('The file is large, so creating a ZIP may run out of memory.\n"Save files one by one" is recommended. Continue with ZIP?')) {
+    return;
+  }
+
+  setBusy(true);
+  try {
+    const points = [0, ...it.splits, duration];
+    const total = points.length - 1;
+    const dot = it.file.name.lastIndexOf('.');
+    const rawBase = dot > 0 ? it.file.name.slice(0, dot) : it.file.name;
+    const base = rawBase.replace(/[\\/:*?"<>|]/g, '_');
+    const pad = Math.max(3, String(total).length);
+    const zip = asZip ? new JSZip() : null;
+    // ZIP内も「元のファイル名_001.拡張子」にする（日本語はCP932で書き込むので文字化けしにくい）
+    // CP932の変換表が使えない環境だけ、ASCII名に切り替える
+    const cp932ok = asZip && canEncodeCp932();
+    const zipBase = (asZip && !cp932ok) ? asciiSafeName(base) : base;
+    const ext = prepared.ext; // 出力の拡張子（高速:元の形式のまま／丁寧:wav）
+
+    for (let i = 0; i < total; i++) {
+      setStatus(`✂️ Cutting… ${i + 1} / ${total}`);
+      await sleep(0); // 画面の表示更新を挟む
+      const blob = Engines[activeKey].cut(prepared.data, points[i], points[i + 1]);
+      const num = String(i + 1).padStart(pad, '0');
+      if (zip) {
+        zip.file(`${zipBase}_${num}.${ext}`, blob);
+      } else {
+        downloadBlob(blob, `${base}_${num}.${ext}`); // 個別保存は日本語名のままでOK（ブラウザが処理）
+        await sleep(400); // 連続ダウンロードがブロックされにくいよう間隔を空ける
+      }
+    }
+
+    if (zip) {
+      setStatus('📦 Creating ZIP…');
+      await sleep(0);
+      // WAV/MP3はほぼ圧縮されないため、無圧縮(STORE)で高速に作る
+      const content = await zip.generateAsync({
+        type: 'blob',
+        compression: 'STORE',
+        ...(cp932ok ? { encodeFileName: encodeCp932 } : {})
+      });
+      downloadBlob(content, `${base}_split.zip`);
+    }
+    setStatus(`✨ Saved ${total} file${total === 1 ? '' : 's'}.`);
+  } catch (err) {
+    console.error(err);
+    setStatus('');
+    showErr('An error occurred while saving (possibly out of memory): ' + err.message);
+  } finally {
+    setBusy(false);
+  }
+}
+
+$('btnZip').addEventListener('click', () => exportFiles(true));
+$('btnIndividual').addEventListener('click', () => exportFiles(false));
+
+/* =====================================================
+   ⑨ common.js連携（呼び出し契約）
+   - calculateInputsはページ読込時(restoreInputs→calculate)にも呼ばれる
+     → alertは出さず、未読込ならnullを返す
+   ===================================================== */
+function calculateInputs() {
+  return (cur() && prepared) ? {} : null;
+}
+function calculateResult(inputs) {
+  if (!inputs) return null;
+  return { main: cur().splits.length + 1 };
+}
+// 結果パネルを持たないツールのため表示処理は不要
+function displayResult(result) {}
+
+function buildShareText(result) {
+  return 'Audio Cutter & Splitter – split audio into multiple files at any position, safely in your browser #audiocutter';
+}
+function buildShareUrl() {
+  return location.href.split('?')[0];
+}
+
+// common.jsのshareX/shareLineは結果がnullだと何もしないため、ツール紹介用に上書き
+function shareX() {
+  const text = buildShareText(null) + '\n' + buildShareUrl();
+  window.open(`https://twitter.com/intent/tweet?text=${encodeURIComponent(text)}`, '_blank');
+}
+function shareLine() {
+  const text = buildShareText(null) + '\n' + buildShareUrl();
+  window.open(`https://line.me/R/msg/text/${encodeURIComponent(text)}`, '_blank');
+}
+
+// リセットボタン拡張（common.jsのhandleResetから自動で呼ばれる）
+function onResetExtra() {
+  files.length = 0;
+  clearWorkspace();
+  $('manualTime').value = '';
+  $('errorMsg').classList.remove('show');
+}
+
+/* =====================================================
+   初期化
+   ===================================================== */
+renderMode();
+renderTabs();
+refreshSplitUI();
+// モード切替：選択を保存し、開いているファイルは新しい方式で読み直す
+$('modePrecise').addEventListener('click', () => switchMode('precise'));
+$('modeFast').addEventListener('click', () => switchMode('fast'));
+function switchMode(mode) {
+  if (busy || !Engines[mode].ready) return;
+  const changed = mode !== preferredMode;
+  preferredMode = mode;
+  savePreferredMode(mode);
+  const id = currentId;
+  if (id !== null && (changed || activeKey !== mode)) {
+    currentId = null; // 強制的に読み直す
+    selectFile(id);
+  } else {
+    renderMode();
+  }
+}
+</script>
+</body>
+</html>
