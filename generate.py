@@ -42,6 +42,8 @@ DOMAIN = "https://arigato-tools.com"
 
 TOOLLIST_START = "<!-- TOOLLIST_START -->"
 TOOLLIST_END = "<!-- TOOLLIST_END -->"
+JSONLD_START = "<!-- JSONLD_START -->"
+JSONLD_END = "<!-- JSONLD_END -->"
 
 
 def load_tools():
@@ -100,6 +102,33 @@ def build_tool_list_html(tools) -> str:
     return "\n".join(items)
 
 
+def build_jsonld_html(tools) -> str:
+    """検索エンジン向け構造化データ（ItemList）をtools.jsonから作る。"""
+    item_list = {
+        "@context": "https://schema.org",
+        "@type": "ItemList",
+        "name": "無料計算ツール集",
+        "numberOfItems": len(tools),
+        "itemListElement": [
+            {
+                "@type": "ListItem",
+                "position": i + 1,
+                "name": t["name"],
+                "url": t["url"],
+            }
+            for i, t in enumerate(tools)
+        ],
+    }
+    body = json.dumps(item_list, ensure_ascii=False, indent=2)
+    return f'<script type="application/ld+json">\n{body}\n</script>'
+
+
+def replace_between(html: str, start_marker: str, end_marker: str, inner: str) -> str:
+    start_idx = html.index(start_marker) + len(start_marker)
+    end_idx = html.index(end_marker)
+    return html[:start_idx] + "\n" + inner + "\n" + html[end_idx:]
+
+
 def build_index_html(tools) -> str:
     if not INDEX_HTML.exists():
         raise FileNotFoundError(f"index.html が見つかりません: {INDEX_HTML}")
@@ -109,17 +138,12 @@ def build_index_html(tools) -> str:
     if TOOLLIST_START not in template_html or TOOLLIST_END not in template_html:
         raise ValueError("index.html に TOOLLIST_START / TOOLLIST_END の目印がありません")
 
-    start_idx = template_html.index(TOOLLIST_START) + len(TOOLLIST_START)
-    end_idx = template_html.index(TOOLLIST_END)
-
-    tool_list_html = build_tool_list_html(tools)
-    return (
-        template_html[:start_idx]
-        + "\n"
-        + tool_list_html
-        + "\n"
-        + template_html[end_idx:]
+    html = replace_between(
+        template_html, TOOLLIST_START, TOOLLIST_END, build_tool_list_html(tools)
     )
+    if JSONLD_START in html and JSONLD_END in html:
+        html = replace_between(html, JSONLD_START, JSONLD_END, build_jsonld_html(tools))
+    return html
 
 
 def build_sitemap_xml(tools) -> str:
