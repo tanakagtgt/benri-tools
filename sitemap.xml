@@ -1,6 +1,11 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
   <url><loc>https://arigato-tools.com/</loc></url>
+  <url><loc>https://arigato-tools.com/updates</loc></url>
+  <url><loc>https://arigato-tools.com/guide</loc></url>
+  <url><loc>https://arigato-tools.com/about.html</loc></url>
+  <url><loc>https://arigato-tools.com/privacy-policy.html</loc></url>
+  <url><loc>https://arigato-tools.com/terms.html</loc></url>
   <url><loc>https://arigato-tools.com/util-task-manager</loc></url>
   <url><loc>https://arigato-tools.com/wareki</loc></url>
   <url><loc>https://arigato-tools.com/age</loc></url>
