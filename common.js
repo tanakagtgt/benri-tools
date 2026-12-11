@@ -265,32 +265,68 @@ document.addEventListener('DOMContentLoaded', () => {
      #qrModalSlot   → QRコードモーダル
      #footerSlot    → フッター
    ===================================================== */
+/* 英語版ページ（<html lang="en">）では共通UIの文言を英語にする */
+const IS_EN = document.documentElement.lang === 'en';
+const L = IS_EN ? {
+  menu: '☰ Menu', menuAria: 'Open menu', backToList: '← All tools',
+  mypage: '⚙️ My page (settings & saved data)',
+  copyUrl: '🔗 Copy URL', postX: '𝕏 Post', sendLine: '💬 Send via LINE',
+  qr: '📷 QR code', reset: '🔄 Reset inputs',
+  darkTheme: 'Dark theme', titleDesc: 'Title & subtitle', descText: 'Description',
+  recommend: 'Recommended:', loading: 'Loading…', sponsor: 'Sponsored',
+  shareTitle: '▶ Share this tool', qrTitle: '📷 Share via QR code', close: '✕ Close',
+  about: 'About', updates: 'Updates', guide: 'Usage guide',
+  privacy: 'Privacy policy', terms: 'Terms', contact: 'Contact',
+  copied: '✅ Copied!', loggedInSuffix: ' (logged in)', logout: '↩️ Log out',
+  login: '👤 Log in with Google (sync settings)',
+} : {
+  menu: '☰ メニュー', menuAria: 'メニューを開く', backToList: '← 一覧に戻る',
+  mypage: '⚙️ マイページ（設定・保存データ）',
+  copyUrl: '🔗 URLをコピー', postX: '𝕏 ポストする', sendLine: '💬 LINEで送る',
+  qr: '📷 QRコード', reset: '🔄 入力値をリセット',
+  darkTheme: 'ダークテーマ', titleDesc: 'タイトルと説明', descText: '解説文',
+  recommend: 'おすすめ：', loading: '読み込み中…', sponsor: 'スポンサー',
+  shareTitle: '▶ このツールをシェア', qrTitle: '📷 QRコードでシェア', close: '✕ 閉じる',
+  about: 'このサイトについて', updates: '更新情報', guide: '利用ガイド',
+  privacy: 'プライバシーポリシー', terms: '利用規約', contact: 'お問い合わせ',
+  copied: '✅ コピーしました！', loggedInSuffix: ' でログイン中', logout: '↩️ ログアウト',
+  login: '👤 Googleでログイン（設定を同期）',
+};
+
+function langSwitchHtml() {
+  const alt = document.querySelector('link[rel="alternate"][hreflang="' + (IS_EN ? 'ja' : 'en') + '"]');
+  if (!alt) return '';
+  return '<a class="nav-menu-item" href="' + alt.getAttribute('href') + '">' +
+    (IS_EN ? '🌐 日本語版' : '🌐 English version') + '</a>';
+}
+
 function injectCommonUI() {
   const topNav = document.getElementById('topNavSlot');
   if (topNav) topNav.outerHTML = `
-<button type="button" class="nav-float-btn nav-menu-btn" onclick="toggleNavMenu()" aria-label="メニューを開く">☰ メニュー</button>
+<button type="button" class="nav-float-btn nav-menu-btn" onclick="toggleNavMenu()" aria-label="${L.menuAria}">${L.menu}</button>
 <div class="nav-menu-panel" id="navMenuPanel" style="display:none">
-  <a class="nav-menu-item" href="/index.html">← 一覧に戻る</a>
-  <a class="nav-menu-item" href="/mypage">⚙️ マイページ（設定・保存データ）</a>
+  <a class="nav-menu-item" href="${IS_EN ? '/en/' : '/index.html'}">${L.backToList}</a>
+  <a class="nav-menu-item" href="/mypage">${L.mypage}</a>
+  ${langSwitchHtml()}
   <div class="nav-menu-sep"></div>
-  <button type="button" class="nav-menu-item" onclick="closeNavMenu();shareUrl()">🔗 URLをコピー</button>
-  <button type="button" class="nav-menu-item" onclick="closeNavMenu();shareX()">𝕏 ポストする</button>
-  <button type="button" class="nav-menu-item" onclick="closeNavMenu();shareLine()">💬 LINEで送る</button>
-  <button type="button" class="nav-menu-item" onclick="closeNavMenu();showQr()">📷 QRコード</button>
-  <button type="button" class="nav-menu-item" id="navMenuReset" onclick="closeNavMenu();handleReset()">🔄 入力値をリセット</button>
+  <button type="button" class="nav-menu-item" onclick="closeNavMenu();shareUrl()">${L.copyUrl}</button>
+  <button type="button" class="nav-menu-item" onclick="closeNavMenu();shareX()">${L.postX}</button>
+  <button type="button" class="nav-menu-item" onclick="closeNavMenu();shareLine()">${L.sendLine}</button>
+  <button type="button" class="nav-menu-item" onclick="closeNavMenu();showQr()">${L.qr}</button>
+  <button type="button" class="nav-menu-item" id="navMenuReset" onclick="closeNavMenu();handleReset()">${L.reset}</button>
   <div class="nav-menu-sep"></div>
   <label class="nav-menu-row" id="themeToggleRow">
-    <span class="nav-menu-label">ダークテーマ</span>
+    <span class="nav-menu-label">${L.darkTheme}</span>
     <input type="checkbox" id="themeToggle" class="nav-toggle-input" onchange="setTheme(this.checked ? 'dark' : 'light')">
     <span class="nav-toggle-track"><span class="nav-toggle-thumb"></span></span>
   </label>
   <label class="nav-menu-row" id="headerToggleRow">
-    <span class="nav-menu-label">タイトルと説明</span>
+    <span class="nav-menu-label">${L.titleDesc}</span>
     <input type="checkbox" id="headerToggle" class="nav-toggle-input" onchange="setHeaderVisible(this.checked)">
     <span class="nav-toggle-track"><span class="nav-toggle-thumb"></span></span>
   </label>
   <label class="nav-menu-row" id="descToggleRow">
-    <span class="nav-menu-label">解説文</span>
+    <span class="nav-menu-label">${L.descText}</span>
     <input type="checkbox" id="descToggle" class="nav-toggle-input" onchange="setDescVisible(this.checked)">
     <span class="nav-toggle-track"><span class="nav-toggle-thumb"></span></span>
   </label>
@@ -301,10 +337,10 @@ function injectCommonUI() {
   const bottomNav = document.getElementById('bottomNavSlot');
   if (bottomNav) bottomNav.outerHTML = `
 <div class="bottom-nav">
-  <a class="btn-back" href="/index.html">← 一覧に戻る</a>
+  <a class="btn-back" href="${IS_EN ? '/en/' : '/index.html'}">${L.backToList}</a>
   <div class="recommend-wrap">
-    <span class="recommend-label">おすすめ：</span>
-    <span id="recommendLinks2">読み込み中…</span>
+    <span class="recommend-label">${L.recommend}</span>
+    <span id="recommendLinks2">${L.loading}</span>
   </div>
 </div>`;
 
@@ -312,7 +348,7 @@ function injectCommonUI() {
   if (adArea) {
     adArea.outerHTML = `
 <div class="ad-area">
-  <div class="ad-area-label">スポンサー</div>
+  <div class="ad-area-label">${L.sponsor}</div>
   <ins class="adsbygoogle"
        style="display:inline-block;width:320px;height:100px"
        data-ad-client="ca-pub-2195458991382480"
@@ -330,26 +366,26 @@ function injectCommonUI() {
   const shareArea = document.getElementById('shareAreaSlot');
   if (shareArea) shareArea.outerHTML = `
 <div class="share-area">
-  <div class="share-title">▶ このツールをシェア</div>
+  <div class="share-title">${L.shareTitle}</div>
   <div class="share-btns">
-    <button class="btn-share" id="btnShareUrl" onclick="shareUrl()">🔗 URLをコピー</button>
-    <button class="btn-share x-post" onclick="shareX()">𝕏 ポストする</button>
-    <button class="btn-share line" onclick="shareLine()">💬 LINEで送る</button>
-    <button class="btn-share qr" onclick="showQr()">📷 QRコード</button>
+    <button class="btn-share" id="btnShareUrl" onclick="shareUrl()">${L.copyUrl}</button>
+    <button class="btn-share x-post" onclick="shareX()">${L.postX}</button>
+    <button class="btn-share line" onclick="shareLine()">${L.sendLine}</button>
+    <button class="btn-share qr" onclick="showQr()">${L.qr}</button>
   </div>
 </div>`;
 
   const resetBtn = document.getElementById('resetBtnSlot');
-  if (resetBtn) resetBtn.outerHTML = `<button class="btn-reset" onclick="handleReset()">🔄 入力値をリセット</button>`;
+  if (resetBtn) resetBtn.outerHTML = `<button class="btn-reset" onclick="handleReset()">${L.reset}</button>`;
 
   const qrModal = document.getElementById('qrModalSlot');
   if (qrModal) qrModal.outerHTML = `
 <div class="qr-modal-overlay" id="qrModalOverlay" onclick="closeQrOnOverlay(event)">
   <div class="qr-modal">
-    <div class="qr-modal-title" id="qrModalTitle">📷 QRコードでシェア</div>
+    <div class="qr-modal-title" id="qrModalTitle">${L.qrTitle}</div>
     <div id="qrCanvas"></div>
     <div class="qr-modal-url" id="qrUrl"></div>
-    <button class="qr-modal-close" onclick="hideQr()">✕ 閉じる</button>
+    <button class="qr-modal-close" onclick="hideQr()">${L.close}</button>
   </div>
 </div>`;
 
@@ -359,12 +395,12 @@ function injectCommonUI() {
   © <span id="copyrightYear"></span> アリガイツ
   <nav class="footer-links">
     <a class="footer-back" href="https://x.com/arigaitsu">𝕏(Twitter)</a>
-    <a class="footer-back" href="/about.html">このサイトについて</a>
-    <a class="footer-back" href="/updates">更新情報</a>
-    <a class="footer-back" href="/guide">利用ガイド</a>
-    <a class="footer-back" href="/privacy-policy.html">プライバシーポリシー</a>
-    <a class="footer-back" href="/terms.html">利用規約</a>
-    <a class="footer-back" href="https://docs.google.com/forms/d/e/1FAIpQLSfUe9UzcRcIRFb4TmDAYKsZ75CcGRjF8Z7Ar_u7a4KgyyNyzQ/viewform?usp=publish-editor" target="_blank" rel="noopener">お問い合わせ</a>
+    <a class="footer-back" href="/about.html">${L.about}</a>
+    <a class="footer-back" href="/updates">${L.updates}</a>
+    <a class="footer-back" href="/guide">${L.guide}</a>
+    <a class="footer-back" href="/privacy-policy.html">${L.privacy}</a>
+    <a class="footer-back" href="/terms.html">${L.terms}</a>
+    <a class="footer-back" href="https://docs.google.com/forms/d/e/1FAIpQLSfUe9UzcRcIRFb4TmDAYKsZ75CcGRjF8Z7Ar_u7a4KgyyNyzQ/viewform?usp=publish-editor" target="_blank" rel="noopener">${L.contact}</a>
   </nav>
 </footer>`;
 }
@@ -547,7 +583,7 @@ function copyToClipboard(text, btnId, label) {
   const btn = document.getElementById(btnId);
   navigator.clipboard.writeText(text).then(() => {
     if (btn) {
-      btn.textContent = '✅ コピーしました！';
+      btn.textContent = L.copied;
       btn.classList.add('copied');
       setTimeout(() => {
         btn.textContent = label;
@@ -715,10 +751,10 @@ function shareUrl() {
 
   navigator.clipboard.writeText(url).then(() => {
     if (btn) {
-      btn.textContent = '✅ コピーしました！';
+      btn.textContent = L.copied;
       btn.classList.add('copied');
       setTimeout(() => {
-        btn.textContent = '🔗 URLをコピー';
+        btn.textContent = L.copyUrl;
         btn.classList.remove('copied');
       }, 2500);
     }
@@ -844,14 +880,14 @@ function renderAccountArea() {
   const area = document.getElementById('navAccountArea');
   if (!area) return;
   if (arigatoSyncUser) {
-    const name = String(arigatoSyncUser.nickname || 'ログイン中')
+    const name = String(arigatoSyncUser.nickname || (IS_EN ? 'Logged in' : 'ログイン中'))
       .replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;');
     area.innerHTML =
-      '<div class="nav-menu-row"><span class="nav-menu-label">👤 ' + name + ' でログイン中</span></div>' +
-      '<button type="button" class="nav-menu-item" onclick="arigatoLogout()">↩️ ログアウト</button>';
+      '<div class="nav-menu-row"><span class="nav-menu-label">👤 ' + name + L.loggedInSuffix + '</span></div>' +
+      '<button type="button" class="nav-menu-item" onclick="arigatoLogout()">' + L.logout + '</button>';
   } else {
     area.innerHTML =
-      '<button type="button" class="nav-menu-item" onclick="arigatoLogin()">👤 Googleでログイン（設定を同期）</button>';
+      '<button type="button" class="nav-menu-item" onclick="arigatoLogin()">' + L.login + '</button>';
   }
 }
 
