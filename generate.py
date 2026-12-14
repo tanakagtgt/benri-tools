@@ -62,6 +62,16 @@ CATEGORIES = [
     ("doc", "📄 書類・図鑑"),
 ]
 
+# カテゴリ別ページ（検索の入口を増やすための一覧ページ）
+# tools.json が変わるたびに自動生成される。トップページの一覧はそのまま残る。
+CATEGORY_PAGES = [
+    ("calc", "category-calc", "日常の計算", "年齢・営業日・単価比較など、日常でよく使う計算ツールをまとめました。登録不要・無料で、ブラウザだけで使えます。"),
+    ("fin", "category-fin", "お金の計算", "借金返済・住宅ローン・積立NISA・FIREなど、お金まわりのシミュレーターをまとめました。登録不要・無料で、ブラウザだけで使えます。"),
+    ("conv", "category-conv", "変換ツール", "PDFと画像の変換、文章変換、WAVからMP3への変換など、ファイルや文章の変換ツールをまとめました。登録不要・無料で、ブラウザだけで使えます。"),
+    ("util", "category-util", "便利ツール", "タスク管理・画像編集・PDF編集・工事写真帳など、作業に使える便利ツールをまとめました。登録不要・無料で、ブラウザだけで使えます。"),
+    ("doc", "category-doc", "書類・図鑑", "見積書・請求書の作成やUI用語図鑑など、書類づくりと調べものに使えるツールをまとめました。登録不要・無料で、ブラウザだけで使えます。"),
+]
+
 
 def tool_li(t) -> str:
     # data-yomi：トップページの「名前順（五十音）」並び替えで使う読み仮名
@@ -145,6 +155,100 @@ def build_index_html(tools) -> str:
         html = replace_between(html, JSONLD_START, JSONLD_END, build_jsonld_html(tools))
     return html
 
+def build_category_page(cat_id, slug, title, intro, tools) -> str:
+    group = [t for t in tools if t.get("category") == cat_id]
+    label = dict(CATEGORIES).get(cat_id, title)
+    items = []
+    for t in group:
+        items.append(
+            '    <div class="update-item"><div class="update-body">'
+            f'<a href="/{escape(t["file"].removesuffix(".html"))}">{escape(t.get("emoji", ""))} {escape(t["name"])}</a><br>'
+            f'{escape(t["desc"])}</div></div>'
+        )
+    others = "　".join(
+        f'<a href="/{s}">{escape(ti)}</a>' for cid, s, ti, _ in CATEGORY_PAGES if cid != cat_id
+    )
+    desc = f"ありがとうツールズの{title}カテゴリ。{intro}"
+    return f"""<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="UTF-8">
+<script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-2195458991382480" crossorigin="anonymous"></script>
+<link rel="canonical" href="{DOMAIN}/{slug}">
+<script async src="https://www.googletagmanager.com/gtag/js?id=G-NXJCSR0EX1"></script>
+<script>
+  window.dataLayer = window.dataLayer || [];
+  function gtag(){{dataLayer.push(arguments);}}
+  gtag('js', new Date());
+  gtag('config', 'G-NXJCSR0EX1');
+</script>
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>{title}ツール一覧｜ありがとうツールズ</title>
+<meta name="description" content="{escape(desc)}">
+<meta property="og:title" content="{title}ツール一覧｜ありがとうツールズ">
+<meta property="og:description" content="{escape(desc)}">
+<meta property="og:url" content="{DOMAIN}/{slug}">
+<meta property="og:image" content="{DOMAIN}/ogp-default.png">
+<meta property="og:type" content="website">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=BIZ+UDPGothic:wght@400;700&display=swap" rel="stylesheet">
+<script src="https://cdnjs.cloudflare.com/ajax/libs/qrcodejs/1.0.0/qrcode.min.js"></script>
+<link rel="stylesheet" href="/common.css">
+<style>
+  .tool-desc {{
+    background: var(--color-card);
+    border: 1px solid var(--color-border);
+    border-radius: var(--radius-card);
+    padding: 16px 18px;
+    margin-bottom: 14px;
+    font-size: 13px;
+    line-height: 1.8;
+    color: var(--color-text-sub);
+    box-shadow: 0 1px 4px rgba(0,0,0,0.06);
+  }}
+  .tool-desc h2 {{ font-size: 15px; color: var(--color-text); margin-bottom: 8px; }}
+  .tool-desc h3 {{ font-size: 13px; color: var(--color-text); margin: 14px 0 4px; }}
+  .tool-desc p {{ margin-bottom: 6px; }}
+  .update-item {{ display: flex; gap: 12px; padding: 10px 0; border-bottom: 1px solid var(--color-border); }}
+  .update-item:last-child {{ border-bottom: none; }}
+  .update-body {{ font-size: 13px; line-height: 1.8; color: var(--color-text-sub); }}
+</style>
+</head>
+<body>
+<div class="container">
+
+  <div id="topNavSlot"></div>
+
+  <header>
+    <h1>{label}</h1>
+    <p class="subtitle">{intro}</p>
+  </header>
+
+  <section class="tool-desc">
+    <h2>{title}ツール一覧（{len(group)}件）</h2>
+{chr(10).join(items)}
+    <h3>ほかのカテゴリ</h3>
+    <p>{others}　<a href="/">ツール一覧トップ</a></p>
+  </section>
+
+  <div id="shareAreaSlot"></div>
+  <div id="resetBtnSlot"></div>
+  <div id="bottomNavSlot"></div>
+  <div id="adAreaSlot"></div>
+
+</div>
+
+<div id="qrModalSlot"></div>
+<div id="footerSlot"></div>
+
+<script src="/common.js"></script>
+
+</body>
+</html>
+"""
+
 
 def build_sitemap_xml(tools) -> str:
     lines = ['<?xml version="1.0" encoding="UTF-8"?>']
@@ -153,6 +257,8 @@ def build_sitemap_xml(tools) -> str:
     for path in ["/updates", "/guide", "/about.html", "/privacy-policy.html", "/terms.html",
                  "/en/", "/en/util-wav-mp3", "/en/util-pdf-merge", "/en/image-editor", "/en/util-audio-cutter"]:
         lines.append(f"  <url><loc>{DOMAIN}{path}</loc></url>")
+    for _cid, slug, _title, _intro in CATEGORY_PAGES:
+        lines.append(f"  <url><loc>{DOMAIN}/{slug}</loc></url>")
     for t in tools:
         lines.append(f"  <url><loc>{escape(t['url'])}</loc></url>")
     lines.append("</urlset>")
@@ -167,6 +273,11 @@ def main():
     index_path = INDEX_HTML
     index_path.write_text(index_html, encoding="utf-8")
     print(f"✓ 生成しました: {index_path}  ({len(tools)}件のツールを掲載)")
+
+    for cat_id, slug, title, intro in CATEGORY_PAGES:
+        page_path = DIST_DIR / f"{slug}.html"
+        page_path.write_text(build_category_page(cat_id, slug, title, intro, tools), encoding="utf-8")
+        print(f"✓ 生成しました: {page_path}")
 
     sitemap_xml = build_sitemap_xml(tools)
     sitemap_path = DIST_DIR / "sitemap.xml"
