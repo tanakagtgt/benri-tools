@@ -47,20 +47,20 @@
   #preview{ width:100%; height:72px; border-radius:var(--radius-input); border:1px solid var(--color-border); display:block; background:#000; }
 
   /* ボタン行（フルスクリーン／表示開始） */
-  .btns{ display:flex; gap:10px; margin-top:4px; }
+  .btns{ display:flex; gap:2px; margin-top:2px; }
   .btns > button{ flex:1; }
   .btn-sub{ background:var(--color-chip-bg); border:1px solid var(--color-primary-border); border-radius:var(--radius-btn);
     color:var(--color-primary); font-family:inherit; font-size:15px; font-weight:700; min-height:50px; cursor:pointer; }
   .btn-sub:hover{ background:var(--color-chip-hover); }
 
   /* チップ（よく使うテキスト／画像ショートカット） */
-  .chips{ display:flex; gap:8px; flex-wrap:wrap; }
+  .chips{ display:flex; gap:2px; flex-wrap:wrap; }
   .chip{ padding:10px 14px; border-radius:999px; border:1px solid var(--color-border-input); background:var(--color-input-bg);
     color:var(--color-text); font-family:inherit; font-size:13px; cursor:pointer; min-height:44px; }
   .chip:active{ background:var(--color-primary-bg); border-color:var(--color-primary); }
 
   /* 画像選択 */
-  .fileRow{ display:flex; gap:10px; align-items:center; }
+  .fileRow{ display:flex; gap:2px; align-items:center; }
   .fileBtn{ padding:11px 14px; border:1px dashed var(--color-border-input); border-radius:var(--radius-input); background:var(--color-input-bg);
     color:var(--color-text); font-size:14px; cursor:pointer; white-space:nowrap; min-height:44px; display:inline-flex; align-items:center; }
   .fileBtn:active{ background:var(--color-primary-bg); }
@@ -69,8 +69,8 @@
   .removeBtn{ padding:10px 12px; border:1px solid var(--color-border-input); border-radius:var(--radius-input); background:transparent;
     color:var(--color-text-sub); font-family:inherit; font-size:12px; cursor:pointer; min-height:44px; }
 
-  .hint{ font-size:12px; color:var(--color-text-muted); line-height:1.7; margin-top:8px; }
-  .ios-note{ display:none; font-size:12px; color:var(--color-warn-text); line-height:1.7; margin-top:10px; }
+  .hint{ font-size:12px; color:var(--color-text-muted); line-height:1.7; margin-top:2px; }
+  .ios-note{ display:none; font-size:12px; color:var(--color-warn-text); line-height:1.7; margin-top:2px; }
 
   /* 表示モード（全画面）：LED表示なので背景は常に黒系固定 */
   #display{ position:fixed; inset:0; background:#000; display:none; z-index:10; touch-action:manipulation; }
@@ -80,9 +80,9 @@
 
   /* 解説文（将来common.cssへ移動可） */
   .tool-desc{ background:var(--color-card); border:1px solid var(--color-border); border-radius:var(--radius-card);
-    padding:18px 20px; margin-bottom:14px; font-size:13px; line-height:1.9; color:var(--color-text-sub); }
-  .tool-desc h2{ font-size:15px; color:var(--color-primary); margin-bottom:6px; }
-  .tool-desc h3{ font-size:13px; color:var(--color-text); margin:12px 0 2px; }
+    padding:2px 2px; margin-bottom:2px; font-size:13px; line-height:1.9; color:var(--color-text-sub); }
+  .tool-desc h2{ font-size:15px; color:var(--color-primary); margin-bottom:2px; }
+  .tool-desc h3{ font-size:13px; color:var(--color-text); margin:2px 0 2px; }
 </style>
 </head>
 <body>
@@ -116,7 +116,7 @@
         <input type="color" id="bg" value="#000000">
       </div>
     </div>
-    <div class="btns" style="margin-top:14px">
+    <div class="btns" style="margin-top:2px">
       <button type="button" class="btn-sub" id="fsBtn">フルスクリーン</button>
       <button type="button" class="btn-calc" id="startBtn">表示開始</button>
     </div>
@@ -155,7 +155,7 @@
       <span class="fileName" id="fileName">未選択</span>
     </div>
 
-    <div class="input-group" style="margin-top:14px">
+    <div class="input-group" style="margin-top:2px">
       <label for="imgPos">画像の表示位置</label>
       <select id="imgPos">
         <option value="none">画像なし（テキストだけ）</option>
@@ -170,7 +170,7 @@
     </div>
     <label class="checkbox-item"><input type="checkbox" id="ledImage"><span>画像も同じLEDドット風にする</span></label>
 
-    <div class="chips" id="imgPresets" style="margin-top:8px"></div>
+    <div class="chips" id="imgPresets" style="margin-top:2px"></div>
     <p class="hint">
       ・カメラロールから写真を選べます<br>
       ・画像は端末内で自動縮小して保存します（外部送信なし）<br>
