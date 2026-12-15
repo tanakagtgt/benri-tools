@@ -76,12 +76,12 @@ html[data-theme="dark"] {
 .child-row {
   display: flex;
   align-items: center;
-  gap: 10px;
+  gap: 2px;
   background: var(--color-input-bg);
   border: 1px solid var(--color-border);
   border-radius: var(--radius-input);
-  padding: 10px 12px;
-  margin-bottom: 8px;
+  padding: 2px 2px;
+  margin-bottom: 2px;
 }
 
 /* 「第〇子：」ラベル */
@@ -141,7 +141,7 @@ html[data-theme="dark"] {
   padding: 10px;
   cursor: pointer;
   text-align: center;
-  margin-bottom: 14px;
+  margin-bottom: 2px;
   min-height: 44px;
   transition: all 0.15s;
 }
@@ -159,14 +159,14 @@ html[data-theme="dark"] {
 
 /* 金額が5〜6桁のため、commonの巨大数字より少し小さめ */
 .result-number { font-size: clamp(48px, 14vw, 72px); }
-.result-sub { margin-top: 8px; }
+.result-sub { margin-top: 2px; }
 
 /* 内訳（現在の子ども別） */
-.details-wrap { padding: 14px 16px 0; }
+.details-wrap { padding: 2px 2px 0; }
 .detail-item {
   font-size: 13px;
   color: var(--color-text-sub);
-  padding: 6px 0;
+  padding: 2px 0;
   border-bottom: 1px solid var(--color-border);
   line-height: 1.5;
 }
@@ -175,13 +175,13 @@ html[data-theme="dark"] {
 /* =====================================================
    年次シミュレーションテーブル
    ===================================================== */
-.simulation-wrap { padding: 14px 16px; border-top: 1px solid var(--color-border); }
+.simulation-wrap { padding: 2px 2px; border-top: 1px solid var(--color-border); }
 .simulation-title {
   font-size: 11px;
   font-weight: 700;
   color: var(--color-text-muted);
   letter-spacing: 0.08em;
-  margin-bottom: 10px;
+  margin-bottom: 2px;
 }
 
 /* テーブルはスクロール可にしてスマホ対応 */
@@ -226,7 +226,7 @@ html[data-theme="dark"] {
 .simulation-wrap .tfoot-row td.col-grand-total { font-size: 14px; color: var(--t-green-text); }
 
 /* コピーボタンは1つだけなので横いっぱいに（common.cssの.copy-actionsに内側余白だけ足す） */
-.result-panel .copy-actions { grid-template-columns: 1fr; padding: 0 16px 16px; }
+.result-panel .copy-actions { grid-template-columns: 1fr; padding: 0 2px 2px; }
 
 /* =====================================================
    解説文（AdSense有用性対策）
@@ -236,16 +236,16 @@ html[data-theme="dark"] {
   background: var(--color-card);
   border: 1px solid var(--color-border);
   border-radius: var(--radius-card);
-  padding: 18px 20px;
-  margin-bottom: 14px;
+  padding: 2px 2px;
+  margin-bottom: 2px;
   font-size: 13px;
   line-height: 1.9;
   color: var(--color-text-sub);
   box-shadow: 0 1px 4px rgba(0,0,0,0.06);
 }
-.tool-desc h2 { font-size: 14px; color: var(--color-text); margin: 14px 0 6px; }
+.tool-desc h2 { font-size: 14px; color: var(--color-text); margin: 2px 0 2px; }
 .tool-desc h2:first-child { margin-top: 0; }
-.tool-desc p { margin-bottom: 8px; }
+.tool-desc p { margin-bottom: 2px; }
 </style>
 </head>
 <body>
