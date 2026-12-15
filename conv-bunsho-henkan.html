@@ -54,7 +54,7 @@
     display: flex;
     align-items: center;
     justify-content: space-between;
-    margin-bottom: 5px;
+    margin-bottom: 2px;
   }
   .text-io-label label {
     font-size: 11px;
@@ -82,15 +82,15 @@
   .setting-row {
     display: flex;
     flex-wrap: wrap;
-    gap: 12px;
-    margin-bottom: 12px;
+    gap: 2px;
+    margin-bottom: 2px;
   }
   .setting-item { flex: 1; min-width: 140px; }
   .setting-note {
     display: block;
     font-size: 10px;
     color: var(--color-text-label);
-    margin-top: 3px;
+    margin-top: 2px;
     line-height: 1.4;
   }
 
@@ -152,7 +152,7 @@
     font-weight: 700;
     color: var(--color-text-muted);
     letter-spacing: 0.06em;
-    margin: 4px 0 8px;
+    margin: 2px 0 2px;
   }
 
   /* 変換結果コピー用の小型ボタン（common.cssの.btn-copyを流用） */
@@ -163,8 +163,8 @@
     background: var(--color-card);
     border: 1px solid var(--color-border);
     border-radius: var(--radius-card);
-    padding: 12px 16px;
-    margin-bottom: 14px;
+    padding: 2px 2px;
+    margin-bottom: 2px;
     font-size: 12px;
     color: var(--color-text-sub);
     box-shadow: 0 1px 4px rgba(0,0,0,0.06);
@@ -178,14 +178,14 @@
   details.rule-doc summary::-webkit-details-marker { display: none; }
   details.rule-doc summary::before { content: '▶ '; }
   details.rule-doc[open] summary::before { content: '▼ '; }
-  details.rule-doc h4 { margin: 10px 0 4px; font-size: 12px; color: var(--color-text); }
-  details.rule-doc ul { padding-left: 18px; margin: 4px 0; }
-  details.rule-doc li { margin-bottom: 4px; line-height: 1.6; }
+  details.rule-doc h4 { margin: 2px 0 2px; font-size: 12px; color: var(--color-text); }
+  details.rule-doc ul { padding-left: 18px; margin: 2px 0; }
+  details.rule-doc li { margin-bottom: 2px; line-height: 1.6; }
 
   /* =====================================================
      タブ（作業／置換ルール管理）
      ===================================================== */
-  .tab-bar { display: flex; gap: 8px; margin-bottom: 14px; }
+  .tab-bar { display: flex; gap: 2px; margin-bottom: 2px; }
   .tab-btn {
     flex: 1;
     min-height: 44px; /* タッチターゲット確保 */
@@ -210,19 +210,19 @@
   /* =====================================================
      置換ルール（1ルール＝1カード）
      ===================================================== */
-  .rule-empty { font-size: 12px; color: var(--color-text-muted); padding: 12px 4px; line-height: 1.7; }
+  .rule-empty { font-size: 12px; color: var(--color-text-muted); padding: 2px 2px; line-height: 1.7; }
   .rule-item {
     border: 1px solid var(--color-border);
     border-radius: var(--radius-card);
     background: var(--color-input-bg);
-    padding: 10px 12px 12px;
-    margin-bottom: 10px;
+    padding: 2px 2px 2px;
+    margin-bottom: 2px;
   }
   .rule-item.disabled { opacity: 0.55; }
-  .rule-head { display: flex; align-items: center; gap: 6px; margin-bottom: 6px; }
+  .rule-head { display: flex; align-items: center; gap: 2px; margin-bottom: 2px; }
   .rule-no { font-size: 14px; font-weight: 700; color: var(--color-primary); min-width: 22px; }
   .rule-on {
-    display: flex; align-items: center; gap: 6px; flex: 1;
+    display: flex; align-items: center; gap: 2px; flex: 1;
     min-height: 44px; font-size: 13px; color: var(--color-text); cursor: pointer;
   }
   .rule-on input { width: 18px; height: 18px; accent-color: var(--color-primary); }
@@ -242,15 +242,15 @@
     background: var(--color-error-bg);
     border-color: var(--color-error-border);
   }
-  .rule-field { margin-bottom: 8px; }
+  .rule-field { margin-bottom: 2px; }
   .rule-field label {
     display: block; font-size: 11px; font-weight: 700;
-    color: var(--color-text-sub); letter-spacing: 0.08em; margin-bottom: 4px;
+    color: var(--color-text-sub); letter-spacing: 0.08em; margin-bottom: 2px;
   }
-  .rule-opts { display: flex; flex-wrap: wrap; gap: 0 16px; }
+  .rule-opts { display: flex; flex-wrap: wrap; gap: 0 2px; }
   .rule-opts .checkbox-item { margin-bottom: 0; }
   .rule-err {
-    display: none; font-size: 12px; margin-top: 6px; padding: 7px 10px;
+    display: none; font-size: 12px; margin-top: 2px; padding: 2px 2px;
     color: var(--color-error-text);
     background: var(--color-error-bg);
     border: 1px solid var(--color-error-border);
@@ -260,7 +260,7 @@
   .rule-err.show { display: block; }
   /* 結果パネル内：ルール別ヒット件数ログ */
   .rule-log {
-    display: none; margin-top: 10px; padding: 8px 10px;
+    display: none; margin-top: 2px; padding: 2px 2px;
     font-size: 11px; line-height: 1.7; white-space: pre-wrap; word-break: break-all;
     color: var(--color-text-sub);
     background: var(--color-input-bg);
@@ -278,35 +278,35 @@
     background: var(--color-card);
     border: 1px solid var(--color-border);
     border-radius: var(--radius-card);
-    padding: 16px 18px;
-    margin-bottom: 14px;
+    padding: 2px 2px;
+    margin-bottom: 2px;
     font-size: 13px;
     line-height: 1.8;
     color: var(--color-text-sub);
     box-shadow: 0 1px 4px rgba(0,0,0,0.06);
   }
-  .tool-desc h2 { font-size: 15px; color: var(--color-text); margin-bottom: 8px; }
-  .tool-desc h3 { font-size: 13px; color: var(--color-text); margin: 14px 0 4px; }
+  .tool-desc h2 { font-size: 15px; color: var(--color-text); margin-bottom: 2px; }
+  .tool-desc h3 { font-size: 13px; color: var(--color-text); margin: 2px 0 2px; }
   .tool-desc ul { padding-left: 18px; }
   .tool-desc li { margin-bottom: 2px; }
 
   /* =====================================================
      【改修】スクロール削減レイアウト用
      ===================================================== */
-  .io-card { padding: 14px 14px 12px; margin-bottom: 10px; }
+  .io-card { padding: 2px 2px 2px; margin-bottom: 2px; }
   .io-card textarea.io-textarea { height: 110px; }
-  .io-tools { display: flex; gap: 6px; }
+  .io-tools { display: flex; gap: 2px; }
   .io-tool-btn { min-height: 36px; padding: 6px 10px; font-size: 12px; }
   /* 文字数ストリップ（5列・小さめ表示） */
-  .count-strip { display: grid; grid-template-columns: repeat(5, 1fr); gap: 6px; margin-top: 10px; }
-  .count-strip .breakdown-item { padding: 8px 2px; }
+  .count-strip { display: grid; grid-template-columns: repeat(5, 1fr); gap: 2px; margin-top: 2px; }
+  .count-strip .breakdown-item { padding: 2px 2px; }
   .count-strip .b-num { font-size: 18px; }
   .count-strip .b-label { font-size: 10px; }
   .count-strip .main-count { border-color: var(--color-primary-border); background: var(--color-primary-bg); }
   .count-strip .main-count .b-num { color: var(--color-primary); }
   /* 「適用中の変換」表示 */
-  .setting-summary { font-size: 11px; color: var(--color-text-muted); line-height: 1.5; margin-bottom: 6px; }
-  details.rule-doc { margin-bottom: 10px; }
+  .setting-summary { font-size: 11px; color: var(--color-text-muted); line-height: 1.5; margin-bottom: 2px; }
+  details.rule-doc { margin-bottom: 2px; }
   details.rule-doc summary { min-height: 24px; }
 </style>
 
@@ -358,7 +358,7 @@
       </div>
       <div class="setting-summary" id="settingSummary"></div>
       <textarea id="outputText" class="io-textarea" readonly placeholder="変換結果がここに表示されます..."></textarea>
-      <button type="button" class="btn-calc" id="btnCopyOutput" style="margin-top:10px;" onclick="copyOutputText()">📋 変換結果をコピー</button>
+      <button type="button" class="btn-calc" id="btnCopyOutput" style="margin-top:2px;" onclick="copyOutputText()">📋 変換結果をコピー</button>
       <div class="error-msg" id="errorMsg"></div>
       <div class="rule-log" id="ruleLog"></div>
     </div>
@@ -366,10 +366,10 @@
     <!-- ③ 変換設定（折りたたみ：普段は隠して画面を節約。現在の設定は上の「適用中」で確認） -->
     <details class="rule-doc">
       <summary>⚙️ 変換設定（全角半角・改行・置換など）</summary>
-      <div style="margin-top:12px;">
+      <div style="margin-top:2px;">
       <div class="setting-row">
         <div class="setting-item">
-          <label for="wrapLength" style="display:block;font-size:11px;font-weight:700;color:var(--color-text-sub);margin-bottom:4px;">任意の文字数で改行（0で無効）</label>
+          <label for="wrapLength" style="display:block;font-size:11px;font-weight:700;color:var(--color-text-sub);margin-bottom:2px;">任意の文字数で改行（0で無効）</label>
           <input type="number" id="wrapLength" class="input-text-short" value="0" min="0" inputmode="numeric">
         </div>
       </div>
@@ -382,30 +382,30 @@
       <span class="setting-note">※チェックを入れると特殊な文字が標準的な形に変換されます。</span>
 
       <!-- 置換ルールの適用設定（ルール本体は「置換ルール管理」タブで編集） -->
-      <div class="setting-row" style="margin-top:14px;">
+      <div class="setting-row" style="margin-top:2px;">
         <div class="setting-item">
-          <label class="checkbox-item" style="margin-bottom:4px;"><input type="checkbox" id="applyRules" checked> 置換ルールを順番に適用する</label>
+          <label class="checkbox-item" style="margin-bottom:2px;"><input type="checkbox" id="applyRules" checked> 置換ルールを順番に適用する</label>
           <span class="setting-note" id="ruleSummary">登録ルール：0件（有効0件）</span>
         </div>
         <div class="setting-item">
-          <label for="ruleTiming" style="display:block;font-size:11px;font-weight:700;color:var(--color-text-sub);margin-bottom:4px;">置換の実行タイミング</label>
+          <label for="ruleTiming" style="display:block;font-size:11px;font-weight:700;color:var(--color-text-sub);margin-bottom:2px;">置換の実行タイミング</label>
           <select id="ruleTiming" class="input-text-short">
             <option value="after">全角半角変換の後</option>
             <option value="before">全角半角変換の前</option>
           </select>
         </div>
       </div>
-      <button type="button" class="matrix-bulk-btn" style="margin-bottom:6px;" onclick="switchTab('rules')">🔁 ルールを編集する</button>
+      <button type="button" class="matrix-bulk-btn" style="margin-bottom:2px;" onclick="switchTab('rules')">🔁 ルールを編集する</button>
 
-      <div class="setting-row" style="margin-top:14px;">
+      <div class="setting-row" style="margin-top:2px;">
         <div class="setting-item">
-          <label for="excludeChars" style="display:block;font-size:11px;font-weight:700;color:var(--color-text-sub);margin-bottom:4px;">⚠️ 変換から保護する（除外する）文字・記号</label>
+          <label for="excludeChars" style="display:block;font-size:11px;font-weight:700;color:var(--color-text-sub);margin-bottom:2px;">⚠️ 変換から保護する（除外する）文字・記号</label>
           <input type="text" id="excludeChars" class="input-text-short" value="「」、。・">
           <span class="setting-note">※ここに入力した文字は、全半角マトリクス変換の対象外になります。</span>
         </div>
       </div>
 
-      <label class="textarea-label" style="display:block;font-size:11px;font-weight:700;color:var(--color-text-sub);margin:14px 0 8px;">文字の種類ごとの変換方法（マトリクス選択）</label>
+      <label class="textarea-label" style="display:block;font-size:11px;font-weight:700;color:var(--color-text-sub);margin:2px 0 2px;">文字の種類ごとの変換方法（マトリクス選択）</label>
       <div class="matrix-scroll">
         <table class="matrix-table">
           <thead>
@@ -450,7 +450,7 @@
     <!-- ④ バイト数（折りたたみ） -->
     <details class="rule-doc">
       <summary>📏 バイト数を見る（UTF-8／Shift-JIS など）</summary>
-      <div style="margin-top:10px;">
+      <div style="margin-top:2px;">
         <div class="breakdown">
           <div class="breakdown-item">
             <div class="b-num placeholder" id="byteUtf8">—</div>
@@ -479,8 +479,8 @@
     <!-- ⑤ その他のコピー・共有（折りたたみ。ボタンIDはcommon.jsが参照するため残置） -->
     <details class="rule-doc">
       <summary>📤 その他のコピー（条件・URL・QR・Excel）</summary>
-      <div style="margin-top:10px;">
-        <div class="copy-actions" style="margin-top:12px;">
+      <div style="margin-top:2px;">
+        <div class="copy-actions" style="margin-top:2px;">
           <button class="btn-action" id="btnCopyText" onclick="copyResultText()" disabled>📄 条件+文字数をコピー</button>
           <button class="btn-action" id="btnCopyUrlInputs" onclick="copyResultUrlInputs()" disabled>🔗 入力値URLコピー</button>
           <button class="btn-action" id="btnQrInputs" onclick="showQrInputs()" disabled>📷 QRで送る</button>
@@ -528,7 +528,7 @@
   <div class="tab-panel" id="tabRules">
     <div class="card">
       <div class="section-title">▶ 置換ルール管理（上から順に実行）</div>
-      <span class="setting-note" style="margin-bottom:10px;">
+      <span class="setting-note" style="margin-bottom:2px;">
         ※検索文字が空のルールはスキップ。▲▼で順番を変えられます。<br>
         ※置換文字列の「\n」は改行、「\t」はタブ、「\\」は「\」として扱います（通常モードの検索側でも可）。<br>
         ※正規表現モードでは「$1」などの後方参照が使え、^ $ は行ごとに効きます。
@@ -539,9 +539,9 @@
 
     <details class="rule-doc">
       <summary>💾 ルールの書き出し／読み込み（JSON）</summary>
-      <div style="margin-top:10px;">
+      <div style="margin-top:2px;">
         <textarea id="ruleJson" class="io-textarea" placeholder="書き出したJSONがここに表示されます。読み込む時はここに貼り付けてください。"></textarea>
-        <div class="copy-actions" style="margin-top:8px;">
+        <div class="copy-actions" style="margin-top:2px;">
           <button type="button" class="btn-action" id="btnRuleExport" onclick="exportRules()">📤 書き出し＋コピー</button>
           <button type="button" class="btn-action" onclick="importRules()">📥 読み込み（置き換え）</button>
         </div>
@@ -587,8 +587,8 @@
     <p>たとえば「ありがとうございます。」は11文字で、バイト数はUTF-8で33バイト、Shift-JISで22バイトになります（句読点も1文字として数えます）。同じ文章でも文字コードによってバイト数が変わるため、システム連携や入力上限の確認では、文字数だけでなくバイト数まで見るのが確実です。また、全角の「１２３４５」と半角の「12345」は見た目が似ていても別の文字として扱われ、表記ゆれの原因になります。本ツールなら「数字だけを半角にそろえる」といった変換もまとめて行えます。</p>
     <h3>よくある質問</h3>
     <p><strong>Q. 「」や句読点が変換されません。</strong><br>A. 「変換から保護する文字」欄に指定された文字は変換対象外です。変換したい場合はその欄から外してください。</p>
-    <p style="margin-top:8px;"><strong>Q. 半角カナの濁点はどうなりますか？</strong><br>A. 「ｶﾞ」のような濁点付きは合成して「ガ」の1文字に変換します。</p>
-    <p style="margin-top:8px;"><strong>Q. ルールが保存されません。</strong><br>A. ブラウザのプライベートモードでは保存できない場合があります。「書き出し」でJSONを控えておくと安心です。</p>
+    <p style="margin-top:2px;"><strong>Q. 半角カナの濁点はどうなりますか？</strong><br>A. 「ｶﾞ」のような濁点付きは合成して「ガ」の1文字に変換します。</p>
+    <p style="margin-top:2px;"><strong>Q. ルールが保存されません。</strong><br>A. ブラウザのプライベートモードでは保存できない場合があります。「書き出し」でJSONを控えておくと安心です。</p>
       <p><strong>Q. 入力した文章が外部に送信されることはありますか？</strong><br>A. ありません。カウントや変換はすべてお使いのブラウザの中で処理されます。</p>
 </section>
 
