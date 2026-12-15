@@ -61,7 +61,7 @@
 .product-row .input-group input { padding: 9px 10px; }
 
 /* 3列グリッド（価格・容量・セット数） */
-.input-grid-3 { display: grid; grid-template-columns: 1fr 1fr 74px; gap: 8px; }
+.input-grid-3 { display: grid; grid-template-columns: 1fr 1fr 74px; gap: 2px; }
 
 /* スピナー非表示（スマホ・PC共通で見た目を揃える） */
 .product-row .input-group input[type="number"] { -moz-appearance: textfield; }
@@ -71,8 +71,8 @@
 .product-row {
   border: 1px solid var(--color-border);
   border-radius: 8px;
-  padding: 12px 12px 10px;
-  margin-bottom: 10px;
+  padding: 2px 2px 2px;
+  margin-bottom: 2px;
   background: var(--color-input-bg);
   transition: border-color 0.15s, background 0.15s;
 }
@@ -80,7 +80,7 @@
 .product-row:focus-within { border-color: var(--color-primary); }
 .product-row.is-best { border-color: var(--color-primary); border-width: 2px; background: var(--color-primary-bg); }
 
-.product-header { display: flex; align-items: center; gap: 7px; margin-bottom: 10px; flex-wrap: wrap; }
+.product-header { display: flex; align-items: center; gap: 2px; margin-bottom: 2px; flex-wrap: wrap; }
 .product-dot { width: 9px; height: 9px; border-radius: 50%; flex-shrink: 0; }
 .product-name { font-size: 13px; font-weight: 700; color: var(--color-text); }
 
@@ -88,12 +88,12 @@
 .inline-result {
   display: none;
   align-items: center;
-  gap: 5px;
+  gap: 2px;
   margin-left: auto;
   background: var(--color-primary-bg);
   border: 1px solid var(--color-primary-border);
   border-radius: 6px;
-  padding: 3px 9px;
+  padding: 2px 2px;
   font-size: 12px;
   font-weight: 700;
   color: var(--color-primary);
@@ -106,17 +106,17 @@
 @keyframes fadeIn { from { opacity: 0; transform: translateY(3px); } to { opacity: 1; transform: translateY(0); } }
 
 /* ===== 結果パネル（common.cssの.result-panelを土台に中身だけ定義） ===== */
-.result-list { padding: 16px; }
-.result-empty { text-align: center; padding: 32px 16px; color: var(--color-text-muted); font-size: 13px; line-height: 2; }
-.result-empty .icon { font-size: 28px; display: block; margin-bottom: 6px; }
+.result-list { padding: 2px; }
+.result-empty { text-align: center; padding: 2px 2px; color: var(--color-text-muted); font-size: 13px; line-height: 2; }
+.result-empty .icon { font-size: 28px; display: block; margin-bottom: 2px; }
 
 .result-item {
   display: flex;
   align-items: center;
-  gap: 10px;
-  padding: 11px 12px;
+  gap: 2px;
+  padding: 2px 2px;
   border-radius: 8px;
-  margin-bottom: 8px;
+  margin-bottom: 2px;
   background: var(--color-input-bg);
   border: 1px solid var(--color-border);
   animation: fadeIn 0.2s ease;
@@ -134,7 +134,7 @@
 .result-item.is-best .rank-badge { background: var(--color-primary); color: #fff; }
 
 .result-info { flex: 1; min-width: 0; }
-.result-name { font-size: 13px; font-weight: 700; color: var(--color-text); display: flex; align-items: center; gap: 5px; }
+.result-name { font-size: 13px; font-weight: 700; color: var(--color-text); display: flex; align-items: center; gap: 2px; }
 .result-item.is-best .result-name { color: var(--color-primary); }
 .result-dot { display: inline-block; width: 8px; height: 8px; border-radius: 50%; }
 .result-price { font-size: 20px; font-weight: 700; letter-spacing: -0.5px; color: var(--color-text); margin-top: 1px; }
@@ -146,7 +146,7 @@
 
 /* 結果アクションボタン（テキストコピー／Excel用コピーの2つのみ）
    ★QRで送る・PDF作成は本ツールでは非搭載。common.cssの.copy-actionsに内側余白だけ足す */
-.result-panel .copy-actions { padding: 0 16px 16px; }
+.result-panel .copy-actions { padding: 0 2px 2px; }
 
 /* ===== 解説文（AdSense有用性対策）
         ※common.cssに.tool-descが無い場合に備え、ここで定義している ===== */
@@ -154,16 +154,16 @@
   background: var(--color-card);
   border: 1px solid var(--color-border);
   border-radius: var(--radius-card);
-  padding: 18px 20px;
-  margin-bottom: 14px;
+  padding: 2px 2px;
+  margin-bottom: 2px;
   font-size: 13px;
   line-height: 1.9;
   color: var(--color-text-sub);
   box-shadow: 0 1px 4px rgba(0,0,0,0.06);
 }
-.tool-desc h2 { font-size: 14px; color: var(--color-text); margin: 14px 0 6px; }
+.tool-desc h2 { font-size: 14px; color: var(--color-text); margin: 2px 0 2px; }
 .tool-desc h2:first-child { margin-top: 0; }
-.tool-desc p { margin-bottom: 8px; }
+.tool-desc p { margin-bottom: 2px; }
 </style>
 </head>
 <body>
