@@ -30,10 +30,10 @@
 .container { max-width: 1100px; }  /* サムネを何列か並べるので、共通の600pxより広げる */
 
 /* ---------- ボタン・入力部品（PDF編集ツールと同じ見た目） ---------- */
-.mg-bar { display:flex; flex-wrap:wrap; gap:6px; align-items:center; margin-bottom:8px; }
+.mg-bar { display:flex; flex-wrap:wrap; gap:2px; align-items:center; margin-bottom:2px; }
 .mg-spacer { flex:1; }
 .mg-btn {
-  display:inline-flex; align-items:center; justify-content:center; gap:4px;
+  display:inline-flex; align-items:center; justify-content:center; gap:2px;
   min-height:44px; padding:0 12px; cursor:pointer; white-space:nowrap; text-decoration:none;
   background:var(--color-chip-bg); border:1px solid var(--color-primary-border);
   border-radius:var(--radius-input); color:var(--color-primary);
@@ -49,18 +49,18 @@
   background:var(--color-input-bg); color:var(--color-text);
   border:1px solid var(--color-border-input); border-radius:var(--radius-input);
 }
-.mg-status { font-size:12px; color:var(--color-text-muted); margin:0 0 6px; line-height:1.6; }
+.mg-status { font-size:12px; color:var(--color-text-muted); margin:0 0 2px; line-height:1.6; }
 .mg-status:empty { display:none; }
 .mg-warn { font-size:12px; color:var(--color-error-text); background:var(--color-error-bg); border:1px solid var(--color-error-border);
-  border-radius:var(--radius-input); padding:7px 11px; margin:0 0 8px; line-height:1.7; display:none; }
+  border-radius:var(--radius-input); padding:2px 2px; margin:0 0 2px; line-height:1.7; display:none; }
 .mg-warn.show { display:block; }
 /* 保存後に出す「書き込みたいなら編集ツールへ」の案内 */
-.mg-next { display:none; align-items:center; gap:8px; flex-wrap:wrap; margin:0 0 8px; padding:8px 12px; font-size:12px;
+.mg-next { display:none; align-items:center; gap:2px; flex-wrap:wrap; margin:0 0 2px; padding:2px 2px; font-size:12px;
   color:var(--color-text-sub); background:var(--color-primary-bg); border:1px solid var(--color-primary-border); border-radius:var(--radius-input); }
 .mg-next.show { display:flex; }
 
 /* ---------- 読み込み済みファイルのチップ ---------- */
-.mg-files { display:flex; flex-wrap:wrap; gap:6px; margin-bottom:8px; }
+.mg-files { display:flex; flex-wrap:wrap; gap:2px; margin-bottom:2px; }
 .mg-files:empty { display:none; }
 .mg-chip { display:inline-flex; align-items:center; max-width:100%; padding-left:10px; font-size:12px; color:var(--color-text-sub);
   background:var(--color-primary-bg); border:1px solid var(--color-primary-border); border-radius:var(--radius-input); }
@@ -70,22 +70,22 @@
 /* ---------- ページ一覧（サムネのグリッド。この枠の中だけスクロール） ---------- */
 .mg-list-wrap { position:relative; }
 .mg-list {
-  display:grid; grid-template-columns:repeat(auto-fill, minmax(196px, 1fr)); gap:8px; align-content:start;
-  max-height:70vh; max-height:70dvh; min-height:220px; overflow:auto; padding:8px;
+  display:grid; grid-template-columns:repeat(auto-fill, minmax(196px, 1fr)); gap:2px; align-content:start;
+  max-height:70vh; max-height:70dvh; min-height:220px; overflow:auto; padding:2px;
   background:var(--color-input-bg); border:1px solid var(--color-border); border-radius:var(--radius-card);
 }
 .mg-list.dragover { border-color:var(--color-primary); background:var(--color-primary-bg); }
 .mg-empty {
-  position:absolute; inset:0; display:flex; align-items:center; justify-content:center; text-align:center; padding:16px;
+  position:absolute; inset:0; display:flex; align-items:center; justify-content:center; text-align:center; padding:2px;
   font-size:13px; line-height:1.9; color:var(--color-text-muted); pointer-events:none;
 }
 
 /* ---------- ページカード ---------- */
-.mg-card { display:flex; flex-direction:column; min-width:0; padding:4px; background:var(--color-card);
+.mg-card { display:flex; flex-direction:column; min-width:0; padding:2px; background:var(--color-card);
   border:2px solid var(--color-border); border-radius:var(--radius-card); }
 .mg-card.sel { border-color:var(--color-primary); background:var(--color-primary-bg); }
 .mg-card.dragging { opacity:.35; }
-.mg-top { display:flex; align-items:center; gap:4px; }
+.mg-top { display:flex; align-items:center; gap:2px; }
 /* ☰ドラッグ用のつまみ。ここだけ touch-action:none（他の場所は指でスクロールできる） */
 .mg-grip {
   min-width:44px; min-height:44px; padding:0; cursor:grab; touch-action:none;
@@ -104,7 +104,7 @@
 }
 .mg-thumb img { display:block; width:100%; height:100%; object-fit:contain; -webkit-user-drag:none; user-select:none; }
 .mg-blank { font-size:12px; color:#999; }
-.mg-name { margin:3px 0; font-size:11px; color:var(--color-text-muted); text-align:center; overflow:hidden; text-overflow:ellipsis; white-space:nowrap; }
+.mg-name { margin:2px 0; font-size:11px; color:var(--color-text-muted); text-align:center; overflow:hidden; text-overflow:ellipsis; white-space:nowrap; }
 .mg-acts { display:grid; grid-template-columns:repeat(4, 1fr); gap:2px; }
 .mg-btn.mg-sm { padding:0; min-width:0; }
 
@@ -122,22 +122,22 @@ body.mg-dragging { -webkit-user-select:none; user-select:none; cursor:grabbing; 
 /* ---------- 解説文（将来common.cssへ移動可） ---------- */
 .tool-desc {
   background:var(--color-card); border:1px solid var(--color-border);
-  border-radius:var(--radius-card); padding:18px 20px; margin:14px 0;
+  border-radius:var(--radius-card); padding:2px 2px; margin:2px 0;
   font-size:13px; line-height:1.9; color:var(--color-text-sub);
 }
-.tool-desc h2 { font-size:15px; color:var(--color-text); margin-bottom:8px; }
-.tool-desc h3 { font-size:13px; color:var(--color-text); margin:12px 0 4px; }
+.tool-desc h2 { font-size:15px; color:var(--color-text); margin-bottom:2px; }
+.tool-desc h3 { font-size:13px; color:var(--color-text); margin:2px 0 2px; }
 .tool-desc a { color:var(--color-primary); font-weight:700; }
 
 /* ===== アプリ型レイアウト（工事写真帳方式：スティッキーツールバー＋広い作業領域） ===== */
-#mgApp { width:100vw; margin-left:calc(50% - 50vw); background:#888; font-family:Meiryo,'Yu Gothic',sans-serif; padding-bottom:10px; overflow-x:clip; }
+#mgApp { width:100vw; margin-left:calc(50% - 50vw); background:#888; font-family:Meiryo,'Yu Gothic',sans-serif; padding-bottom:2px; overflow-x:clip; }
 html[data-theme="dark"] #mgApp { background:#17181a; }
-.mg-toolbar { position:sticky; top:0; z-index:60; background:#f3f3f3; border-bottom:1px solid #999; padding:8px 12px 2px; }
+.mg-toolbar { position:sticky; top:0; z-index:60; background:#f3f3f3; border-bottom:1px solid #999; padding:2px 2px 2px; }
 html[data-theme="dark"] .mg-toolbar { background:#26262b; border-bottom-color:#444; }
-#mgApp .mg-list { max-height:calc(100dvh - 208px); min-height:320px; background:transparent; border:none; border-radius:0; padding:14px; gap:12px; grid-template-columns:repeat(auto-fill, minmax(180px, 1fr)); }
+#mgApp .mg-list { max-height:calc(100dvh - 208px); min-height:320px; background:transparent; border:none; border-radius:0; padding:2px; gap:2px; grid-template-columns:repeat(auto-fill, minmax(180px, 1fr)); }
 #mgApp .mg-list.dragover { background:var(--color-primary-bg); outline:3px solid var(--color-primary); outline-offset:-3px; }
 #mgApp .mg-empty { color:#f5f5f5; }
-#mgApp #mgCount { color:#f0f0f0; text-align:center; margin:8px 0 2px; }
+#mgApp #mgCount { color:#f0f0f0; text-align:center; margin:2px 0 2px; }
 
 /* ツールバーのボタンを工事写真帳風（小さめ・ニュートラル）に */
 .mg-toolbar .mg-btn { min-height:32px; padding:0 9px; background:#f0f0f0; border:1px solid #767676; border-radius:3px; color:#222; }
