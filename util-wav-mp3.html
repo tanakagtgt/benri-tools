@@ -44,19 +44,19 @@
     border: 2px dashed var(--color-border-input);
     background: var(--color-input-bg);
     border-radius: var(--radius-card);
-    padding: 26px 16px;
+    padding: 2px 2px;
     text-align: center;
     cursor: pointer;
     transition: all 0.2s ease;
-    margin-bottom: 12px;
+    margin-bottom: 2px;
   }
   .file-dropzone.dragover { border-color: var(--color-primary); background: var(--color-primary-bg); }
   .file-dropzone .icon { font-size: 30px; }
-  .file-dropzone p { margin: 8px 0 0; font-size: 14px; color: var(--color-text-sub); }
+  .file-dropzone p { margin: 2px 0 0; font-size: 14px; color: var(--color-text-sub); }
   .file-dropzone .sub { font-size: 11px; color: var(--color-text-muted); }
 
   /* ---- ビットレート選択 ---- */
-  .bitrate-row { display: flex; align-items: center; gap: 10px; flex-wrap: wrap; margin-bottom: 4px; }
+  .bitrate-row { display: flex; align-items: center; gap: 2px; flex-wrap: wrap; margin-bottom: 2px; }
   .bitrate-row label { font-size: 14px; font-weight: 700; color: var(--color-text-sub); }
   .bitrate-row select {
     font-family: 'BIZ UDPGothic', sans-serif;
@@ -68,29 +68,29 @@
     color: var(--color-text);
     min-height: 44px;
   }
-  .bitrate-note { font-size: 12px; color: var(--color-text-muted); line-height: 1.7; margin: 6px 0 0; }
+  .bitrate-note { font-size: 12px; color: var(--color-text-muted); line-height: 1.7; margin: 2px 0 0; }
 
   /* ---- ファイル一覧 ---- */
-  .file-list { display: flex; flex-direction: column; gap: 10px; margin-top: 12px; }
+  .file-list { display: flex; flex-direction: column; gap: 2px; margin-top: 2px; }
   .file-item {
     border: 1px solid var(--color-border-input);
     border-radius: var(--radius-card);
-    padding: 12px;
+    padding: 2px;
     background: var(--color-input-bg);
   }
   .file-item .fname {
     font-size: 14px; font-weight: 700; color: var(--color-text);
-    word-break: break-all; margin-bottom: 4px;
+    word-break: break-all; margin-bottom: 2px;
   }
   .file-item .fmeta { font-size: 12px; color: var(--color-text-muted); line-height: 1.7; }
   .file-item .fmeta .done { color: var(--color-primary); font-weight: 700; }
   .file-item .fmeta .err { color: #d32f2f; font-weight: 700; }
   .progress-wrap {
     height: 8px; border-radius: 4px; overflow: hidden;
-    background: var(--color-chip-bg); margin: 8px 0; display: none;
+    background: var(--color-chip-bg); margin: 2px 0; display: none;
   }
   .progress-bar { height: 100%; width: 0%; background: var(--color-primary); transition: width 0.15s ease; }
-  .file-actions { display: flex; gap: 8px; flex-wrap: wrap; margin-top: 8px; }
+  .file-actions { display: flex; gap: 2px; flex-wrap: wrap; margin-top: 2px; }
   .file-actions button { flex: 1; min-width: 130px; }
   .btn-remove {
     background: none; border: 1px solid var(--color-border-input);
@@ -98,23 +98,23 @@
     font-family: 'BIZ UDPGothic', sans-serif; font-size: 13px;
     min-height: 44px; padding: 0 14px; cursor: pointer;
   }
-  .empty-note { font-size: 13px; color: var(--color-text-muted); text-align: center; padding: 8px 0 0; }
+  .empty-note { font-size: 13px; color: var(--color-text-muted); text-align: center; padding: 2px 0 0; }
 
   /* 解説文（.tool-desc）: 直近ツール（文章変換）と共通の表示 */
   .tool-desc {
     background: var(--color-card);
     border: 1px solid var(--color-border);
     border-radius: var(--radius-card);
-    padding: 16px 18px;
-    margin-bottom: 14px;
+    padding: 2px 2px;
+    margin-bottom: 2px;
     font-size: 13px;
     line-height: 1.8;
     color: var(--color-text-sub);
     box-shadow: 0 1px 4px rgba(0,0,0,0.06);
   }
-  .tool-desc h2 { font-size: 15px; color: var(--color-text); margin-bottom: 8px; }
-  .tool-desc h3 { font-size: 13px; color: var(--color-text); margin: 14px 0 4px; }
-  .tool-desc p { margin-bottom: 6px; }
+  .tool-desc h2 { font-size: 15px; color: var(--color-text); margin-bottom: 2px; }
+  .tool-desc h3 { font-size: 13px; color: var(--color-text); margin: 2px 0 2px; }
+  .tool-desc p { margin-bottom: 2px; }
   .tool-desc ul { padding-left: 18px; }
   .tool-desc li { margin-bottom: 2px; }
 </style>
@@ -160,7 +160,7 @@
         <option value="256">256 kbps（高音質）</option>
         <option value="320">320 kbps（最高音質）</option>
       </select>
-      <label for="mono" style="font-weight:400; display:flex; align-items:center; gap:6px; min-height:44px; cursor:pointer;">
+      <label for="mono" style="font-weight:400; display:flex; align-items:center; gap:2px; min-height:44px; cursor:pointer;">
         <input type="checkbox" id="mono" style="width:20px; height:20px;"> モノラルに変換（音声向け）
       </label>
     </div>
@@ -169,7 +169,7 @@
     <div class="file-list" id="fileList"></div>
     <p class="empty-note" id="emptyNote">ファイルを選ぶと、ここに一覧が表示されます。</p>
 
-    <div style="margin-top:16px; display:flex; flex-direction:column; gap:8px;">
+    <div style="margin-top:2px; display:flex; flex-direction:column; gap:2px;">
       <button type="button" class="btn-calc" id="btnConvertAll" disabled>🔄 まとめてMP3に変換</button>
       <button type="button" class="btn-action" id="btnZip" disabled>📦 変換済みをZIPでまとめて保存</button>
     </div>
