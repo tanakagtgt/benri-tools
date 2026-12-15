@@ -26,9 +26,9 @@
 /* ===== このツール専用CSS（色は全てCSS変数。PDF面の上に載せる要素の白／注釈色だけは固定色） ===== */
 .container { max-width: 1920px; }  /* PC・iPad横向き想定。共通の600pxより大きく広げる */
 
-.pe-bar { display:flex; flex-wrap:wrap; gap:6px; align-items:center; margin-bottom:6px; }
+.pe-bar { display:flex; flex-wrap:wrap; gap:2px; align-items:center; margin-bottom:2px; }
 .pe-btn {
-  display:inline-flex; align-items:center; justify-content:center; gap:4px;
+  display:inline-flex; align-items:center; justify-content:center; gap:2px;
   min-height:44px; padding:0 12px; cursor:pointer; white-space:nowrap;
   background:var(--color-chip-bg); border:1px solid var(--color-primary-border);
   border-radius:var(--radius-input); color:var(--color-primary);
@@ -40,7 +40,7 @@
 .pe-btn.primary:hover { background:var(--color-primary-hover); }
 .pe-btn.active { background:var(--color-primary-bg); border:2px solid var(--color-primary); }
 .pe-sel {
-  min-height:44px; font-size:16px; font-family:inherit; padding:0 6px;   /* 16px以上：iPhoneズーム防止 */
+  min-height:44px; font-size:16px; font-family:inherit; padding:0 2px;   /* 16px以上：iPhoneズーム防止 */
   background:var(--color-input-bg); color:var(--color-text);
   border:1px solid var(--color-border-input); border-radius:var(--radius-input);
 }
@@ -51,17 +51,17 @@
 }
 .pe-swatch.active { border:3px solid var(--color-primary); box-shadow:0 0 0 2px var(--color-primary-bg); }
 .pe-pageinput { width:64px; text-align:center; }
-.pe-status { font-size:12px; color:var(--color-text-muted); margin:0 0 4px; }
+.pe-status { font-size:12px; color:var(--color-text-muted); margin:0 0 2px; }
 .pe-status:empty { display:none; }   /* 何も表示しない時は場所をとらない */
 
 /* PDF表示エリア：高さはJSで「画面の残り全部」に合わせる（初期値はCSS） */
 .pe-viewer {
   position:relative; overflow:auto; height:75vh; height:75dvh; min-height:420px;
   background:var(--color-input-bg); border:1px solid var(--color-border);
-  border-radius:var(--radius-card); padding:6px; text-align:center;
+  border-radius:var(--radius-card); padding:2px; text-align:center;
 }
 .pe-viewer.dragover { border-color:var(--color-primary); background:var(--color-primary-bg); }
-.pe-empty { color:var(--color-text-muted); font-size:13px; line-height:1.9; padding:60px 10px; }
+.pe-empty { color:var(--color-text-muted); font-size:13px; line-height:1.9; padding:2px 2px; }
 .pe-page { position:relative; display:inline-block; background:#fff; box-shadow:0 2px 8px rgba(0,0,0,.25); text-align:left; }
 .pe-page canvas { display:block; }
 .pe-page svg { position:absolute; left:0; top:0; user-select:none; -webkit-user-select:none; -webkit-touch-callout:none; }
@@ -91,7 +91,7 @@ button.pe-ff { display:flex; align-items:center; justify-content:center; cursor:
 
 /* 連続表示（閲覧用）：全ページを縦に並べる */
 .pe-cont { position:relative; }
-.pe-cpage { position:relative; margin:0 auto 10px; background:#fff; box-shadow:0 2px 8px rgba(0,0,0,.25); cursor:pointer; }
+.pe-cpage { position:relative; margin:0 auto 2px; background:#fff; box-shadow:0 2px 8px rgba(0,0,0,.25); cursor:pointer; }
 .pe-cpage canvas { display:block; }
 .pe-cpage svg { position:absolute; left:0; top:0; pointer-events:none; }
 
@@ -101,22 +101,22 @@ button.pe-ff { display:flex; align-items:center; justify-content:center; cursor:
 .pe-search-layer div.cur { background:rgba(255,152,0,.65); outline:2px solid #f57c00; }
 
 /* 手書き署名の入力ダイアログ */
-.pe-modal { position:fixed; inset:0; z-index:1000; display:none; align-items:center; justify-content:center; padding:12px; background:rgba(0,0,0,.55); }
-.pe-modal-box { width:min(640px,100%); padding:12px; background:var(--color-card); border:1px solid var(--color-border); border-radius:var(--radius-card); }
+.pe-modal { position:fixed; inset:0; z-index:1000; display:none; align-items:center; justify-content:center; padding:2px; background:rgba(0,0,0,.55); }
+.pe-modal-box { width:min(640px,100%); padding:2px; background:var(--color-card); border:1px solid var(--color-border); border-radius:var(--radius-card); }
 #signCanvas { display:block; width:100%; height:auto; aspect-ratio:1000/360; background:#fff; border:1px dashed var(--color-border-input); border-radius:var(--radius-input); touch-action:none; }
-.pe-imgthumb { height:44px; padding:0 6px; }
+.pe-imgthumb { height:44px; padding:0 2px; }
 .pe-imgthumb img { height:32px; max-width:100px; background:#fff; border-radius:3px; }
 
 /* 文字・コメント・吹き出しの入力欄（PDF上に重ねる） */
 .pe-editor {
   position:absolute; display:none; z-index:5; width:200px; height:76px; resize:both;
-  font-family:inherit; font-size:16px; line-height:1.35; padding:2px 5px;
+  font-family:inherit; font-size:16px; line-height:1.35; padding:2px 2px;
   background:var(--color-card); color:var(--color-text);
   border:2px solid var(--color-primary); border-radius:4px;
 }
 
 /* ===== 左サイドバー（サムネイル／コメント一覧）＋右に大きなPDF表示 ===== */
-.pe-main { display:grid; grid-template-columns:170px minmax(0,1fr); gap:6px; align-items:start; }
+.pe-main { display:grid; grid-template-columns:170px minmax(0,1fr); gap:2px; align-items:start; }
 .pe-main.noside { grid-template-columns:minmax(0,1fr); }
 .pe-main.noside .pe-side { display:none; }
 .pe-side {
@@ -124,41 +124,41 @@ button.pe-ff { display:flex; align-items:center; justify-content:center; cursor:
   height:75vh; height:75dvh; min-height:420px;
   background:var(--color-card); border:1px solid var(--color-border); border-radius:var(--radius-card);
 }
-.pe-tabs { display:flex; flex-wrap:wrap; gap:4px; padding:6px; border-bottom:1px solid var(--color-border); }
+.pe-tabs { display:flex; flex-wrap:wrap; gap:2px; padding:6px; border-bottom:1px solid var(--color-border); }
 .pe-tabs .pe-btn { flex:1 1 45%; padding:0 4px; font-size:12px; }   /* タブが3つになったので2段に折り返す */
-.pe-sidebody { position:relative; flex:1; overflow:auto; padding:8px; }
-.pe-thumbs { display:flex; flex-direction:column; gap:10px; }
+.pe-sidebody { position:relative; flex:1; overflow:auto; padding:2px; }
+.pe-thumbs { display:flex; flex-direction:column; gap:2px; }
 .pe-thumb {
-  position:relative; display:block; width:100%; min-height:170px; padding:4px; cursor:pointer;
+  position:relative; display:block; width:100%; min-height:170px; padding:2px; cursor:pointer;
   background:var(--color-input-bg); border:2px solid var(--color-border); border-radius:var(--radius-input);
   text-align:center; font-family:inherit; font-size:11px; color:var(--color-text-muted);
 }
 .pe-thumb.cur { border-color:var(--color-primary); }
-.pe-thumb canvas { display:block; width:100%; height:auto; margin-bottom:3px; background:#fff; }
+.pe-thumb canvas { display:block; width:100%; height:auto; margin-bottom:2px; background:#fff; }
 .pe-thumb.has::after {   /* 注釈のあるページの目印 */
-  content:"● 注釈"; position:absolute; top:7px; right:9px; padding:0 5px; border-radius:4px;
+  content:"● 注釈"; position:absolute; top:7px; right:9px; padding:0 2px; border-radius:4px;
   font-size:10px; font-weight:700; color:var(--color-primary); background:var(--color-card);
 }
-.pe-list { display:flex; flex-direction:column; gap:6px; font-size:12px; color:var(--color-text-muted); }
+.pe-list { display:flex; flex-direction:column; gap:2px; font-size:12px; color:var(--color-text-muted); }
 .pe-item { justify-content:flex-start; white-space:normal; text-align:left; font-weight:400; }
 /* ===== コメントの吹き出し：付箋にホバー／付箋を選ぶと、PDF上に全文＋返信を表示 ===== */
 .pe-notepop {
-  position:absolute; display:none; z-index:6; width:260px; max-width:100%; box-sizing:border-box; padding:8px;
+  position:absolute; display:none; z-index:6; width:260px; max-width:100%; box-sizing:border-box; padding:2px;
   text-align:left; font-size:13px; line-height:1.5; background:var(--color-card); color:var(--color-text);
   border:2px solid var(--color-primary); border-radius:var(--radius-card); box-shadow:0 4px 14px rgba(0,0,0,.28);
 }
 .pe-notepop .np-head { display:flex; align-items:center; justify-content:space-between; font-weight:700; color:var(--color-primary); }
 .pe-notepop .np-x { min-width:44px; margin:-8px -6px -8px 0; }
 .pe-notepop .np-text { white-space:pre-wrap; word-break:break-word; max-height:140px; overflow:auto; }
-.pe-notepop .np-reply { margin-top:6px; padding:3px 7px 5px; background:var(--color-input-bg); border:1px solid var(--color-border); border-radius:var(--radius-input); }
+.pe-notepop .np-reply { margin-top:2px; padding:2px 2px 2px; background:var(--color-input-bg); border:1px solid var(--color-border); border-radius:var(--radius-input); }
 .pe-notepop .np-meta { display:flex; align-items:center; justify-content:space-between; font-size:11px; color:var(--color-text-muted); }
-.pe-notepop .np-del { padding:0 8px; margin:-12px -6px -12px 0; font-size:11px; }   /* 44pxの押しやすさを保ちつつ行は詰める */
+.pe-notepop .np-del { padding:0 2px; margin:-12px -6px -12px 0; font-size:11px; }   /* 44pxの押しやすさを保ちつつ行は詰める */
 .pe-notepop input, .pe-notepop textarea {
-  display:block; width:100%; box-sizing:border-box; margin-top:6px; padding:5px 7px;
+  display:block; width:100%; box-sizing:border-box; margin-top:2px; padding:5px 7px;
   font-family:inherit; font-size:16px; line-height:1.4;   /* 16px未満だとiPhone/iPadがズームする */
   background:var(--color-input-bg); color:var(--color-text); border:1px solid var(--color-border-input); border-radius:var(--radius-input);
 }
-.pe-notepop .np-btns { display:flex; gap:6px; margin-top:6px; }
+.pe-notepop .np-btns { display:flex; gap:2px; margin-top:2px; }
 .pe-notepop .np-btns .pe-btn { flex:1; padding:0 6px; }
 /* しおり（目次）ツリー：▸で子項目を開閉、タイトルを押すとそのページへ */
 .pe-ol-row { display:flex; align-items:flex-start; gap:2px; }
@@ -167,9 +167,9 @@ button.pe-ff { display:flex; align-items:center; justify-content:center; cursor:
 .pe-ol-row .pe-item { flex:1; min-width:0; }
 .pe-ol-kids { display:none; }
 .pe-ol-kids.open { display:block; }
-.pe-check { display:inline-flex; align-items:center; gap:6px; min-height:44px; font-size:12px; color:var(--color-text-sub); cursor:pointer; }
+.pe-check { display:inline-flex; align-items:center; gap:2px; min-height:44px; font-size:12px; color:var(--color-text-sub); cursor:pointer; }
 .pe-check input { width:20px; height:20px; accent-color:var(--color-primary); }
-.pe-help { font-size:12px; color:var(--color-text-sub); margin:0 0 4px; line-height:1.8; }
+.pe-help { font-size:12px; color:var(--color-text-sub); margin:0 0 2px; line-height:1.8; }
 .pe-help summary { cursor:pointer; min-height:28px; display:flex; align-items:center; font-weight:700; }
 .pe-help:not([open]) { margin-bottom:0; }
 @media (max-width:760px) {   /* 狭い画面では縦並び（スマホは非推奨だが崩れない程度に） */
@@ -178,32 +178,32 @@ button.pe-ff { display:flex; align-items:center; justify-content:center; cursor:
 }
 
 /* ===== 余白を詰めてPDF表示を広く（このページだけ共通CSSを上書き） ===== */
-body { padding:6px 6px 40px; }
-.back-to-index { margin-bottom:6px; }
-header { margin-bottom:6px; }
+body { padding:2px 2px 2px; }
+.back-to-index { margin-bottom:2px; }
+header { margin-bottom:2px; }
 h1 { font-size:17px; margin-bottom:0; }
 .subtitle { font-size:10px; line-height:1.4; }
-.pe-card { padding:8px; margin-bottom:10px; }
+.pe-card { padding:2px; margin-bottom:2px; }
 /* 集中表示：上のナビと見出しを隠して画面を広く使う */
 body.pe-focus .back-to-index, body.pe-focus header { display:none; }
 
 .tool-desc {
   background:var(--color-card); border:1px solid var(--color-border);
-  border-radius:var(--radius-card); padding:18px 20px; margin:14px 0;
+  border-radius:var(--radius-card); padding:2px 2px; margin:2px 0;
   font-size:13px; line-height:1.9; color:var(--color-text-sub);
 }
-.tool-desc h2 { font-size:15px; color:var(--color-text); margin-bottom:8px; }
-.tool-desc h3 { font-size:13px; color:var(--color-text); margin:12px 0 4px; }
+.tool-desc h2 { font-size:15px; color:var(--color-text); margin-bottom:2px; }
+.tool-desc h3 { font-size:13px; color:var(--color-text); margin:2px 0 2px; }
 
 /* ===== アプリ型レイアウト（工事写真帳方式：操作バーをスティッキーツールバー化） ===== */
-.pe-toolbar { position:sticky; top:0; z-index:60; background:#f3f3f3; border-bottom:1px solid #999; padding:8px 10px 2px; margin:-8px -8px 8px; }
+.pe-toolbar { position:sticky; top:0; z-index:60; background:#f3f3f3; border-bottom:1px solid #999; padding:2px 2px 2px; margin:-8px -8px 2px; }
 html[data-theme="dark"] .pe-toolbar { background:#26262b; border-bottom-color:#444; }
 
 /* ===== 工事写真帳方式：グレーの作業領域＋Excel風ツールバー ===== */
-#peApp { width:100vw; margin-left:calc(50% - 50vw); background:#888; font-family:Meiryo,'Yu Gothic',sans-serif; padding:0 12px 12px; box-sizing:border-box; overflow-x:clip; }
+#peApp { width:100vw; margin-left:calc(50% - 50vw); background:#888; font-family:Meiryo,'Yu Gothic',sans-serif; padding:0 2px 2px; box-sizing:border-box; overflow-x:clip; }
 html[data-theme="dark"] #peApp { background:#17181a; }
 #peApp .pe-card { background:transparent; border:none; box-shadow:none; border-radius:0; padding:0; margin:0; }
-#peApp .pe-toolbar { margin:0 -12px 10px; padding:8px 12px 2px; }
+#peApp .pe-toolbar { margin:0 -12px 2px; padding:2px 2px 2px; }
 #peApp .pe-btn { min-height:32px; padding:0 9px; background:#f0f0f0; border:1px solid #767676; border-radius:3px; color:#222; }
 #peApp .pe-btn:hover { background:#e2e2e2; }
 #peApp .pe-btn.primary { background:var(--color-primary); border-color:var(--color-primary); color:#fff; }
@@ -215,12 +215,12 @@ html[data-theme="dark"] #peApp .pe-btn.primary { background:var(--color-primary)
 html[data-theme="dark"] #peApp .pe-label { color:#ccc; }
 
 /* ツールバーの下にグレーの作業領域を見せて帯と面を分ける */
-#peApp .pe-main { padding-top:12px; }
+#peApp .pe-main { padding-top:2px; }
 
 /* グレーの作業領域の縁を広げて見せる */
-#peApp { padding:0 24px 24px; }
-#peApp .pe-toolbar { margin:0 -24px 0; padding:8px 24px 2px; }
-#peApp .pe-main { padding:16px 8px 8px; }
+#peApp { padding:0 2px 2px; }
+#peApp .pe-toolbar { margin:0 -24px 0; padding:2px 2px 2px; }
+#peApp .pe-main { padding:2px 2px 2px; }
 </style>
 </head>
 <body>
@@ -403,7 +403,7 @@ html[data-theme="dark"] #peApp .pe-label { color:#ccc; }
   <div class="pe-modal-box">
     <div class="section-title">▶ 手書き署名（指・Apple Pencil・マウスで書く）</div>
     <canvas id="signCanvas" width="1000" height="360"></canvas>
-    <div class="pe-bar" style="margin:8px 0 0">
+    <div class="pe-bar" style="margin:2px 0 0">
       <button class="pe-btn" id="btnSignClear">クリア</button>
       <button class="pe-btn primary" id="btnSignOk">この署名を使う</button>
       <button class="pe-btn" id="btnSignCancel">キャンセル</button>
