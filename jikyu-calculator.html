@@ -56,7 +56,7 @@
    ===================================================== */
 
 /* カード内のセクションタイトル（common側は上余白なし。このツールは4ブロックあるので区切りを足す） */
-.card .section-title { margin-top: 16px; }
+.card .section-title { margin-top: 2px; }
 .card .section-title:first-child { margin-top: 0; }
 
 /* =====================================================
@@ -81,23 +81,23 @@
 .input-grid-3 {
   display: grid;
   grid-template-columns: 1fr 1fr 1fr;
-  gap: 8px;
-  margin-bottom: 12px;
+  gap: 2px;
+  margin-bottom: 2px;
 }
 
 /* 演算記号付き3列グリッド（労働時間 × 日数 ＝ 月間時間） */
 .input-grid-calc {
   display: grid;
   grid-template-columns: 1fr auto 1fr auto 1fr;
-  gap: 6px;
+  gap: 2px;
   align-items: end;
-  margin-bottom: 12px;
+  margin-bottom: 2px;
 }
 .grid-operator {
   font-size: 16px;
   font-weight: 700;
   color: var(--color-text-muted);
-  padding-bottom: 12px;
+  padding-bottom: 2px;
   text-align: center;
   min-width: 12px;
 }
@@ -120,7 +120,7 @@
   font-weight: 700;
   border-radius: 4px;
   padding: 1px 5px;
-  margin-left: 4px;
+  margin-left: 2px;
   vertical-align: middle;
   letter-spacing: 0.04em;
 }
@@ -129,8 +129,8 @@
 .input-hint {
   font-size: 10px;
   color: var(--color-text-muted);
-  margin-top: 4px;
-  margin-bottom: 12px;
+  margin-top: 2px;
+  margin-bottom: 2px;
   line-height: 1.5;
 }
 
@@ -152,17 +152,17 @@
 }
 .tool-link-btn:hover { background: var(--color-chip-hover); }
 
-.btn-calc { margin-top: 16px; }
+.btn-calc { margin-top: 2px; }
 
 /* =====================================================
    結果パネルの調整（common.cssの値から差分だけ上書き）
    ===================================================== */
-.result-main { padding: 20px 16px 16px; }
+.result-main { padding: 2px 2px 2px; }
 
 /* サブ結果は単位つきの3列ボックス */
 .b-num { font-size: 20px; line-height: 1.2; }
 .b-unit { font-size: 9px; color: var(--color-text-label); }
-.b-label { font-size: 10px; margin-top: 3px; line-height: 1.4; }
+.b-label { font-size: 10px; margin-top: 2px; line-height: 1.4; }
 /* ハイライト（手取り時給を強調） */
 .breakdown-item.highlight { background: var(--color-primary-bg); border-color: var(--color-primary-border); }
 .breakdown-item.highlight .b-num { color: var(--color-primary); }
@@ -179,16 +179,16 @@
   background: var(--color-card);
   border: 1px solid var(--color-border);
   border-radius: var(--radius-card);
-  padding: 18px 20px;
-  margin-bottom: 14px;
+  padding: 2px 2px;
+  margin-bottom: 2px;
   font-size: 13px;
   line-height: 1.9;
   color: var(--color-text-sub);
   box-shadow: 0 1px 4px rgba(0,0,0,0.06);
 }
-.tool-desc h2 { font-size: 14px; color: var(--color-text); margin: 14px 0 6px; }
+.tool-desc h2 { font-size: 14px; color: var(--color-text); margin: 2px 0 2px; }
 .tool-desc h2:first-child { margin-top: 0; }
-.tool-desc p { margin-bottom: 8px; }
+.tool-desc p { margin-bottom: 2px; }
 </style>
 </head>
 <body>
@@ -269,7 +269,7 @@
 
     <!-- ▼ セクション④：年次情報（源泉徴収票＋残業時間） -->
     <div class="section-title">▶ 年次情報（源泉徴収票から）</div>
-    <div class="input-grid-3" style="margin-bottom: 8px;">
+    <div class="input-grid-3" style="margin-bottom: 2px;">
       <div class="input-group">
         <label for="annualPay">支払金額(円)</label>
         <input type="number" id="annualPay" inputmode="numeric" placeholder="例：3,200,000" oninput="onInputChange()">
@@ -284,7 +284,7 @@
       </div>
     </div>
 
-    <div class="input-grid-3" style="margin-bottom: 8px;">
+    <div class="input-grid-3" style="margin-bottom: 2px;">
       <div class="input-group">
         <!-- 住民税：以前は自動補完だったが、入力ミスのもとなので手動入力に変更 -->
         <label for="residenceTax">住民税(円)</label>
