@@ -110,7 +110,7 @@ body {
   color: var(--color-text);
   font-family: 'BIZ UDPGothic', sans-serif;
   min-height: 100vh;
-  padding: 24px 14px 60px;
+  padding: 2px 2px 2px;
   display: flex;
   flex-direction: column;
   align-items: center;
@@ -128,15 +128,15 @@ body {
 .back-to-index {
   display: flex;
   align-items: center;
-  gap: 8px;
-  margin-bottom: 14px;
+  gap: 2px;
+  margin-bottom: 2px;
   flex-wrap: wrap;
 }
 
 .btn-back {
   display: inline-flex;
   align-items: center;
-  gap: 5px;
+  gap: 2px;
   background: var(--color-chip-bg);
   border: 1px solid var(--color-primary-border);
   border-radius: var(--radius-input);
@@ -155,10 +155,10 @@ body {
 .recommend-wrap {
   display: flex;
   align-items: center;
-  gap: 6px;
+  gap: 2px;
   flex-wrap: wrap;
   border-left: 2px solid var(--color-border);
-  padding-left: 10px;
+  padding-left: 2px;
 }
 .recommend-label { font-size: 10px; color: var(--color-text-label); white-space: nowrap; }
 .recommend-link {
@@ -182,7 +182,7 @@ body {
 .theme-toggle-wrap {
   display: flex;
   align-items: center;
-  gap: 6px;
+  gap: 2px;
   border-left: 2px solid var(--color-border);
   padding-left: 10px;
 }
@@ -229,7 +229,7 @@ body {
 .nav-burger-wrap {
   display: flex;
   justify-content: flex-end;
-  margin-bottom: 14px;
+  margin-bottom: 2px;
 }
 .nav-burger-btn {
   font-family: 'BIZ UDPGothic', sans-serif;
@@ -285,7 +285,7 @@ body {
   border: 1px solid var(--color-border);
   border-radius: 12px;
   box-shadow: 0 10px 30px rgba(0, 0, 0, 0.20);
-  padding: 8px;
+  padding: 2px;
   z-index: 1200;
   display: flex;
   flex-direction: column;
@@ -311,12 +311,12 @@ body {
   display: flex;
   align-items: center;
   justify-content: space-between;
-  gap: 8px;
-  padding: 6px 12px;
+  gap: 2px;
+  padding: 2px 2px;
 }
 .nav-menu-label { font-size: 12px; font-weight: 700; color: var(--color-text-muted); }
 .nav-menu-themes { border-left: none; padding-left: 0; }
-.nav-menu-sep { height: 1px; background: var(--color-border); margin: 6px 4px; }
+.nav-menu-sep { height: 1px; background: var(--color-border); margin: 2px 2px; }
 /* トグルスイッチ（タイトル表示のON/OFF） */
 .nav-toggle-input { display: none; }
 .nav-toggle-track {
@@ -352,9 +352,9 @@ body {
   background: var(--color-input-bg);
   border: 1px dashed var(--color-border-input);
   border-radius: var(--radius-card);
-  margin-bottom: 14px;
+  margin-bottom: 2px;
   text-align: center;
-  padding: 8px 0;
+  padding: 2px 0;
   /* CLSを防ぐため min-height ではなく height で固定
      ★広告本体は320×100固定サイズを想定。ラベル分＋余白を足した高さ */
   height: 124px;
@@ -368,20 +368,20 @@ body {
   font-size: 10px;
   color: var(--color-text-label);
   letter-spacing: 0.08em;
-  margin-bottom: 4px;
+  margin-bottom: 2px;
 }
 
 /* =====================================================
    ヘッダー
    ===================================================== */
-header { text-align: center; margin-bottom: 22px; }
+header { text-align: center; margin-bottom: 2px; }
 
 /* h1: SEO重要。ツールのキーワードを含める */
 h1 {
   font-size: clamp(20px, 5vw, 26px);
   font-weight: 700;
   color: var(--color-primary);
-  margin-bottom: 4px;
+  margin-bottom: 2px;
 }
 .subtitle {
   /* 11pxはズームを引き起こさない（入力欄ではないため許容） */
@@ -397,8 +397,8 @@ h1 {
   background: var(--color-card);
   border: 1px solid var(--color-border);
   border-radius: var(--radius-card);
-  padding: 20px;
-  margin-bottom: 14px;
+  padding: 2px;
+  margin-bottom: 2px;
   box-shadow: 0 1px 4px rgba(0,0,0,0.06);
 }
 
@@ -406,14 +406,14 @@ h1 {
    ラベル＋input共通
    font-size 16px以上：iPhoneの自動ズームを防ぐ
    ===================================================== */
-.input-group { margin-bottom: 14px; }
+.input-group { margin-bottom: 2px; }
 .input-group label {
   display: block;
   font-size: 11px; /* ラベルは小さくてOK（入力欄ではない） */
   font-weight: 700;
   color: var(--color-text-sub);
   letter-spacing: 0.08em;
-  margin-bottom: 5px;
+  margin-bottom: 2px;
 }
 
 /* ★ font-size: 16px 以上必須（16px未満だとiPhoneがズームする） */
@@ -439,8 +439,8 @@ h1 {
 .input-grid {
   display: grid;
   grid-template-columns: 1fr 1fr;
-  gap: 10px;
-  margin-bottom: 14px;
+  gap: 2px;
+  margin-bottom: 2px;
 }
 
 /* セクションタイトル */
@@ -449,13 +449,13 @@ h1 {
   font-weight: 700;
   color: var(--color-text-muted);
   letter-spacing: 0.08em;
-  margin-bottom: 10px;
+  margin-bottom: 2px;
 }
 
 /* =====================================================
    トグルボタン（2択切り替え）
    ===================================================== */
-.toggle-wrap { display: flex; gap: 8px; margin-bottom: 12px; }
+.toggle-wrap { display: flex; gap: 2px; margin-bottom: 2px; }
 .toggle-btn {
   flex: 1;
   padding: 10px 6px;
@@ -483,11 +483,11 @@ h1 {
 .checkbox-item {
   display: flex;
   align-items: center;
-  gap: 8px;
+  gap: 2px;
   cursor: pointer;
   font-size: 14px; /* 13px→14px */
   color: var(--color-text);
-  margin-bottom: 8px;
+  margin-bottom: 2px;
   min-height: 44px; /* タッチターゲット確保 */
 }
 .checkbox-item input[type="checkbox"] {
@@ -528,7 +528,7 @@ h1 {
   color: var(--color-error-text);
   font-size: 13px;
   padding: 9px 13px;
-  margin-top: 10px;
+  margin-top: 2px;
 }
 .error-msg.show { display: block; }
 
@@ -539,7 +539,7 @@ h1 {
   background: var(--color-card);
   border: 1px solid var(--color-border);
   border-radius: var(--radius-card);
-  margin-bottom: 14px;
+  margin-bottom: 2px;
   box-shadow: 0 1px 4px rgba(0,0,0,0.06);
   overflow: hidden;
 }
@@ -551,7 +551,7 @@ h1 {
   align-items: center;
   background: linear-gradient(135deg, #e8f0fe 0%, #f0fdf4 100%);
   border-bottom: 1px solid var(--color-border);
-  padding: 20px 16px 16px;
+  padding: 2px 2px 2px;
   text-align: center;
 }
 /* ダーク時はグラデーションを暗めのトーンに差し替え */
@@ -563,7 +563,7 @@ html[data-theme="dark"] .result-main {
   font-weight: 700;
   color: var(--color-primary);
   letter-spacing: 0.1em;
-  margin-bottom: 4px;
+  margin-bottom: 2px;
 }
 .result-number {
   font-size: clamp(56px, 16vw, 80px);
@@ -578,27 +578,27 @@ html[data-theme="dark"] .result-number { color: #f1f3f5; }
   font-size: 16px;
   color: var(--color-text-sub);
   font-weight: 700;
-  margin-left: 4px;
+  margin-left: 2px;
 }
 .result-sub {
   font-size: 12px;
   color: var(--color-text-muted);
-  margin-top: 6px;
+  margin-top: 2px;
 }
 
 /* サブ結果（3列ボックス） */
-.breakdown-wrap { padding: 16px; }
+.breakdown-wrap { padding: 2px; }
 .breakdown {
   display: grid;
   grid-template-columns: repeat(3, 1fr);
-  gap: 8px;
-  margin-bottom: 12px;
+  gap: 2px;
+  margin-bottom: 2px;
 }
 .breakdown-item {
   background: var(--color-input-bg);
   border: 1px solid var(--color-border);
   border-radius: var(--radius-btn);
-  padding: 11px 6px;
+  padding: 2px 2px;
   text-align: center;
 }
 .b-num {
@@ -628,7 +628,7 @@ html[data-theme="dark"] .result-number { color: #f1f3f5; }
   padding: 11px;
   cursor: pointer;
   transition: background 0.15s;
-  margin-bottom: 8px;
+  margin-bottom: 2px;
   min-height: 44px;
 }
 .btn-copy:hover { background: var(--color-chip-hover); }
@@ -641,7 +641,7 @@ html[data-theme="dark"] .result-number { color: #f1f3f5; }
 .copy-actions {
   display: grid;
   grid-template-columns: repeat(2, 1fr);
-  gap: 8px;
+  gap: 2px;
 }
 .btn-action {
   background: var(--color-chip-bg);
@@ -672,8 +672,8 @@ html[data-theme="dark"] .result-number { color: #f1f3f5; }
   background: var(--color-card);
   border: 1px solid var(--color-border);
   border-radius: var(--radius-card);
-  padding: 14px 16px;
-  margin-bottom: 14px;
+  padding: 2px 2px;
+  margin-bottom: 2px;
   box-shadow: 0 1px 4px rgba(0,0,0,0.06);
 }
 .share-title {
@@ -681,14 +681,14 @@ html[data-theme="dark"] .result-number { color: #f1f3f5; }
   font-weight: 700;
   color: var(--color-text-muted);
   letter-spacing: 0.08em;
-  margin-bottom: 10px;
+  margin-bottom: 2px;
 }
 
 /* シェアボタン共通：4列グリッド（★ 3列→4列に変更：QRボタン追加のため） */
 .share-btns {
   display: grid;
   grid-template-columns: repeat(4, 1fr);
-  gap: 8px;
+  gap: 2px;
 }
 .btn-share {
   padding: 10px 4px; /* 4列になったので左右余白を少し詰める */
@@ -772,14 +772,14 @@ html[data-theme="dark"] .result-number { color: #f1f3f5; }
   font-size: 13px;
   font-weight: 700;
   color: #555;
-  margin-bottom: 14px;
+  margin-bottom: 2px;
   letter-spacing: 0.06em;
 }
 /* qrcode.jsがcanvasをここに挿入する */
 #qrCanvas {
   display: flex;
   justify-content: center;
-  margin-bottom: 12px;
+  margin-bottom: 2px;
 }
 /* モーダル内にURLを小さく表示（読み取り確認用） */
 .qr-modal-url {
@@ -818,7 +818,7 @@ html[data-theme="dark"] .result-number { color: #f1f3f5; }
   padding: 12px;
   cursor: pointer;
   transition: background 0.15s;
-  margin-bottom: 14px;
+  margin-bottom: 2px;
   min-height: 44px;                    /* タッチターゲット確保 */
   letter-spacing: 0.04em;
 }
@@ -830,8 +830,8 @@ html[data-theme="dark"] .result-number { color: #f1f3f5; }
 .bottom-nav {
   display: flex;
   align-items: center;
-  gap: 8px;
-  margin-bottom: 14px;
+  gap: 2px;
+  margin-bottom: 2px;
   flex-wrap: wrap;
 }
 
@@ -839,7 +839,7 @@ html[data-theme="dark"] .result-number { color: #f1f3f5; }
    フッター
    ===================================================== */
 footer {
-  margin-top: 16px;
+  margin-top: 2px;
   text-align: center;
   font-size: 11px;
   color: var(--color-text-label);
@@ -852,15 +852,15 @@ footer {
   display: flex;
   justify-content: center;
   flex-wrap: wrap;
-  gap: 0 10px;
-  margin-top: 8px;
+  gap: 0 2px;
+  margin-top: 2px;
 }
 .footer-back {
   display: inline-block;
   color: var(--color-primary);
   font-size: 11px;
   text-decoration: none;
-  padding-left: 10px;
+  padding-left: 2px;
   border-left: 1px solid var(--color-border);
 }
 .footer-back:first-child { padding-left: 0; border-left: none; }
