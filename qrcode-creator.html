@@ -53,16 +53,16 @@
      ===================================================== -->
 <style>
   /* エラー訂正トグル直下のヒント文（トグルとの間隔を詰める） */
-  .toggle-wrap { margin-bottom: 4px; }
+  .toggle-wrap { margin-bottom: 2px; }
   .toggle-hint {
     font-size: 10px;
     color: var(--color-text-label);
-    margin-bottom: 14px;
+    margin-bottom: 2px;
   }
 
   /* 結果エリア：数字の代わりにQRコードを表示するため余白だけ調整 */
-  .result-label { margin-bottom: 10px; }
-  .result-sub { margin-top: 10px; min-height: 16px; /* 文字数表示の有無でガタつかないよう確保 */ }
+  .result-label { margin-bottom: 2px; }
+  .result-sub { margin-top: 2px; min-height: 16px; /* 文字数表示の有無でガタつかないよう確保 */ }
 
   /* QRコード表示枠（未生成時はプレースホルダー枠）
      ★白背景固定：ダークでもQRの読み取り精度を落とさない */
@@ -85,11 +85,11 @@
     font-size: 11px;
     color: #999; /* 白枠の上に載るので固定色 */
     line-height: 1.6;
-    padding: 0 10px;
+    padding: 0 2px;
   }
 
   /* 結果パネル直下のアクションボタン（common.cssはpadding無しのため余白を追加） */
-  .result-panel .copy-actions { padding: 16px; }
+  .result-panel .copy-actions { padding: 2px; }
 
   /* =====================================================
      解説文（.tool-desc）
@@ -100,15 +100,15 @@
     background: var(--color-card);
     border: 1px solid var(--color-border);
     border-radius: var(--radius-card);
-    padding: 16px 18px;
-    margin-bottom: 14px;
+    padding: 2px 2px;
+    margin-bottom: 2px;
     font-size: 13px;
     line-height: 1.8;
     color: var(--color-text-sub);
     box-shadow: 0 1px 4px rgba(0,0,0,0.06);
   }
-  .tool-desc h2 { font-size: 15px; color: var(--color-text); margin-bottom: 8px; }
-  .tool-desc h3 { font-size: 13px; color: var(--color-text); margin: 14px 0 4px; }
+  .tool-desc h2 { font-size: 15px; color: var(--color-text); margin-bottom: 2px; }
+  .tool-desc h3 { font-size: 13px; color: var(--color-text); margin: 2px 0 2px; }
   .tool-desc ul { padding-left: 18px; }
   .tool-desc li { margin-bottom: 2px; }
 </style>
@@ -202,9 +202,9 @@
 
     <h3>よくある質問</h3>
     <p><strong>Q. 読み取れないときは？</strong><br>A. URLが長すぎると読み取りにくくなります。短縮URLを使うか、高精度に切り替えてお試しください。</p>
-    <p style="margin-top:8px;"><strong>Q. 印刷に使えますか？</strong><br>A. 保存画像は180px四方です。大きく印刷するとぼやける場合があるので、小さめの掲載がおすすめです。</p>
-    <p style="margin-top:8px;"><strong>Q. QRコードに有効期限はありますか？</strong><br>A. QRコード自体に有効期限はありません。読み取った先のURLや内容が有効な限り、いつまでも使えます。ただしリンク先のページが削除・移転されると、読み取っても開けなくなるので、長く使うものはリンク先の維持に注意してください。</p>
-    <p style="margin-top:8px;"><strong>Q. 入力したURLや文章はサーバーに送られますか？</strong><br>A. いいえ、入力内容はブラウザ内だけで処理され、外部へ送信されません。社内限定のURLや個人情報を含む文章でも、安心してお使いいただけます。</p>
+    <p style="margin-top:2px;"><strong>Q. 印刷に使えますか？</strong><br>A. 保存画像は180px四方です。大きく印刷するとぼやける場合があるので、小さめの掲載がおすすめです。</p>
+    <p style="margin-top:2px;"><strong>Q. QRコードに有効期限はありますか？</strong><br>A. QRコード自体に有効期限はありません。読み取った先のURLや内容が有効な限り、いつまでも使えます。ただしリンク先のページが削除・移転されると、読み取っても開けなくなるので、長く使うものはリンク先の維持に注意してください。</p>
+    <p style="margin-top:2px;"><strong>Q. 入力したURLや文章はサーバーに送られますか？</strong><br>A. いいえ、入力内容はブラウザ内だけで処理され、外部へ送信されません。社内限定のURLや個人情報を含む文章でも、安心してお使いいただけます。</p>
   </section>
 
   <!-- シェアエリア（共通・触らない） -->
