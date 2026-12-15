@@ -45,9 +45,13 @@ html[data-theme="dark"] .msg .time{color:#b9cbdc}
 .msg.mine .who{display:none}
 .chat-empty{text-align:center;color:#234;font-size:13px;padding:30px 10px;line-height:1.8}
 html[data-theme="dark"] .chat-empty{color:#cfe0ee}
-.send-row{display:flex;gap:8px;margin-top:10px}
-.send-row textarea{flex:1;border:1px solid var(--color-border);border-radius:10px;background:var(--color-input-bg);color:var(--color-text);font-size:15px;padding:10px;min-height:46px;max-height:120px;resize:vertical;box-sizing:border-box;font-family:inherit}
-.send-row button{min-width:76px;min-height:46px}
+/* 入力バー：Museアプリ風に下部固定、横長ピル型入力欄＋小さい丸送信ボタン */
+.send-row{position:sticky;bottom:10px;z-index:50;display:flex;align-items:flex-end;gap:8px;margin-top:10px;padding:8px;background:var(--color-card);border:1px solid var(--color-border);border-radius:28px;box-shadow:0 4px 16px rgba(0,0,0,.18)}
+.send-row textarea{flex:1 1 auto;min-width:0;width:auto;border:none;outline:none;background:transparent;color:var(--color-text);font-size:16px;line-height:1.5;padding:8px 6px 8px 12px;height:40px;min-height:40px;max-height:120px;resize:none;overflow-y:auto;box-sizing:border-box;font-family:inherit}
+.send-row textarea::placeholder{color:var(--color-text-muted)}
+.send-row button#sendBtn{flex:0 0 auto;width:40px;height:40px;min-width:40px;min-height:40px;padding:0;border:none;border-radius:50%;background:var(--color-primary);color:#fff;font-size:18px;font-weight:700;line-height:1;cursor:pointer;display:flex;align-items:center;justify-content:center}
+.send-row button#sendBtn:hover{background:var(--color-primary-hover)}
+.send-row button#sendBtn:disabled{opacity:.45;cursor:default}
 .status{font-size:13px;margin-top:8px;line-height:1.6}.status.error{color:#c0392b}.status.ok{color:#1a7a3a}
 .tool-desc{background:var(--color-card);border:1px solid var(--color-border);border-radius:var(--radius-card);padding:16px 18px;margin-bottom:14px;font-size:13px;line-height:1.8;color:var(--color-text-sub);box-shadow:0 1px 4px rgba(0,0,0,.06)}
 .tool-desc h2{font-size:15px;color:var(--color-text);margin-bottom:8px}.tool-desc h3{font-size:13px;color:var(--color-text);margin:14px 0 4px}.tool-desc p{margin-bottom:6px}.tool-desc ul{padding-left:18px}
@@ -83,8 +87,8 @@ html[data-theme="dark"] .chat-empty{color:#cfe0ee}
 </div>
 <div class="chat-box" id="chatBox"><div class="chat-empty">読み込み中…</div></div>
 <div class="send-row">
-<textarea id="msgInput" maxlength="500" placeholder="メッセージを入力（500文字まで）"></textarea>
-<button class="btn-calc" id="sendBtn">送信</button>
+<textarea id="msgInput" maxlength="500" rows="1" placeholder="メッセージを入力"></textarea>
+<button id="sendBtn" aria-label="送信" title="送信">↑</button>
 </div>
 <div class="status" id="chatStatus"></div>
 </div>
@@ -219,12 +223,14 @@ async function send(){
   $('sendBtn').disabled=true;
   try{
     await api('/api/room-chat?action=post',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({roomId:roomId,name:nick(),message:text,clientId:settings.clientId})});
-    $('msgInput').value='';setStatus($('chatStatus'),'','');
+    $('msgInput').value='';autoGrow();setStatus($('chatStatus'),'','');
     await loadMessages(false);
   }catch(e){setStatus($('chatStatus'),errText(e),'error')}
   $('sendBtn').disabled=false;
   $('msgInput').focus();
 }
+function autoGrow(){const t=$('msgInput');t.style.height='auto';t.style.height=Math.min(t.scrollHeight,120)+'px'}
+$('msgInput').addEventListener('input',autoGrow);
 $('sendBtn').addEventListener('click',send);
 $('msgInput').addEventListener('keydown',e=>{if(e.key==='Enter'&&(e.ctrlKey||e.metaKey)){e.preventDefault();send()}});
 
