@@ -82,20 +82,20 @@ html[data-theme="dark"] {
 /* ---- フォーム（common.cssの.input-group/.input-gridを土台に差分だけ） ---- */
 .input-grid > .input-group { margin-bottom: 0; }   /* 項目が多いので縦の余白を詰める */
 .input-group.full { grid-column: 1 / -1; }
-.label-sub { font-size: 10px; font-weight: 400; color: var(--color-text-label); margin-left: 3px; }
-.input-unit { display: flex; align-items: center; gap: 6px; }
+.label-sub { font-size: 10px; font-weight: 400; color: var(--color-text-label); margin-left: 2px; }
+.input-unit { display: flex; align-items: center; gap: 2px; }
 .input-unit input { flex: 1; min-width: 0; }       /* min-width:0＝スマホで枠からはみ出さない */
 .input-unit span { font-size: 13px; color: var(--color-text-muted); white-space: nowrap; }
 .input-group input[readonly] { background: var(--color-border); color: var(--color-text-muted); }
 .toggle-btn { font-size: 13px; }
 .toggle-wrap.flush { margin-bottom: 0; }
-.hint { font-size: 11px; color: var(--color-text-muted); line-height: 1.7; margin-top: 4px; }
+.hint { font-size: 11px; color: var(--color-text-muted); line-height: 1.7; margin-top: 2px; }
 
 /* カード内の見出し（旧.section-title） */
 .card-title {
   font-size: 14px; font-weight: 700; color: var(--color-primary);
-  border-left: 4px solid var(--color-primary); padding-left: 10px;
-  margin-bottom: 14px; letter-spacing: 0.03em;
+  border-left: 4px solid var(--color-primary); padding-left: 2px;
+  margin-bottom: 2px; letter-spacing: 0.03em;
 }
 
 /* ---- タブ ---- */
@@ -103,7 +103,7 @@ html[data-theme="dark"] {
   display: flex; overflow-x: auto; -webkit-overflow-scrolling: touch;
   background: var(--color-card); border-bottom: 2px solid var(--color-border);
   border-radius: var(--radius-card) var(--radius-card) 0 0;
-  margin-bottom: 16px;
+  margin-bottom: 2px;
 }
 .tab-nav::-webkit-scrollbar { height: 0; }
 .tab-btn {
@@ -122,83 +122,83 @@ html[data-theme="dark"] {
 /* ---- アコーディオン ---- */
 .accordion-wrap {
   border: 1px solid var(--color-border); border-radius: var(--radius-card);
-  overflow: hidden; margin-bottom: 14px; background: var(--color-card);
+  overflow: hidden; margin-bottom: 2px; background: var(--color-card);
   box-shadow: 0 1px 4px rgba(0,0,0,.05);
 }
 .accordion-head {
   display: flex; align-items: center; justify-content: space-between;
-  padding: 14px 16px; cursor: pointer; user-select: none; min-height: 48px;
+  padding: 2px 2px; cursor: pointer; user-select: none; min-height: 48px;
   background: var(--color-input-bg); border-bottom: 1px solid transparent;
   transition: background .15s;
 }
 .accordion-head:hover { background: var(--color-primary-bg); }
 .accordion-head.open { border-bottom-color: var(--color-border); background: var(--color-card); }
-.acc-left { display: flex; align-items: center; gap: 8px; flex-wrap: wrap; }
+.acc-left { display: flex; align-items: center; gap: 2px; flex-wrap: wrap; }
 .acc-icon { font-size: 16px; }
 .acc-title { font-size: 13px; font-weight: 700; color: var(--color-text); }
 .acc-sub { font-size: 11px; color: var(--color-text-muted); }
 .acc-arrow { font-size: 11px; color: var(--color-text-label); transition: transform .25s; }
 .accordion-head.open .acc-arrow { transform: rotate(180deg); }
-.accordion-body { display: none; padding: 16px; }
+.accordion-body { display: none; padding: 2px; }
 .accordion-body.open { display: block; }
 
 /* ---- 説明カード ---- */
 .intro-card {
   background: var(--t-grad); border: 1px solid var(--color-primary-border);
-  border-radius: var(--radius-card); padding: 14px 16px; margin-bottom: 14px;
+  border-radius: var(--radius-card); padding: 2px 2px; margin-bottom: 2px;
 }
-.intro-card .ic-title { font-size: 13px; font-weight: 700; color: var(--color-primary); margin-bottom: 6px; }
+.intro-card .ic-title { font-size: 13px; font-weight: 700; color: var(--color-primary); margin-bottom: 2px; }
 .intro-card .ic-desc { font-size: 12px; color: var(--color-text-sub); line-height: 1.7; }
 
 /* ---- 基本計算の結果（旧.result-panel） ---- */
 @keyframes fadeUp { from { opacity: 0; transform: translateY(8px); } to { opacity: 1; transform: translateY(0); } }
 .basic-result {
   background: var(--t-grad); border: 1px solid var(--color-primary-border);
-  border-radius: var(--radius-card); padding: 18px 16px; margin-bottom: 14px; display: none;
+  border-radius: var(--radius-card); padding: 2px 2px; margin-bottom: 2px; display: none;
 }
 .basic-result.show { display: block; animation: fadeUp .3s ease; }
-.basic-result-title { font-size: 11px; color: var(--color-primary); font-weight: 700; margin-bottom: 10px; letter-spacing: .05em; }
+.basic-result-title { font-size: 11px; color: var(--color-primary); font-weight: 700; margin-bottom: 2px; letter-spacing: .05em; }
 
-.result-hero { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; margin-bottom: 14px; }
+.result-hero { display: grid; grid-template-columns: 1fr 1fr; gap: 2px; margin-bottom: 2px; }
 .result-hero-item {
-  background: var(--color-card); border-radius: var(--radius-card); padding: 14px 8px;
+  background: var(--color-card); border-radius: var(--radius-card); padding: 2px 2px;
   text-align: center; border: 2px solid var(--color-primary);
   box-shadow: 0 2px 8px rgba(26,86,219,.08);
 }
-.rh-label { font-size: 11px; font-weight: 700; color: var(--color-primary); letter-spacing: .08em; margin-bottom: 4px; }
+.rh-label { font-size: 11px; font-weight: 700; color: var(--color-primary); letter-spacing: .08em; margin-bottom: 2px; }
 .rh-value { font-size: clamp(18px, 5vw, 26px); font-weight: 700; color: var(--color-primary); line-height: 1.1; }
 .rh-unit { font-size: 12px; color: var(--color-text-muted); margin-left: 2px; }
-.rh-note { font-size: 10px; color: var(--color-text-label); margin-top: 4px; }
+.rh-note { font-size: 10px; color: var(--color-text-label); margin-top: 2px; }
 
-.result-sub-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 8px; margin-bottom: 14px; }
+.result-sub-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 2px; margin-bottom: 2px; }
 .result-sub-item {
   background: var(--color-card); border: 1px solid var(--color-border);
-  border-radius: var(--radius-btn); padding: 10px 6px; text-align: center;
+  border-radius: var(--radius-btn); padding: 2px 2px; text-align: center;
 }
 .rs-label { font-size: 10px; color: var(--color-text-muted); font-weight: 700; }
-.rs-value { font-size: 14px; font-weight: 700; color: var(--color-text); margin-top: 3px; word-break: break-all; }
+.rs-value { font-size: 14px; font-weight: 700; color: var(--color-text); margin-top: 2px; word-break: break-all; }
 .rs-item-red   .rs-value { color: var(--t-red); }
 .rs-item-green .rs-value { color: var(--t-green); }
 .rs-item-blue  .rs-value { color: var(--color-primary); }
 /* 繰上返済後の差分（結果パネル内の小さな緑文字） */
-.rs-prepay { display: none; font-size: 10px; color: var(--t-green); font-weight: 700; margin-top: 3px; }
+.rs-prepay { display: none; font-size: 10px; color: var(--t-green); font-weight: 700; margin-top: 2px; }
 .rs-prepay.neutral { color: var(--color-text-muted); }
 
-.concept-title { font-size: 11px; font-weight: 700; color: var(--color-text-sub); margin-bottom: 8px; }
-.cost-concept { display: grid; grid-template-columns: repeat(3, 1fr); gap: 8px; }
-.cost-concept-item { border-radius: var(--radius-input); padding: 10px 6px; text-align: center; }
-.cc-emoji { font-size: 18px; margin-bottom: 4px; }
+.concept-title { font-size: 11px; font-weight: 700; color: var(--color-text-sub); margin-bottom: 2px; }
+.cost-concept { display: grid; grid-template-columns: repeat(3, 1fr); gap: 2px; }
+.cost-concept-item { border-radius: var(--radius-input); padding: 2px 2px; text-align: center; }
+.cc-emoji { font-size: 18px; margin-bottom: 2px; }
 .cc-label { font-weight: 700; font-size: 11px; margin-bottom: 2px; }
 .cc-value { font-size: 12px; font-weight: 700; }
-.cc-note { font-size: 9px; margin-top: 3px; }
+.cc-note { font-size: 9px; margin-top: 2px; }
 .cc-principal { background: var(--t-blue-bg);  color: var(--t-blue-text); }
 .cc-interest  { background: var(--t-red-bg);   color: var(--t-red-text); }
 .cc-deduction { background: var(--t-green-bg); color: var(--t-green-text); }
 
 /* ---- グラフ ---- */
-.chart-wrap { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; }
+.chart-wrap { display: grid; grid-template-columns: 1fr 1fr; gap: 2px; }
 .chart-box { text-align: center; }
-.chart-title { font-size: 12px; font-weight: 700; color: var(--color-text-sub); margin-bottom: 8px; }
+.chart-title { font-size: 12px; font-weight: 700; color: var(--color-text-sub); margin-bottom: 2px; }
 canvas { max-width: 100%; height: auto; border-radius: 6px; }
 
 /* ---- 返済スケジュール表 ---- */
@@ -222,33 +222,33 @@ canvas { max-width: 100%; height: auto; border-radius: 6px; }
   width: 100%; background: var(--color-input-bg); border: 1px solid var(--color-border);
   border-radius: var(--radius-input); color: var(--color-text-sub);
   font-family: 'BIZ UDPGothic', sans-serif; font-size: 13px; font-weight: 700;
-  padding: 10px; cursor: pointer; margin-bottom: 10px; min-height: 44px; transition: background .15s;
+  padding: 10px; cursor: pointer; margin-bottom: 2px; min-height: 44px; transition: background .15s;
 }
 .table-toggle-btn:hover { background: var(--color-primary-bg); color: var(--color-primary); }
 
 /* ---- 繰上返済・投資・比較の結果 ---- */
 .verdict-card {
-  border-radius: var(--radius-card); padding: 16px 16px; margin-bottom: 14px;
+  border-radius: var(--radius-card); padding: 2px 2px; margin-bottom: 2px;
   text-align: center; display: none; animation: fadeUp .3s ease;
 }
 .verdict-card.show { display: block; }
-.vc-emoji { font-size: 30px; margin-bottom: 6px; }
-.vc-title { font-size: 17px; font-weight: 700; margin-bottom: 5px; }
-.vc-diff { font-size: 13px; margin-bottom: 8px; }
+.vc-emoji { font-size: 30px; margin-bottom: 2px; }
+.vc-title { font-size: 17px; font-weight: 700; margin-bottom: 2px; }
+.vc-diff { font-size: 13px; margin-bottom: 2px; }
 .vc-note { font-size: 11px; opacity: .85; line-height: 1.6; }
 .verdict-invest { background: var(--t-green-bg); border: 2px solid var(--t-green-border); color: var(--t-green-text); }
 .verdict-prepay { background: var(--t-blue-bg);  border: 2px solid var(--t-blue-border);  color: var(--t-blue-text); }
 .verdict-tie    { background: var(--color-chip-bg); border: 2px solid var(--color-primary-border); color: var(--color-text-sub); }
 
-.compare-cards { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; margin-bottom: 14px; }
-.compare-card { border-radius: var(--radius-card); padding: 14px 10px; text-align: center; border: 1px solid var(--color-border); background: var(--color-card); }
-.cc2-label { font-size: 11px; font-weight: 700; color: var(--color-text-muted); margin-bottom: 6px; }
+.compare-cards { display: grid; grid-template-columns: 1fr 1fr; gap: 2px; margin-bottom: 2px; }
+.compare-card { border-radius: var(--radius-card); padding: 2px 2px; text-align: center; border: 1px solid var(--color-border); background: var(--color-card); }
+.cc2-label { font-size: 11px; font-weight: 700; color: var(--color-text-muted); margin-bottom: 2px; }
 .cc2-value { font-size: clamp(15px, 4vw, 20px); font-weight: 700; }
-.cc2-sub { font-size: 10px; color: var(--color-text-muted); margin-top: 4px; }
+.cc2-sub { font-size: 10px; color: var(--color-text-muted); margin-top: 2px; }
 .cc2-prepay { border-color: var(--t-blue-border); }  .cc2-prepay .cc2-value { color: var(--color-primary); }
 .cc2-invest { border-color: var(--t-green-border); } .cc2-invest .cc2-value { color: var(--t-green); }
 
-.compare-table, .rate-table { width: 100%; min-width: 420px; border-collapse: collapse; font-size: 13px; margin-top: 10px; }
+.compare-table, .rate-table { width: 100%; min-width: 420px; border-collapse: collapse; font-size: 13px; margin-top: 2px; }
 .compare-table th, .rate-table th {
   background: var(--color-chip-bg); color: var(--color-text); padding: 9px 10px;
   text-align: left; font-weight: 700; border-bottom: 2px solid var(--color-primary-border); font-size: 12px;
@@ -261,14 +261,14 @@ canvas { max-width: 100%; height: auto; border-radius: 6px; }
 
 .early-repay-banner {
   background: var(--t-amber-bg); border: 1px solid var(--t-amber-border); border-radius: var(--radius-btn);
-  padding: 12px 14px; margin-bottom: 12px; font-size: 12px; color: var(--t-amber-text); line-height: 1.7;
+  padding: 2px 2px; margin-bottom: 2px; font-size: 12px; color: var(--t-amber-text); line-height: 1.7;
 }
-.badge { display: inline-block; font-size: 10px; font-weight: 700; padding: 2px 7px; border-radius: 99px; margin-left: 6px; vertical-align: middle; }
+.badge { display: inline-block; font-size: 10px; font-weight: 700; padding: 2px 7px; border-radius: 99px; margin-left: 2px; vertical-align: middle; }
 .badge-blue { background: var(--t-blue-bg); color: var(--t-blue-text); }
 .badge-red  { background: var(--t-red-bg);  color: var(--t-red-text); }
 
 /* ---- FAQ（タブ内） ---- */
-.faq-item { margin-bottom: 10px; border: 1px solid var(--color-border); border-radius: var(--radius-btn); overflow: hidden; }
+.faq-item { margin-bottom: 2px; border: 1px solid var(--color-border); border-radius: var(--radius-btn); overflow: hidden; }
 .faq-q {
   background: var(--color-input-bg); padding: 13px 16px; font-size: 13px; font-weight: 700;
   color: var(--color-text); cursor: pointer; display: flex; justify-content: space-between;
@@ -280,19 +280,19 @@ canvas { max-width: 100%; height: auto; border-radius: 6px; }
 .faq-a.open { display: block; }
 
 /* ---- 注意書き（旧.note） ---- */
-.tool-note { font-size: 11px; color: var(--color-text-muted); line-height: 1.8; padding: 0 4px; margin-bottom: 14px; }
+.tool-note { font-size: 11px; color: var(--color-text-muted); line-height: 1.8; padding: 0 2px; margin-bottom: 2px; }
 
 /* ---- 解説文（AdSense有用性対策）
         ※common.cssに.tool-descが無い場合に備え、ここで定義している ---- */
 .tool-desc {
   background: var(--color-card); border: 1px solid var(--color-border);
-  border-radius: var(--radius-card); padding: 18px 20px; margin-bottom: 14px;
+  border-radius: var(--radius-card); padding: 2px 2px; margin-bottom: 2px;
   font-size: 13px; line-height: 1.9; color: var(--color-text-sub);
   box-shadow: 0 1px 4px rgba(0,0,0,0.06);
 }
-.tool-desc h2 { font-size: 14px; color: var(--color-text); margin: 14px 0 6px; }
+.tool-desc h2 { font-size: 14px; color: var(--color-text); margin: 2px 0 2px; }
 .tool-desc h2:first-child { margin-top: 0; }
-.tool-desc p { margin-bottom: 8px; }
+.tool-desc p { margin-bottom: 2px; }
 
 /* ---- スマホ ---- */
 @media (max-width: 480px) {
@@ -490,7 +490,7 @@ canvas { max-width: 100%; height: auto; border-radius: 6px; }
     </div>
 
     <!-- 計算ボタン（入力は自動で反映されるが、押して再計算もできる） -->
-    <button class="btn-calc" onclick="calculate()" style="margin-bottom:14px;">すべて計算する</button>
+    <button class="btn-calc" onclick="calculate()" style="margin-bottom:2px;">すべて計算する</button>
 
     <!-- ============================================
          基本計算 結果パネル
@@ -584,7 +584,7 @@ canvas { max-width: 100%; height: auto; border-radius: 6px; }
       <div class="accordion-body open">
         <div class="early-repay-banner" id="early-banner"></div>
         <div class="table-scroll"><table class="compare-table" id="prepay-table"></table></div>
-        <div style="margin-top:14px;">
+        <div style="margin-top:2px;">
           <div class="chart-title">繰上返済による利息削減効果（残債比較）</div>
           <canvas id="prepayChart" width="600" height="220" style="width:100%;"></canvas>
         </div>
@@ -598,7 +598,7 @@ canvas { max-width: 100%; height: auto; border-radius: 6px; }
         <span class="acc-arrow">▼</span>
       </div>
       <div class="accordion-body open">
-        <div class="result-sub-grid" style="margin-bottom:12px;">
+        <div class="result-sub-grid" style="margin-bottom:2px;">
           <div class="result-sub-item rs-item-green"><div class="rs-label">将来資産額</div><div class="rs-value" id="inv-future">—</div></div>
           <div class="result-sub-item"><div class="rs-label">投資元本</div><div class="rs-value" id="inv-principal">—</div></div>
           <div class="result-sub-item rs-item-blue"><div class="rs-label">運用益（税前）</div><div class="rs-value" id="inv-gain">—</div></div>
@@ -662,7 +662,7 @@ canvas { max-width: 100%; height: auto; border-radius: 6px; }
   <div class="tab-panel" id="tab-rate">
     <div class="card">
       <div class="card-title">📈 金利変動シミュレーション</div>
-      <p class="hint" style="margin:0 0 14px;">将来金利が上昇した場合の変動金利リスクを試算します。基本計算タブの条件を使用します。</p>
+      <p class="hint" style="margin:0 0 2px;">将来金利が上昇した場合の変動金利リスクを試算します。基本計算タブの条件を使用します。</p>
       <div class="input-grid">
         <div class="input-group">
           <label for="rateChangeYear">金利上昇 開始時期<span class="label-sub">年後</span></label>
