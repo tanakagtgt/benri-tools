@@ -55,6 +55,32 @@ html[data-theme="dark"] .chat-empty{color:#cfe0ee}
 .status{font-size:13px;margin-top:8px;line-height:1.6}.status.error{color:#c0392b}.status.ok{color:#1a7a3a}
 .tool-desc{background:var(--color-card);border:1px solid var(--color-border);border-radius:var(--radius-card);padding:16px 18px;margin-bottom:14px;font-size:13px;line-height:1.8;color:var(--color-text-sub);box-shadow:0 1px 4px rgba(0,0,0,.06)}
 .tool-desc h2{font-size:15px;color:var(--color-text);margin-bottom:8px}.tool-desc h3{font-size:13px;color:var(--color-text);margin:14px 0 4px}.tool-desc p{margin-bottom:6px}.tool-desc ul{padding-left:18px}
+/* 余白詰め試作（このページだけ）：カード間2px、カード内12px。common.cssは変更しない */
+body{padding:8px 6px 24px}
+.container{max-width:680px}
+header{margin-bottom:6px}
+h1{margin-bottom:2px}
+.subtitle{line-height:1.5}
+.card{padding:12px;margin-bottom:2px}
+.setup label{margin:0 0 3px}
+.setup input[type="text"]{padding:9px 10px;margin-bottom:8px}
+.hint{margin-top:4px;line-height:1.5}
+.room-head{gap:8px;margin-bottom:6px}
+.chat-box{padding:8px;height:62vh;min-height:360px;border-radius:10px}
+.msg{margin-bottom:6px}
+.chat-empty{padding:16px 8px}
+.send-row{gap:8px;margin-top:6px;bottom:6px;padding:6px}
+.status{margin-top:4px}
+.tool-desc{padding:12px;margin-bottom:2px}
+.tool-desc h2{margin-bottom:4px}
+.tool-desc h3{margin:8px 0 2px}
+.tool-desc p{margin-bottom:4px}
+.share-area{padding:10px 12px;margin-bottom:2px}
+.share-title{margin-bottom:6px}
+.btn-reset{margin-bottom:2px}
+.bottom-nav{margin-bottom:2px}
+.ad-area{margin-bottom:2px}
+footer{margin-top:8px}
 </style>
 </head>
 <body>
@@ -69,7 +95,7 @@ html[data-theme="dark"] .chat-empty{color:#cfe0ee}
 <input type="text" id="roomNameInput" maxlength="30" placeholder="例：クラスの連絡部屋">
 <div class="row"><button class="btn-calc" id="createBtn">部屋を作る</button></div>
 <p class="hint">作ると部屋IDと招待URLが発行されます。代表者は部屋を削除できます。</p>
-<hr style="margin:16px 0;border:none;border-top:1px solid var(--color-border)">
+<hr style="margin:8px 0;border:none;border-top:1px solid var(--color-border)">
 <label for="joinInput">部屋IDで入る</label>
 <input type="text" id="joinInput" maxlength="16" placeholder="例：abcd2345">
 <div class="row"><button class="btn-action" id="joinBtn">この部屋に入る</button></div>
