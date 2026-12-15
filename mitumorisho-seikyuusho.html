@@ -79,15 +79,15 @@ html[data-theme="dark"] {
 .card h2 {
   font-size: 13px;
   color: var(--ink-soft);
-  margin: 0 0 12px;
+  margin: 0 0 2px;
   font-weight: 700;
   border-left: 3px solid var(--t-accent);
-  padding-left: 8px;
+  padding-left: 2px;
 }
 
 /* 入力欄の縦余白を詰める（グリッド内のinput-groupは下余白なし） */
 .input-grid > .input-group { margin-bottom: 0; }
-.section-title { margin-top: 4px; }
+.section-title { margin-top: 2px; }
 
 /* textareaも16px（iPhoneのフォーカス時ズーム防止） */
 .input-group textarea {
@@ -112,7 +112,7 @@ html[data-theme="dark"] {
 .items-scroll-wrap {
   overflow-x: auto;
   -webkit-overflow-scrolling: touch;
-  margin-bottom: 10px;
+  margin-bottom: 2px;
 }
 table.items {
   width: 100%;
@@ -157,7 +157,7 @@ table.items input:focus { border-color: var(--color-primary); }
 /* 金額の読み取り専用表示 */
 .amount-readout {
   font-size: 13px;
-  padding: 10px 4px;
+  padding: 2px 2px;
   color: var(--color-text);
   text-align: right;
   white-space: nowrap;
@@ -187,7 +187,7 @@ table.items input:focus { border-color: var(--color-primary); }
   cursor: pointer;
   border: 1px solid var(--t-accent-border);
   font-family: 'BIZ UDPGothic', sans-serif;
-  margin-bottom: 14px;
+  margin-bottom: 2px;
   min-height: 40px;
   transition: filter 0.15s;
 }
@@ -196,7 +196,7 @@ table.items input:focus { border-color: var(--color-primary); }
 /* =====================================================
    消費税率入力
    ===================================================== */
-.tax-row { display: flex; align-items: center; gap: 8px; margin-bottom: 14px; }
+.tax-row { display: flex; align-items: center; gap: 2px; margin-bottom: 2px; }
 .tax-row label { font-size: 11px; font-weight: 700; color: var(--color-text-sub); white-space: nowrap; }
 .tax-row input {
   width: 80px;
@@ -217,7 +217,7 @@ table.items input:focus { border-color: var(--color-primary); }
 /* =====================================================
    出力ボタン（PNG・PDF）／コピーボタン
    ===================================================== */
-.output-btns { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; margin-bottom: 8px; }
+.output-btns { display: grid; grid-template-columns: 1fr 1fr; gap: 2px; margin-bottom: 2px; }
 .btn-output {
   padding: 13px;
   border-radius: var(--radius-btn);
@@ -236,8 +236,8 @@ table.items input:focus { border-color: var(--color-primary); }
 /* ダーク時は朱色が明るくなるので、白文字より暗い文字のほうが読みやすい */
 html[data-theme="dark"] .btn-output.pdf { color: #1d2027; }
 
-.status { text-align: center; font-size: 12px; color: var(--ink-soft); margin-top: 6px; min-height: 18px; }
-.hint { font-size: 11px; color: var(--color-text-muted); margin-top: 8px; line-height: 1.6; }
+.status { text-align: center; font-size: 12px; color: var(--ink-soft); margin-top: 2px; min-height: 18px; }
+.hint { font-size: 11px; color: var(--color-text-muted); margin-top: 2px; line-height: 1.6; }
 
 /* コピーボタンは1つだけなので横いっぱいに（common.cssの.copy-actionsを1列に） */
 .card .copy-actions { grid-template-columns: 1fr; }
@@ -253,7 +253,7 @@ html[data-theme="dark"] .btn-output.pdf { color: #1d2027; }
   border: 1px solid var(--color-border);
   border-radius: var(--radius-card);
   background: var(--color-chip-bg);
-  padding: 12px;
+  padding: 2px;
 }
 
 /* ★#sheet内の色は固定値（ダークモードでも書類は白地黒字） */
@@ -297,16 +297,16 @@ html[data-theme="dark"] .btn-output.pdf { color: #1d2027; }
   background: var(--color-card);
   border: 1px solid var(--color-border);
   border-radius: var(--radius-card);
-  padding: 18px 20px;
-  margin-bottom: 14px;
+  padding: 2px 2px;
+  margin-bottom: 2px;
   font-size: 13px;
   line-height: 1.9;
   color: var(--color-text-sub);
   box-shadow: 0 1px 4px rgba(0,0,0,0.06);
 }
-.tool-desc h2 { font-size: 14px; color: var(--color-text); margin: 14px 0 6px; }
+.tool-desc h2 { font-size: 14px; color: var(--color-text); margin: 2px 0 2px; }
 .tool-desc h2:first-child { margin-top: 0; }
-.tool-desc p { margin-bottom: 8px; }
+.tool-desc p { margin-bottom: 2px; }
 </style>
 </head>
 <body>
