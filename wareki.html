@@ -71,7 +71,7 @@
 /* カード内タイトル（説明文を入れるので複数行OKにしてる） */
 .card-title {
   font-size:12px; font-weight:700; color:var(--color-primary); letter-spacing:0.05em;
-  margin-bottom:16px; border-bottom:2px solid var(--color-primary-bg); padding-bottom:8px;
+  margin-bottom:2px; border-bottom:2px solid var(--color-primary-bg); padding-bottom:2px;
   line-height:1.7;
 }
 
@@ -82,14 +82,14 @@
 .convert-grid {
   display:grid;
   grid-template-columns: 1fr 1fr;
-  gap:10px 12px;
-  margin-bottom:6px;
+  gap:2px 2px;
+  margin-bottom:2px;
 }
 /* グリッド内では.input-group標準のmargin-bottomを打ち消してgapに任せる */
 .convert-grid .input-group { margin-bottom:0; }
 
 /* ジャンプボタン（西暦の下・平成の左に配置） */
-.jump-cell { display:flex; flex-direction:column; gap:5px; }
+.jump-cell { display:flex; flex-direction:column; gap:2px; }
 .jump-cell .input-label { visibility:hidden; } /* 他欄とラベル高さを揃えるためのダミー */
 .btn-jump {
   width:100%; background:var(--color-primary-bg); border:1px solid var(--color-primary-border);
@@ -101,9 +101,9 @@
 
 /* 十干・十二支表示 */
 .etto-display {
-  display:flex; justify-content:center; gap:22px;
+  display:flex; justify-content:center; gap:2px;
   font-size:13px; color:var(--color-text-sub);
-  margin:14px 0; letter-spacing:0.05em;
+  margin:2px 0; letter-spacing:0.05em;
 }
 .etto-display strong { color:var(--color-primary); font-size:16px; margin-left:2px; }
 
@@ -111,16 +111,16 @@
    ①追加：学年・厄年・長寿祝い（入力年＝生まれ年扱いで計算した「今現在」の状態）
    ===================================================== */
 .extra-info {
-  display:flex; flex-wrap:wrap; justify-content:center; gap:8px;
-  margin:0 0 14px;
+  display:flex; flex-wrap:wrap; justify-content:center; gap:2px;
+  margin:0 0 2px;
 }
 .extra-info-item {
   font-size:12px; color:var(--color-text-sub);
   background:var(--color-input-bg); border:1px solid var(--color-border);
-  border-radius:20px; padding:6px 13px;
+  border-radius:20px; padding:2px 2px;
   transition:all 0.15s;
 }
-.extra-info-item strong { color:var(--color-text); margin-left:3px; }
+.extra-info-item strong { color:var(--color-text); margin-left:2px; }
 /* 該当あり（厄年・長寿祝いに当たる年）は色を変えて目立たせる */
 .extra-info-item.hit {
   background:var(--color-primary-bg);
@@ -132,22 +132,22 @@
 .result-copy-row {
   display:grid;
   grid-template-columns: 1fr 1fr;
-  gap:8px;
+  gap:2px;
 }
 .result-copy-row .btn-copy { margin-bottom:0; }
 
 /* =====================================================
    年表（前後年一覧）
    ===================================================== */
-.table-section { margin-bottom:14px; }
-.table-note { font-size:11px; color:var(--color-text-muted); margin-bottom:8px; line-height:1.6; }
+.table-section { margin-bottom:2px; }
+.table-note { font-size:11px; color:var(--color-text-muted); margin-bottom:2px; line-height:1.6; }
 
 /* ②追加：年表の追加列（学年／厄年／長寿祝い）の表示切り替えトグル */
 .col-toggle-wrap {
-  display:flex; gap:6px; flex-wrap:wrap; margin-bottom:12px;
+  display:flex; gap:2px; flex-wrap:wrap; margin-bottom:2px;
 }
 .col-toggle-item {
-  display:inline-flex; align-items:center; gap:4px;
+  display:inline-flex; align-items:center; gap:2px;
   padding:7px 13px; border-radius:20px;
   border:1px solid var(--color-border-input);
   background:var(--color-input-bg);
@@ -165,7 +165,7 @@
 
 /* 補足キャプション（学年・厄年・長寿祝いの算出根拠を明記） */
 .col-note {
-  font-size:10px; color:#98a2b8; line-height:1.7; margin-bottom:10px;
+  font-size:10px; color:#98a2b8; line-height:1.7; margin-bottom:2px;
 }
 
 .era-table-wrap { overflow-x:auto; max-height:620px; overflow-y:auto; }
@@ -225,14 +225,14 @@
 /* =====================================================
    解説文カード（AdSense対策：使い方・特徴・FAQ等の独自コンテンツ）
    ===================================================== */
-.desc-card h2.card-title { margin-bottom: 10px; }
+.desc-card h2.card-title { margin-bottom: 2px; }
 .desc-card h3 {
   font-size: 13px;
   font-weight: 700;
   color: var(--color-primary);
-  margin: 18px 0 8px;
+  margin: 2px 0 2px;
 }
-.desc-card h3:first-of-type { margin-top: 4px; }
+.desc-card h3:first-of-type { margin-top: 2px; }
 .desc-card p {
   font-size: 13px;
   color: var(--color-text-sub);
@@ -246,13 +246,13 @@
   line-height: 1.9;
 }
 .desc-card ul.plain { list-style: none; padding-left: 0; }
-.desc-card li { margin-bottom: 4px; }
-.desc-card .faq-item { margin-bottom: 12px; }
+.desc-card li { margin-bottom: 2px; }
+.desc-card .faq-item { margin-bottom: 2px; }
 .desc-card .faq-q {
   font-size: 13px;
   font-weight: 700;
   color: var(--color-text);
-  margin-bottom: 3px;
+  margin-bottom: 2px;
 }
 .desc-card .faq-a {
   font-size: 13px;
@@ -456,7 +456,7 @@
     </p>
 
     <style>
-  .hayami-table { width: 100%; border-collapse: collapse; font-size: 12px; margin: 8px 0 4px; }
+  .hayami-table { width: 100%; border-collapse: collapse; font-size: 12px; margin: 2px 0 2px; }
   .hayami-table th, .hayami-table td { border: 1px solid var(--color-border); padding: 4px 6px; text-align: center; white-space: nowrap; }
   .hayami-table th { background: var(--color-input-bg); color: var(--color-text); }
 </style>
