@@ -50,14 +50,14 @@
 .back-to-index {
   display: flex;
   align-items: center;
-  gap: 8px;
-  margin-bottom: 14px;
+  gap: 2px;
+  margin-bottom: 2px;
   flex-wrap: wrap;
 }
 .btn-back {
   display: inline-flex;
   align-items: center;
-  gap: 5px;
+  gap: 2px;
   background: #f1f5fd;
   border: 1px solid var(--color-primary-border);
   border-radius: var(--radius-input);
@@ -75,10 +75,10 @@
 .recommend-wrap {
   display: flex;
   align-items: center;
-  gap: 6px;
+  gap: 2px;
   flex-wrap: wrap;
   border-left: 2px solid var(--color-border);
-  padding-left: 10px;
+  padding-left: 2px;
 }
 .recommend-label { font-size: 10px; color: var(--color-text-label); white-space: nowrap; }
 .recommend-link {
@@ -99,9 +99,9 @@
   background: var(--color-input-bg);
   border: 1px dashed var(--color-border-input);
   border-radius: var(--radius-card);
-  margin-bottom: 14px;
+  margin-bottom: 2px;
   text-align: center;
-  padding: 8px 0;
+  padding: 2px 0;
   height: 116px;
   display: flex;
   flex-direction: column;
@@ -109,7 +109,7 @@
   justify-content: center;
   overflow: hidden;
 }
-.ad-area-label { font-size: 10px; color: #bbb; letter-spacing: 0.08em; margin-bottom: 4px; }
+.ad-area-label { font-size: 10px; color: #bbb; letter-spacing: 0.08em; margin-bottom: 2px; }
 
 * { box-sizing: border-box; margin: 0; padding: 0; }
 body {
@@ -117,22 +117,22 @@ background: #f4f6f9;
 color: #222;
 font-family: 'BIZ UDPGothic', sans-serif;
 min-height: 100vh;
-padding: 24px 14px 60px;
+padding: 2px 2px 2px;
 display: flex; flex-direction: column; align-items: center;
 }
 .container { width: 100%; max-width: 600px; }
 
-header { text-align: center; margin-bottom: 22px; }
-h1 { font-size: clamp(20px,5vw,26px); font-weight:700; color:#1a56db; margin-bottom:6px; letter-spacing:0.03em; }
+header { text-align: center; margin-bottom: 2px; }
+h1 { font-size: clamp(20px,5vw,26px); font-weight:700; color:#1a56db; margin-bottom:2px; letter-spacing:0.03em; }
 .subtitle { font-size:11px; color:#666; line-height:1.8; }
 
 .card {
 background:#fff; border:1px solid #dde3ee; border-radius:10px;
-padding:20px; margin-bottom:14px; box-shadow:0 1px 4px rgba(0,0,0,0.06);
+padding:2px; margin-bottom:2px; box-shadow:0 1px 4px rgba(0,0,0,0.06);
 }
 
 /* タブ切り替え */
-.tabs { display:grid; grid-template-columns:1fr 1fr 1fr; gap:0; margin-bottom:20px; border:1px solid #c3d4f8; border-radius:8px; overflow:hidden; }
+.tabs { display:grid; grid-template-columns:1fr 1fr 1fr; gap:0; margin-bottom:2px; border:1px solid #c3d4f8; border-radius:8px; overflow:hidden; }
 .tab-btn {
 background:#f1f5fd; border:none; padding:12px 6px;
 font-family:'BIZ UDPGothic',sans-serif; font-size:12.5px; font-weight:700;
@@ -149,20 +149,20 @@ letter-spacing:0.02em;
 /* ドロップゾーン */
 .dropzone {
 border:2px dashed #c3d4f8; border-radius:10px;
-background:#f8fafd; padding:32px 20px;
+background:#f8fafd; padding:2px 2px;
 text-align:center; cursor:pointer;
 transition:border-color 0.2s, background 0.2s;
-margin-bottom:16px;
+margin-bottom:2px;
 position:relative;
 }
 .dropzone:hover, .dropzone.dragover { border-color:#1a56db; background:#eef3fd; }
 .dropzone input[type="file"] { position:absolute; inset:0; opacity:0; cursor:pointer; width:100%; height:100%; }
-.drop-icon { font-size:36px; margin-bottom:8px; }
-.drop-title { font-size:14px; font-weight:700; color:#333; margin-bottom:4px; }
+.drop-icon { font-size:36px; margin-bottom:2px; }
+.drop-title { font-size:14px; font-weight:700; color:#333; margin-bottom:2px; }
 .drop-sub { font-size:11px; color:#888; }
 
 /* オプション */
-.option-row { display:flex; align-items:center; justify-content:space-between; margin-bottom:12px; }
+.option-row { display:flex; align-items:center; justify-content:space-between; margin-bottom:2px; }
 .option-label { font-size:13px; color:#333; font-weight:700; }
 .option-desc { font-size:11px; color:#888; margin-top:2px; }
 select {
@@ -183,63 +183,63 @@ padding:13px; cursor:pointer; letter-spacing:0.06em; transition:background 0.15s
 .btn-run:disabled { opacity:0.45; cursor:not-allowed; transform:none; }
 
 /* プログレス */
-.progress-wrap { display:none; margin-top:14px; }
+.progress-wrap { display:none; margin-top:2px; }
 .progress-wrap.show { display:block; }
-.progress-bar-bg { background:#e5e7eb; border-radius:99px; height:8px; overflow:hidden; margin-bottom:6px; }
+.progress-bar-bg { background:#e5e7eb; border-radius:99px; height:8px; overflow:hidden; margin-bottom:2px; }
 .progress-bar { background:#1a56db; height:100%; border-radius:99px; width:0%; transition:width 0.3s; }
 .progress-text { font-size:11px; color:#555; text-align:center; }
 
 /* エラー */
 .error-msg {
 display:none; background:#fff1f1; border:1px solid #fca5a5; border-radius:7px;
-color:#b91c1c; font-size:13px; padding:9px 13px; margin-top:10px;
+color:#b91c1c; font-size:13px; padding:9px 13px; margin-top:2px;
 }
 .error-msg.show { display:block; }
 
 /* 結果エリア */
-.result-area { display:none; margin-top:14px; animation:fadeUp 0.3s ease; }
+.result-area { display:none; margin-top:2px; animation:fadeUp 0.3s ease; }
 .result-area.show { display:block; }
 @keyframes fadeUp { from{opacity:0;transform:translateY(8px)} to{opacity:1;transform:translateY(0)} }
 
 .result-header {
-font-size:11px; font-weight:700; color:#555; letter-spacing:0.08em; margin-bottom:10px;
+font-size:11px; font-weight:700; color:#555; letter-spacing:0.08em; margin-bottom:2px;
 }
 
 /* 画像プレビュー一覧 */
-.preview-grid { display:grid; grid-template-columns:repeat(auto-fill,minmax(120px,1fr)); gap:10px; margin-bottom:12px; }
+.preview-grid { display:grid; grid-template-columns:repeat(auto-fill,minmax(120px,1fr)); gap:2px; margin-bottom:2px; }
 .preview-item { text-align:center; }
 .preview-item img { width:100%; border-radius:6px; border:1px solid #dde3ee; display:block; }
-.preview-item .preview-label { font-size:10px; color:#777; margin-top:4px; }
+.preview-item .preview-label { font-size:10px; color:#777; margin-top:2px; }
 
 /* ダウンロードボタン */
 .btn-dl {
 display:block; width:100%; background:#f0faf4; border:1px solid #a8d5b5;
 border-radius:7px; color:#217346; font-family:'BIZ UDPGothic',sans-serif;
 font-size:13px; font-weight:700; padding:10px; cursor:pointer;
-transition:background 0.15s; text-align:center; margin-bottom:8px;
+transition:background 0.15s; text-align:center; margin-bottom:2px;
 text-decoration:none;
 }
 .btn-dl:hover { background:#d4edda; }
 
 /* ファイルリスト（画像→PDF用） */
-.file-list { list-style:none; margin-bottom:12px; }
+.file-list { list-style:none; margin-bottom:2px; }
 .file-list li {
 display:flex; align-items:center; justify-content:space-between;
 font-size:13px; padding:6px 10px; background:#f8fafd;
-border:1px solid #dde3ee; border-radius:6px; margin-bottom:4px;
+border:1px solid #dde3ee; border-radius:6px; margin-bottom:2px;
 }
 .file-list li .fname { overflow:hidden; text-overflow:ellipsis; white-space:nowrap; max-width:70%; }
 .file-list li .fremove {
 background:none; border:none; color:#dc2626; font-size:16px;
 cursor:pointer; padding:0 4px; line-height:1; flex-shrink:0;
 }
-.file-list-empty { font-size:12px; color:#aaa; text-align:center; padding:8px; }
+.file-list-empty { font-size:12px; color:#aaa; text-align:center; padding:2px; }
 
 /* 注意書き */
-.note { font-size:11px; color:#888; line-height:1.8; padding:0 4px; margin-bottom:6px; }
+.note { font-size:11px; color:#888; line-height:1.8; padding:0 2px; margin-bottom:2px; }
 
-footer { margin-top:30px; text-align:center; font-size:11px; color:#aaa; }
-.footer-back { display:inline-block; margin-top:8px; color:#1a56db; font-size:11px; text-decoration:none; }
+footer { margin-top:2px; text-align:center; font-size:11px; color:#aaa; }
+.footer-back { display:inline-block; margin-top:2px; color:#1a56db; font-size:11px; text-decoration:none; }
 .footer-back:hover { text-decoration:underline; }
 
 @media(max-width:380px){
@@ -307,7 +307,7 @@ html[data-theme="dark"] .desc-box li{color:#c9ced6!important}
 <div class="drop-title">PDFをドロップ または クリックして選択</div>
 <div class="drop-sub">対応形式：PDF</div>
 </div>
-<div id="pdf-filename" style="font-size:12px;color:#1a56db;margin-bottom:12px;display:none;"></div>
+<div id="pdf-filename" style="font-size:12px;color:#1a56db;margin-bottom:2px;display:none;"></div>
 
 <div class="option-row">
 <div>
@@ -475,12 +475,12 @@ html[data-theme="dark"] .desc-box li{color:#c9ced6!important}
 </p>
 
   <!-- 解説文（使い方・具体例・FAQ） -->
-  <section class="card desc-box tool-desc" style="margin-bottom:14px;text-align:left;">
-    <h2 style="font-size:14px;margin:0 0 6px;">このツールの使い方</h2>
+  <section class="card desc-box tool-desc" style="margin-bottom:2px;text-align:left;">
+    <h2 style="font-size:14px;margin:0 0 2px;">このツールの使い方</h2>
     <p style="font-size:12px;line-height:1.9;color:#555;">「PDF→画像」ではPDFファイルをドロップして出力形式（JPG／PNG）と解像度を選び、「画像に変換する」を押すと各ページが画像になってダウンロードできます。「画像→PDF」では複数の画像を選んで用紙サイズと向きを指定し、1つのPDFにまとめます。「画像変換」ではJPG・PNG・WEBP・BMP・ICOのあいだで形式を変換できます。変換はすべてブラウザ内で行われ、ファイルがサーバーに送信されることはありません。</p>
-    <h2 style="font-size:14px;margin:14px 0 6px;">変換の具体例</h2>
+    <h2 style="font-size:14px;margin:2px 0 2px;">変換の具体例</h2>
     <p style="font-size:12px;line-height:1.9;color:#555;">たとえばA4サイズのPDFを標準（144dpi）・JPGで変換すると、1ページあたり約1,191×1,684ピクセルの画像になります。解像度を高（216dpi）にすると約1,786×2,526ピクセルとさらに高画質になりますが、ファイルも大きくなります。逆に、スマホで撮った写真を複数選んで「画像→PDF」でA4・縦向きにまとめれば、領収書や書類の写真を1つのPDFとして保存・共有できます。</p>
-    <h2 style="font-size:14px;margin:14px 0 6px;">よくある質問</h2>
+    <h2 style="font-size:14px;margin:2px 0 2px;">よくある質問</h2>
     <p style="font-size:12px;line-height:1.9;color:#555;"><strong>Q. ファイルがサーバーにアップロードされることはありますか？</strong><br>A. ありません。変換処理はすべてお使いのブラウザ内で完結し、ファイルが外部に送信されることはありません。</p>
     <p style="font-size:12px;line-height:1.9;color:#555;"><strong>Q. JPGとPNGはどちらを選べばいいですか？</strong><br>A. 写真やファイルサイズを軽くしたい場合はJPG、文字や図表をはっきり残したい場合はPNGがおすすめです。PNGは高品質ですがファイルが大きくなります。</p>
     <p style="font-size:12px;line-height:1.9;color:#555;"><strong>Q. 解像度（DPI）はどれを選べばいいですか？</strong><br>A. 画面で見るだけなら低〜中、印刷や拡大して使うなら標準〜高が目安です。解像度が高いほど画質は上がりますが、ファイルサイズも大きくなります。</p>
