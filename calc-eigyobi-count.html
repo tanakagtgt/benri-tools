@@ -49,11 +49,11 @@
 .date-grid {
   display: grid;
   grid-template-columns: 1fr 28px 1fr;
-  gap: 12px 10px;
+  gap: 2px 2px;
   align-items: end;
-  margin-bottom: 16px;
+  margin-bottom: 2px;
 }
-.arrow-center { text-align:center; color:var(--color-text-label); font-size:18px; padding-bottom:9px; }
+.arrow-center { text-align:center; color:var(--color-text-label); font-size:18px; padding-bottom:2px; }
 .space-center { text-align:center; }
 
 /* =====================================================
@@ -66,9 +66,9 @@
 .date-info-row {
   display: grid;
   grid-template-columns: 1fr 1fr;
-  gap: 10px 14px;
+  gap: 2px 2px;
   align-items: start;
-  margin-bottom: 16px;
+  margin-bottom: 2px;
   padding-bottom: 14px;
   border-bottom: 1px solid var(--color-border);
 }
@@ -79,15 +79,15 @@
   font-weight: 700;
   color: var(--color-text-sub);
   letter-spacing: 0.08em;
-  margin-bottom: 5px;
+  margin-bottom: 2px;
 }
 /* 今日の日付（2行表示：令和8 2026年／10月9日（金）） */
 .today-box { text-align: left; }
 .today-text { font-size: 15px; font-weight: 700; color: var(--color-text); line-height: 1.6; }
 
 /* 和暦⇔西暦変換：「元号＋年数＋年」と「⇔＋西暦＋年」の2グループ。幅が足りなければグループ単位で折り返す */
-.era-conv-row { display: flex; align-items: center; gap: 4px 6px; flex-wrap: wrap; }
-.era-conv-grp { display: inline-flex; align-items: center; gap: 4px; white-space: nowrap; }
+.era-conv-row { display: flex; align-items: center; gap: 2px 2px; flex-wrap: wrap; }
+.era-conv-grp { display: inline-flex; align-items: center; gap: 2px; white-space: nowrap; }
 .era-conv-row select,
 .era-conv-row input {
   border: 1px solid var(--color-border-input);
@@ -106,14 +106,14 @@
 .era-conv-row input { width: 62px; }
 .era-conv-unit { font-size: 13px; color: var(--color-text-sub); }
 .era-conv-arrow { font-size: 16px; font-weight: 700; color: var(--color-primary); }
-.era-conv-note { font-size: 11px; color: var(--color-text-muted); margin-top: 6px; line-height: 1.6; min-height: 1.6em; }
+.era-conv-note { font-size: 11px; color: var(--color-text-muted); margin-top: 2px; line-height: 1.6; min-height: 1.6em; }
 .era-conv-note.error { color: var(--color-error-text); }
 
 /* オプション欄・有給休暇欄の区切り線（同じ見た目なので1クラスに共通化） */
 .bordered-section {
   border-top: 1px solid var(--color-border);
-  padding-top: 14px;
-  margin-bottom: 16px;
+  padding-top: 2px;
+  margin-bottom: 2px;
 }
 .checkbox-list { display:flex; flex-direction:column; gap:2px; }
 /* common.cssの.checkbox-item（min-height:44px）は9個並ぶと間延びするため、この一覧だけ詰める */
@@ -124,23 +124,23 @@
 .rule-cnt { flex-shrink:0; width:44px; text-align:right; font-size:14px; font-weight:700; color:var(--color-text-muted); font-variant-numeric:tabular-nums; }
 .rule-cnt.on { color:var(--color-error-text); }
 /* 休業期間 開始日の左に出す「実際に休みになる日数」 */
-.kyugyo-start-row { display:flex; gap:6px; align-items:center; }
+.kyugyo-start-row { display:flex; gap:2px; align-items:center; }
 .kyugyo-start-row input { flex:1; min-width:0; }
 .kyugyo-cnt { flex-shrink:0; min-width:36px; text-align:right; font-size:14px; font-weight:700; color:var(--color-text-muted); font-variant-numeric:tabular-nums; }
 .kyugyo-cnt.on { color:var(--color-error-text); }
 /* 日数表示ぶん横幅が減るので、520px以下は休業期間を縦積みにする */
 @media (max-width:520px) {
-  .kyugyo-row { grid-template-columns:1fr; gap:8px 0; }
+  .kyugyo-row { grid-template-columns:1fr; gap:2px 0; }
   .kyugyo-row .arrow-center { display:none; }
 }
 
-.leave-note { font-size:11px; color:var(--color-text-muted); margin-top:8px; line-height:1.6; }
+.leave-note { font-size:11px; color:var(--color-text-muted); margin-top:2px; line-height:1.6; }
 
 /* =====================================================
    休業期間（複数追加）エリア
    ===================================================== */
-.kyugyo-row { margin-bottom:10px; }
-.kyugyo-end-row { display:flex; gap:6px; align-items:center; }
+.kyugyo-row { margin-bottom:2px; }
+.kyugyo-end-row { display:flex; gap:2px; align-items:center; }
 .kyugyo-end-row input { flex:1; }
 .btn-kyugyo-remove {
   flex-shrink:0;
@@ -172,7 +172,7 @@
 .btn-kyugyo-add:hover { background:var(--color-chip-hover); }
 
 /* メイン結果の下に表示する日付（西暦／和暦・曜日付き） */
-.result-reiwa { font-size:14px; font-weight:700; color:var(--color-text); margin-top:4px; line-height:1.6; text-align:center; }
+.result-reiwa { font-size:14px; font-weight:700; color:var(--color-text); margin-top:2px; line-height:1.6; text-align:center; }
 .result-reiwa .nw { white-space:nowrap; } /* 日付の途中で折り返さない（「～」の所で折り返す） */
 
 /* 結果：総日数 － 休日合計 ＝ 営業日数（3分割＋演算記号） */
@@ -181,11 +181,11 @@
   grid-template-columns: 1fr auto 1fr auto 1.25fr; /* 営業日数の枠だけ少し広く */
   gap: 4px;
   align-items: center;
-  margin-bottom: 8px;
+  margin-bottom: 2px;
 }
 .eq-row .b-num { font-size: 26px; }
 /* 営業日数（結果の本命）だけ文字と枠をひと回り大きく */
-.eq-row .eq-main { padding: 15px 6px; }
+.eq-row .eq-main { padding: 2px 2px; }
 .eq-row .eq-main .b-num { font-size: 32px; }
 .eq-row .eq-main .b-label { font-size: 12px; }
 .eq-op { font-size: 18px; font-weight: 700; color: var(--color-text-sub); text-align: center; }
@@ -196,16 +196,16 @@
   background: var(--color-input-bg);
   border: 1px solid var(--color-border);
   border-radius: var(--radius-btn);
-  padding: 10px 8px;
-  margin-top: 10px;
+  padding: 2px 2px;
+  margin-top: 2px;
   text-align: center;
 }
 .kyugyo-summary.show { display: block; }
 .kyugyo-summary .b-label { margin: 0 0 2px; }
 
 /* 結果：土日／祝日等／月～金休日／追加休日（4分割。ラベルが長いので余白を詰める） */
-.breakdown-4 { grid-template-columns: repeat(4, 1fr); gap: 6px; }
-.breakdown-4 .breakdown-item { padding: 11px 2px; }
+.breakdown-4 { grid-template-columns: repeat(4, 1fr); gap: 2px; }
+.breakdown-4 .breakdown-item { padding: 2px 2px; }
 
 /* サブ結果6項目のアクセントカラー（デフォルト色以外だけ上書き） */
 .b-offtotal { color:var(--color-error-text); } /* 休日合計 */
@@ -217,12 +217,12 @@
 /* 期間内の祝日・年末年始 一覧 */
 .holiday-section {
   background:var(--color-error-bg); border:1px solid var(--color-border); border-radius:8px;
-  padding:12px 14px; margin-bottom:12px;
+  padding:2px 2px; margin-bottom:2px;
   max-height:180px; overflow-y:auto; display:none;
 }
 .holiday-section::-webkit-scrollbar { width:4px; }
 .holiday-section::-webkit-scrollbar-thumb { background:var(--color-border-input); border-radius:99px; }
-.holiday-header { font-size:11px; font-weight:700; color:var(--color-text-muted); letter-spacing:0.08em; margin-bottom:8px; }
+.holiday-header { font-size:11px; font-weight:700; color:var(--color-text-muted); letter-spacing:0.08em; margin-bottom:2px; }
 .holiday-list { list-style:none; }
 .holiday-list li {
   display:flex; justify-content:space-between; font-size:13px;
@@ -232,7 +232,7 @@
 .holiday-name { color:var(--color-text-muted); }
 
 /* 結果コピー用ボタン（3つ縦積み。common.cssの.btn-copyを流用し、Excel系だけ配色を上書き） */
-.copy-buttons { display:flex; flex-direction:column; gap:8px; }
+.copy-buttons { display:flex; flex-direction:column; gap:2px; }
 .btn-copy.excel-btn { color:var(--color-success-text); border-color:var(--color-success-border); background:var(--color-success-bg); }
 .btn-copy.excel-btn:hover { background:var(--color-success-hover); }
 
@@ -244,9 +244,9 @@
 .calendar-area { display:none; }
 .calendar-area.show { display:block; animation:fadeUp 0.3s ease; }
 /* ※色は common.css の --cal-* 変数（ライト／ダーク両対応） */
-.cal-section-title { font-size:13px; font-weight:700; color:var(--color-text); margin-bottom:12px; }
-.calendar-legend { display:flex; gap:12px; flex-wrap:wrap; margin-bottom:16px; }
-.legend-item { display:flex; align-items:center; gap:5px; font-size:11px; color:var(--color-text-sub); }
+.cal-section-title { font-size:13px; font-weight:700; color:var(--color-text); margin-bottom:2px; }
+.calendar-legend { display:flex; gap:2px; flex-wrap:wrap; margin-bottom:2px; }
+.legend-item { display:flex; align-items:center; gap:2px; font-size:11px; color:var(--color-text-sub); }
 .legend-dot { width:13px; height:13px; border-radius:3px; flex-shrink:0; }
 .ld-business { background:var(--cal-business-bg); border:1px solid var(--cal-business-border); }
 .ld-weekend  { background:var(--cal-weekend-bg); border:1px solid var(--cal-weekend-border); }
@@ -254,16 +254,16 @@
 .ld-outside  { background:var(--cal-outside-bg); border:1px solid var(--cal-outside-border); }
 .ld-leave    { background:var(--cal-leave-bg); border:1px solid var(--cal-leave-border); }
 
-.cal-month-block { margin-bottom:22px; }
+.cal-month-block { margin-bottom:2px; }
 .cal-month-block:last-child { margin-bottom:0; }
-.cal-month-header { display:flex; align-items:center; justify-content:space-between; margin-bottom:8px; }
+.cal-month-header { display:flex; align-items:center; justify-content:space-between; margin-bottom:2px; }
 .cal-month-label { font-size:13px; font-weight:700; color:var(--color-primary); letter-spacing:0.04em; }
 .cal-month-count {
   font-size:12px; font-weight:700; color:var(--color-primary);
-  background:var(--color-primary-bg); border:1px solid var(--color-primary-border); border-radius:99px; padding:2px 10px;
+  background:var(--color-primary-bg); border:1px solid var(--color-primary-border); border-radius:99px; padding:2px 2px;
 }
-.cal-grid { display:grid; grid-template-columns:repeat(7,1fr); gap:3px; }
-.cal-head { text-align:center; font-size:11px; font-weight:700; padding:4px 2px; color:var(--color-text-sub); }
+.cal-grid { display:grid; grid-template-columns:repeat(7,1fr); gap:2px; }
+.cal-head { text-align:center; font-size:11px; font-weight:700; padding:2px 2px; color:var(--color-text-sub); }
 .cal-head.sun { color:var(--cal-head-sun); }
 .cal-head.sat { color:var(--cal-head-sat); }
 .cal-cell {
@@ -273,7 +273,7 @@
 .cal-date { font-size:clamp(11px,2.5vw,13px); font-weight:700; line-height:1; }
 .cal-count {
   font-size:clamp(9px,2vw,10px); font-weight:700; line-height:1;
-  color:var(--cal-count-text); background:var(--cal-count-bg); border-radius:99px; padding:0 3px; min-width:14px; text-align:center;
+  color:var(--cal-count-text); background:var(--cal-count-bg); border-radius:99px; padding:0 2px; min-width:14px; text-align:center;
 }
 .cal-cell.empty   { background:transparent; border-color:transparent; }
 .cal-cell.outside { background:var(--cal-outside-bg); border-color:var(--cal-outside-border); }
@@ -298,14 +298,14 @@
 .cal-cell.today-mark { outline:2px solid var(--cal-today); outline-offset:1px; }
 
 /* ===== 解説エリア（外出しした解説文の受け皿） ===== */
-.desc-area { margin-top: 28px; }
-.desc-area h2 { font-size: 16px; font-weight: 700; color: var(--color-text); margin: 24px 0 10px; }
-.desc-area h3 { font-size: 14px; font-weight: 700; color: var(--color-text); margin: 18px 0 8px; }
+.desc-area { margin-top: 2px; }
+.desc-area h2 { font-size: 16px; font-weight: 700; color: var(--color-text); margin: 2px 0 2px; }
+.desc-area h3 { font-size: 14px; font-weight: 700; color: var(--color-text); margin: 2px 0 2px; }
 .desc-area p, .desc-area li { font-size: 13px; line-height: 1.8; color: var(--color-text-sub); }
-.desc-area ul { padding-left: 18px; margin-bottom: 10px; }
+.desc-area ul { padding-left: 18px; margin-bottom: 2px; }
 
 @media (max-width:440px) {
-  .date-grid { grid-template-columns:1fr; gap:8px 0; }
+  .date-grid { grid-template-columns:1fr; gap:2px 0; }
   .arrow-center, .space-center { display:none; }
 }
 </style>
@@ -444,7 +444,7 @@
     <div class="bordered-section">
       <div class="section-title">▶ 有給休暇・休業期間を除外する（任意）</div>
 
-      <div class="input-group" style="margin-bottom:12px;">
+      <div class="input-group" style="margin-bottom:2px;">
         <label for="leaveAnnual">有給休暇（日）</label>
         <input type="number" id="leaveAnnual" inputmode="numeric" placeholder="例：3" min="0" oninput="onInputChange()">
       </div>
@@ -494,7 +494,7 @@
         </div>
       </div>
       <!-- 休日の内訳（4分割・すべて赤）：土日／祝日等／月～金休日／追加休日 -->
-      <div class="breakdown breakdown-4" id="breakdownGrid2" style="margin-bottom:12px;">
+      <div class="breakdown breakdown-4" id="breakdownGrid2" style="margin-bottom:2px;">
         <div class="breakdown-item">
           <div class="b-num b-weekend placeholder" id="bWeekend">—</div>
           <div class="b-label">土日</div>
@@ -585,7 +585,7 @@
 
 
 <style>
-  .hayami-table { width: 100%; border-collapse: collapse; font-size: 12px; margin: 8px 0 4px; }
+  .hayami-table { width: 100%; border-collapse: collapse; font-size: 12px; margin: 2px 0 2px; }
   .hayami-table th, .hayami-table td { border: 1px solid var(--color-border); padding: 4px 6px; text-align: center; white-space: nowrap; }
   .hayami-table th { background: var(--color-input-bg); color: var(--color-text); }
 </style>
