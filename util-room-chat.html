@@ -1,0 +1,261 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="UTF-8">
+<link rel="icon" type="image/png" sizes="32x32" href="/icons/util-room-chat-32.png">
+<link rel="icon" type="image/png" sizes="192x192" href="/icons/util-room-chat-192.png">
+<link rel="apple-touch-icon" href="/icons/util-room-chat-180.png">
+<script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-2195458991382480" crossorigin="anonymous"></script>
+<link rel="canonical" href="https://arigato-tools.com/util-room-chat">
+<!-- Google tag (gtag.js) -->
+<script async src="https://www.googletagmanager.com/gtag/js?id=G-NXJCSR0EX1"></script>
+<script>window.dataLayer=window.dataLayer||[];function gtag(){dataLayer.push(arguments);}gtag('js',new Date());gtag('config','G-NXJCSR0EX1');</script>
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>部屋チャット｜登録不要のグループチャット、部屋を作って招待URLを送るだけ</title>
+<meta name="description" content="登録不要・無料のグループチャット。部屋を作って招待URLや部屋IDを送るだけで、LINEグループみたいにみんなでチャットできます。1人用のメモ部屋にも。ニックネームだけで入室OK、ブラウザで使えます。">
+<meta property="og:title" content="部屋チャット｜登録不要のグループチャット">
+<meta property="og:description" content="部屋を作って招待URLを送るだけ。登録不要でみんなでチャットできます。">
+<meta property="og:url" content="https://arigato-tools.com/util-room-chat">
+<meta property="og:image" content="https://arigato-tools.com/images/ogp-default.png">
+<meta property="og:type" content="website">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=BIZ+UDPGothic:wght@400;700&display=swap" rel="stylesheet">
+<script src="https://cdnjs.cloudflare.com/ajax/libs/qrcodejs/1.0.0/qrcode.min.js"></script>
+<link rel="stylesheet" href="/common.css">
+<style>
+.setup label{display:block;font-size:13px;font-weight:700;margin:0 0 5px}
+.setup input[type="text"]{width:100%;border:1px solid var(--color-border);border-radius:8px;background:var(--color-input-bg);color:var(--color-text);font-size:15px;padding:11px;margin-bottom:12px;box-sizing:border-box}
+.setup .row{display:flex;gap:8px;flex-wrap:wrap}.setup .row button{flex:1;min-height:46px}
+.hint{font-size:12px;color:var(--color-text-muted);line-height:1.7;margin-top:8px}
+.room-head{display:flex;align-items:center;gap:8px;flex-wrap:wrap;margin-bottom:10px}
+.room-head .rname{font-weight:700;font-size:16px;color:var(--color-text)}
+.room-head .rid{font-size:12px;color:var(--color-text-muted)}
+.room-head button{min-height:36px;padding:6px 10px;font-size:12px}
+.chat-box{background:#8fb8d8;border-radius:12px;padding:14px 12px;height:52vh;min-height:320px;overflow-y:auto}
+html[data-theme="dark"] .chat-box{background:#2b3a47}
+.msg{display:flex;flex-direction:column;margin-bottom:10px;max-width:82%}
+.msg .who{font-size:11px;color:#234;margin:0 4px 2px}
+html[data-theme="dark"] .msg .who{color:#cfe0ee}
+.msg .bubble{background:#fff;color:#222;border-radius:14px;padding:9px 12px;font-size:14px;line-height:1.6;white-space:pre-wrap;word-break:break-word;box-shadow:0 1px 2px rgba(0,0,0,.15)}
+.msg .time{font-size:10px;color:#345;margin:2px 4px 0}
+html[data-theme="dark"] .msg .time{color:#b9cbdc}
+.msg.mine{align-self:flex-end;margin-left:auto;align-items:flex-end}
+.msg.mine .bubble{background:#9be15d}
+.msg.mine .who{display:none}
+.chat-empty{text-align:center;color:#234;font-size:13px;padding:30px 10px;line-height:1.8}
+html[data-theme="dark"] .chat-empty{color:#cfe0ee}
+.send-row{display:flex;gap:8px;margin-top:10px}
+.send-row textarea{flex:1;border:1px solid var(--color-border);border-radius:10px;background:var(--color-input-bg);color:var(--color-text);font-size:15px;padding:10px;min-height:46px;max-height:120px;resize:vertical;box-sizing:border-box;font-family:inherit}
+.send-row button{min-width:76px;min-height:46px}
+.status{font-size:13px;margin-top:8px;line-height:1.6}.status.error{color:#c0392b}.status.ok{color:#1a7a3a}
+.tool-desc{background:var(--color-card);border:1px solid var(--color-border);border-radius:var(--radius-card);padding:16px 18px;margin-bottom:14px;font-size:13px;line-height:1.8;color:var(--color-text-sub);box-shadow:0 1px 4px rgba(0,0,0,.06)}
+.tool-desc h2{font-size:15px;color:var(--color-text);margin-bottom:8px}.tool-desc h3{font-size:13px;color:var(--color-text);margin:14px 0 4px}.tool-desc p{margin-bottom:6px}.tool-desc ul{padding-left:18px}
+</style>
+</head>
+<body>
+<div class="container">
+<div id="topNavSlot"></div>
+<header><h1>💬 部屋チャット</h1><p class="subtitle">※ 登録不要のグループチャット<br>※ 部屋を作って招待URLを送るだけ、IDを知っていれば誰でも入れます</p></header>
+
+<div class="card setup" id="setupCard">
+<label for="nickInput">ニックネーム</label>
+<input type="text" id="nickInput" maxlength="20" placeholder="例：通りすがり">
+<label for="roomNameInput">新しい部屋の名前（作る場合）</label>
+<input type="text" id="roomNameInput" maxlength="30" placeholder="例：クラスの連絡部屋">
+<div class="row"><button class="btn-calc" id="createBtn">部屋を作る</button></div>
+<p class="hint">作ると部屋IDと招待URLが発行されます。代表者は部屋を削除できます。</p>
+<hr style="margin:16px 0;border:none;border-top:1px solid var(--color-border)">
+<label for="joinInput">部屋IDで入る</label>
+<input type="text" id="joinInput" maxlength="16" placeholder="例：abcd2345">
+<div class="row"><button class="btn-action" id="joinBtn">この部屋に入る</button></div>
+<div class="status" id="setupStatus"></div>
+</div>
+
+<div class="card" id="chatCard" style="display:none">
+<div class="room-head">
+<span class="rname" id="roomNameLabel"></span>
+<span class="rid" id="roomIdLabel"></span>
+<button class="btn-action" id="copyUrlBtn">招待URLをコピー</button>
+<button class="btn-action" id="copyIdBtn">部屋IDをコピー</button>
+<button class="btn-action" id="leaveBtn">部屋を出る</button>
+<button class="btn-action" id="deleteRoomBtn" style="display:none;color:#c0392b">部屋を削除</button>
+</div>
+<div class="chat-box" id="chatBox"><div class="chat-empty">読み込み中…</div></div>
+<div class="send-row">
+<textarea id="msgInput" maxlength="500" placeholder="メッセージを入力（500文字まで）"></textarea>
+<button class="btn-calc" id="sendBtn">送信</button>
+</div>
+<div class="status" id="chatStatus"></div>
+</div>
+
+<section class="tool-desc">
+<h2>部屋チャットとは</h2>
+<p>登録不要・無料のグループチャットです。代表者が部屋を作って招待URLや部屋IDを送るだけで、LINEグループみたいにみんなでチャットできます。アカウント登録もアプリのインストールもいりません。ニックネームを入れるだけで入室できます。</p>
+<h3>使い方</h3>
+<ul>
+<li>部屋を作る人：ニックネームと部屋の名前を入れて「部屋を作る」。発行された招待URLをコピーして、入ってほしい人に送ってください。</li>
+<li>入る人：招待URLを開くか、部屋IDを入力して「この部屋に入る」。IDを知っていれば誰でも入れます。</li>
+<li>1人でメモ部屋として使うこともできます。</li>
+</ul>
+<h3>利用シーン</h3>
+<ul>
+<li>LINEが使えない子同士のクラス連絡、部活・サークルの一時的な連絡部屋</li>
+<li>イベントや旅行の打ち合わせで、その場限りのグループチャットがほしいとき</li>
+<li>家族・友達とのちょっとしたやりとりに、登録なしでサッと部屋を作って招待</li>
+</ul>
+<h3>仕様・注意</h3>
+<ul>
+<li>メッセージは500文字まで。連投防止のため、投稿間隔に短い制限があります。</li>
+<li>部屋は最終投稿から30日たつと自動で削除されます。大事な内容は別に保存してください。</li>
+<li>部屋を作った代表者は「部屋を削除」ボタンでいつでも部屋ごと消せます（管理キーは作成したブラウザに保存されます）。</li>
+<li>部屋IDを知っている人は誰でも読んで書き込めます。個人情報や秘密の内容は書かないでください。</li>
+</ul>
+<h3>よくある質問</h3>
+<p><strong>Q. 登録は必要ですか？</strong><br>不要です。ニックネームだけでグループチャットを始められます。</p>
+<p><strong>Q. 部屋IDを忘れたらどうなりますか？</strong><br>招待URLを開いたブラウザには部屋が記憶されますが、ID自体を忘れると入れなくなります。招待URLをメモしておくのがおすすめです。</p>
+<p><strong>Q. スマホでも使えますか？</strong><br>使えます。ブラウザで開くだけで、アプリ不要です。</p>
+</section>
+<div id="shareAreaSlot"></div><div id="resetBtnSlot"></div><div id="bottomNavSlot"></div><div id="adAreaSlot"></div>
+</div>
+<div id="qrModalSlot"></div><div id="footerSlot"></div>
+<script src="/common.js"></script>
+<script>
+const CURRENT_TOOL_ID='util-room-chat';const STORAGE_KEY='util_room_chat_settings';
+const $=id=>document.getElementById(id);
+let settings={};
+try{settings=JSON.parse(localStorage.getItem(STORAGE_KEY)||'{}')}catch(e){}
+if(!settings.clientId){settings.clientId='c'+Math.random().toString(36).slice(2)+Date.now().toString(36)}
+function save(){try{localStorage.setItem(STORAGE_KEY,JSON.stringify(settings))}catch(e){}}
+save();
+$('nickInput').value=settings.nick||'';
+let roomId=null,lastId=0,pollTimer=null,seenIds=new Set();
+
+function setStatus(el,text,cls){el.textContent=text||'';el.className='status '+(cls||'')}
+function nick(){const n=$('nickInput').value.trim();if(n){settings.nick=n;save()}return n}
+function esc(s){const d=document.createElement('div');d.textContent=s;return d.innerHTML}
+function fmtTime(iso){const d=new Date(iso);return (d.getMonth()+1)+'/'+d.getDate()+' '+String(d.getHours()).padStart(2,'0')+':'+String(d.getMinutes()).padStart(2,'0')}
+
+async function api(path,opts){
+  const r=await fetch(path,opts);
+  let data=null;try{data=await r.json()}catch(e){}
+  if(!r.ok||!data||!data.ok){const err=new Error((data&&data.error)||('http_'+r.status));err.code=data&&data.error;throw err}
+  return data;
+}
+function errText(e){
+  if(e.code==='too_fast')return '少し間隔をあけてから送ってください。';
+  if(e.code==='not_found')return '部屋が見つかりません。IDを確認してください（30日たつと自動削除されます）。';
+  if(e.code==='bad_name')return 'ニックネーム（20文字まで）を入れてください。';
+  if(e.code==='bad_message')return 'メッセージは1〜500文字で入れてください。';
+  return '通信エラーです。時間をおいて試してください。';
+}
+
+$('createBtn').addEventListener('click',async()=>{
+  if(!nick()){setStatus($('setupStatus'),'ニックネームを入れてください。','error');return}
+  $('createBtn').disabled=true;
+  try{
+    const data=await api('/api/room-chat?action=create',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({roomName:$('roomNameInput').value.trim()})});
+    settings.adminKeys=settings.adminKeys||{};settings.adminKeys[data.roomId]=data.adminKey;save();
+    enterRoom(data.roomId,data.roomName);
+  }catch(e){setStatus($('setupStatus'),errText(e),'error')}
+  $('createBtn').disabled=false;
+});
+$('joinBtn').addEventListener('click',()=>{
+  if(!nick()){setStatus($('setupStatus'),'ニックネームを入れてください。','error');return}
+  const id=$('joinInput').value.trim().toLowerCase();
+  if(!id){setStatus($('setupStatus'),'部屋IDを入れてください。','error');return}
+  enterRoom(id,null);
+});
+
+async function enterRoom(id,name){
+  roomId=id;lastId=0;seenIds=new Set();
+  $('setupCard').style.display='none';$('chatCard').style.display='';
+  $('roomNameLabel').textContent=name||'チャット部屋';
+  $('roomIdLabel').textContent='ID: '+id;
+  $('deleteRoomBtn').style.display=(settings.adminKeys&&settings.adminKeys[id])?'':'none';
+  $('chatBox').innerHTML='<div class="chat-empty">読み込み中…</div>';
+  history.replaceState(null,'','?room='+encodeURIComponent(id));
+  settings.lastRoom=id;save();
+  try{await loadMessages(true)}catch(e){setStatus($('chatStatus'),errText(e),'error')}
+  clearInterval(pollTimer);
+  pollTimer=setInterval(()=>{loadMessages(false).catch(()=>{})},3000);
+}
+function leaveRoom(){
+  clearInterval(pollTimer);roomId=null;
+  $('chatCard').style.display='none';$('setupCard').style.display='';
+  history.replaceState(null,'',location.pathname);
+}
+$('leaveBtn').addEventListener('click',leaveRoom);
+
+async function loadMessages(initial){
+  if(!roomId)return;
+  const data=await api('/api/room-chat?room='+encodeURIComponent(roomId)+'&after='+(initial?0:lastId));
+  $('roomNameLabel').textContent=data.room.name;
+  if(initial)$('chatBox').innerHTML='';
+  const box=$('chatBox');
+  const nearBottom=box.scrollHeight-box.scrollTop-box.clientHeight<120;
+  let added=false;
+  for(const m of data.messages){
+    if(seenIds.has(m.id))continue;
+    seenIds.add(m.id);added=true;
+    if(m.id>lastId)lastId=m.id;
+    const div=document.createElement('div');
+    div.className='msg'+(m.client_id===settings.clientId?' mine':'');
+    div.innerHTML='<div class="who">'+esc(m.name)+'</div><div class="bubble">'+esc(m.message)+'</div><div class="time">'+fmtTime(m.created_at)+'</div>';
+    box.appendChild(div);
+  }
+  if(initial&&data.messages.length===0){
+    box.innerHTML='<div class="chat-empty">まだメッセージがありません。<br>招待URLを送って、みんなを呼んでみましょう。</div>';
+  }else if(added&&box.querySelector('.chat-empty')){
+    box.querySelector('.chat-empty').remove();
+  }
+  if(initial||nearBottom)box.scrollTop=box.scrollHeight;
+}
+
+async function send(){
+  const text=$('msgInput').value.trim();
+  if(!text)return;
+  if(!nick()){setStatus($('chatStatus'),'ニックネームが必要です。','error');return}
+  $('sendBtn').disabled=true;
+  try{
+    await api('/api/room-chat?action=post',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({roomId:roomId,name:nick(),message:text,clientId:settings.clientId})});
+    $('msgInput').value='';setStatus($('chatStatus'),'','');
+    await loadMessages(false);
+  }catch(e){setStatus($('chatStatus'),errText(e),'error')}
+  $('sendBtn').disabled=false;
+  $('msgInput').focus();
+}
+$('sendBtn').addEventListener('click',send);
+$('msgInput').addEventListener('keydown',e=>{if(e.key==='Enter'&&(e.ctrlKey||e.metaKey)){e.preventDefault();send()}});
+
+async function copyText(text,msg){
+  try{await navigator.clipboard.writeText(text);setStatus($('chatStatus'),msg,'ok')}
+  catch(e){prompt('コピーしてください',text)}
+}
+$('copyUrlBtn').addEventListener('click',()=>copyText(location.origin+location.pathname+'?room='+roomId,'招待URLをコピーしました。'));
+$('copyIdBtn').addEventListener('click',()=>copyText(roomId,'部屋IDをコピーしました。'));
+$('deleteRoomBtn').addEventListener('click',async()=>{
+  if(!confirm('この部屋を削除しますか？メッセージもすべて消えます。'))return;
+  try{
+    await api('/api/room-chat?room='+encodeURIComponent(roomId),{method:'DELETE',headers:{'Content-Type':'application/json'},body:JSON.stringify({adminKey:settings.adminKeys[roomId]})});
+    delete settings.adminKeys[roomId];save();
+    leaveRoom();setStatus($('setupStatus'),'部屋を削除しました。','ok');
+  }catch(e){setStatus($('chatStatus'),errText(e),'error')}
+});
+
+const params=new URLSearchParams(location.search);
+const paramRoom=(params.get('room')||'').trim().toLowerCase();
+if(paramRoom){
+  $('joinInput').value=paramRoom;
+  if(settings.nick)enterRoom(paramRoom,null);
+  else setStatus($('setupStatus'),'ニックネームを入れて「この部屋に入る」を押してください。','ok');
+}
+function calculateInputs(){return null}
+function calculateResult(){return null}
+function displayResult(){}
+function buildShareText(){return '部屋チャット｜登録不要のグループチャット、部屋を作って招待URLを送るだけ'}
+function buildShareUrl(){return 'https://arigato-tools.com/util-room-chat'}
+function onResetExtra(){}
+</script>
+</body>
+</html>
