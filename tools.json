@@ -371,5 +371,16 @@
     "desc": "5×5盤・駒6枚のお手軽2人用ゲーム。スマホ1台で2人対戦、1人でも練習できる暇つぶしミニ将棋",
     "yomi": "ごごしょうぎ",
     "date": "2026-12-15"
+  },
+  {
+    "id": "util-gomoku",
+    "name": "五目並べ",
+    "url": "https://arigato-tools.com/util-gomoku",
+    "file": "util-gomoku.html",
+    "emoji": "⚫",
+    "category": "util",
+    "desc": "15×15盤のお手軽2人用ゲーム。スマホ1台で2人対戦、1人でも練習できる暇つぶし五目並べ",
+    "yomi": "ごもくならべ",
+    "date": "2026-12-15"
   }
 ]
