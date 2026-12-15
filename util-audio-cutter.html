@@ -51,19 +51,19 @@
     border: 2px dashed var(--color-border-input);
     background: var(--color-input-bg);
     border-radius: var(--radius-card);
-    padding: 26px 16px;
+    padding: 2px 2px;
     text-align: center;
     cursor: pointer;
     transition: all 0.2s ease;
-    margin-bottom: 12px;
+    margin-bottom: 2px;
   }
   .file-dropzone.dragover { border-color: var(--color-primary); background: var(--color-primary-bg); }
   .file-dropzone .icon { font-size: 30px; }
-  .file-dropzone p { margin: 8px 0 0; font-size: 14px; color: var(--color-text-sub); }
+  .file-dropzone p { margin: 2px 0 0; font-size: 14px; color: var(--color-text-sub); }
   .file-dropzone .sub { font-size: 11px; color: var(--color-text-muted); }
 
   /* ---- 読み込み済みファイルのチップ（複数ファイル切替） ---- */
-  .file-chips { display: none; flex-wrap: wrap; gap: 8px; margin-bottom: 12px; }
+  .file-chips { display: none; flex-wrap: wrap; gap: 2px; margin-bottom: 2px; }
   .file-chip {
     display: inline-flex; align-items: center;
     max-width: 100%;
@@ -93,7 +93,7 @@
   .chip-x:hover { color: var(--color-error-text); }
 
   /* ---- 状態メッセージ ---- */
-  .status-msg { font-size: 13px; color: var(--color-text-sub); min-height: 20px; margin-top: 6px; word-break: break-all; }
+  .status-msg { font-size: 13px; color: var(--color-text-sub); min-height: 20px; margin-top: 2px; word-break: break-all; }
 
   /* ---- ファイル情報 ---- */
   .audio-info table { width: 100%; border-collapse: collapse; font-size: 13px; }
@@ -117,10 +117,10 @@
     background: #f59e0b; /* 分割線はオレンジ固定（ライト/ダーク両方で見える） */
     border-radius: 1px;
   }
-  .player-controls { display: flex; justify-content: center; gap: 10px; margin: 10px 0 12px; }
+  .player-controls { display: flex; justify-content: center; gap: 2px; margin: 2px 0 2px; }
   /* 再生速度・音量（2列） */
-  .sub-controls { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; margin-bottom: 14px; }
-  .sc-item label { display: block; font-size: 11px; font-weight: 700; color: var(--color-text-sub); letter-spacing: 0.08em; margin-bottom: 4px; }
+  .sub-controls { display: grid; grid-template-columns: 1fr 1fr; gap: 2px; margin-bottom: 2px; }
+  .sc-item label { display: block; font-size: 11px; font-weight: 700; color: var(--color-text-sub); letter-spacing: 0.08em; margin-bottom: 2px; }
   .sc-item select {
     width: 100%;
     border: 1px solid var(--color-border-input);
@@ -144,7 +144,7 @@
   .player-btn:hover { background: var(--color-chip-hover); }
 
   /* ---- 分割点の手動入力 ---- */
-  .manual-row { display: flex; gap: 8px; margin: 12px 0; }
+  .manual-row { display: flex; gap: 2px; margin: 2px 0; }
   .manual-row input {
     flex: 1; min-width: 0;
     border: 1px solid var(--color-border-input);
@@ -159,12 +159,12 @@
   .manual-row .btn-action { flex: 0 0 auto; padding: 10px 18px; }
 
   /* ---- 分割点一覧 ---- */
-  .split-summary { font-size: 12px; color: var(--color-text-muted); margin-bottom: 8px; }
+  .split-summary { font-size: 12px; color: var(--color-text-muted); margin-bottom: 2px; }
   .table-wrap {
     max-height: 220px; overflow-y: auto;
     border: 1px solid var(--color-border);
     border-radius: var(--radius-btn);
-    margin-bottom: 14px;
+    margin-bottom: 2px;
   }
   .splits-table { width: 100%; border-collapse: collapse; font-size: 14px; }
   .splits-table th, .splits-table td { padding: 8px 10px; border-bottom: 1px solid var(--color-border); text-align: left; }
@@ -181,7 +181,7 @@
     border-radius: var(--radius-input);
     padding: 6px 12px; min-height: 36px; cursor: pointer;
   }
-  .export-note { font-size: 11px; color: var(--color-text-muted); line-height: 1.7; margin-top: 4px; }
+  .export-note { font-size: 11px; color: var(--color-text-muted); line-height: 1.7; margin-top: 2px; }
   #btnZip:disabled, #btnIndividual:disabled { opacity: 0.5; cursor: not-allowed; }
 
   /* =====================================================
@@ -191,14 +191,14 @@
     background: var(--color-card);
     border: 1px solid var(--color-border);
     border-radius: var(--radius-card);
-    padding: 16px 18px;
-    margin-bottom: 14px;
+    padding: 2px 2px;
+    margin-bottom: 2px;
     font-size: 13px; line-height: 1.8;
     color: var(--color-text-sub);
     box-shadow: 0 1px 4px rgba(0,0,0,0.06);
   }
-  .tool-desc h2 { font-size: 15px; color: var(--color-text); margin-bottom: 8px; }
-  .tool-desc h3 { font-size: 13px; color: var(--color-text); margin: 14px 0 4px; }
+  .tool-desc h2 { font-size: 15px; color: var(--color-text); margin-bottom: 2px; }
+  .tool-desc h3 { font-size: 13px; color: var(--color-text); margin: 2px 0 2px; }
   .tool-desc ul { padding-left: 18px; }
   .tool-desc li { margin-bottom: 2px; }
 </style>
@@ -226,7 +226,7 @@
     </div>
     <p class="mode-note" id="modeNote"></p>
 
-    <div class="section-title" style="margin-top:16px;">▶ ② ファイルを選ぶ（複数OK）</div>
+    <div class="section-title" style="margin-top:2px;">▶ ② ファイルを選ぶ（複数OK）</div>
     <div class="file-dropzone" id="dropzone">
       <div class="icon">🎵</div>
       <p><strong>ここに音声ファイルをドラッグ＆ドロップ</strong></p>
@@ -245,7 +245,7 @@
     <!-- ③ 再生して分割点を決める -->
     <div class="card">
       <div class="section-title">▶ ③ 再生して分割点を置く</div>
-      <div class="audio-info" style="margin-bottom:12px;">
+      <div class="audio-info" style="margin-bottom:2px;">
         <table>
           <tr><td>ファイル名</td><td id="infoName">-</td></tr>
           <tr><td>再生時間</td><td id="infoDuration">-</td></tr>
@@ -305,7 +305,7 @@
           <tbody id="splitsBody"></tbody>
         </table>
       </div>
-      <button type="button" class="btn-calc" id="btnZip" style="margin-bottom:8px;">📦 ZIPにまとめて保存</button>
+      <button type="button" class="btn-calc" id="btnZip" style="margin-bottom:2px;">📦 ZIPにまとめて保存</button>
       <button type="button" class="btn-action" id="btnIndividual" style="width:100%;">⬇ 1ファイルずつ保存</button>
       <p class="export-note">※ 保存形式：高速モードは元と同じ形式（WAV→WAV、MP3→MP3）、丁寧モードはWAVです。「1ファイルずつ」はブラウザが複数ダウンロードの許可を求める場合があります。</p>
     </div>
