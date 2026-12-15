@@ -94,7 +94,7 @@
 .detail-toggle {
   display: flex;
   align-items: center;
-  gap: 6px;
+  gap: 2px;
   font-size: 13px;
   font-weight: 700;
   color: var(--color-primary);
@@ -103,7 +103,7 @@
   background: none;
   font-family: 'BIZ UDPGothic', sans-serif;
   padding: 8px 0;
-  margin-bottom: 4px;
+  margin-bottom: 2px;
   user-select: none;
   width: 100%;
   text-align: left;
@@ -114,7 +114,7 @@
 
 .detail-section { overflow: hidden; max-height: 0; transition: max-height 0.3s ease; }
 .detail-section.open { max-height: 900px; }
-.detail-inner { padding-top: 10px; }
+.detail-inner { padding-top: 2px; }
 
 /* =====================================================
    結果パネルの調整（common.cssの値から差分だけ上書き）
@@ -123,12 +123,12 @@
 .result-number { font-size: clamp(40px, 12vw, 64px); word-break: break-all; }
 
 /* サブ結果が5つあるので、1行目は3列・2行目は2列 */
-.breakdown { margin-bottom: 8px; }
+.breakdown { margin-bottom: 2px; }
 .breakdown-row2 {
   display: grid;
   grid-template-columns: repeat(2, 1fr);
-  gap: 8px;
-  margin-bottom: 12px;
+  gap: 2px;
+  margin-bottom: 2px;
 }
 .b-num { font-size: 18px; word-break: break-all; } /* 5項目表示のため通常より小さめ */
 
@@ -140,16 +140,16 @@
   background: var(--color-card);
   border: 1px solid var(--color-border);
   border-radius: var(--radius-card);
-  padding: 18px 20px;
-  margin-bottom: 14px;
+  padding: 2px 2px;
+  margin-bottom: 2px;
   font-size: 13px;
   line-height: 1.9;
   color: var(--color-text-sub);
   box-shadow: 0 1px 4px rgba(0,0,0,0.06);
 }
-.tool-desc h2 { font-size: 14px; color: var(--color-text); margin: 14px 0 6px; }
+.tool-desc h2 { font-size: 14px; color: var(--color-text); margin: 2px 0 2px; }
 .tool-desc h2:first-child { margin-top: 0; }
-.tool-desc p { margin-bottom: 8px; }
+.tool-desc p { margin-bottom: 2px; }
 
 /* =====================================================
    PDF作成用（印刷スタイル）
@@ -238,7 +238,7 @@
           </div>
         </div>
 
-        <div class="section-title" style="margin-top:14px;">▶ 火災保険</div>
+        <div class="section-title" style="margin-top:2px;">▶ 火災保険</div>
         <div class="input-grid">
           <div class="input-group">
             <label for="fire">火災保険料（円）</label>
@@ -250,7 +250,7 @@
           </div>
         </div>
 
-        <div class="section-title" style="margin-top:14px;">▶ 保証会社</div>
+        <div class="section-title" style="margin-top:2px;">▶ 保証会社</div>
         <div class="input-grid">
           <div class="input-group">
             <label for="hosho">保証会社更新料（円）</label>
@@ -265,7 +265,7 @@
       </div><!-- /detail-inner -->
     </div><!-- /detail-section -->
 
-    <button class="btn-calc" onclick="calculate()" type="button" style="margin-top:14px;">計算する</button>
+    <button class="btn-calc" onclick="calculate()" type="button" style="margin-top:2px;">計算する</button>
     <div class="error-msg" id="errorMsg"></div>
   </div>
 
