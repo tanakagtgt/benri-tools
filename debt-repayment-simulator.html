@@ -55,7 +55,7 @@
    ===================================================== */
 
 /* section-titleの上余白（common側にはない） */
-.section-title { margin-top: 4px; }
+.section-title { margin-top: 2px; }
 
 /* トグルは2行折り返しを避けるため13pxに（common側は14px） */
 .toggle-btn { font-size: 13px; }
@@ -67,8 +67,8 @@
 .optional-details {
   border: 1px solid var(--color-border);
   border-radius: var(--radius-input);
-  padding: 10px 12px;
-  margin-bottom: 4px;
+  padding: 2px 2px;
+  margin-bottom: 2px;
   background: var(--color-input-bg);
 }
 .optional-details summary {
@@ -83,7 +83,7 @@
 .optional-details summary::-webkit-details-marker { display: none; }
 .optional-details summary::before { content: '▶ '; color: var(--color-primary); }
 .optional-details[open] summary::before { content: '▼ '; }
-.optional-details .optional-body { margin-top: 12px; }
+.optional-details .optional-body { margin-top: 2px; }
 
 /* ローン種別の豆知識ノート */
 .note-box {
@@ -92,29 +92,29 @@
   background: var(--color-input-bg);
   border: 1px solid var(--color-border);
   border-radius: var(--radius-input);
-  padding: 8px 10px;
-  margin-bottom: 14px;
+  padding: 2px 2px;
+  margin-bottom: 2px;
   line-height: 1.6;
 }
 
 /* メイン結果は「8年3か月」のような文字列なので、commonの巨大数字より小さく */
 .result-number { font-size: clamp(30px, 9vw, 44px); line-height: 1.2; }
-.result-main { padding: 18px 16px 14px; }
+.result-main { padding: 2px 2px 2px; }
 
 /* サブ結果は「30,000円～31,000円」のような長めの文字列も入るので小さめ */
-.breakdown-wrap { padding: 14px 16px 4px; }
-.breakdown-item { padding: 10px 4px; }
+.breakdown-wrap { padding: 2px 2px 2px; }
+.breakdown-item { padding: 2px 2px; }
 .b-num { font-size: 15px; word-break: break-all; }
 .b-label { font-size: 10px; }
 
 /* 追加表示（初回・最終回・回数・節約額など） */
-.info-list { padding: 4px 16px 16px; }
+.info-list { padding: 2px 2px 2px; }
 .info-row {
   display: flex;
   justify-content: space-between;
   align-items: baseline;
   font-size: 12px;
-  padding: 7px 0;
+  padding: 2px 0;
   border-bottom: 1px dashed var(--color-border);
 }
 .info-row:last-child { border-bottom: none; }
@@ -122,15 +122,15 @@
 .info-value { font-weight: 700; color: var(--color-text); }
 
 /* 結果パネル内に置くので、commonのcopy-actionsに内側余白を足す */
-.result-panel .copy-actions { padding: 0 16px 16px; }
+.result-panel .copy-actions { padding: 0 2px 2px; }
 
 /* 返済スケジュール（折りたたみ＋スクロールテーブル） */
 .schedule-details {
   background: var(--color-card);
   border: 1px solid var(--color-border);
   border-radius: var(--radius-card);
-  padding: 14px 16px;
-  margin-bottom: 14px;
+  padding: 2px 2px;
+  margin-bottom: 2px;
   box-shadow: 0 1px 4px rgba(0,0,0,0.06);
 }
 .schedule-details summary {
@@ -147,7 +147,7 @@
 .schedule-scroll {
   max-height: 320px;
   overflow-y: auto;
-  margin-top: 10px;
+  margin-top: 2px;
   -webkit-overflow-scrolling: touch;
   border: 1px solid var(--color-border);
   border-radius: var(--radius-input);
@@ -176,16 +176,16 @@
   background: var(--color-card);
   border: 1px solid var(--color-border);
   border-radius: var(--radius-card);
-  padding: 18px 20px;
-  margin-bottom: 14px;
+  padding: 2px 2px;
+  margin-bottom: 2px;
   font-size: 13px;
   line-height: 1.9;
   color: var(--color-text-sub);
   box-shadow: 0 1px 4px rgba(0,0,0,0.06);
 }
-.tool-desc h2 { font-size: 14px; color: var(--color-text); margin: 14px 0 6px; }
+.tool-desc h2 { font-size: 14px; color: var(--color-text); margin: 2px 0 2px; }
 .tool-desc h2:first-child { margin-top: 0; }
-.tool-desc p { margin-bottom: 8px; }
+.tool-desc p { margin-bottom: 2px; }
 
 /* PDF作成用（印刷スタイル）
    ★ダークモード中に印刷しても読めるよう、色は明示的に固定する */
@@ -311,7 +311,7 @@
       </div>
     </details>
 
-    <button class="btn-calc" onclick="calculate()" style="margin-top:14px;">計算する</button>
+    <button class="btn-calc" onclick="calculate()" style="margin-top:2px;">計算する</button>
     <div class="error-msg" id="errorMsg"></div>
   </div>
 
