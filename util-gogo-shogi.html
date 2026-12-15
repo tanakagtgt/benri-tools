@@ -26,6 +26,11 @@
 <style>
 .mode-row{display:flex;gap:8px;flex-wrap:wrap;margin-bottom:10px}
 .mode-row button{flex:1;min-height:44px}
+.setup-row{display:flex;gap:8px;flex-wrap:wrap;align-items:center;margin-bottom:10px}
+.setup-row label{font-size:13px;font-weight:700}
+.setup-row select{flex:1;min-width:180px;min-height:44px;font-size:15px}
+.setup-row button{min-height:44px}
+.setup-desc{font-size:13px;color:var(--color-text-muted);margin:-4px 0 10px}
 .board-wrap{max-width:420px;margin:0 auto}
 .hand{display:flex;gap:6px;align-items:center;min-height:48px;padding:6px;border:1px solid var(--color-border);border-radius:8px;margin:6px 0;background:var(--color-input-bg);flex-wrap:wrap}
 .hand .label{font-size:12px;color:var(--color-text-muted);margin-right:4px}
@@ -50,6 +55,12 @@
 <button type="button" class="btn-calc" id="mode2p">👥 2人対戦</button>
 <button type="button" class="btn-action" id="mode1p">🤖 1人練習（弱いAI）</button>
 </div>
+<div class="setup-row">
+<label for="setupSelect">初期配置</label>
+<select id="setupSelect" aria-label="初期配置パターン"></select>
+<button type="button" class="btn-action" id="btnRandomSetup">🎲 ランダム配置</button>
+</div>
+<p class="setup-desc" id="setupDesc"></p>
 <div class="status-msg" id="statusMsg"></div>
 <div class="board-wrap">
 <div class="hand" id="handGote"><span class="label">後手の持ち駒</span></div>
@@ -69,7 +80,7 @@
 <h3>モード</h3>
 <ul><li><strong>2人対戦</strong>：同じ画面で先手・後手が交互に指します。</li><li><strong>1人練習</strong>：あなたが先手、相手はランダムに指し、取れる駒があるときは優先して取る弱いAIです。強さは控えめなので、駒の動きを覚える練習に向いています。</li></ul>
 <h3>ルール</h3>
-<ul><li>初期配置は後手が上段に飛・角・銀・金・王、先手が下段に王・金・銀・角・飛、歩は王の前に置きます。</li><li>成りは相手陣1段目に入ったとき（またはそこから動いたとき）に選べます。成った飛は竜、角は馬、銀・歩は金と同じ動きになります。</li><li>二歩は禁止です。同じ筋に自分の歩がある場合、歩は打てません。</li><li>行き場のない駒の打ち（歩を最奥に打つなど）はできません。</li><li>王手がかかったら表示され、詰みで対局終了です。「待った」で1手戻せます（1人練習ではAIの手も含めて戻ります）。</li></ul>
+<ul><li>初期配置は「正規配置」が標準です（先手の下段は左から王・金・銀・角・飛、歩は王の前）。ほかに飛角入替・金銀入替・王中央などの配置パターンを選べます。配置を変えると、その配置で最初から対局が始まります。後手は先手の配置を180度回転した形に並びます。</li><li>成りは相手陣1段目に入ったとき（またはそこから動いたとき）に選べます。成った飛は竜、角は馬、銀・歩は金と同じ動きになります。</li><li>二歩は禁止です。同じ筋に自分の歩がある場合、歩は打てません。</li><li>行き場のない駒の打ち（歩を最奥に打つなど）はできません。</li><li>王手がかかったら表示され、詰みで対局終了です。「待った」で1手戻せます（1人練習ではAIの手も含めて戻ります）。</li></ul>
 <h3>よくある質問</h3>
 <p><strong>Q. AIは強いですか？</strong><br>A. いいえ。ランダム＋取れる駒を優先するだけの弱いAIです。練習用にあえて弱くしています。</p>
 <p><strong>Q. 千日手や入玉はありますか？</strong><br>A. ありません。詰みか投了で終了します。長引いたら「最初から」でやり直してください。</p>
@@ -84,11 +95,26 @@ const CURRENT_TOOL_ID='util-gogo-shogi';const STORAGE_KEY='util_gogo_shogi_setti
 const NAMES={K:'王',R:'飛',B:'角',G:'金',S:'銀',P:'歩'};
 const PNAMES={R:'竜',B:'馬',S:'全',P:'と'};
 let mode='2p',board,hands,turn,history,selected,gameOver;
+const SETUPS=[
+ {id:'standard',name:'正規配置（標準）',row:['K','G','S','B','R'],pawn:0,desc:'公式の標準配置。王の隣に金・銀の守り、反対側に角・飛の大駒。まずはこれが基本です。'},
+ {id:'bishop-rook',name:'飛角入替',row:['K','G','S','R','B'],pawn:0,desc:'角を隅、飛をその隣に入れ替えた形。角の斜めの利きが盤の中央へ向き、飛は王の筋から少し離れます。'},
+ {id:'silver-gold',name:'金銀入替',row:['K','S','G','B','R'],pawn:0,desc:'王の隣に銀、その隣に金。銀の前への利きで攻めに出やすく、金は中央寄りで守ります。'},
+ {id:'king-center',name:'王中央',row:['B','G','K','S','R'],pawn:2,desc:'王を中央に置き、金・銀で両脇を守る形。左右どちらへも展開できますが、王が前に出やすいので注意。'},
+ {id:'rook-next',name:'飛車・王横（攻め型）',row:['K','R','G','S','B'],pawn:0,desc:'飛を王の隣に置く攻め型。歩を突いて飛の通り道を作る狙いですが、王の守りは薄くなります。'},
+ {id:'bishop-next',name:'角・王横',row:['K','B','G','S','R'],pawn:0,desc:'角を王の隣に置く形。角の斜めで王の前をにらみ、金・銀は中央寄りで固めます。'},
+ {id:'mirror',name:'左右反転（王右寄せ）',row:['R','B','S','G','K'],pawn:4,desc:'正規配置を左右反転した形。いつもと逆側で戦う練習に。後手の形を先手で指す感覚です。'},
+ {id:'big-center',name:'大駒中央',row:['R','G','K','S','B'],pawn:2,desc:'王中央で、飛・角を両隅に置く形。大駒が両翼からにらみ合う、派手な展開になりやすい配置です。'}
+];
+let setupId='standard';
+function currentSetup(){return SETUPS.find(x=>x.id===setupId)||SETUPS[0];}
 function init(){board=Array.from({length:5},()=>Array(5).fill(null));
- const gote=['R','B','S','G','K'],sente=['K','G','S','B','R'];
- gote.forEach((t,x)=>board[0][x]={t,owner:1,p:false});board[1][4]={t:'P',owner:1,p:false};
- board[3][0]={t:'P',owner:0,p:false};sente.forEach((t,x)=>board[4][x]={t,owner:0,p:false});
- hands=[[],[]];turn=0;history=[];selected=null;gameOver=false;render();}
+ const su=currentSetup(),sente=su.row,gote=[...su.row].reverse();
+ gote.forEach((t,x)=>board[0][x]={t,owner:1,p:false});board[1][4-su.pawn]={t:'P',owner:1,p:false};
+ board[3][su.pawn]={t:'P',owner:0,p:false};sente.forEach((t,x)=>board[4][x]={t,owner:0,p:false});
+ hands=[[],[]];turn=0;history=[];selected=null;gameOver=false;
+ const sel=document.getElementById('setupSelect');if(sel)sel.value=setupId;
+ const d=document.getElementById('setupDesc');if(d)d.textContent=su.name+'：'+su.desc;
+ render();}
 function clone(){return JSON.stringify({board,hands,turn});}
 function restore(s){const o=JSON.parse(s);board=o.board;hands=o.hands;turn=o.turn;}
 function dirs(p){const f=p.owner===0?-1:1;
@@ -164,6 +190,10 @@ function maybeAI(){if(mode!=='1p'||gameOver||turn!==1)return;
   const caps=moves.filter(m=>m.from&&board[m.to[1]][m.to[0]]);
   const pool=caps.length&&Math.random()<0.8?caps:moves;
   applyMove(pool[Math.floor(Math.random()*pool.length)]);},500);}
+const setupSelect=document.getElementById('setupSelect');
+SETUPS.forEach(su=>{const o=document.createElement('option');o.value=su.id;o.textContent=su.name;setupSelect.appendChild(o);});
+setupSelect.onchange=()=>{setupId=setupSelect.value;init();};
+document.getElementById('btnRandomSetup').onclick=()=>{const pool=SETUPS.filter(su=>su.id!==setupId);setupId=pool[Math.floor(Math.random()*pool.length)].id;init();};
 document.getElementById('mode2p').onclick=()=>{mode='2p';init();};
 document.getElementById('mode1p').onclick=()=>{mode='1p';init();};
 document.getElementById('btnRestart').onclick=()=>init();
