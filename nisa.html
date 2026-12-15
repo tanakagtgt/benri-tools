@@ -143,7 +143,7 @@ input[type="number"]::-webkit-outer-spin-button { -webkit-appearance: none; }
 /* =====================================================
    フェーズ表（序盤・中盤・終盤）／スマホでは横スクロール
    ===================================================== */
-.phase-table-wrap { overflow-x: auto; margin-bottom: 8px; -webkit-overflow-scrolling: touch; }
+.phase-table-wrap { overflow-x: auto; margin-bottom: 2px; -webkit-overflow-scrolling: touch; }
 .phase-table { width: 100%; border-collapse: collapse; table-layout: fixed; min-width: 380px; }
 .phase-table th {
   font-size: 11px; font-weight: 700; color: #fff; letter-spacing: 0.04em;
@@ -165,7 +165,7 @@ input[type="number"]::-webkit-outer-spin-button { -webkit-appearance: none; }
 
 /* セル内の入力ラッパー
    ★min-height/paddingは縮小しても、font-sizeは16px未満にしない（iPhone自動ズーム防止） */
-.cell-input-wrap { position: relative; display: flex; align-items: center; gap: 3px; }
+.cell-input-wrap { position: relative; display: flex; align-items: center; gap: 2px; }
 .cell-input-wrap input {
   flex: 1 1 0%; min-width: 0;
   border: 1px solid var(--color-border-input); border-radius: 6px;
@@ -193,18 +193,18 @@ input[type="number"]::-webkit-outer-spin-button { -webkit-appearance: none; }
 .btn-sign:active { background: var(--color-primary); color: #fff; border-color: var(--color-primary); }
 
 /* フェーズ補足・合計年数 */
-.phase-hint { font-size: 10px; color: var(--color-text-muted); line-height: 1.6; margin-bottom: 12px; }
-.phase-total-years { font-size: 11px; color: var(--color-text-sub); font-weight: 700; text-align: right; margin-bottom: 14px; }
+.phase-hint { font-size: 10px; color: var(--color-text-muted); line-height: 1.6; margin-bottom: 2px; }
+.phase-total-years { font-size: 11px; color: var(--color-text-sub); font-weight: 700; text-align: right; margin-bottom: 2px; }
 .phase-total-years span { color: var(--color-primary); }
 
 /* =====================================================
    一時金イベント
    ===================================================== */
-.event-row { display: grid; grid-template-columns: 90px 1fr 36px; gap: 6px; align-items: center; margin-bottom: 8px; }
+.event-row { display: grid; grid-template-columns: 90px 1fr 36px; gap: 2px; align-items: center; margin-bottom: 2px; }
 .event-row .input-with-unit input { padding: 8px 36px 8px 8px; }
 .event-row .input-unit { right: 8px; }
 .event-row .input-unit.small { font-size: 9px; }
-.event-row .amount-wrap { gap: 4px; }
+.event-row .amount-wrap { gap: 2px; }
 .event-row .amount-wrap .btn-sign { height: 44px; } /* 入力欄(44px)に高さを合わせる */
 
 .btn-event-del {
@@ -222,18 +222,18 @@ input[type="number"]::-webkit-outer-spin-button { -webkit-appearance: none; }
   border: 1px dashed var(--color-border-input); border-radius: var(--radius-input);
   color: var(--color-text-muted); font-family: 'BIZ UDPGothic', sans-serif;
   font-size: 13px; font-weight: 700; padding: 10px; cursor: pointer;
-  transition: background 0.15s, border-color 0.15s; margin-top: 4px; min-height: 44px;
+  transition: background 0.15s, border-color 0.15s; margin-top: 2px; min-height: 44px;
 }
 .btn-event-add:hover { background: var(--color-primary-bg); border-color: var(--color-primary); color: var(--color-primary); }
 
-.event-header { display: grid; grid-template-columns: 90px 1fr 36px; gap: 6px; margin-bottom: 4px; }
+.event-header { display: grid; grid-template-columns: 90px 1fr 36px; gap: 2px; margin-bottom: 2px; }
 .event-header span { font-size: 10px; font-weight: 700; color: var(--color-text-muted); letter-spacing: 0.04em; }
 
 /* 破産警告（エラーとは別の注意色） */
 .bankrupt-msg {
   display: none; background: var(--t-warn-bg); border: 1px solid var(--t-warn-border);
   border-radius: var(--radius-input); color: var(--t-warn-text);
-  font-size: 12px; padding: 10px 13px; margin-top: 10px; line-height: 1.7;
+  font-size: 12px; padding: 2px 2px; margin-top: 2px; line-height: 1.7;
 }
 .bankrupt-msg.show { display: block; }
 
@@ -242,7 +242,7 @@ input[type="number"]::-webkit-outer-spin-button { -webkit-appearance: none; }
    ===================================================== */
 .sim-result {
   display: none; background: var(--color-card); border: 1px solid var(--color-border);
-  border-radius: var(--radius-card); margin-bottom: 14px;
+  border-radius: var(--radius-card); margin-bottom: 2px;
   box-shadow: 0 1px 4px rgba(0,0,0,0.06); overflow: hidden;
 }
 .sim-result.show { display: block; animation: fadeUp 0.3s ease; }
@@ -251,18 +251,18 @@ input[type="number"]::-webkit-outer-spin-button { -webkit-appearance: none; }
 /* ヒーロー（青グラデ＋白文字。ライト／ダーク共通） */
 .result-hero {
   background: linear-gradient(135deg, #1a56db 0%, #2563eb 60%, #0ea5e9 100%);
-  padding: 22px 20px 18px; text-align: center; color: #fff;
+  padding: 2px 2px 2px; text-align: center; color: #fff;
 }
-.result-hero-label { font-size: 11px; font-weight: 700; letter-spacing: 0.12em; opacity: 0.85; margin-bottom: 6px; }
+.result-hero-label { font-size: 11px; font-weight: 700; letter-spacing: 0.12em; opacity: 0.85; margin-bottom: 2px; }
 .result-hero-value { font-size: clamp(28px, 8vw, 44px); font-weight: 700; letter-spacing: 0.02em; line-height: 1; }
 .result-hero-value.negative { color: #fecaca; }
-.result-hero-sub { font-size: 12px; opacity: 0.8; margin-top: 6px; }
+.result-hero-sub { font-size: 12px; opacity: 0.8; margin-top: 2px; }
 
 /* 統計3列 */
 .result-stats { display: grid; grid-template-columns: 1fr 1fr 1fr; border-bottom: 1px solid var(--color-border); }
-.stat-item { padding: 12px 8px; text-align: center; border-right: 1px solid var(--color-border); }
+.stat-item { padding: 2px 2px; text-align: center; border-right: 1px solid var(--color-border); }
 .stat-item:last-child { border-right: none; }
-.stat-label { font-size: 10px; font-weight: 700; color: var(--color-text-muted); letter-spacing: 0.06em; margin-bottom: 4px; }
+.stat-label { font-size: 10px; font-weight: 700; color: var(--color-text-muted); letter-spacing: 0.06em; margin-bottom: 2px; }
 .stat-value { font-size: clamp(12px, 3.2vw, 16px); font-weight: 700; }
 .stat-value.blue   { color: var(--color-primary); }
 .stat-value.orange { color: var(--t-orange); }
@@ -270,12 +270,12 @@ input[type="number"]::-webkit-outer-spin-button { -webkit-appearance: none; }
 
 /* フェーズ別サマリー */
 .phase-summary { display: grid; grid-template-columns: 1fr 1fr 1fr; border-bottom: 1px solid var(--color-border); }
-.phase-summary-item { padding: 12px 8px; text-align: center; border-right: 1px solid var(--color-border); }
+.phase-summary-item { padding: 2px 2px; text-align: center; border-right: 1px solid var(--color-border); }
 .phase-summary-item:last-child { border-right: none; }
 .phase-summary-item.early { background: rgba(59,130,246,0.05); }
 .phase-summary-item.mid   { background: rgba(34,197,94,0.05); }
 .phase-summary-item.late  { background: rgba(245,158,11,0.05); }
-.phase-summary-label { font-size: 10px; font-weight: 700; letter-spacing: 0.05em; margin-bottom: 4px; }
+.phase-summary-label { font-size: 10px; font-weight: 700; letter-spacing: 0.05em; margin-bottom: 2px; }
 .phase-summary-item.early .phase-summary-label { color: var(--t-blue-text); }
 .phase-summary-item.mid   .phase-summary-label { color: var(--t-green-text); }
 .phase-summary-item.late  .phase-summary-label { color: var(--t-amber-text); }
@@ -285,17 +285,17 @@ input[type="number"]::-webkit-outer-spin-button { -webkit-appearance: none; }
 /* =====================================================
    グラフ
    ===================================================== */
-.chart-wrap { padding: 16px 14px 12px; }
-.chart-legend { display: flex; gap: 14px; flex-wrap: wrap; justify-content: center; margin-bottom: 8px; }
-.legend-item { display: flex; align-items: center; gap: 6px; font-size: 11px; font-weight: 700; color: var(--color-text-sub); }
+.chart-wrap { padding: 2px 2px 2px; }
+.chart-legend { display: flex; gap: 2px; flex-wrap: wrap; justify-content: center; margin-bottom: 2px; }
+.legend-item { display: flex; align-items: center; gap: 2px; font-size: 11px; font-weight: 700; color: var(--color-text-sub); }
 .legend-dot { width: 12px; height: 12px; border-radius: 3px; flex-shrink: 0; }
 .ld-principal { background: rgba(59,130,246,0.88); }
 .legend-mark { font-size: 13px; line-height: 1; }
 .legend-mark.out { color: var(--t-red); }
 .legend-mark.in  { color: var(--t-green); }
 
-.phase-band-legend { display: flex; gap: 12px; flex-wrap: wrap; justify-content: center; margin-bottom: 12px; }
-.pb-item { display: flex; align-items: center; gap: 5px; font-size: 10px; font-weight: 700; color: var(--color-text-muted); }
+.phase-band-legend { display: flex; gap: 2px; flex-wrap: wrap; justify-content: center; margin-bottom: 2px; }
+.pb-item { display: flex; align-items: center; gap: 2px; font-size: 10px; font-weight: 700; color: var(--color-text-muted); }
 .pb-dot { width: 10px; height: 10px; border-radius: 2px; flex-shrink: 0; }
 .pb-early { background: rgba(59,130,246,0.13); border: 1px solid rgba(59,130,246,0.4); }
 .pb-mid   { background: rgba(34,197,94,0.13);  border: 1px solid rgba(34,197,94,0.4); }
@@ -308,7 +308,7 @@ canvas { width: 100% !important; display: block; }
    年別テーブル
    ===================================================== */
 .table-section { padding: 0 14px 14px; }
-.table-title { font-size: 11px; font-weight: 700; color: var(--color-text-muted); letter-spacing: 0.08em; margin-bottom: 8px; }
+.table-title { font-size: 11px; font-weight: 700; color: var(--color-text-muted); letter-spacing: 0.08em; margin-bottom: 2px; }
 .table-wrap { overflow-x: auto; }
 table.result-table { width: 100%; border-collapse: collapse; font-size: 12px; }
 .result-table th {
@@ -334,7 +334,7 @@ table.result-table { width: 100%; border-collapse: collapse; font-size: 12px; }
 
 .phase-tag, .event-tag {
   display: inline-block; font-size: 9px; font-weight: 700; border-radius: 4px;
-  padding: 1px 5px; margin-left: 4px; vertical-align: 1px;
+  padding: 1px 2px; margin-left: 2px; vertical-align: 1px;
 }
 .phase-tag.early { background: var(--t-blue-bg);  color: var(--t-blue-text); }
 .phase-tag.mid   { background: var(--t-green-bg); color: var(--t-green-text); }
@@ -342,7 +342,7 @@ table.result-table { width: 100%; border-collapse: collapse; font-size: 12px; }
 .event-tag { background: var(--t-purple-bg); color: var(--t-purple-text); }
 
 /* コピーボタン行（common.cssの.copy-actions＝2列グリッド＋.btn-actionを利用） */
-.table-section .copy-actions { margin-top: 10px; }
+.table-section .copy-actions { margin-top: 2px; }
 .btn-action.excel { background: var(--t-green-bg); border-color: var(--t-green); color: var(--t-green-text); }
 .btn-action.excel:hover { filter: brightness(0.96); }
 @media (max-width: 360px) { .table-section .copy-actions { grid-template-columns: 1fr; } }
@@ -353,12 +353,12 @@ table.result-table { width: 100%; border-collapse: collapse; font-size: 12px; }
 .tool-note {
   font-size: 11px; color: var(--color-text-muted); line-height: 1.7;
   background: var(--color-input-bg); border-radius: var(--radius-input);
-  padding: 12px 14px; margin-bottom: 14px;
+  padding: 2px 2px; margin-bottom: 2px;
 }
 
 .calc-note {
   background: var(--color-card); border: 1px solid var(--color-border);
-  border-radius: var(--radius-card); padding: 14px 18px; margin-bottom: 14px;
+  border-radius: var(--radius-card); padding: 2px 2px; margin-bottom: 2px;
   box-shadow: 0 1px 4px rgba(0,0,0,0.06);
   font-size: 12px; color: var(--color-text-sub); line-height: 1.9;
 }
@@ -372,15 +372,15 @@ table.result-table { width: 100%; border-collapse: collapse; font-size: 12px; }
 }
 .calc-note-arrow { font-size: 10px; color: var(--color-text-label); transition: transform 0.2s; flex-shrink: 0; }
 .calc-note-title[aria-expanded="true"] .calc-note-arrow { transform: rotate(90deg); }
-.calc-note-body { display: none; margin-top: 10px; }
+.calc-note-body { display: none; margin-top: 2px; }
 .calc-note-body.show { display: block; }
-.calc-item { margin-bottom: 12px; padding-bottom: 12px; border-bottom: 1px solid var(--color-border); }
+.calc-item { margin-bottom: 2px; padding-bottom: 2px; border-bottom: 1px solid var(--color-border); }
 .calc-item:last-child { margin-bottom: 0; padding-bottom: 0; border-bottom: none; }
-.calc-item-label { font-size: 11px; font-weight: 700; color: var(--color-primary); margin-bottom: 4px; }
+.calc-item-label { font-size: 11px; font-weight: 700; color: var(--color-primary); margin-bottom: 2px; }
 .calc-formula {
   background: var(--color-input-bg); border-left: 3px solid var(--color-primary-border);
-  border-radius: 0 4px 4px 0; padding: 6px 10px; font-size: 11px;
-  color: var(--color-text); margin: 4px 0 6px; line-height: 1.8;
+  border-radius: 0 4px 4px 0; padding: 2px 2px; font-size: 11px;
+  color: var(--color-text); margin: 2px 0 2px; line-height: 1.8;
 }
 .calc-desc { font-size: 11px; color: var(--color-text-muted); }
 
@@ -388,13 +388,13 @@ table.result-table { width: 100%; border-collapse: collapse; font-size: 12px; }
    ※common.cssに.tool-descが無い場合に備え、ここで定義している */
 .tool-desc {
   background: var(--color-card); border: 1px solid var(--color-border);
-  border-radius: var(--radius-card); padding: 18px 20px; margin-bottom: 14px;
+  border-radius: var(--radius-card); padding: 2px 2px; margin-bottom: 2px;
   font-size: 13px; line-height: 1.9; color: var(--color-text-sub);
   box-shadow: 0 1px 4px rgba(0,0,0,0.06);
 }
-.tool-desc h2 { font-size: 14px; color: var(--color-text); margin: 14px 0 6px; }
+.tool-desc h2 { font-size: 14px; color: var(--color-text); margin: 2px 0 2px; }
 .tool-desc h2:first-child { margin-top: 0; }
-.tool-desc p { margin-bottom: 8px; }
+.tool-desc p { margin-bottom: 2px; }
 
 /* レスポンシブ（スマホ縦向き） */
 @media (max-width: 420px) {
@@ -523,7 +523,7 @@ table.result-table { width: 100%; border-collapse: collapse; font-size: 12px; }
     </div>
 
     <!-- 一時金イベント（フェーズ表の直後） -->
-    <div class="section-title" style="margin-top:18px;">▶ 一時金イベント（任意）</div>
+    <div class="section-title" style="margin-top:2px;">▶ 一時金イベント（任意）</div>
 
     <div class="event-header">
       <span>経過年目</span>
@@ -536,7 +536,7 @@ table.result-table { width: 100%; border-collapse: collapse; font-size: 12px; }
 
     <button class="btn-event-add" onclick="addEventRow()">＋ イベントを追加</button>
 
-    <p class="phase-hint" style="margin-top:10px;">
+    <p class="phase-hint" style="margin-top:2px;">
       ※ 支出（家購入・教育費など）はマイナス、収入（退職金・相続など）はプラスで入力<br>
       ※ 同じ年に複数のイベントを設定できます
     </p>
