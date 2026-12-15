@@ -11,10 +11,10 @@
 <script async src="https://www.googletagmanager.com/gtag/js?id=G-NXJCSR0EX1"></script>
 <script>window.dataLayer=window.dataLayer||[];function gtag(){dataLayer.push(arguments);}gtag('js',new Date());gtag('config','G-NXJCSR0EX1');</script>
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>5五将棋｜5×5盤のミニ将棋を無料で対戦・練習（ブラウザ完結）</title>
-<meta name="description" content="5×5盤・各6枚の駒で遊ぶ5五将棋。同じ画面で2人対戦、弱いAI相手の1人練習モード付き。持ち駒打ち・成り・二歩禁止・詰み判定対応。登録不要・無料。">
-<meta property="og:title" content="5五将棋｜5×5盤のミニ将棋を無料で対戦・練習">
-<meta property="og:description" content="王・飛・角・金・銀・歩の各1枚。2人対戦と1人練習（弱いAI）。持ち駒・成り対応。">
+<title>5五将棋｜お手軽2人用ゲーム・暇つぶしに最適なミニ将棋（ブラウザで無料）</title>
+<meta name="description" content="5×5盤・駒6枚でサクッと遊べる5五将棋。スマホ1台で2人対戦できるお手軽2人用ゲームで、ちょっとした暇つぶしにぴったり。1人でも弱いAI相手に練習できます。ブラウザで無料・登録不要、持ち駒打ち・成り・詰み判定対応。">
+<meta property="og:title" content="5五将棋｜お手軽2人用ゲーム・暇つぶしミニ将棋">
+<meta property="og:description" content="スマホ1台で2人対戦、1人でも練習できるお手軽ミニ将棋。ブラウザで無料・登録不要。">
 <meta property="og:url" content="https://arigato-tools.com/util-gogo-shogi">
 <meta property="og:image" content="https://arigato-tools.com/images/ogp-default.png">
 <meta property="og:type" content="website">
@@ -49,7 +49,7 @@
 <body>
 <div class="container">
 <div id="topNavSlot"></div>
-<header><h1>♟️ 5五将棋</h1><p class="subtitle">※ 5×5盤・駒6枚のミニ将棋<br>※ 2人対戦と1人練習（弱いAI）</p></header>
+<header><h1>♟️ 5五将棋</h1><p class="subtitle">※ 5×5盤・駒6枚のお手軽2人用ゲーム<br>※ スマホ1台で2人対戦／1人でも練習（弱いAI）・暇つぶしに</p></header>
 <div class="card">
 <div class="mode-row">
 <button type="button" class="btn-calc" id="mode2p">👥 2人対戦</button>
@@ -75,16 +75,17 @@
 <div class="error-msg" id="errorMsg"></div>
 </div>
 <section class="tool-desc">
-<h2>5五将棋の使い方</h2>
-<p>5×5の盤で、王・飛車・角行・金将・銀将・歩兵の各1枚を使って対戦するミニ将棋です。動かしたい駒をタップすると、移動できるマスに印が出ます。移動先をタップすれば着手できます。取った駒は持ち駒になり、自分の手番に持ち駒をタップして空きマスに打てます。相手陣の1段目（最奥の行）に進んだ駒は成るかどうか選べます。</p>
+<h2>5五将棋の使い方｜暇つぶしにちょうどいいお手軽2人用ゲーム</h2>
+<p>5五将棋は、5×5の盤で王・飛車・角行・金将・銀将・歩兵の各1枚を使って対戦するミニ将棋です。1局が数分で終わるので、友達や家族とのちょっとした暇つぶしや、待ち時間のお手軽ゲームにぴったりです。ブラウザで無料で遊べて、アプリのインストールも登録も不要です。動かしたい駒をタップすると、移動できるマスに印が出ます。移動先をタップすれば着手できます。取った駒は持ち駒になり、自分の手番に持ち駒をタップして空きマスに打てます。相手陣の1段目（最奥の行）に進んだ駒は成るかどうか選べます。</p>
 <h3>モード</h3>
-<ul><li><strong>2人対戦</strong>：同じ画面で先手・後手が交互に指します。</li><li><strong>1人練習</strong>：あなたが先手、相手はランダムに指し、取れる駒があるときは優先して取る弱いAIです。強さは控えめなので、駒の動きを覚える練習に向いています。</li></ul>
+<ul><li><strong>2人対戦</strong>：スマホやパソコンの同じ画面で、先手・後手が交互に指します。1台を囲んで遊べる2人用ゲームとして、対面でそのまま対戦できます。</li><li><strong>1人練習</strong>：相手がいないときは1人でも遊べます。あなたが先手、相手はランダムに指し、取れる駒があるときは優先して取る弱いAIです。強さは控えめなので、駒の動きを覚える練習や、1人の暇つぶしに向いています。</li></ul>
 <h3>ルール</h3>
 <ul><li>初期配置は「正規配置」が標準です（先手の下段は左から王・金・銀・角・飛、歩は王の前）。ほかに飛角入替・金銀入替・王中央などの配置パターンを選べます。配置を変えると、その配置で最初から対局が始まります。後手は先手の配置を180度回転した形に並びます。</li><li>成りは相手陣1段目に入ったとき（またはそこから動いたとき）に選べます。成った飛は竜、角は馬、銀・歩は金と同じ動きになります。</li><li>二歩は禁止です。同じ筋に自分の歩がある場合、歩は打てません。</li><li>行き場のない駒の打ち（歩を最奥に打つなど）はできません。</li><li>王手がかかったら表示され、詰みで対局終了です。「待った」で1手戻せます（1人練習ではAIの手も含めて戻ります）。</li></ul>
 <h3>よくある質問</h3>
 <p><strong>Q. AIは強いですか？</strong><br>A. いいえ。ランダム＋取れる駒を優先するだけの弱いAIです。練習用にあえて弱くしています。</p>
 <p><strong>Q. 千日手や入玉はありますか？</strong><br>A. ありません。詰みか投了で終了します。長引いたら「最初から」でやり直してください。</p>
-<p><strong>Q. スマホで遊べますか？</strong><br>A. はい。タップ操作だけで遊べます。</p>
+<p><strong>Q. スマホで2人対戦できますか？</strong><br>A. はい。スマホ1台を囲んで、タップ操作だけで2人対戦できます。アプリのインストールや登録は不要で、ブラウザで無料で遊べます。</p>
+<p><strong>Q. 1人でも遊べますか？</strong><br>A. はい。「1人練習」モードで弱いAIを相手に対戦できます。短い時間の暇つぶしにもおすすめです。</p>
 </section>
 <div id="shareAreaSlot"></div><div id="resetBtnSlot"></div><div id="bottomNavSlot"></div><div id="adAreaSlot"></div>
 </div>
