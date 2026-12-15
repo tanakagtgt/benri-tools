@@ -75,12 +75,12 @@
     .calc-app {
       max-width: 480px;
       margin: 0 auto;
-      padding: 8px 12px calc(16px + env(safe-area-inset-bottom, 0px));
+      padding: 2px 2px calc(2px + env(safe-area-inset-bottom, 0px));
       background: var(--calc-bg);
       color: var(--calc-text);
     }
     .calc-title {
-      margin: 4px 0 10px;
+      margin: 2px 0 2px;
       font-size: 1.05rem;
       text-align: center;
       font-weight: 600;
@@ -91,8 +91,8 @@
       background: var(--calc-display-bg);
       border: 1px solid var(--calc-border);
       border-radius: 14px;
-      padding: 8px 14px 10px;
-      margin-bottom: 8px;
+      padding: 2px 2px 2px;
+      margin-bottom: 2px;
     }
     /* 計算履歴：新しい順に上へ積む。件数が増えても高さを固定してスクロール */
     .calc-history {
@@ -133,8 +133,8 @@
       display: flex;
       align-items: center;
       justify-content: space-between;
-      margin-bottom: 8px;
-      gap: 8px;
+      margin-bottom: 2px;
+      gap: 2px;
     }
     .calc-status-btn {
       flex-shrink: 0;
@@ -161,7 +161,7 @@
     .calc-keypad {
       display: grid;
       grid-template-columns: repeat(5, 1fr);
-      gap: 6px;
+      gap: 2px;
     }
     .calc-key {
       min-height: 48px;
@@ -182,8 +182,8 @@
 
     /* ---- 解説文（AdSense有用性対策の独自コンテンツ） ---- */
     .tool-desc {
-      margin-top: 16px;
-      padding: 16px;
+      margin-top: 2px;
+      padding: 2px;
       background: var(--color-card, var(--calc-display-bg));
       border: 1px solid var(--color-border, var(--calc-border));
       border-radius: 10px;
@@ -193,12 +193,12 @@
     }
     .tool-desc h2 {
       font-size: 0.95rem;
-      margin: 14px 0 6px;
+      margin: 2px 0 2px;
       color: var(--color-primary, var(--calc-op-bg));
     }
     .tool-desc h2:first-child { margin-top: 0; }
-    .tool-desc p { margin-bottom: 8px; }
-    .tool-desc ul { padding-left: 1.2em; margin-bottom: 8px; }
+    .tool-desc p { margin-bottom: 2px; }
+    .tool-desc ul { padding-left: 1.2em; margin-bottom: 2px; }
 
     /* PCなど広い画面ではキーを少し大きく（片手操作の縛りが無いため） */
     @media (min-width: 480px) {
