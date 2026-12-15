@@ -1,0 +1,155 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="UTF-8">
+<link rel="icon" type="image/png" sizes="32x32" href="/icons/util-gomoku-32.png">
+<link rel="icon" type="image/png" sizes="192x192" href="/icons/util-gomoku-192.png">
+<link rel="apple-touch-icon" href="/icons/util-gomoku-180.png">
+<script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-2195458991382480" crossorigin="anonymous"></script>
+<link rel="canonical" href="https://arigato-tools.com/util-gomoku">
+<!-- Google tag (gtag.js) -->
+<script async src="https://www.googletagmanager.com/gtag/js?id=G-NXJCSR0EX1"></script>
+<script>window.dataLayer=window.dataLayer||[];function gtag(){dataLayer.push(arguments);}gtag('js',new Date());gtag('config','G-NXJCSR0EX1');</script>
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>五目並べ｜お手軽2人用ゲーム・暇つぶしに最適（ブラウザで無料）</title>
+<meta name="description" content="15×15盤の五目並べ。スマホ1台で2人対戦できるお手軽2人用ゲームで、ちょっとした暇つぶしにぴったり。1人でも弱いAI相手に練習できます。ブラウザで無料・登録不要、待った・先手後手選択対応。">
+<meta property="og:title" content="五目並べ｜お手軽2人用ゲーム・暇つぶし">
+<meta property="og:description" content="スマホ1台で2人対戦、1人でも練習できる五目並べ。ブラウザで無料・登録不要。">
+<meta property="og:url" content="https://arigato-tools.com/util-gomoku">
+<meta property="og:image" content="https://arigato-tools.com/images/ogp-default.png">
+<meta property="og:type" content="website">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=BIZ+UDPGothic:wght@400;700&display=swap" rel="stylesheet">
+<script src="https://cdnjs.cloudflare.com/ajax/libs/qrcodejs/1.0.0/qrcode.min.js"></script>
+<link rel="stylesheet" href="/common.css">
+<style>
+.mode-row{display:flex;gap:8px;flex-wrap:wrap;margin-bottom:10px}
+.mode-row button{flex:1;min-height:44px}
+.setup-row{display:flex;gap:8px;flex-wrap:wrap;align-items:center;margin-bottom:10px}
+.setup-row label{font-size:13px;font-weight:700}
+.setup-row select{flex:1;min-width:180px;min-height:44px;font-size:15px}
+.board-wrap{max-width:520px;margin:0 auto}
+.board{display:grid;grid-template-columns:repeat(15,1fr);border:2px solid #8a6d3b;background:#e8c87a;touch-action:manipulation}
+.cell{aspect-ratio:1;border:1px solid rgba(138,109,59,.55);display:flex;align-items:center;justify-content:center;cursor:pointer;position:relative;padding:0;background:transparent}
+.stone{width:86%;height:86%;border-radius:50%;pointer-events:none}
+.stone.black{background:radial-gradient(circle at 35% 30%,#666,#111 70%);box-shadow:0 1px 2px rgba(0,0,0,.5)}
+.stone.white{background:radial-gradient(circle at 35% 30%,#fff,#d8d8d8 75%);border:1px solid #999;box-sizing:border-box;box-shadow:0 1px 2px rgba(0,0,0,.35)}
+.cell.last::after{content:'';position:absolute;width:34%;height:34%;border:2px solid #e53935;border-radius:50%;pointer-events:none}
+.cell.win{background:#ffe08a}
+.ctrl{display:flex;gap:8px;flex-wrap:wrap;margin-top:12px}.ctrl button{flex:1;min-height:44px}
+.tool-desc{background:var(--color-card);border:1px solid var(--color-border);border-radius:var(--radius-card);padding:16px 18px;margin-bottom:14px;font-size:13px;line-height:1.8;color:var(--color-text-sub);box-shadow:0 1px 4px rgba(0,0,0,.06)}
+.tool-desc h2{font-size:15px;color:var(--color-text);margin-bottom:8px}.tool-desc h3{font-size:13px;color:var(--color-text);margin:14px 0 4px}.tool-desc p{margin-bottom:6px}.tool-desc ul{padding-left:18px}
+</style>
+</head>
+<body>
+<div class="container">
+<div id="topNavSlot"></div>
+<header><h1>⚫ 五目並べ</h1><p class="subtitle">※ 15×15盤のお手軽2人用ゲーム<br>※ スマホ1台で2人対戦／1人でも練習（弱いAI）・暇つぶしに</p></header>
+<div class="card">
+<div class="mode-row">
+<button type="button" class="btn-calc" id="mode2p">👥 2人対戦</button>
+<button type="button" class="btn-action" id="mode1p">🤖 1人練習（弱いAI）</button>
+</div>
+<div class="setup-row">
+<label for="sideSelect">1人練習の手番</label>
+<select id="sideSelect" aria-label="先手後手選択">
+<option value="0">先手（黒）で打つ</option>
+<option value="1">後手（白）で打つ</option>
+</select>
+</div>
+<div class="status-msg" id="statusMsg"></div>
+<div class="board-wrap">
+<div class="board" id="board"></div>
+</div>
+<div class="ctrl">
+<button type="button" class="btn-action" id="btnUndo">↩ 待った（1手戻し）</button>
+<button type="button" class="btn-action" id="btnResign">🏳 投了</button>
+<button type="button" class="btn-calc" id="btnRestart">🔄 最初から</button>
+</div>
+<div class="error-msg" id="errorMsg"></div>
+</div>
+<section class="tool-desc">
+<h2>五目並べの使い方｜暇つぶしにちょうどいいお手軽2人用ゲーム</h2>
+<p>五目並べは、15×15の盤に黒と白の石を交互に置き、先に縦・横・斜めのいずれかに5つ並べた方が勝ちという、誰でもすぐ分かる定番ゲームです。1局が数分で終わるので、友達や家族とのちょっとした暇つぶしや、待ち時間のお手軽ゲームにぴったりです。ブラウザで無料で遊べて、アプリのインストールも登録も不要です。置きたい交点（マス）をタップするだけで着手できます。最後に置かれた石には赤い印が付くので、相手がどこに打ったかすぐ分かります。</p>
+<h3>モード</h3>
+<ul><li><strong>2人対戦</strong>：スマホやパソコンの同じ画面で、黒（先手）・白（後手）が交互に打ちます。スマホ1台を囲んで遊べる2人用ゲームとして、対面でそのまま対戦できます。</li><li><strong>1人練習</strong>：相手がいないときは1人でも遊べます。先手（黒）・後手（白）を選べて、相手は弱いAIです。AIは勝てる手があれば打ち、あなたの四（あと1つで五連）を止めますが、それ以外は近くのマスに適当に打つ程度の強さです。連を作る感覚をつかむ練習や、1人の暇つぶしに向いています。</li></ul>
+<h3>ルール</h3>
+<ul><li>黒が先手です。空いているマスにだけ置けます。</li><li>縦・横・斜めのいずれかに自分の石が5つ以上並んだら勝ちです。勝った5つの石は黄色く表示されます。</li><li>盤が全部埋まって五連ができなければ引き分けです。</li><li>禁じ手（三三・四四・長連の反則）はありません。6つ以上並んでも勝ちです。気軽に遊べるルールにしています。</li><li>「待った」で1手戻せます（1人練習ではAIの手も含めて戻ります）。</li></ul>
+<h3>コツ</h3>
+<p>まずは中央付近に打つのが基本です。四（あと1つで五連）を作ると相手は止めざるを得なくなるので、四と三を同時に狙う「四三」が決め手になります。相手の三が両端開き（活三）になったら、次の四を防ぐために早めに止めましょう。</p>
+<h3>よくある質問</h3>
+<p><strong>Q. AIは強いですか？</strong><br>A. いいえ。勝ち手と四止め以外は近くのマスにランダムに打つ弱いAIです。練習用にあえて弱くしています。</p>
+<p><strong>Q. スマホで2人対戦できますか？</strong><br>A. はい。スマホ1台を囲んで、タップ操作だけで2人対戦できます。アプリのインストールや登録は不要で、ブラウザで無料で遊べます。</p>
+<p><strong>Q. 1人でも遊べますか？</strong><br>A. はい。「1人練習」モードで弱いAIを相手に対戦できます。先手・後手も選べます。短い時間の暇つぶしにもおすすめです。</p>
+<p><strong>Q. 連珠の禁じ手はありますか？</strong><br>A. ありません。五目並べとして気軽に遊べるよう、禁じ手なしのルールです。</p>
+</section>
+<div id="shareAreaSlot"></div><div id="resetBtnSlot"></div><div id="bottomNavSlot"></div><div id="adAreaSlot"></div>
+</div>
+<div id="qrModalSlot"></div><div id="footerSlot"></div>
+<script src="/common.js"></script>
+<script>
+const CURRENT_TOOL_ID='util-gomoku';const STORAGE_KEY='util_gomoku_settings';
+const N=15,DIRS=[[1,0],[0,1],[1,1],[1,-1]];
+let mode='2p',playerSide=0,board,turn,history,gameOver,winCells=[];
+function emptyBoard(){return Array.from({length:N},()=>Array(N).fill(0));} // 0空 1黒 2白
+function winLine(b,x,y,c){for(const[dx,dy]of DIRS){const cells=[[x,y]];
+ for(const s of[1,-1]){let nx=x+dx*s,ny=y+dy*s;while(nx>=0&&nx<N&&ny>=0&&ny<N&&b[ny][nx]===c){cells.push([nx,ny]);nx+=dx*s;ny+=dy*s;}}
+ if(cells.length>=5)return cells;}return null;}
+function isWinAt(b,x,y,c){if(b[y][x]!==0)return false;b[y][x]=c;const w=!!winLine(b,x,y,c);b[y][x]=0;return w;}
+function aiChoose(b,aiColor){const opp=aiColor===1?2:1;const empties=[];
+ for(let y=0;y<N;y++)for(let x=0;x<N;x++)if(b[y][x]===0)empties.push([x,y]);
+ if(!empties.length)return null;
+ const wins=empties.filter(([x,y])=>isWinAt(b,x,y,aiColor));
+ if(wins.length)return wins[Math.floor(Math.random()*wins.length)];
+ const blocks=empties.filter(([x,y])=>isWinAt(b,x,y,opp));
+ if(blocks.length)return blocks[Math.floor(Math.random()*blocks.length)];
+ // 近く（既存の石から2マス以内）にランダム。石がなければ中央付近
+ const near=empties.filter(([x,y])=>{for(let dy=-2;dy<=2;dy++)for(let dx=-2;dx<=2;dx++){const nx=x+dx,ny=y+dy;if(nx>=0&&nx<N&&ny>=0&&ny<N&&b[ny][nx]!==0)return true;}return false;});
+ if(!near.length){const c=empties.filter(([x,y])=>Math.abs(x-7)<=1&&Math.abs(y-7)<=1);return c[Math.floor(Math.random()*c.length)];}
+ return near[Math.floor(Math.random()*near.length)];}
+function init(){board=emptyBoard();turn=0;history=[];gameOver=false;winCells=[];render();maybeAI();}
+function colorOf(t){return t===0?1:2;}
+function nameOf(t){return t===0?'黒（先手）':'白（後手）';}
+function place(x,y){if(gameOver||board[y][x]!==0)return false;
+ board[y][x]=colorOf(turn);history.push([x,y,turn]);
+ const w=winLine(board,x,y,colorOf(turn));
+ if(w){gameOver=true;winCells=w;render(nameOf(turn)+'の勝ち！（五連）');return true;}
+ if(history.length===N*N){gameOver=true;render('引き分けです');return true;}
+ turn=1-turn;render();return true;}
+function isHumanTurn(){return mode==='2p'||turn===playerSide;}
+function cellClick(x,y){if(gameOver||!isHumanTurn())return;if(place(x,y))maybeAI();}
+function maybeAI(){if(mode!=='1p'||gameOver||turn===playerSide)return;
+ setTimeout(()=>{if(gameOver||turn===playerSide)return;const m=aiChoose(board,colorOf(turn));if(m)place(m[0],m[1]);},450);}
+function render(msg){const el=document.getElementById('board');el.innerHTML='';
+ const last=history.length?history[history.length-1]:null;
+ const winSet=new Set(winCells.map(([x,y])=>x+','+y));
+ for(let y=0;y<N;y++)for(let x=0;x<N;x++){const c=document.createElement('button');c.type='button';c.className='cell';
+  c.setAttribute('aria-label',(x+1)+'列'+(y+1)+'行');
+  if(last&&last[0]===x&&last[1]===y)c.classList.add('last');
+  if(winSet.has(x+','+y))c.classList.add('win');
+  if(board[y][x]!==0){const s=document.createElement('span');s.className='stone '+(board[y][x]===1?'black':'white');c.appendChild(s);}
+  c.onclick=()=>cellClick(x,y);el.appendChild(c);}
+ const st=document.getElementById('statusMsg');
+ if(msg)st.textContent=msg;
+ else st.textContent=(mode==='1p'?(turn===playerSide?'あなたの番です（'+nameOf(turn)+'）':'AIの番です（'+nameOf(turn)+'）'):nameOf(turn)+'の番です')+'　'+(history.length+1)+'手目';}
+document.getElementById('mode2p').onclick=()=>{mode='2p';init();};
+document.getElementById('mode1p').onclick=()=>{mode='1p';init();};
+document.getElementById('sideSelect').onchange=e=>{playerSide=parseInt(e.target.value,10);if(mode==='1p')init();};
+document.getElementById('btnRestart').onclick=()=>init();
+document.getElementById('btnResign').onclick=()=>{if(gameOver)return;gameOver=true;render(nameOf(1-turn)+'の勝ち（投了）');};
+document.getElementById('btnUndo').onclick=()=>{if(!history.length)return;
+ const undoOne=()=>{const[x,y]=history.pop();board[y][x]=0;};
+ undoOne();gameOver=false;winCells=[];
+ if(mode==='1p'){ // AIの手も戻して人間の番にする
+  if(history.length&&history[history.length-1][2]!==playerSide)undoOne();
+  turn=playerSide;
+ }else turn=history.length?1-history[history.length-1][2]:0;
+ render();};
+function calculateInputs(){return null;}function calculateResult(){return null;}function displayResult(){}
+function buildShareText(){return '五目並べで遊べる無料ツール';}function buildShareUrl(){return 'https://arigato-tools.com/util-gomoku';}
+function onResetExtra(){init();}
+init();
+</script>
+</body>
+</html>
