@@ -1,0 +1,181 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="UTF-8">
+<link rel="icon" type="image/png" sizes="32x32" href="/icons/util-gogo-shogi-32.png">
+<link rel="icon" type="image/png" sizes="192x192" href="/icons/util-gogo-shogi-192.png">
+<link rel="apple-touch-icon" href="/icons/util-gogo-shogi-180.png">
+<script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-2195458991382480" crossorigin="anonymous"></script>
+<link rel="canonical" href="https://arigato-tools.com/util-gogo-shogi">
+<!-- Google tag (gtag.js) -->
+<script async src="https://www.googletagmanager.com/gtag/js?id=G-NXJCSR0EX1"></script>
+<script>window.dataLayer=window.dataLayer||[];function gtag(){dataLayer.push(arguments);}gtag('js',new Date());gtag('config','G-NXJCSR0EX1');</script>
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>5五将棋｜5×5盤のミニ将棋を無料で対戦・練習（ブラウザ完結）</title>
+<meta name="description" content="5×5盤・各6枚の駒で遊ぶ5五将棋。同じ画面で2人対戦、弱いAI相手の1人練習モード付き。持ち駒打ち・成り・二歩禁止・詰み判定対応。登録不要・無料。">
+<meta property="og:title" content="5五将棋｜5×5盤のミニ将棋を無料で対戦・練習">
+<meta property="og:description" content="王・飛・角・金・銀・歩の各1枚。2人対戦と1人練習（弱いAI）。持ち駒・成り対応。">
+<meta property="og:url" content="https://arigato-tools.com/util-gogo-shogi">
+<meta property="og:image" content="https://arigato-tools.com/images/ogp-default.png">
+<meta property="og:type" content="website">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=BIZ+UDPGothic:wght@400;700&display=swap" rel="stylesheet">
+<script src="https://cdnjs.cloudflare.com/ajax/libs/qrcodejs/1.0.0/qrcode.min.js"></script>
+<link rel="stylesheet" href="/common.css">
+<style>
+.mode-row{display:flex;gap:8px;flex-wrap:wrap;margin-bottom:10px}
+.mode-row button{flex:1;min-height:44px}
+.board-wrap{max-width:420px;margin:0 auto}
+.hand{display:flex;gap:6px;align-items:center;min-height:48px;padding:6px;border:1px solid var(--color-border);border-radius:8px;margin:6px 0;background:var(--color-input-bg);flex-wrap:wrap}
+.hand .label{font-size:12px;color:var(--color-text-muted);margin-right:4px}
+.hand-piece{width:40px;height:44px;font-size:20px;font-weight:700;cursor:pointer;border:1px solid #8a6d3b;background:#f7e3b0;color:#222;border-radius:4px;clip-path:polygon(50% 0,100% 18%,100% 100%,0 100%,0 18%)}
+.hand-piece.sel{outline:3px solid var(--color-primary)}
+.board{display:grid;grid-template-columns:repeat(5,1fr);border:2px solid #8a6d3b;background:#e8c87a}
+.cell{aspect-ratio:1;border:1px solid #b08d4f;display:flex;align-items:center;justify-content:center;cursor:pointer;position:relative}
+.cell.sel{background:#ffe08a}.cell.hint::after{content:'';width:14px;height:14px;border-radius:50%;background:rgba(26,86,219,.55);position:absolute}
+.piece{width:82%;height:88%;display:flex;align-items:center;justify-content:center;font-size:clamp(22px,7vw,34px);font-weight:700;background:#f7e3b0;color:#222;clip-path:polygon(50% 0,100% 18%,100% 100%,0 100%,0 18%);border:1px solid #8a6d3b}
+.piece.gote{transform:rotate(180deg)}.piece.promoted{color:#b00020}
+.ctrl{display:flex;gap:8px;flex-wrap:wrap;margin-top:12px}.ctrl button{flex:1;min-height:44px}
+.tool-desc{background:var(--color-card);border:1px solid var(--color-border);border-radius:var(--radius-card);padding:16px 18px;margin-bottom:14px;font-size:13px;line-height:1.8;color:var(--color-text-sub);box-shadow:0 1px 4px rgba(0,0,0,.06)}
+.tool-desc h2{font-size:15px;color:var(--color-text);margin-bottom:8px}.tool-desc h3{font-size:13px;color:var(--color-text);margin:14px 0 4px}.tool-desc p{margin-bottom:6px}.tool-desc ul{padding-left:18px}
+</style>
+</head>
+<body>
+<div class="container">
+<div id="topNavSlot"></div>
+<header><h1>♟️ 5五将棋</h1><p class="subtitle">※ 5×5盤・駒6枚のミニ将棋<br>※ 2人対戦と1人練習（弱いAI）</p></header>
+<div class="card">
+<div class="mode-row">
+<button type="button" class="btn-calc" id="mode2p">👥 2人対戦</button>
+<button type="button" class="btn-action" id="mode1p">🤖 1人練習（弱いAI）</button>
+</div>
+<div class="status-msg" id="statusMsg"></div>
+<div class="board-wrap">
+<div class="hand" id="handGote"><span class="label">後手の持ち駒</span></div>
+<div class="board" id="board"></div>
+<div class="hand" id="handSente"><span class="label">先手の持ち駒</span></div>
+</div>
+<div class="ctrl">
+<button type="button" class="btn-action" id="btnUndo">↩ 待った（1手戻し）</button>
+<button type="button" class="btn-action" id="btnResign">🏳 投了</button>
+<button type="button" class="btn-calc" id="btnRestart">🔄 最初から</button>
+</div>
+<div class="error-msg" id="errorMsg"></div>
+</div>
+<section class="tool-desc">
+<h2>5五将棋の使い方</h2>
+<p>5×5の盤で、王・飛車・角行・金将・銀将・歩兵の各1枚を使って対戦するミニ将棋です。動かしたい駒をタップすると、移動できるマスに印が出ます。移動先をタップすれば着手できます。取った駒は持ち駒になり、自分の手番に持ち駒をタップして空きマスに打てます。相手陣の1段目（最奥の行）に進んだ駒は成るかどうか選べます。</p>
+<h3>モード</h3>
+<ul><li><strong>2人対戦</strong>：同じ画面で先手・後手が交互に指します。</li><li><strong>1人練習</strong>：あなたが先手、相手はランダムに指し、取れる駒があるときは優先して取る弱いAIです。強さは控えめなので、駒の動きを覚える練習に向いています。</li></ul>
+<h3>ルール</h3>
+<ul><li>初期配置は後手が上段に飛・角・銀・金・王、先手が下段に王・金・銀・角・飛、歩は王の前に置きます。</li><li>成りは相手陣1段目に入ったとき（またはそこから動いたとき）に選べます。成った飛は竜、角は馬、銀・歩は金と同じ動きになります。</li><li>二歩は禁止です。同じ筋に自分の歩がある場合、歩は打てません。</li><li>行き場のない駒の打ち（歩を最奥に打つなど）はできません。</li><li>王手がかかったら表示され、詰みで対局終了です。「待った」で1手戻せます（1人練習ではAIの手も含めて戻ります）。</li></ul>
+<h3>よくある質問</h3>
+<p><strong>Q. AIは強いですか？</strong><br>A. いいえ。ランダム＋取れる駒を優先するだけの弱いAIです。練習用にあえて弱くしています。</p>
+<p><strong>Q. 千日手や入玉はありますか？</strong><br>A. ありません。詰みか投了で終了します。長引いたら「最初から」でやり直してください。</p>
+<p><strong>Q. スマホで遊べますか？</strong><br>A. はい。タップ操作だけで遊べます。</p>
+</section>
+<div id="shareAreaSlot"></div><div id="resetBtnSlot"></div><div id="bottomNavSlot"></div><div id="adAreaSlot"></div>
+</div>
+<div id="qrModalSlot"></div><div id="footerSlot"></div>
+<script src="/common.js"></script>
+<script>
+const CURRENT_TOOL_ID='util-gogo-shogi';const STORAGE_KEY='util_gogo_shogi_settings';
+const NAMES={K:'王',R:'飛',B:'角',G:'金',S:'銀',P:'歩'};
+const PNAMES={R:'竜',B:'馬',S:'全',P:'と'};
+let mode='2p',board,hands,turn,history,selected,gameOver;
+function init(){board=Array.from({length:5},()=>Array(5).fill(null));
+ const gote=['R','B','S','G','K'],sente=['K','G','S','B','R'];
+ gote.forEach((t,x)=>board[0][x]={t,owner:1,p:false});board[1][4]={t:'P',owner:1,p:false};
+ board[3][0]={t:'P',owner:0,p:false};sente.forEach((t,x)=>board[4][x]={t,owner:0,p:false});
+ hands=[[],[]];turn=0;history=[];selected=null;gameOver=false;render();}
+function clone(){return JSON.stringify({board,hands,turn});}
+function restore(s){const o=JSON.parse(s);board=o.board;hands=o.hands;turn=o.turn;}
+function dirs(p){const f=p.owner===0?-1:1;
+ if(p.t==='K')return[[-1,-1],[-1,0],[-1,1],[0,-1],[0,1],[1,-1],[1,0],[1,1]].map(([dx,dy])=>[dx,dy,0]);
+ if(p.p&&p.t==='R')return[[1,0,1],[-1,0,1],[0,1,1],[0,-1,1],[-1,-1,0],[-1,1,0],[1,-1,0],[1,1,0]];
+ if(p.p&&p.t==='B')return[[1,1,1],[1,-1,1],[-1,1,1],[-1,-1,1],[0,-1,0],[0,1,0],[-1,0,0],[1,0,0]];
+ if(p.p||p.t==='G')return[[-1,f],[0,f],[1,f],[-1,0],[1,0],[0,-f]].map(([dx,dy])=>[dx,dy,0]);
+ if(p.t==='S')return[[-1,f],[0,f],[1,f],[-1,-f],[1,-f]].map(([dx,dy])=>[dx,dy,0]);
+ if(p.t==='P')return[[0,f,0]];
+ if(p.t==='R')return[[1,0,1],[-1,0,1],[0,1,1],[0,-1,1]];
+ if(p.t==='B')return[[1,1,1],[1,-1,1],[-1,1,1],[-1,-1,1]];
+ return[];}
+function pseudoMoves(b,x,y){const p=b[y][x];if(!p)return[];const out=[];
+ for(const[dx,dy,slide]of dirs(p)){let nx=x+dx,ny=y+dy;
+  while(nx>=0&&nx<5&&ny>=0&&ny<5){const q=b[ny][nx];
+   if(!q)out.push([nx,ny]);else{if(q.owner!==p.owner)out.push([nx,ny]);break;}
+   if(!slide)break;nx+=dx;ny+=dy;}}
+ return out;}
+function attacked(b,x,y,by){for(let yy=0;yy<5;yy++)for(let xx=0;xx<5;xx++){const p=b[yy][xx];if(p&&p.owner===by&&pseudoMoves(b,xx,yy).some(([mx,my])=>mx===x&&my===y))return true;}return false;}
+function kingPos(b,owner){for(let y=0;y<5;y++)for(let x=0;x<5;x++){const p=b[y][x];if(p&&p.t==='K'&&p.owner===owner)return[x,y];}return null;}
+function inCheck(b,owner){const k=kingPos(b,owner);return k?attacked(b,k[0],k[1],1-owner):false;}
+function legalMovesFor(owner){const moves=[];
+ for(let y=0;y<5;y++)for(let x=0;x<5;x++){const p=board[y][x];if(!p||p.owner!==owner)continue;
+  for(const[tx,ty]of pseudoMoves(board,x,y)){
+   const canP=!p.p&&p.t!=='K'&&p.t!=='G'&&((owner===0&&(ty===0||y===0))||(owner===1&&(ty===4||y===4)));
+   const mustP=!p.p&&(p.t==='P')&&((owner===0&&ty===0)||(owner===1&&ty===4));
+   const opts=mustP?[true]:(canP?[false,true]:[false]);
+   for(const pr of opts){const nb=JSON.parse(JSON.stringify(board));nb[ty][tx]={...p,p:p.p||pr};nb[y][x]=null;
+    if(!inCheck(nb,owner))moves.push({from:[x,y],to:[tx,ty],promote:pr});}}}
+ // drops
+ const types=[...new Set(hands[owner])];
+ for(const t of types)for(let y=0;y<5;y++)for(let x=0;x<5;x++){if(board[y][x])continue;
+  if(t==='P'){if(owner===0&&y===0)continue;if(owner===1&&y===4)continue;
+   let nifu=false;for(let yy=0;yy<5;yy++){const q=board[yy][x];if(q&&q.t==='P'&&!q.p&&q.owner===owner)nifu=true;}if(nifu)continue;}
+  const nb=JSON.parse(JSON.stringify(board));nb[y][x]={t,owner,p:false};
+  if(!inCheck(nb,owner))moves.push({drop:t,to:[x,y]});}
+ return moves;}
+function applyMove(m){history.push(clone());
+ if(m.drop){hands[turn].splice(hands[turn].indexOf(m.drop),1);board[m.to[1]][m.to[0]]={t:m.drop,owner:turn,p:false};}
+ else{const[x,y]=m.from,[tx,ty]=m.to;const p=board[y][x];const cap=board[ty][tx];
+  if(cap)hands[turn].push(cap.t);board[ty][tx]={...p,p:p.p||!!m.promote};board[y][x]=null;}
+ turn=1-turn;selected=null;
+ const legal=legalMovesFor(turn);
+ if(legal.length===0){gameOver=true;render((turn===0?'後手':'先手')+'の勝ち（詰み）');return;}
+ render();}
+function render(msg){const el=document.getElementById('board');el.innerHTML='';
+ const hints=selected&&selected.moves?selected.moves.map(m=>m.to.join(',')):[];
+ for(let y=0;y<5;y++)for(let x=0;x<5;x++){const c=document.createElement('div');c.className='cell';
+  if(selected&&selected.from&&selected.from[0]===x&&selected.from[1]===y)c.classList.add('sel');
+  if(hints.includes(x+','+y))c.classList.add('hint');
+  const p=board[y][x];if(p){const d=document.createElement('div');d.className='piece'+(p.owner===1?' gote':'')+(p.p?' promoted':'');d.textContent=p.p?PNAMES[p.t]:NAMES[p.t];c.appendChild(d);}
+  c.onclick=()=>cellClick(x,y);el.appendChild(c);}
+ [0,1].forEach(owner=>{const h=document.getElementById(owner===0?'handSente':'handGote');
+  h.querySelectorAll('.hand-piece').forEach(e=>e.remove());
+  hands[owner].forEach(t=>{const b=document.createElement('button');b.type='button';b.className='hand-piece'+(selected&&selected.drop===t&&turn===owner?' sel':'');b.textContent=NAMES[t];b.onclick=()=>handClick(owner,t);h.appendChild(b);});});
+ const st=document.getElementById('statusMsg');
+ if(msg)st.textContent=msg;
+ else st.textContent=(mode==='1p'?(turn===0?'あなたの番です':'AIの番です'):(turn===0?'先手の番です':'後手の番です'))+(inCheck(board,turn)?'（王手！）':'');}
+function isHumanTurn(){return mode==='2p'||turn===0;}
+function cellClick(x,y){if(gameOver||!isHumanTurn())return;
+ if(selected){const cand=selected.moves.filter(m=>m.to[0]===x&&m.to[1]===y);
+  if(cand.length){let m=cand[0];
+   if(cand.length>1){m=confirm('成りますか？')?cand.find(c=>c.promote):cand.find(c=>!c.promote);}
+   applyMove(m);maybeAI();return;}}
+ const p=board[y][x];
+ if(p&&p.owner===turn){selected={from:[x,y],moves:legalMovesFor(turn).filter(m=>m.from&&m.from[0]===x&&m.from[1]===y)};}
+ else selected=null;
+ render();}
+function handClick(owner,t){if(gameOver||!isHumanTurn()||owner!==turn)return;
+ selected={drop:t,moves:legalMovesFor(turn).filter(m=>m.drop===t)};render();}
+function maybeAI(){if(mode!=='1p'||gameOver||turn!==1)return;
+ setTimeout(()=>{if(gameOver||turn!==1)return;const moves=legalMovesFor(1);if(!moves.length)return;
+  const caps=moves.filter(m=>m.from&&board[m.to[1]][m.to[0]]);
+  const pool=caps.length&&Math.random()<0.8?caps:moves;
+  applyMove(pool[Math.floor(Math.random()*pool.length)]);},500);}
+document.getElementById('mode2p').onclick=()=>{mode='2p';init();};
+document.getElementById('mode1p').onclick=()=>{mode='1p';init();};
+document.getElementById('btnRestart').onclick=()=>init();
+document.getElementById('btnResign').onclick=()=>{if(gameOver)return;gameOver=true;render((turn===0?'後手':'先手')+'の勝ち（投了）');};
+document.getElementById('btnUndo').onclick=()=>{if(!history.length)return;
+ restore(history.pop());gameOver=false;selected=null;
+ if(mode==='1p'&&turn===1&&history.length){restore(history.pop());}
+ render();};
+function calculateInputs(){return null;}function calculateResult(){return null;}function displayResult(){}
+function buildShareText(){return '5五将棋で遊べる無料ツール';}function buildShareUrl(){return 'https://arigato-tools.com/util-gogo-shogi';}
+function onResetExtra(){init();}
+init();
+</script>
+</body>
+</html>
