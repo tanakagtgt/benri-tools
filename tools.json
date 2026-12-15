@@ -360,5 +360,16 @@
     "desc": "WAVファイルをMP3に変換。ビットレート選択・複数ファイル・ZIP保存対応",
     "yomi": "うぇぶえむぴーすりーへんかんつーる",
     "date": "2026-12-10"
+  },
+  {
+    "id": "util-gogo-shogi",
+    "name": "5五将棋",
+    "url": "https://arigato-tools.com/util-gogo-shogi",
+    "file": "util-gogo-shogi.html",
+    "emoji": "♟️",
+    "category": "util",
+    "desc": "5×5盤・駒6枚のミニ将棋。2人対戦と弱いAI相手の1人練習、持ち駒・成り対応",
+    "yomi": "ごごしょうぎ",
+    "date": "2026-12-15"
   }
 ]
