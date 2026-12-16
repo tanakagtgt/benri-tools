@@ -1,0 +1,436 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="UTF-8">
+<link rel="icon" type="image/png" sizes="32x32" href="/icons/util-fusen-board-32.png">
+<link rel="icon" type="image/png" sizes="192x192" href="/icons/util-fusen-board-192.png">
+<link rel="apple-touch-icon" href="/icons/util-fusen-board-180.png">
+<script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-2195458991382480" crossorigin="anonymous"></script>
+<link rel="canonical" href="https://arigato-tools.com/util-fusen-board">
+<!-- Google tag (gtag.js) -->
+<script async src="https://www.googletagmanager.com/gtag/js?id=G-NXJCSR0EX1"></script>
+<script>window.dataLayer=window.dataLayer||[];function gtag(){dataLayer.push(arguments);}gtag('js',new Date());gtag('config','G-NXJCSR0EX1');</script>
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>共有付箋ボード｜登録不要のオンラインホワイトボード、みんなで共有</title>
+<meta name="description" content="登録不要・無料の共有付箋ボード。部屋を作って招待URLや部屋IDを送るだけで、みんなで同じオンラインホワイトボードに付箋を貼って共有できます。ドラッグで移動、色分け、編集・削除に対応。ブレインストーミングやクラスの意見出し、会議のアイデア整理に。任意のGoogleログインで本人確認済みの公開ID（✓）も付けられます。">
+<meta property="og:title" content="共有付箋ボード｜登録不要のオンラインホワイトボード">
+<meta property="og:description" content="部屋を作って招待URLを送るだけ。登録不要でみんなで付箋を貼って共有できます。">
+<meta property="og:url" content="https://arigato-tools.com/util-fusen-board">
+<meta property="og:image" content="https://arigato-tools.com/images/ogp-default.png">
+<meta property="og:type" content="website">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=BIZ+UDPGothic:wght@400;700&display=swap" rel="stylesheet">
+<script src="https://cdnjs.cloudflare.com/ajax/libs/qrcodejs/1.0.0/qrcode.min.js"></script>
+<link rel="stylesheet" href="/common.css">
+<style>
+:root{--wb-y-bg:#fff3a8;--wb-y-bd:#e6c84a;--wb-o-bg:#ffd9a8;--wb-o-bd:#e8a24a;--wb-p-bg:#ffc9d6;--wb-p-bd:#e88aa5;--wb-g-bg:#c9f0c4;--wb-g-bd:#7cc47a;--wb-b-bg:#c4dcff;--wb-b-bd:#7aa6e8;--wb-v-bg:#ddd0ff;--wb-v-bd:#a88ae8;--wb-k-bg:#e3e6ea;--wb-k-bd:#a9b0ba;--wb-w-bg:#ffffff;--wb-w-bd:#cfd5de;--wb-note-text:#222;--wb-grid-dot:#c2cadb}
+html[data-theme="dark"]{--wb-y-bg:#4a4220;--wb-y-bd:#8a7a2c;--wb-o-bg:#4d3519;--wb-o-bd:#8f6a2c;--wb-p-bg:#4d2433;--wb-p-bd:#9a4c68;--wb-g-bg:#1f4023;--wb-g-bd:#46804a;--wb-b-bg:#1d3350;--wb-b-bd:#3f6aa8;--wb-v-bg:#33284f;--wb-v-bd:#6a54a8;--wb-k-bg:#2d3138;--wb-k-bd:#5a626e;--wb-w-bg:#262a32;--wb-w-bd:#4a505c;--wb-note-text:#e7e9ee;--wb-grid-dot:#3a3f4b}
+.c-y{--nbg:var(--wb-y-bg);--nbd:var(--wb-y-bd)}.c-o{--nbg:var(--wb-o-bg);--nbd:var(--wb-o-bd)}.c-p{--nbg:var(--wb-p-bg);--nbd:var(--wb-p-bd)}.c-g{--nbg:var(--wb-g-bg);--nbd:var(--wb-g-bd)}.c-b{--nbg:var(--wb-b-bg);--nbd:var(--wb-b-bd)}.c-v{--nbg:var(--wb-v-bg);--nbd:var(--wb-v-bd)}.c-k{--nbg:var(--wb-k-bg);--nbd:var(--wb-k-bd)}.c-w{--nbg:var(--wb-w-bg);--nbd:var(--wb-w-bd)}
+body{padding:2px}.container{max-width:900px}header{margin-bottom:2px}h1{margin-bottom:2px}.subtitle{line-height:1.5;margin:0}
+.card{padding:2px;margin-bottom:2px}
+.setup label{display:block;font-size:13px;font-weight:700;margin:0 0 2px}
+.setup input[type="text"]{width:100%;border:1px solid var(--color-border);border-radius:8px;background:var(--color-input-bg);color:var(--color-text);font-size:15px;padding:9px 10px;margin-bottom:2px;box-sizing:border-box}
+.setup .row{display:flex;gap:2px;flex-wrap:wrap}.setup .row button{flex:1;min-height:46px}
+.hint{font-size:12px;color:var(--color-text-muted);line-height:1.5;margin:2px 0 0}
+.room-head{display:flex;align-items:center;gap:2px;flex-wrap:wrap;margin-bottom:2px}
+.room-head .rname{font-weight:700;font-size:16px;color:var(--color-text)}
+.room-head .rid{font-size:12px;color:var(--color-text-muted)}
+.room-head button{min-height:36px;padding:6px 10px;font-size:12px}
+.identity-bar{display:flex;align-items:center;gap:2px;flex-wrap:wrap;margin-bottom:2px;font-size:12px;color:var(--color-text-muted)}
+.identity-bar button{min-height:32px;padding:2px 10px;font-size:12px}
+.pid{font-size:10px;opacity:.85;white-space:nowrap}
+.toolbar{display:flex;gap:2px;flex-wrap:wrap;align-items:center;margin-bottom:2px}
+.toolbar button{min-height:40px;padding:2px 10px;font-size:13px}
+.toolbar .spacer{flex:1}
+.swatches{display:flex;gap:2px;align-items:center}
+.swatch{width:32px;height:32px;min-width:32px;padding:0;border:2px solid var(--nbd);border-radius:8px;background:var(--nbg);cursor:pointer}
+.swatch.sel{outline:2px solid var(--color-primary);outline-offset:1px}
+.board-wrap{position:relative;height:66vh;min-height:380px;overflow:auto;border:1px solid var(--color-border);border-radius:10px;background-color:var(--color-input-bg);background-image:radial-gradient(circle,var(--wb-grid-dot) 1.2px,transparent 1.7px);background-size:24px 24px;-webkit-user-select:none;user-select:none;-webkit-touch-callout:none}
+.board-inner{position:relative;width:1600px;height:1000px;transform-origin:0 0}
+.note{position:absolute;width:160px;min-height:104px;box-sizing:border-box;background:var(--nbg);border:1px solid var(--nbd);border-radius:4px;box-shadow:0 2px 6px rgba(0,0,0,.18);padding:6px 8px;cursor:grab;touch-action:none;color:var(--wb-note-text)}
+.note:active{cursor:grabbing}
+.note.sel{outline:2px solid var(--color-primary);outline-offset:1px}
+.note .ntext{font-size:14px;line-height:1.55;white-space:pre-wrap;word-break:break-word;min-height:56px}
+.note .nmeta{font-size:10px;opacity:.75;margin-top:2px;word-break:break-word}
+.board-empty{position:absolute;left:50%;top:40%;transform:translate(-50%,-50%);text-align:center;color:var(--color-text-muted);font-size:13px;line-height:1.8;pointer-events:none;width:90%}
+.editor{border:1px solid var(--color-border);border-radius:10px;padding:2px;margin:2px 0;background:var(--color-card)}
+.editor textarea{width:100%;border:1px solid var(--color-border);border-radius:8px;background:var(--color-input-bg);color:var(--color-text);font-size:16px;padding:9px 10px;margin-bottom:2px;box-sizing:border-box;font-family:inherit}
+.editor .row{display:flex;gap:2px;flex-wrap:wrap;align-items:center}.editor .row button{flex:1;min-height:40px}
+.status{font-size:13px;margin-top:2px;line-height:1.6}.status.error{color:#c0392b}.status.ok{color:#1a7a3a}
+.tool-desc{background:var(--color-card);border:1px solid var(--color-border);border-radius:var(--radius-card);padding:2px;margin-bottom:2px;font-size:13px;line-height:1.8;color:var(--color-text-sub);box-shadow:0 1px 4px rgba(0,0,0,.06)}
+.tool-desc h2{font-size:15px;color:var(--color-text);margin:0 0 2px}.tool-desc h3{font-size:13px;color:var(--color-text);margin:2px 0}.tool-desc p{margin:0 0 2px}.tool-desc ul{margin:0 0 2px;padding-left:18px}
+.share-area{padding:2px;margin-bottom:2px}.share-title{margin-bottom:2px}.share-btns{gap:2px}.btn-reset{margin-bottom:2px}
+.bottom-nav{gap:2px;margin-bottom:2px}.ad-area{padding:2px 0;margin-bottom:2px}.ad-area-label{margin-bottom:2px}
+footer{margin-top:2px}.footer-links{gap:0 2px;margin-top:2px}.footer-back{padding-left:2px}
+</style>
+</head>
+<body>
+<div class="container">
+<div id="topNavSlot"></div>
+<header><h1>📌 共有付箋ボード</h1><p class="subtitle">※ 登録不要のオンラインホワイトボード<br>※ 部屋を作って招待URLを送るだけ、みんなで付箋を貼って共有できます</p></header>
+
+<div class="card setup" id="setupCard">
+<div class="identity-bar" id="identityBarSetup"></div>
+<label for="nickInput">ニックネーム</label>
+<input type="text" id="nickInput" maxlength="20" placeholder="例：通りすがり">
+<label for="roomNameInput">新しいボードの名前（作る場合）</label>
+<input type="text" id="roomNameInput" maxlength="30" placeholder="例：文化祭のアイデア出し">
+<div class="row"><button class="btn-calc" id="createBtn">ボードを作る</button></div>
+<p class="hint">作ると部屋IDと招待URLが発行されます。代表者はボードを削除できます。</p>
+<hr style="margin:2px 0;border:none;border-top:1px solid var(--color-border)">
+<label for="joinInput">部屋IDで入る</label>
+<input type="text" id="joinInput" maxlength="16" placeholder="例：abcd2345">
+<div class="row"><button class="btn-action" id="joinBtn">このボードに入る</button></div>
+<div class="status" id="setupStatus"></div>
+</div>
+
+<div class="card" id="boardCard" style="display:none">
+<div class="identity-bar" id="identityBarBoard"></div>
+<div class="room-head">
+<span class="rname" id="roomNameLabel"></span>
+<span class="rid" id="roomIdLabel"></span>
+<button class="btn-action" id="copyUrlBtn">招待URLをコピー</button>
+<button class="btn-action" id="copyIdBtn">部屋IDをコピー</button>
+<button class="btn-action" id="leaveBtn">ボードを出る</button>
+<button class="btn-action" id="deleteRoomBtn" style="display:none;color:#c0392b">ボードを削除</button>
+</div>
+<div class="toolbar">
+<button class="btn-calc" id="addNoteBtn">＋ 付箋を貼る</button>
+<span class="swatches" id="swatches" title="付箋の色"></span>
+<span class="spacer"></span>
+<button class="btn-action" id="zoomOutBtn" aria-label="縮小">－</button>
+<button class="btn-action" id="zoomLabel">100%</button>
+<button class="btn-action" id="zoomInBtn" aria-label="拡大">＋</button>
+</div>
+<div class="editor" id="editor" style="display:none">
+<textarea id="editText" maxlength="200" rows="3" placeholder="付箋の内容（200文字まで）"></textarea>
+<div class="row">
+<button class="btn-calc" id="saveNoteBtn">保存</button>
+<button class="btn-action" id="deleteNoteBtn" style="color:#c0392b">この付箋を削除</button>
+<button class="btn-action" id="closeEditorBtn">閉じる</button>
+</div>
+<p class="hint">色は上のカラーパレットで変えられます。付箋はドラッグで移動、ダブルクリック（ダブルタップ）でも編集できます。</p>
+</div>
+<div class="board-wrap" id="boardWrap">
+<div class="board-inner" id="boardInner">
+<div class="board-empty" id="boardEmpty">まだ付箋がありません。<br>「＋ 付箋を貼る」で最初の1枚を貼ってみましょう。<br>招待URLを送れば、みんなで同じボードに貼れます。</div>
+</div>
+</div>
+<div class="status" id="boardStatus"></div>
+</div>
+
+<section class="tool-desc">
+<h2>共有付箋ボードとは</h2>
+<p>登録不要・無料のオンラインホワイトボードです。代表者が部屋を作って招待URLや部屋IDを送るだけで、みんなで同じボードに付箋を貼って共有できます。アカウント登録もアプリのインストールもいりません。ニックネームを入れるだけで入れます。</p>
+<h3>使い方</h3>
+<ul>
+<li>ボードを作る人：ニックネームとボードの名前を入れて「ボードを作る」。発行された招待URLをコピーして、入ってほしい人に送ってください。</li>
+<li>入る人：招待URLを開くか、部屋IDを入力して「このボードに入る」。IDを知っていれば誰でも入れます。</li>
+<li>「＋ 付箋を貼る」で付箋を追加し、内容を書いて保存。付箋はドラッグで自由に動かせます。</li>
+<li>付箋を選ぶと編集・削除・色変更ができます（カラーパレットは8色）。みんなの変更は数秒ごとに自動で反映されます。</li>
+<li>1人でアイデア整理用のボードとして使うこともできます。</li>
+</ul>
+<h3>利用シーン</h3>
+<ul>
+<li>ブレインストーミングや会議のアイデア出し、付箋を並べて分類・整理</li>
+<li>クラスや部活・サークルで意見を出し合うとき、LINEが使えない子とも共有</li>
+<li>イベントや旅行の計画、やることの見える化をみんなで共有</li>
+</ul>
+<h3>仕様・注意</h3>
+<ul>
+<li>付箋は1枚200文字まで、1つのボードに200枚まで貼れます。連投防止のため、追加間隔に短い制限があります。</li>
+<li>部屋IDを知っている人は誰でも付箋の追加・移動・編集・削除ができます（共同編集）。個人情報や秘密の内容は書かないでください。</li>
+<li>ボードは最終更新から30日たつと自動で削除されます。大事な内容は別に保存してください。</li>
+<li>ボードを作った代表者は「ボードを削除」ボタンでいつでもボードごと消せます（管理キーは作成したブラウザに保存されます）。</li>
+<li>任意でGoogleログインすると、貼った付箋に「✓ #公開ID」が付きます。公開IDはアカウントごとに固定で、ニックネームを変えても同じ人と分かります。Googleのアカウント名やメールアドレスは表示されません。ログインしなくても今までどおり使えます。</li>
+</ul>
+<h3>よくある質問</h3>
+<p><strong>Q. 登録は必要ですか？</strong><br>不要です。ニックネームだけで共有付箋ボードを始められます。</p>
+<p><strong>Q. 部屋IDを忘れたらどうなりますか？</strong><br>招待URLを開いたブラウザにはボードが記憶されますが、ID自体を忘れると入れなくなります。招待URLをメモしておくのがおすすめです。</p>
+<p><strong>Q. スマホでも使えますか？</strong><br>使えます。ブラウザで開くだけで、アプリ不要です。付箋は指でドラッグして動かせます。</p>
+<p><strong>Q. 名前の横の「✓ #xxxxxx」は何ですか？</strong><br>Googleログインした人の公開IDです。ニックネームは誰でも同じ名前を使えますが、公開IDは本人だけのもので、名前を変えても変わりません。同じIDなら同じ人、と判別できます。</p>
+</section>
+<div id="shareAreaSlot"></div><div id="resetBtnSlot"></div><div id="bottomNavSlot"></div><div id="adAreaSlot"></div>
+</div>
+<div id="qrModalSlot"></div><div id="footerSlot"></div>
+<script src="/common.js"></script>
+<script>
+const CURRENT_TOOL_ID='util-fusen-board';const STORAGE_KEY='util_fusen_board_settings';
+const $=id=>document.getElementById(id);
+let settings={};
+try{settings=JSON.parse(localStorage.getItem(STORAGE_KEY)||'{}')}catch(e){}
+if(!settings.clientId){settings.clientId='c'+Math.random().toString(36).slice(2)+Date.now().toString(36)}
+function save(){try{localStorage.setItem(STORAGE_KEY,JSON.stringify(settings))}catch(e){}}
+save();
+$('nickInput').value=settings.nick||'';
+const COLORS=['y','o','p','g','b','v','k','w'];
+let roomId=null,pollTimer=null,notes=[],notesSig='',selectedId=null,currentColor='y',zoom=1,dragging=null,editorDirty=false;
+
+function setStatus(el,text,cls){el.textContent=text||'';el.className='status '+(cls||'')}
+function nick(){const n=$('nickInput').value.trim();if(n){settings.nick=n;save()}return n}
+function esc(s){const d=document.createElement('div');d.textContent=s;return d.innerHTML}
+
+// ===== Googleログイン＋公開ID（任意） =====
+let myPublicId=null;
+function pidBadge(pid){return pid?' <span class="pid">✓ #'+esc(pid)+'</span>':''}
+function renderIdentity(){
+  const html=myPublicId
+    ? '<span>✓ ログイン中（公開ID #'+esc(myPublicId)+'）付箋に✓とIDが付きます</span><button class="btn-action" data-identity-logout>ログアウト</button>'
+    : '<span>Googleログインすると付箋に✓と公開IDが付き、なりすましと区別できます（任意）</span><button class="btn-action" data-identity-login>Googleでログイン</button>';
+  $('identityBarSetup').innerHTML=html;
+  $('identityBarBoard').innerHTML=html;
+}
+async function loadIdentity(){
+  try{
+    const r=await fetch('https://sns.arigato-tools.com/api/identity',{credentials:'include'});
+    const d=await r.json().catch(()=>null);
+    myPublicId=(r.ok&&d&&d.ok&&d.publicId)?d.publicId:null;
+  }catch(e){myPublicId=null}
+  renderIdentity();
+}
+async function identityToken(){
+  if(!myPublicId)return '';
+  const r=await fetch('https://sns.arigato-tools.com/api/identity',{method:'POST',credentials:'include'});
+  const d=await r.json().catch(()=>null);
+  if(!r.ok||!d||!d.ok||!d.token)throw Object.assign(new Error('identity_failed'),{code:'identity_failed'});
+  return d.token;
+}
+document.addEventListener('click',e=>{
+  if(e.target.closest('[data-identity-login]')){if(typeof arigatoLogin==='function')arigatoLogin()}
+  if(e.target.closest('[data-identity-logout]')){
+    if(typeof arigatoLogout==='function')arigatoLogout();
+    myPublicId=null;renderIdentity();
+  }
+});
+loadIdentity();
+
+async function api(path,opts){
+  const r=await fetch(path,opts);
+  let data=null;try{data=await r.json()}catch(e){}
+  if(!r.ok||!data||!data.ok){const err=new Error((data&&data.error)||('http_'+r.status));err.code=data&&data.error;throw err}
+  return data;
+}
+function errText(e){
+  if(e.code==='too_fast')return '少し間隔をあけてから操作してください。';
+  if(e.code==='not_found')return 'ボードが見つかりません。IDを確認してください（30日たつと自動削除されます）。';
+  if(e.code==='bad_name')return 'ニックネーム（20文字まで）を入れてください。';
+  if(e.code==='bad_text')return '付箋の内容は1〜200文字で入れてください。';
+  if(e.code==='board_full')return 'このボードは付箋が上限（200枚）に達しています。';
+  if(e.code==='forbidden')return '削除できるのはボードの代表者だけです。';
+  if(e.code==='identity_failed')return 'ログイン確認に失敗しました。もう一度試してください。';
+  return '通信エラーです。時間をおいて試してください。';
+}
+
+// ===== カラーパレット =====
+function renderSwatches(){
+  $('swatches').innerHTML=COLORS.map(c=>'<button type="button" class="swatch c-'+c+(c===currentColor?' sel':'')+'" data-color="'+c+'" aria-label="色 '+c+'"></button>').join('');
+}
+renderSwatches();
+$('swatches').addEventListener('click',async e=>{
+  const btn=e.target.closest('[data-color]');if(!btn)return;
+  currentColor=btn.dataset.color;renderSwatches();
+  const note=notes.find(n=>n.id===selectedId);
+  if(note&&note.color!==currentColor){
+    note.color=currentColor;renderNotes(true);
+    try{await updateNote(note,{color:currentColor})}catch(err){setStatus($('boardStatus'),errText(err),'error')}
+  }
+});
+
+// ===== 部屋の作成・入室 =====
+$('createBtn').addEventListener('click',async()=>{
+  if(!nick()){setStatus($('setupStatus'),'ニックネームを入れてください。','error');return}
+  $('createBtn').disabled=true;
+  try{
+    const data=await api('/api/fusen-board?action=create',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({roomName:$('roomNameInput').value.trim()})});
+    settings.adminKeys=settings.adminKeys||{};settings.adminKeys[data.roomId]=data.adminKey;save();
+    enterRoom(data.roomId,data.roomName);
+  }catch(e){setStatus($('setupStatus'),errText(e),'error')}
+  $('createBtn').disabled=false;
+});
+$('joinBtn').addEventListener('click',()=>{
+  if(!nick()){setStatus($('setupStatus'),'ニックネームを入れてください。','error');return}
+  const id=$('joinInput').value.trim().toLowerCase();
+  if(!id){setStatus($('setupStatus'),'部屋IDを入れてください。','error');return}
+  enterRoom(id,null);
+});
+async function enterRoom(id,name){
+  roomId=id;notes=[];notesSig='';selectedId=null;closeEditor();
+  $('setupCard').style.display='none';$('boardCard').style.display='';
+  $('roomNameLabel').textContent=name||'付箋ボード';
+  $('roomIdLabel').textContent='ID: '+id;
+  $('deleteRoomBtn').style.display=(settings.adminKeys&&settings.adminKeys[id])?'':'none';
+  history.replaceState(null,'','?room='+encodeURIComponent(id));
+  settings.lastRoom=id;save();
+  try{await loadBoard()}catch(e){setStatus($('boardStatus'),errText(e),'error')}
+  clearInterval(pollTimer);
+  pollTimer=setInterval(()=>{loadBoard().catch(()=>{})},3000);
+}
+function leaveRoom(){
+  clearInterval(pollTimer);roomId=null;
+  $('boardCard').style.display='none';$('setupCard').style.display='';
+  history.replaceState(null,'',location.pathname);
+}
+$('leaveBtn').addEventListener('click',leaveRoom);
+async function copyText(text,msg){
+  try{await navigator.clipboard.writeText(text);setStatus($('boardStatus'),msg,'ok')}
+  catch(e){prompt('コピーしてください',text)}
+}
+$('copyUrlBtn').addEventListener('click',()=>copyText(location.origin+location.pathname+'?room='+roomId,'招待URLをコピーしました。'));
+$('copyIdBtn').addEventListener('click',()=>copyText(roomId,'部屋IDをコピーしました。'));
+$('deleteRoomBtn').addEventListener('click',async()=>{
+  if(!confirm('このボードを削除しますか？付箋もすべて消えます。'))return;
+  try{
+    await api('/api/fusen-board?room='+encodeURIComponent(roomId),{method:'DELETE',headers:{'Content-Type':'application/json'},body:JSON.stringify({adminKey:settings.adminKeys[roomId]})});
+    delete settings.adminKeys[roomId];save();
+    leaveRoom();setStatus($('setupStatus'),'ボードを削除しました。','ok');
+  }catch(e){setStatus($('boardStatus'),errText(e),'error')}
+});
+
+// ===== ボード表示・同期 =====
+async function loadBoard(){
+  if(!roomId||dragging||editorDirty)return;
+  const data=await api('/api/fusen-board?room='+encodeURIComponent(roomId));
+  $('roomNameLabel').textContent=data.room.name;
+  const sig=JSON.stringify(data.notes);
+  if(sig===notesSig)return;
+  notesSig=sig;notes=data.notes;
+  if(selectedId&&!notes.find(n=>n.id===selectedId)){selectedId=null;closeEditor()}
+  renderNotes(false);
+}
+function renderNotes(keepSig){
+  const inner=$('boardInner');
+  inner.querySelectorAll('.note').forEach(el=>el.remove());
+  $('boardEmpty').style.display=notes.length?'none':'';
+  for(const n of notes){
+    const div=document.createElement('div');
+    div.className='note c-'+n.color+(n.id===selectedId?' sel':'');
+    div.dataset.noteId=n.id;
+    div.style.left=n.x+'px';div.style.top=n.y+'px';div.style.zIndex=n.z||1;
+    const editor=(n.editor_name&&n.editor_name!==n.name)?'（編集: '+esc(n.editor_name)+pidBadge(n.editor_public_id)+'）':'';
+    div.innerHTML='<div class="ntext">'+esc(n.text)+'</div><div class="nmeta">'+esc(n.name)+pidBadge(n.public_id)+editor+'</div>';
+    inner.appendChild(div);
+  }
+  if(!keepSig)notesSig=JSON.stringify(notes);
+}
+async function updateNote(note,patch){
+  await api('/api/fusen-board?action=update',{method:'POST',headers:{'Content-Type':'application/json'},
+    body:JSON.stringify(Object.assign({roomId:roomId,noteId:note.id,name:nick(),clientId:settings.clientId,identityToken:await identityToken()},patch))});
+  notesSig='';
+}
+
+// ===== 付箋の追加・編集・削除 =====
+$('addNoteBtn').addEventListener('click',async()=>{
+  if(!nick()){setStatus($('boardStatus'),'ニックネームが必要です。','error');return}
+  const wrap=$('boardWrap');
+  const x=Math.max(0,Math.round(wrap.scrollLeft/zoom+40+Math.random()*60));
+  const y=Math.max(0,Math.round(wrap.scrollTop/zoom+40+Math.random()*60));
+  $('addNoteBtn').disabled=true;
+  try{
+    const data=await api('/api/fusen-board?action=add',{method:'POST',headers:{'Content-Type':'application/json'},
+      body:JSON.stringify({roomId:roomId,name:nick(),text:'新しい付箋',color:currentColor,x:x,y:y,clientId:settings.clientId,identityToken:await identityToken()})});
+    notesSig='';await loadBoard();
+    selectNote(data.id,true);
+  }catch(e){setStatus($('boardStatus'),errText(e),'error')}
+  $('addNoteBtn').disabled=false;
+});
+function selectNote(id,focusEditor){
+  selectedId=id;
+  const note=notes.find(n=>n.id===id);
+  renderNotes(true);
+  if(!note){closeEditor();return}
+  currentColor=note.color;renderSwatches();
+  $('editor').style.display='';
+  $('editText').value=note.text;
+  editorDirty=false;
+  if(focusEditor){$('editText').focus();$('editText').select()}
+}
+function closeEditor(){$('editor').style.display='none';editorDirty=false}
+$('closeEditorBtn').addEventListener('click',()=>{selectedId=null;closeEditor();renderNotes(true)});
+$('editText').addEventListener('input',()=>{editorDirty=true});
+$('saveNoteBtn').addEventListener('click',async()=>{
+  const note=notes.find(n=>n.id===selectedId);if(!note)return;
+  const text=$('editText').value.trim();
+  if(!text){setStatus($('boardStatus'),'付箋の内容を入れてください。','error');return}
+  $('saveNoteBtn').disabled=true;
+  try{
+    await updateNote(note,{text:text,color:currentColor});
+    note.text=text;note.color=currentColor;editorDirty=false;
+    setStatus($('boardStatus'),'保存しました。','ok');
+    await loadBoard();
+  }catch(e){setStatus($('boardStatus'),errText(e),'error')}
+  $('saveNoteBtn').disabled=false;
+});
+$('deleteNoteBtn').addEventListener('click',async()=>{
+  const note=notes.find(n=>n.id===selectedId);if(!note)return;
+  if(!confirm('この付箋を削除しますか？'))return;
+  try{
+    await api('/api/fusen-board?room='+encodeURIComponent(roomId)+'&note='+note.id,{method:'DELETE',headers:{'Content-Type':'application/json'},body:JSON.stringify({clientId:settings.clientId})});
+    selectedId=null;closeEditor();notesSig='';
+    await loadBoard();
+  }catch(e){setStatus($('boardStatus'),errText(e),'error')}
+});
+
+// ===== ドラッグ移動・選択 =====
+const inner=$('boardInner');
+inner.addEventListener('pointerdown',e=>{
+  const el=e.target.closest('.note');
+  if(!el){selectedId=null;closeEditor();renderNotes(true);return}
+  const id=Number(el.dataset.noteId);
+  const note=notes.find(n=>n.id===id);if(!note)return;
+  if(selectedId!==id)selectNote(id,false);
+  dragging={id:id,el:el,startX:e.clientX,startY:e.clientY,origX:note.x,origY:note.y,moved:false};
+  el.setPointerCapture(e.pointerId);
+  el.style.zIndex=9999;
+});
+inner.addEventListener('pointermove',e=>{
+  if(!dragging)return;
+  const dx=(e.clientX-dragging.startX)/zoom,dy=(e.clientY-dragging.startY)/zoom;
+  if(Math.abs(dx)+Math.abs(dy)>3)dragging.moved=true;
+  if(!dragging.moved)return;
+  const note=notes.find(n=>n.id===dragging.id);if(!note)return;
+  note.x=Math.max(0,Math.min(4000,Math.round(dragging.origX+dx)));
+  note.y=Math.max(0,Math.min(4000,Math.round(dragging.origY+dy)));
+  dragging.el.style.left=note.x+'px';dragging.el.style.top=note.y+'px';
+});
+async function endDrag(){
+  if(!dragging)return;
+  const d=dragging;dragging=null;
+  if(!d.moved)return;
+  const note=notes.find(n=>n.id===d.id);if(!note)return;
+  try{await updateNote(note,{x:note.x,y:note.y});await loadBoard()}
+  catch(e){setStatus($('boardStatus'),errText(e),'error');notesSig='';loadBoard().catch(()=>{})}
+}
+inner.addEventListener('pointerup',endDrag);
+inner.addEventListener('pointercancel',endDrag);
+inner.addEventListener('dblclick',e=>{
+  const el=e.target.closest('.note');if(!el)return;
+  selectNote(Number(el.dataset.noteId),true);
+});
+
+// ===== ズーム =====
+function applyZoom(){
+  inner.style.transform='scale('+zoom+')';
+  $('zoomLabel').textContent=Math.round(zoom*100)+'%';
+}
+$('zoomInBtn').addEventListener('click',()=>{zoom=Math.min(1.5,Math.round((zoom+0.1)*10)/10);applyZoom()});
+$('zoomOutBtn').addEventListener('click',()=>{zoom=Math.max(0.4,Math.round((zoom-0.1)*10)/10);applyZoom()});
+$('zoomLabel').addEventListener('click',()=>{zoom=1;applyZoom()});
+applyZoom();
+
+const params=new URLSearchParams(location.search);
+const paramRoom=(params.get('room')||'').trim().toLowerCase();
+if(paramRoom){
+  $('joinInput').value=paramRoom;
+  if(settings.nick)enterRoom(paramRoom,null);
+  else setStatus($('setupStatus'),'ニックネームを入れて「このボードに入る」を押してください。','ok');
+}
+function calculateInputs(){return null}
+function calculateResult(){return null}
+function displayResult(){}
+function buildShareText(){return '共有付箋ボード｜登録不要のオンラインホワイトボード、みんなで共有'}
+function buildShareUrl(){return 'https://arigato-tools.com/util-fusen-board'}
+function onResetExtra(){}
+</script>
+</body>
+</html>
