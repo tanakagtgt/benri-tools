@@ -10,6 +10,10 @@
 // GET    /api/room-chat?room=ID&export=1 会話全件取得（取り出し用）
 // DELETE /api/room-chat?room=ID        部屋削除 {adminKey} or 管理者キー
 // 最終投稿から30日経過した部屋は自動削除
+// Googleログイン中（任意）の投稿には公開ID（public_id）が付く。
+// クライアントが sns.arigato-tools.com/api/identity で発行した使い捨て
+// 証明トークン（identityToken）を同送し、ここでサーバー間照会して検証する。
+// トークンがない投稿は従来どおり登録不要で投稿できる。
 
 const encoder = new TextEncoder();
 const EXPIRY_MS = 30 * 24 * 60 * 60 * 1000;
@@ -54,6 +58,29 @@ async function ensureTables(db) {
     UNIQUE(event_id, option_id, client_id))`).run();
   await db.prepare('CREATE INDEX IF NOT EXISTS idx_chat_notes_room ON chat_notes(room_id, id)').run();
   await db.prepare('CREATE INDEX IF NOT EXISTS idx_chat_events_room ON chat_events(room_id, id)').run();
+  for (const table of ['chat_messages', 'chat_notes', 'chat_events', 'chat_event_answers']) {
+    try { await db.prepare(`ALTER TABLE ${table} ADD COLUMN public_id TEXT`).run(); } catch (e) { /* 追加済み */ }
+  }
+}
+
+// 証明トークンをSNS側へ照会して公開IDを得る。トークンなしは null（未ログイン投稿）。
+// トークンがあるのに検証できない場合は例外（なりすまし・期限切れ）。
+async function resolvePublicId(body) {
+  const token = String((body && body.identityToken) || '');
+  if (!token) return null;
+  const res = await fetch('https://sns.arigato-tools.com/api/identity?action=verify', {
+    method: 'POST',
+    headers: { 'Content-Type': 'application/json' },
+    body: JSON.stringify({ token }),
+  });
+  let data = null;
+  try { data = await res.json(); } catch (e) { /* fallthrough */ }
+  if (!res.ok || !data || !data.ok || !data.publicId) {
+    const err = new Error('identity_failed');
+    err.code = 'identity_failed';
+    throw err;
+  }
+  return String(data.publicId).slice(0, 16);
 }
 async function cleanup(db) {
   const cutoff = new Date(Date.now() - EXPIRY_MS).toISOString();
@@ -91,6 +118,7 @@ export async function onRequest(context) {
     }
     return json({ ok: false, error: 'method_not_allowed' }, 405);
   } catch (e) {
+    if (e && e.code === 'identity_failed') return json({ ok: false, error: 'identity_failed' }, 401);
     return json({ ok: false, error: 'server_error' }, 500);
   }
 }
@@ -119,28 +147,28 @@ async function getRoom(db, url) {
   const room = await db.prepare('SELECT id, name, created_at, last_post_at FROM chat_rooms WHERE id = ?').bind(roomId).first();
   if (!room) return json({ ok: false, error: 'not_found' }, 404);
   if (url.searchParams.get('export') === '1') {
-    const { results } = await db.prepare('SELECT id, name, message, client_id, created_at FROM chat_messages WHERE room_id = ? ORDER BY id ASC LIMIT 5000').bind(roomId).all();
+    const { results } = await db.prepare('SELECT id, name, message, client_id, public_id, created_at FROM chat_messages WHERE room_id = ? ORDER BY id ASC LIMIT 5000').bind(roomId).all();
     return json({ ok: true, room, messages: results || [] });
   }
   let results;
   if (after > 0) {
-    ({ results } = await db.prepare('SELECT id, name, message, client_id, created_at FROM chat_messages WHERE room_id = ? AND id > ? ORDER BY id ASC LIMIT 200').bind(roomId, after).all());
+    ({ results } = await db.prepare('SELECT id, name, message, client_id, public_id, created_at FROM chat_messages WHERE room_id = ? AND id > ? ORDER BY id ASC LIMIT 200').bind(roomId, after).all());
   } else {
-    ({ results } = await db.prepare('SELECT id, name, message, client_id, created_at FROM chat_messages WHERE room_id = ? ORDER BY id DESC LIMIT 100').bind(roomId).all());
+    ({ results } = await db.prepare('SELECT id, name, message, client_id, public_id, created_at FROM chat_messages WHERE room_id = ? ORDER BY id DESC LIMIT 100').bind(roomId).all());
     results = (results || []).reverse();
   }
-  const notes = (await db.prepare('SELECT id, name, body, client_id, created_at FROM chat_notes WHERE room_id = ? ORDER BY id DESC LIMIT 100').bind(roomId).all()).results || [];
+  const notes = (await db.prepare('SELECT id, name, body, client_id, public_id, created_at FROM chat_notes WHERE room_id = ? ORDER BY id DESC LIMIT 100').bind(roomId).all()).results || [];
   const events = await getEvents(db, roomId);
   return json({ ok: true, room, messages: results || [], notes, events });
 }
 
 async function getEvents(db, roomId) {
-  const events = (await db.prepare('SELECT id, title, name, client_id, created_at FROM chat_events WHERE room_id = ? ORDER BY id DESC LIMIT 20').bind(roomId).all()).results || [];
+  const events = (await db.prepare('SELECT id, title, name, client_id, public_id, created_at FROM chat_events WHERE room_id = ? ORDER BY id DESC LIMIT 20').bind(roomId).all()).results || [];
   if (!events.length) return [];
   const ids = events.map((e) => e.id);
   const ph = ids.map(() => '?').join(',');
   const options = (await db.prepare(`SELECT id, event_id, label FROM chat_event_options WHERE event_id IN (${ph}) ORDER BY sort ASC, id ASC`).bind(...ids).all()).results || [];
-  const answers = (await db.prepare(`SELECT event_id, option_id, name, client_id, answer FROM chat_event_answers WHERE event_id IN (${ph}) ORDER BY id ASC`).bind(...ids).all()).results || [];
+  const answers = (await db.prepare(`SELECT event_id, option_id, name, client_id, public_id, answer FROM chat_event_answers WHERE event_id IN (${ph}) ORDER BY id ASC`).bind(...ids).all()).results || [];
   for (const e of events) {
     e.options = options.filter((o) => o.event_id === e.id);
     e.answers = answers.filter((a) => a.event_id === e.id);
@@ -179,8 +207,9 @@ async function addNote(request, db) {
   const ipHash = await ipHashOf(request);
   if (await tooFast(db, 'chat_notes', ipHash, 2000)) return json({ ok: false, error: 'too_fast' }, 429);
   const now = new Date().toISOString();
-  const res = await db.prepare('INSERT INTO chat_notes (room_id, name, body, client_id, created_at, ip_hash) VALUES (?, ?, ?, ?, ?, ?)')
-    .bind(roomId, name, text, clientId, now, ipHash).run();
+  const publicId = await resolvePublicId(body);
+  const res = await db.prepare('INSERT INTO chat_notes (room_id, name, body, client_id, public_id, created_at, ip_hash) VALUES (?, ?, ?, ?, ?, ?, ?)')
+    .bind(roomId, name, text, clientId, publicId, now, ipHash).run();
   await touchRoom(db, roomId, now);
   return json({ ok: true, id: res.meta.last_row_id, created_at: now }, 201);
 }
@@ -202,8 +231,9 @@ async function createEvent(request, db) {
   const ipHash = await ipHashOf(request);
   if (await tooFast(db, 'chat_events', ipHash, 2000)) return json({ ok: false, error: 'too_fast' }, 429);
   const now = new Date().toISOString();
-  const res = await db.prepare('INSERT INTO chat_events (room_id, title, name, client_id, created_at, ip_hash) VALUES (?, ?, ?, ?, ?, ?)')
-    .bind(roomId, title, name, clientId, now, ipHash).run();
+  const publicId = await resolvePublicId(body);
+  const res = await db.prepare('INSERT INTO chat_events (room_id, title, name, client_id, public_id, created_at, ip_hash) VALUES (?, ?, ?, ?, ?, ?, ?)')
+    .bind(roomId, title, name, clientId, publicId, now, ipHash).run();
   const eventId = res.meta.last_row_id;
   for (let i = 0; i < options.length; i++) {
     await db.prepare('INSERT INTO chat_event_options (event_id, room_id, label, sort) VALUES (?, ?, ?, ?)').bind(eventId, roomId, options[i], i).run();
@@ -231,12 +261,13 @@ async function answerEvent(request, db) {
   if (!entries.length) return json({ ok: false, error: 'bad_answers' }, 400);
   const ipHash = await ipHashOf(request);
   if (await tooFast(db, 'chat_event_answers', ipHash, 1000)) return json({ ok: false, error: 'too_fast' }, 429);
+  const publicId = await resolvePublicId(body);
   const now = new Date().toISOString();
   for (const [optionId, answer] of entries) {
-    await db.prepare(`INSERT INTO chat_event_answers (event_id, room_id, option_id, name, client_id, answer, updated_at, ip_hash)
-      VALUES (?, ?, ?, ?, ?, ?, ?, ?)
-      ON CONFLICT(event_id, option_id, client_id) DO UPDATE SET answer = excluded.answer, name = excluded.name, updated_at = excluded.updated_at, ip_hash = excluded.ip_hash`)
-      .bind(eventId, roomId, Number(optionId), name, clientId, answer, now, ipHash).run();
+    await db.prepare(`INSERT INTO chat_event_answers (event_id, room_id, option_id, name, client_id, public_id, answer, updated_at, ip_hash)
+      VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?)
+      ON CONFLICT(event_id, option_id, client_id) DO UPDATE SET answer = excluded.answer, name = excluded.name, public_id = excluded.public_id, updated_at = excluded.updated_at, ip_hash = excluded.ip_hash`)
+      .bind(eventId, roomId, Number(optionId), name, clientId, publicId, answer, now, ipHash).run();
   }
   await touchRoom(db, roomId, now);
   return json({ ok: true, updated_at: now });
@@ -295,9 +326,10 @@ async function postMessage(request, db) {
   const ipHash = await sha256Hex('roomchat-ip:' + ip);
   const last = await db.prepare('SELECT created_at FROM chat_messages WHERE ip_hash = ? ORDER BY id DESC LIMIT 1').bind(ipHash).first();
   if (last && Date.now() - Date.parse(last.created_at) < 2000) return json({ ok: false, error: 'too_fast' }, 429);
+  const publicId = await resolvePublicId(body);
   const now = new Date().toISOString();
-  const res = await db.prepare('INSERT INTO chat_messages (room_id, name, message, client_id, created_at, ip_hash) VALUES (?, ?, ?, ?, ?, ?)')
-    .bind(roomId, name, message, clientId, now, ipHash).run();
+  const res = await db.prepare('INSERT INTO chat_messages (room_id, name, message, client_id, public_id, created_at, ip_hash) VALUES (?, ?, ?, ?, ?, ?, ?)')
+    .bind(roomId, name, message, clientId, publicId, now, ipHash).run();
   await db.prepare('UPDATE chat_rooms SET last_post_at = ? WHERE id = ?').bind(now, roomId).run();
   return json({ ok: true, id: res.meta.last_row_id, created_at: now }, 201);
 }
