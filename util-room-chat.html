@@ -12,7 +12,7 @@
 <script>window.dataLayer=window.dataLayer||[];function gtag(){dataLayer.push(arguments);}gtag('js',new Date());gtag('config','G-NXJCSR0EX1');</script>
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>個室チャット｜登録不要のグループチャット、部屋を作って招待URLを送るだけ</title>
-<meta name="description" content="登録不要・無料のグループチャット。部屋を作って招待URLや部屋IDを送るだけで、LINEグループみたいにみんなでチャットできます。ノート（メモ共有）・日程調整（○△×回答）・会話の取り出し付き。ニックネームだけで入室OK、ブラウザで使えます。">
+<meta name="description" content="登録不要・無料のグループチャット。部屋を作って招待URLや部屋IDを送るだけで、LINEグループみたいにみんなでチャットできます。ノート（メモ共有）・日程調整（○△×回答）・会話の取り出し付き。任意のGoogleログインで本人確認済みの公開ID（✓）も付けられます。ニックネームだけで入室OK、ブラウザで使えます。">
 <meta property="og:title" content="個室チャット｜登録不要のグループチャット">
 <meta property="og:description" content="部屋を作って招待URLを送るだけ。登録不要でみんなでチャットできます。">
 <meta property="og:url" content="https://arigato-tools.com/util-room-chat">
@@ -107,6 +107,9 @@ footer{margin-top:2px}
 .opt-row .names{font-size:11px;color:var(--color-text-muted);width:100%}
 .ans-btn{min-width:40px;min-height:36px;padding:2px 6px;font-size:15px;border:1px solid var(--color-border);border-radius:8px;background:var(--color-card);color:var(--color-text);cursor:pointer}
 .ans-btn.sel{background:var(--color-primary);color:#fff;border-color:var(--color-primary)}
+.identity-bar{display:flex;align-items:center;gap:2px;flex-wrap:wrap;margin-bottom:2px;font-size:12px;color:var(--color-text-muted)}
+.identity-bar button{min-height:32px;padding:2px 10px;font-size:12px}
+.pid{font-size:10px;opacity:.85;white-space:nowrap}
 </style>
 </head>
 <body>
@@ -115,6 +118,7 @@ footer{margin-top:2px}
 <header><h1>💬 個室チャット</h1><p class="subtitle">※ 登録不要のグループチャット<br>※ 部屋を作って招待URLを送るだけ、IDを知っていれば誰でも入れます</p></header>
 
 <div class="card setup" id="setupCard">
+<div class="identity-bar" id="identityBarSetup"></div>
 <label for="nickInput">ニックネーム</label>
 <input type="text" id="nickInput" maxlength="20" placeholder="例：通りすがり">
 <label for="roomNameInput">新しい部屋の名前（作る場合）</label>
@@ -129,6 +133,7 @@ footer{margin-top:2px}
 </div>
 
 <div class="card" id="chatCard" style="display:none">
+<div class="identity-bar" id="identityBarChat"></div>
 <div class="room-head">
 <span class="rname" id="roomNameLabel"></span>
 <span class="rid" id="roomIdLabel"></span>
@@ -186,11 +191,13 @@ footer{margin-top:2px}
 <li>部屋は最終投稿から30日たつと自動で削除されます。大事な内容は別に保存してください。</li>
 <li>部屋を作った代表者は「部屋を削除」ボタンでいつでも部屋ごと消せます（管理キーは作成したブラウザに保存されます）。</li>
 <li>部屋IDを知っている人は誰でも読んで書き込めます。個人情報や秘密の内容は書かないでください。</li>
+<li>任意でGoogleログインすると、投稿・ノート・日程調整の回答に「✓ #公開ID」が付きます。公開IDはアカウントごとに固定で、ニックネームを変えても同じ人と分かります。Googleのアカウント名やメールアドレスは表示されません。ログインしなくても今までどおり使えます。</li>
 </ul>
 <h3>よくある質問</h3>
 <p><strong>Q. 登録は必要ですか？</strong><br>不要です。ニックネームだけでグループチャットを始められます。</p>
 <p><strong>Q. 部屋IDを忘れたらどうなりますか？</strong><br>招待URLを開いたブラウザには部屋が記憶されますが、ID自体を忘れると入れなくなります。招待URLをメモしておくのがおすすめです。</p>
 <p><strong>Q. スマホでも使えますか？</strong><br>使えます。ブラウザで開くだけで、アプリ不要です。</p>
+<p><strong>Q. 名前の横の「✓ #xxxxxx」は何ですか？</strong><br>Googleログインした人の公開IDです。ニックネームは誰でも同じ名前を使えますが、公開IDは本人だけのもので、名前を変えても変わりません。同じIDなら同じ人、と判別できます。</p>
 </section>
 <div id="shareAreaSlot"></div><div id="resetBtnSlot"></div><div id="bottomNavSlot"></div><div id="adAreaSlot"></div>
 </div>
@@ -215,6 +222,40 @@ function fmtTime(iso){const d=new Date(iso);return (d.getMonth()+1)+'/'+d.getDat
 function fmtFull(iso){const d=new Date(iso);return d.getFullYear()+'/'+String(d.getMonth()+1).padStart(2,'0')+'/'+String(d.getDate()).padStart(2,'0')+' '+String(d.getHours()).padStart(2,'0')+':'+String(d.getMinutes()).padStart(2,'0')}
 function isAdmin(){return !!(settings.adminKeys&&settings.adminKeys[roomId])}
 
+// ===== Googleログイン＋公開ID（任意） =====
+let myPublicId=null;
+function pidBadge(pid){return pid?' <span class="pid">✓ #'+esc(pid)+'</span>':''}
+function renderIdentity(){
+  const html=myPublicId
+    ? '<span>✓ ログイン中（公開ID #'+esc(myPublicId)+'）投稿に✓とIDが付きます</span><button class="btn-action" data-identity-logout>ログアウト</button>'
+    : '<span>Googleログインすると投稿に✓と公開IDが付き、なりすましと区別できます（任意）</span><button class="btn-action" data-identity-login>Googleでログイン</button>';
+  $('identityBarSetup').innerHTML=html;
+  $('identityBarChat').innerHTML=html;
+}
+async function loadIdentity(){
+  try{
+    const r=await fetch('https://sns.arigato-tools.com/api/identity',{credentials:'include'});
+    const d=await r.json().catch(()=>null);
+    myPublicId=(r.ok&&d&&d.ok&&d.publicId)?d.publicId:null;
+  }catch(e){myPublicId=null}
+  renderIdentity();
+}
+async function identityToken(){
+  if(!myPublicId)return '';
+  const r=await fetch('https://sns.arigato-tools.com/api/identity',{method:'POST',credentials:'include'});
+  const d=await r.json().catch(()=>null);
+  if(!r.ok||!d||!d.ok||!d.token)throw Object.assign(new Error('identity_failed'),{code:'identity_failed'});
+  return d.token;
+}
+document.addEventListener('click',e=>{
+  if(e.target.closest('[data-identity-login]')){if(typeof arigatoLogin==='function')arigatoLogin()}
+  if(e.target.closest('[data-identity-logout]')){
+    if(typeof arigatoLogout==='function')arigatoLogout();
+    myPublicId=null;renderIdentity();
+  }
+});
+loadIdentity();
+
 async function api(path,opts){
   const r=await fetch(path,opts);
   let data=null;try{data=await r.json()}catch(e){}
@@ -231,6 +272,7 @@ function errText(e){
   if(e.code==='bad_options')return '候補日は1〜10件、1件30文字までで入れてください。';
   if(e.code==='bad_answers')return '○△×のどれかを選んでから保存してください。';
   if(e.code==='forbidden')return '削除できるのは書いた本人か部屋の代表者だけです。';
+  if(e.code==='identity_failed')return 'ログイン確認に失敗しました。もう一度送ってみてください。';
   return '通信エラーです。時間をおいて試してください。';
 }
 
@@ -287,7 +329,7 @@ async function loadMessages(initial){
     if(m.id>lastId)lastId=m.id;
     const div=document.createElement('div');
     div.className='msg'+(m.client_id===settings.clientId?' mine':'');
-    div.innerHTML='<div class="who">'+esc(m.name)+'</div><div class="bubble">'+esc(m.message)+'</div><div class="time">'+fmtTime(m.created_at)+'</div>';
+    div.innerHTML='<div class="who">'+esc(m.name)+pidBadge(m.public_id)+'</div><div class="bubble">'+esc(m.message)+'</div><div class="time">'+fmtTime(m.created_at)+'</div>';
     box.appendChild(div);
   }
   if(initial&&data.messages.length===0){
@@ -304,7 +346,7 @@ async function send(){
   if(!nick()){setStatus($('chatStatus'),'ニックネームが必要です。','error');return}
   $('sendBtn').disabled=true;
   try{
-    await api('/api/room-chat?action=post',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({roomId:roomId,name:nick(),message:text,clientId:settings.clientId})});
+    await api('/api/room-chat?action=post',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({roomId:roomId,name:nick(),message:text,clientId:settings.clientId,identityToken:await identityToken()})});
     $('msgInput').value='';autoGrow();setStatus($('chatStatus'),'','');
     await loadMessages(false);
   }catch(e){setStatus($('chatStatus'),errText(e),'error')}
@@ -338,7 +380,7 @@ async function fetchExportText(){
   const lines=['個室チャット「'+data.room.name+'」（ID: '+data.room.id+'）','取り出し日時: '+fmtFull(new Date().toISOString()),''];
   if(!data.messages.length)lines.push('（メッセージはありません）');
   for(const m of data.messages){
-    lines.push('['+fmtFull(m.created_at)+'] '+m.name+': '+String(m.message).replace(/\n/g,'\n  '));
+    lines.push('['+fmtFull(m.created_at)+'] '+m.name+(m.public_id?' ✓ #'+m.public_id:'')+': '+String(m.message).replace(/\n/g,'\n  '));
   }
   return lines.join('\n');
 }
@@ -370,7 +412,7 @@ function renderNotes(notes){
   if(!notes.length){list.innerHTML='<p class="hint">まだノートはありません。</p>';return}
   list.innerHTML=notes.map(n=>{
     const canDel=n.client_id===settings.clientId||isAdmin();
-    return '<div class="note-item"><div class="meta">'+esc(n.name)+' ・ '+fmtFull(n.created_at)+'</div>'
+    return '<div class="note-item"><div class="meta">'+esc(n.name)+pidBadge(n.public_id)+' ・ '+fmtFull(n.created_at)+'</div>'
       +'<div class="body">'+esc(n.body)+'</div>'
       +(canDel?'<button class="btn-action" data-del-note="'+n.id+'">削除</button>':'')
       +'</div>';
@@ -382,7 +424,7 @@ $('addNoteBtn').addEventListener('click',async()=>{
   if(!nick()){setStatus($('chatStatus'),'ニックネームが必要です。','error');return}
   $('addNoteBtn').disabled=true;
   try{
-    await api('/api/room-chat?action=note',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({roomId:roomId,name:nick(),body:text,clientId:settings.clientId})});
+    await api('/api/room-chat?action=note',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({roomId:roomId,name:nick(),body:text,clientId:settings.clientId,identityToken:await identityToken()})});
     $('noteInput').value='';setStatus($('chatStatus'),'ノートに追加しました。','ok');
     await loadMessages(false);
   }catch(e){setStatus($('chatStatus'),errText(e),'error')}
@@ -416,11 +458,11 @@ function renderEvents(events){
     for(const k in mine)if(!(k in localAnswers[ev.id]))localAnswers[ev.id][k]=mine[k];
     const canDel=ev.client_id===settings.clientId||isAdmin();
     let html='<div class="event-item"><div class="etitle">📅 '+esc(ev.title)+'</div>'
-      +'<div class="meta">'+esc(ev.name)+' ・ '+fmtFull(ev.created_at)+'</div>';
+      +'<div class="meta">'+esc(ev.name)+pidBadge(ev.public_id)+' ・ '+fmtFull(ev.created_at)+'</div>';
     for(const o of ev.options){
       const ans=ev.answers.filter(a=>a.option_id===o.id);
       const c=s=>ans.filter(a=>a.answer===s);
-      const names=s=>c(s).map(a=>a.name).join('、');
+      const names=s=>c(s).map(a=>a.name+(a.public_id?' ✓ #'+a.public_id:'')).join('、');
       const sel=localAnswers[ev.id][o.id]||'';
       html+='<div class="opt-row"><span class="label">'+esc(o.label)+'</span>'
         +'<span class="counts">○'+c('○').length+' △'+c('△').length+' ×'+c('×').length+'</span>'
@@ -442,7 +484,7 @@ $('addEventBtn').addEventListener('click',async()=>{
   if(!nick()){setStatus($('chatStatus'),'ニックネームが必要です。','error');return}
   $('addEventBtn').disabled=true;
   try{
-    await api('/api/room-chat?action=event',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({roomId:roomId,name:nick(),title:title,options:options,clientId:settings.clientId})});
+    await api('/api/room-chat?action=event',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({roomId:roomId,name:nick(),title:title,options:options,clientId:settings.clientId,identityToken:await identityToken()})});
     $('eventTitleInput').value='';$('eventOptionsInput').value='';
     setStatus($('chatStatus'),'日程調整を作りました。','ok');
     await loadMessages(false);
@@ -464,7 +506,7 @@ $('eventList').addEventListener('click',async e=>{
     if(!nick()){setStatus($('chatStatus'),'ニックネームが必要です。','error');return}
     saveBtn.disabled=true;
     try{
-      await api('/api/room-chat?action=answer',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({roomId:roomId,eventId:Number(evId),name:nick(),clientId:settings.clientId,answers:localAnswers[evId]||{}})});
+      await api('/api/room-chat?action=answer',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({roomId:roomId,eventId:Number(evId),name:nick(),clientId:settings.clientId,answers:localAnswers[evId]||{},identityToken:await identityToken()})});
       dirtyEvents.delete(String(evId));eventsSig='';
       setStatus($('chatStatus'),'回答を保存しました。','ok');
       await loadMessages(false);
