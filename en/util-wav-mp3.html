@@ -181,7 +181,7 @@
        ===================================================== -->
   <section class="tool-desc">
     <h2>How to convert WAV to MP3</h2>
-    <p>Drag &amp; drop a WAV file (or tap to select one), choose a bitrate, and press Convert to create a downloadable MP3. You can convert multiple files at once and save them together as a ZIP. The original sample rate (44.1 kHz, 48 kHz, etc.) is preserved, and mono conversion is available. Everything happens inside your browser — files are never sent to a server.</p>
+    <p>Drag &amp; drop a WAV file (or tap to select one), choose a bitrate, and press Convert. Multiple files can be converted at once and saved as a ZIP. The sample rate (44.1 kHz, 48 kHz, etc.) is preserved, mono is available, and files never leave your browser.</p>
     <h3>When this helps</h3>
     <ul>
       <li>A recorded WAV is too large to send by email or chat</li>
@@ -189,15 +189,16 @@
       <li>You want a format that plays on phones and car audio</li>
       <li>You want to archive audio in less space without losing much quality</li>
     </ul>
-    <h3>Choosing a bitrate</h3>
-    <p>Bitrate is the amount of data per second: higher means better quality and a bigger file. For speech and meeting recordings, 96–128 kbps is plenty. For music, 192 kbps or higher is recommended; 320 kbps is the MP3 maximum. As a guide, 192 kbps is about 1.4 MB per minute and 128 kbps about 0.96 MB. Compared with CD-quality WAV (about 10 MB per minute), even 192 kbps shrinks the file to roughly one seventh.</p>
+    <h3>Choosing a bitrate and estimating size</h3>
+    <p>Bitrate is data per second: higher means better quality and a bigger file. Choose 64, 96, 128, 192, 256, or 320 kbps (the MP3 maximum). Speech needs only 96–128 kbps; music sounds best at 192 kbps or more. Size is roughly “kbps × seconds ÷ 8 ÷ 1000” MB: a 3-minute song is about 2.9 MB at 128 kbps, 4.3 MB at 192, and 7.2 MB at 320. A 60-minute meeting is about 43 MB at 96 kbps, 58 MB at 128, and 86 MB at 192. CD-quality WAV is about 10.6 MB per minute, so 128 kbps is roughly one eleventh. With a 25 MB limit, expect about 26 minutes at 128 kbps or 34 at 96. The file list shows duration, size, channels, sample rate, and source kbps for estimating.</p>
+    <h3>Converting and mono</h3>
+    <p>Convert one by one or all at once, then save each MP3 or bundle them into a ZIP (duplicate names are numbered). Names keep the original with “.mp3”; title tags are not carried over. Mono mixes left and right into one channel — same size at the same bitrate, but speech stays clear at lower bitrates. Unsupported sample rates become 44.1 kHz.</p>
     <h3>FAQ</h3>
-    <p><strong>Q. Are my files uploaded to a server?</strong><br>A. No. Loading, converting and saving all happen inside your browser, so it is safe for meeting recordings and other private audio.</p>
-    <p><strong>Q. The file got bigger after converting</strong><br>A. If the original WAV is a low-bitrate voice recording, an MP3 bitrate higher than the source will make the file bigger. Choose a bitrate below the "source ≈ kbps" value shown in the file list (for example 64–96 kbps).</p>
-    <p><strong>Q. Does quality drop?</strong><br>A. MP3 is a compressed format, so there is slight loss versus the original WAV. At 192 kbps or higher, the difference is hard to hear in normal playback. Your original WAV file stays untouched.</p>
-    <p><strong>Q. Can I convert formats other than WAV?</strong><br>A. Audio formats your browser can play (M4A, OGG, etc.) may load, but this tool is designed for WAV to MP3, so some formats may fail.</p>
-    <p><strong>Q. Does it work with long audio?</strong><br>A. Yes, but conversion uses browser memory. For files longer than an hour, a computer is recommended. Conversion takes a fraction of the playback time.</p>
-    <p><strong>Q. Does it work on phones?</strong><br>A. Yes, it runs in the browser. Large files use a lot of memory, so a computer is more stable for big conversions.</p>
+    <p><strong>Q. Are files uploaded?</strong><br>A. No — everything happens in your browser.</p>
+    <p><strong>Q. The file got bigger</strong><br>A. A bitrate above the source makes it bigger; pick one below the “source ≈ kbps” value (e.g. 64–96 kbps).</p>
+    <p><strong>Q. Does quality drop?</strong><br>A. Slightly, as MP3 is lossy; at 192 kbps+ it is hard to hear. Converting back to WAV cannot restore it, so keep important originals.</p>
+    <p><strong>Q. Which bitrate should I pick?</strong><br>A. If unsure, start at 192 kbps. Use 96–128 kbps for speech when size matters, and 256–320 kbps to keep music at its best.</p>
+    <p><strong>Q. Other formats, long files, phones?</strong><br>A. Browser-playable formats (M4A, OGG) may load, but WAV is the target. Files over an hour and large phone conversions are safer on a computer due to memory use.</p>
   </section>
 
   <!-- シェアエリア（共通・触らない） -->
