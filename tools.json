@@ -385,13 +385,13 @@
   },
   {
     "id": "util-room-chat",
-    "name": "部屋チャット",
+    "name": "個室チャット",
     "url": "https://arigato-tools.com/util-room-chat",
     "file": "util-room-chat.html",
     "emoji": "💬",
     "category": "util",
     "desc": "登録不要のグループチャット。部屋を作って招待URLを送るだけで、IDを知っていれば誰でも入れます",
-    "yomi": "へやちゃっと",
+    "yomi": "こしつちゃっと",
     "date": "2026-12-15"
   }
 ]
