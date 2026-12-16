@@ -166,7 +166,8 @@ def build_category_page(cat_id, slug, title, intro, tools) -> str:
             f'{escape(t["desc"])}</div></div>'
         )
     others = "　".join(
-        f'<a href="/{s}">{escape(ti)}</a>' for cid, s, ti, _ in CATEGORY_PAGES if cid != cat_id
+        f'<a href="/{s}">{escape(ti + "ツール" if cid in ("conv", "util") else ti)}</a>'
+        for cid, s, ti, _ in CATEGORY_PAGES if cid != cat_id
     )
     desc = f"ありがとうツールズの{title}カテゴリ。{intro}"
     return f"""<!DOCTYPE html>
@@ -201,7 +202,7 @@ def build_category_page(cat_id, slug, title, intro, tools) -> str:
     background: var(--color-card);
     border: 1px solid var(--color-border);
     border-radius: var(--radius-card);
-    padding: 2px;
+    padding: 2px 2px;
     margin-bottom: 2px;
     font-size: 13px;
     line-height: 1.8;
