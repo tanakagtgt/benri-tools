@@ -12,7 +12,7 @@
 <script>window.dataLayer=window.dataLayer||[];function gtag(){dataLayer.push(arguments);}gtag('js',new Date());gtag('config','G-NXJCSR0EX1');</script>
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>個室チャット｜登録不要のグループチャット、部屋を作って招待URLを送るだけ</title>
-<meta name="description" content="登録不要・無料のグループチャット。部屋を作って招待URLや部屋IDを送るだけで、LINEグループみたいにみんなでチャットできます。1人用のメモ部屋にも。ニックネームだけで入室OK、ブラウザで使えます。">
+<meta name="description" content="登録不要・無料のグループチャット。部屋を作って招待URLや部屋IDを送るだけで、LINEグループみたいにみんなでチャットできます。ノート（メモ共有）・日程調整（○△×回答）・会話の取り出し付き。ニックネームだけで入室OK、ブラウザで使えます。">
 <meta property="og:title" content="個室チャット｜登録不要のグループチャット">
 <meta property="og:description" content="部屋を作って招待URLを送るだけ。登録不要でみんなでチャットできます。">
 <meta property="og:url" content="https://arigato-tools.com/util-room-chat">
@@ -90,6 +90,23 @@ h1{margin-bottom:2px}
 footer{margin-top:2px}
 .footer-links{gap:0 2px;margin-top:2px}
 .footer-back{padding-left:2px}
+.panel{border:1px solid var(--color-border);border-radius:10px;padding:2px;margin-bottom:2px;background:var(--color-card)}
+.panel h3{font-size:14px;margin:2px;color:var(--color-text)}
+.panel textarea,.panel input[type="text"]{width:100%;border:1px solid var(--color-border);border-radius:8px;background:var(--color-input-bg);color:var(--color-text);font-size:15px;padding:9px 10px;margin-bottom:2px;box-sizing:border-box;font-family:inherit}
+.panel .row{display:flex;gap:2px;flex-wrap:wrap}.panel .row button{flex:1;min-height:40px}
+.note-item{border:1px solid var(--color-border);border-radius:8px;padding:6px 8px;margin:2px 0;background:var(--color-input-bg)}
+.note-item .meta{font-size:11px;color:var(--color-text-muted)}
+.note-item .body{font-size:14px;line-height:1.6;white-space:pre-wrap;word-break:break-word;color:var(--color-text)}
+.note-item button,.event-item button.del{min-height:30px;padding:2px 8px;font-size:12px}
+.event-item{border:1px solid var(--color-border);border-radius:8px;padding:6px 8px;margin:2px 0;background:var(--color-input-bg)}
+.event-item .etitle{font-weight:700;font-size:14px;color:var(--color-text)}
+.event-item .meta{font-size:11px;color:var(--color-text-muted)}
+.opt-row{display:flex;align-items:center;gap:2px;flex-wrap:wrap;margin:2px 0;padding:4px 0;border-top:1px solid var(--color-border)}
+.opt-row .label{font-weight:700;font-size:14px;color:var(--color-text);min-width:110px}
+.opt-row .counts{font-size:13px;color:var(--color-text)}
+.opt-row .names{font-size:11px;color:var(--color-text-muted);width:100%}
+.ans-btn{min-width:40px;min-height:36px;padding:2px 6px;font-size:15px;border:1px solid var(--color-border);border-radius:8px;background:var(--color-card);color:var(--color-text);cursor:pointer}
+.ans-btn.sel{background:var(--color-primary);color:#fff;border-color:var(--color-primary)}
 </style>
 </head>
 <body>
@@ -117,8 +134,25 @@ footer{margin-top:2px}
 <span class="rid" id="roomIdLabel"></span>
 <button class="btn-action" id="copyUrlBtn">招待URLをコピー</button>
 <button class="btn-action" id="copyIdBtn">部屋IDをコピー</button>
+<button class="btn-action" id="copyChatBtn">会話をコピー</button>
+<button class="btn-action" id="downloadChatBtn">会話をダウンロード</button>
+<button class="btn-action" id="noteToggleBtn">📝 ノート</button>
+<button class="btn-action" id="eventToggleBtn">📅 日程調整</button>
 <button class="btn-action" id="leaveBtn">部屋を出る</button>
 <button class="btn-action" id="deleteRoomBtn" style="display:none;color:#c0392b">部屋を削除</button>
+</div>
+<div class="panel" id="notePanel" style="display:none">
+<h3>📝 ノート（部屋のみんなが見られるメモ）</h3>
+<textarea id="noteInput" maxlength="1000" rows="3" placeholder="メモを書く（1000文字まで）。例：集合は18時に駅前、持ち物は…"></textarea>
+<div class="row"><button class="btn-calc" id="addNoteBtn">ノートに追加</button></div>
+<div id="noteList"></div>
+</div>
+<div class="panel" id="eventPanel" style="display:none">
+<h3>📅 日程調整（候補日に○△×で回答）</h3>
+<input type="text" id="eventTitleInput" maxlength="50" placeholder="タイトル 例：忘年会の日程">
+<textarea id="eventOptionsInput" rows="4" placeholder="候補日を1行に1つ（最大10件）&#10;例：12/20(金) 19:00〜&#10;12/21(土) 19:00〜"></textarea>
+<div class="row"><button class="btn-calc" id="addEventBtn">日程調整を作る</button></div>
+<div id="eventList"></div>
 </div>
 <div class="chat-box" id="chatBox"><div class="chat-empty">読み込み中…</div></div>
 <div class="send-row">
@@ -136,6 +170,8 @@ footer{margin-top:2px}
 <li>部屋を作る人：ニックネームと部屋の名前を入れて「部屋を作る」。発行された招待URLをコピーして、入ってほしい人に送ってください。</li>
 <li>入る人：招待URLを開くか、部屋IDを入力して「この部屋に入る」。IDを知っていれば誰でも入れます。</li>
 <li>1人でメモ部屋として使うこともできます。</li>
+<li>「会話をコピー／ダウンロード」で、会話履歴をテキスト（日時・名前・本文）で取り出せます。</li>
+<li>「📝 ノート」は部屋のみんなが見られるメモ置き場。「📅 日程調整」は候補日を出して○△×で回答・集計できます（飲み会の日程決めに）。</li>
 </ul>
 <h3>利用シーン</h3>
 <ul>
@@ -145,7 +181,8 @@ footer{margin-top:2px}
 </ul>
 <h3>仕様・注意</h3>
 <ul>
-<li>メッセージは500文字まで。連投防止のため、投稿間隔に短い制限があります。</li>
+<li>メッセージは500文字まで、ノートは1000文字まで、日程調整の候補は10件まで。連投防止のため、投稿間隔に短い制限があります。</li>
+<li>ノート・日程調整も部屋のメンバー全員が見られます。自分のノート・日程調整は削除でき、部屋の代表者は部屋ごと削除できます。</li>
 <li>部屋は最終投稿から30日たつと自動で削除されます。大事な内容は別に保存してください。</li>
 <li>部屋を作った代表者は「部屋を削除」ボタンでいつでも部屋ごと消せます（管理キーは作成したブラウザに保存されます）。</li>
 <li>部屋IDを知っている人は誰でも読んで書き込めます。個人情報や秘密の内容は書かないでください。</li>
@@ -169,11 +206,14 @@ function save(){try{localStorage.setItem(STORAGE_KEY,JSON.stringify(settings))}c
 save();
 $('nickInput').value=settings.nick||'';
 let roomId=null,lastId=0,pollTimer=null,seenIds=new Set();
+let notesSig='',eventsSig='',localAnswers={},dirtyEvents=new Set(),currentEvents=[];
 
 function setStatus(el,text,cls){el.textContent=text||'';el.className='status '+(cls||'')}
 function nick(){const n=$('nickInput').value.trim();if(n){settings.nick=n;save()}return n}
 function esc(s){const d=document.createElement('div');d.textContent=s;return d.innerHTML}
 function fmtTime(iso){const d=new Date(iso);return (d.getMonth()+1)+'/'+d.getDate()+' '+String(d.getHours()).padStart(2,'0')+':'+String(d.getMinutes()).padStart(2,'0')}
+function fmtFull(iso){const d=new Date(iso);return d.getFullYear()+'/'+String(d.getMonth()+1).padStart(2,'0')+'/'+String(d.getDate()).padStart(2,'0')+' '+String(d.getHours()).padStart(2,'0')+':'+String(d.getMinutes()).padStart(2,'0')}
+function isAdmin(){return !!(settings.adminKeys&&settings.adminKeys[roomId])}
 
 async function api(path,opts){
   const r=await fetch(path,opts);
@@ -186,6 +226,11 @@ function errText(e){
   if(e.code==='not_found')return '部屋が見つかりません。IDを確認してください（30日たつと自動削除されます）。';
   if(e.code==='bad_name')return 'ニックネーム（20文字まで）を入れてください。';
   if(e.code==='bad_message')return 'メッセージは1〜500文字で入れてください。';
+  if(e.code==='bad_note')return 'ノートは1〜1000文字で入れてください。';
+  if(e.code==='bad_title')return 'タイトル（50文字まで）を入れてください。';
+  if(e.code==='bad_options')return '候補日は1〜10件、1件30文字までで入れてください。';
+  if(e.code==='bad_answers')return '○△×のどれかを選んでから保存してください。';
+  if(e.code==='forbidden')return '削除できるのは書いた本人か部屋の代表者だけです。';
   return '通信エラーです。時間をおいて試してください。';
 }
 
@@ -207,7 +252,7 @@ $('joinBtn').addEventListener('click',()=>{
 });
 
 async function enterRoom(id,name){
-  roomId=id;lastId=0;seenIds=new Set();
+  roomId=id;lastId=0;seenIds=new Set();notesSig='';eventsSig='';localAnswers={};dirtyEvents=new Set();currentEvents=[];$('noteList').innerHTML='';$('eventList').innerHTML='';
   $('setupCard').style.display='none';$('chatCard').style.display='';
   $('roomNameLabel').textContent=name||'チャット部屋';
   $('roomIdLabel').textContent='ID: '+id;
@@ -230,6 +275,8 @@ async function loadMessages(initial){
   if(!roomId)return;
   const data=await api('/api/room-chat?room='+encodeURIComponent(roomId)+'&after='+(initial?0:lastId));
   $('roomNameLabel').textContent=data.room.name;
+  if(data.notes)renderNotes(data.notes);
+  if(data.events)renderEvents(data.events);
   if(initial)$('chatBox').innerHTML='';
   const box=$('chatBox');
   const nearBottom=box.scrollHeight-box.scrollTop-box.clientHeight<120;
@@ -282,6 +329,157 @@ $('deleteRoomBtn').addEventListener('click',async()=>{
     delete settings.adminKeys[roomId];save();
     leaveRoom();setStatus($('setupStatus'),'部屋を削除しました。','ok');
   }catch(e){setStatus($('chatStatus'),errText(e),'error')}
+});
+
+
+// ===== 会話の取り出し =====
+async function fetchExportText(){
+  const data=await api('/api/room-chat?room='+encodeURIComponent(roomId)+'&export=1');
+  const lines=['個室チャット「'+data.room.name+'」（ID: '+data.room.id+'）','取り出し日時: '+fmtFull(new Date().toISOString()),''];
+  if(!data.messages.length)lines.push('（メッセージはありません）');
+  for(const m of data.messages){
+    lines.push('['+fmtFull(m.created_at)+'] '+m.name+': '+String(m.message).replace(/\n/g,'\n  '));
+  }
+  return lines.join('\n');
+}
+$('copyChatBtn').addEventListener('click',async()=>{
+  try{const text=await fetchExportText();await copyText(text,'会話をコピーしました。')}
+  catch(e){setStatus($('chatStatus'),errText(e),'error')}
+});
+$('downloadChatBtn').addEventListener('click',async()=>{
+  try{
+    const text=await fetchExportText();
+    const blob=new Blob([text],{type:'text/plain;charset=utf-8'});
+    const a=document.createElement('a');
+    a.href=URL.createObjectURL(blob);
+    a.download='koshitsu-chat-'+roomId+'.txt';
+    document.body.appendChild(a);a.click();a.remove();
+    setTimeout(()=>URL.revokeObjectURL(a.href),1000);
+    setStatus($('chatStatus'),'会話をダウンロードしました。','ok');
+  }catch(e){setStatus($('chatStatus'),errText(e),'error')}
+});
+
+// ===== ノート =====
+$('noteToggleBtn').addEventListener('click',()=>{
+  const p=$('notePanel');p.style.display=p.style.display==='none'?'':'none';
+});
+function renderNotes(notes){
+  const sig=JSON.stringify(notes.map(n=>[n.id,n.body]));
+  if(sig===notesSig)return;notesSig=sig;
+  const list=$('noteList');
+  if(!notes.length){list.innerHTML='<p class="hint">まだノートはありません。</p>';return}
+  list.innerHTML=notes.map(n=>{
+    const canDel=n.client_id===settings.clientId||isAdmin();
+    return '<div class="note-item"><div class="meta">'+esc(n.name)+' ・ '+fmtFull(n.created_at)+'</div>'
+      +'<div class="body">'+esc(n.body)+'</div>'
+      +(canDel?'<button class="btn-action" data-del-note="'+n.id+'">削除</button>':'')
+      +'</div>';
+  }).join('');
+}
+$('addNoteBtn').addEventListener('click',async()=>{
+  const text=$('noteInput').value.trim();
+  if(!text){setStatus($('chatStatus'),'ノートの内容を入れてください。','error');return}
+  if(!nick()){setStatus($('chatStatus'),'ニックネームが必要です。','error');return}
+  $('addNoteBtn').disabled=true;
+  try{
+    await api('/api/room-chat?action=note',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({roomId:roomId,name:nick(),body:text,clientId:settings.clientId})});
+    $('noteInput').value='';setStatus($('chatStatus'),'ノートに追加しました。','ok');
+    await loadMessages(false);
+  }catch(e){setStatus($('chatStatus'),errText(e),'error')}
+  $('addNoteBtn').disabled=false;
+});
+$('noteList').addEventListener('click',async e=>{
+  const btn=e.target.closest('[data-del-note]');if(!btn)return;
+  if(!confirm('このノートを削除しますか？'))return;
+  try{
+    await api('/api/room-chat?room='+encodeURIComponent(roomId)+'&note='+btn.dataset.delNote,{method:'DELETE',headers:{'Content-Type':'application/json'},body:JSON.stringify({clientId:settings.clientId,adminKey:isAdmin()?settings.adminKeys[roomId]:''})});
+    notesSig='';await loadMessages(false);
+  }catch(err){setStatus($('chatStatus'),errText(err),'error')}
+});
+
+// ===== 日程調整 =====
+$('eventToggleBtn').addEventListener('click',()=>{
+  const p=$('eventPanel');p.style.display=p.style.display==='none'?'':'none';
+});
+function renderEvents(events){
+  currentEvents=events;
+  const sig=JSON.stringify(events);
+  if(sig===eventsSig)return;
+  if(dirtyEvents.size)return; // 未保存の選択がある間は上書きしない
+  eventsSig=sig;
+  const list=$('eventList');
+  if(!events.length){list.innerHTML='<p class="hint">まだ日程調整はありません。</p>';return}
+  list.innerHTML=events.map(ev=>{
+    const mine={};
+    for(const a of ev.answers)if(a.client_id===settings.clientId)mine[a.option_id]=a.answer;
+    if(!localAnswers[ev.id])localAnswers[ev.id]={};
+    for(const k in mine)if(!(k in localAnswers[ev.id]))localAnswers[ev.id][k]=mine[k];
+    const canDel=ev.client_id===settings.clientId||isAdmin();
+    let html='<div class="event-item"><div class="etitle">📅 '+esc(ev.title)+'</div>'
+      +'<div class="meta">'+esc(ev.name)+' ・ '+fmtFull(ev.created_at)+'</div>';
+    for(const o of ev.options){
+      const ans=ev.answers.filter(a=>a.option_id===o.id);
+      const c=s=>ans.filter(a=>a.answer===s);
+      const names=s=>c(s).map(a=>a.name).join('、');
+      const sel=localAnswers[ev.id][o.id]||'';
+      html+='<div class="opt-row"><span class="label">'+esc(o.label)+'</span>'
+        +'<span class="counts">○'+c('○').length+' △'+c('△').length+' ×'+c('×').length+'</span>'
+        +['○','△','×'].map(s=>'<button class="ans-btn'+(sel===s?' sel':'')+'" data-ans-event="'+ev.id+'" data-ans-option="'+o.id+'" data-ans-value="'+s+'">'+s+'</button>').join('')
+        +'<span class="names">'+(names('○')?'○ '+esc(names('○'))+'　':'')+(names('△')?'△ '+esc(names('△'))+'　':'')+(names('×')?'× '+esc(names('×')):'')+'</span>'
+        +'</div>';
+    }
+    html+='<div class="row" style="display:flex;gap:2px;margin-top:2px"><button class="btn-calc" data-save-event="'+ev.id+'" style="flex:1;min-height:40px">回答を保存</button>'
+      +(canDel?'<button class="btn-action del" data-del-event="'+ev.id+'" style="color:#c0392b">削除</button>':'')
+      +'</div></div>';
+    return html;
+  }).join('');
+}
+$('addEventBtn').addEventListener('click',async()=>{
+  const title=$('eventTitleInput').value.trim();
+  const options=$('eventOptionsInput').value.split('\n').map(x=>x.trim()).filter(Boolean);
+  if(!title){setStatus($('chatStatus'),'タイトルを入れてください。','error');return}
+  if(!options.length){setStatus($('chatStatus'),'候補日を1行に1つ入れてください。','error');return}
+  if(!nick()){setStatus($('chatStatus'),'ニックネームが必要です。','error');return}
+  $('addEventBtn').disabled=true;
+  try{
+    await api('/api/room-chat?action=event',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({roomId:roomId,name:nick(),title:title,options:options,clientId:settings.clientId})});
+    $('eventTitleInput').value='';$('eventOptionsInput').value='';
+    setStatus($('chatStatus'),'日程調整を作りました。','ok');
+    await loadMessages(false);
+  }catch(e){setStatus($('chatStatus'),errText(e),'error')}
+  $('addEventBtn').disabled=false;
+});
+$('eventList').addEventListener('click',async e=>{
+  const ansBtn=e.target.closest('[data-ans-event]');
+  if(ansBtn){
+    const evId=ansBtn.dataset.ansEvent,optId=ansBtn.dataset.ansOption,val=ansBtn.dataset.ansValue;
+    if(!localAnswers[evId])localAnswers[evId]={};
+    localAnswers[evId][optId]=val;dirtyEvents.add(String(evId));
+    ansBtn.parentElement.querySelectorAll('.ans-btn').forEach(b=>b.classList.toggle('sel',b===ansBtn));
+    return;
+  }
+  const saveBtn=e.target.closest('[data-save-event]');
+  if(saveBtn){
+    const evId=saveBtn.dataset.saveEvent;
+    if(!nick()){setStatus($('chatStatus'),'ニックネームが必要です。','error');return}
+    saveBtn.disabled=true;
+    try{
+      await api('/api/room-chat?action=answer',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({roomId:roomId,eventId:Number(evId),name:nick(),clientId:settings.clientId,answers:localAnswers[evId]||{}})});
+      dirtyEvents.delete(String(evId));eventsSig='';
+      setStatus($('chatStatus'),'回答を保存しました。','ok');
+      await loadMessages(false);
+    }catch(err){setStatus($('chatStatus'),errText(err),'error')}
+    saveBtn.disabled=false;
+    return;
+  }
+  const delBtn=e.target.closest('[data-del-event]');
+  if(delBtn){
+    if(!confirm('この日程調整を削除しますか？回答も消えます。'))return;
+    try{
+      await api('/api/room-chat?room='+encodeURIComponent(roomId)+'&event='+delBtn.dataset.delEvent,{method:'DELETE',headers:{'Content-Type':'application/json'},body:JSON.stringify({clientId:settings.clientId,adminKey:isAdmin()?settings.adminKeys[roomId]:''})});
+      eventsSig='';await loadMessages(false);
+    }catch(err){setStatus($('chatStatus'),errText(err),'error')}
+  }
 });
 
 const params=new URLSearchParams(location.search);
