@@ -252,14 +252,19 @@
   <!-- 解説文（使い方・具体例・FAQ） -->
   <section class="card tool-desc" style="margin-bottom:2px;">
     <h2 style="font-size:14px;margin:0 0 2px;">このツールの使い方</h2>
-    <p style="font-size:12px;line-height:1.9;color:var(--color-text-sub);">性別・年齢・身長・体重と活動レベルを入力して「計算する」を押すと、1日の消費カロリー（TDEE）と基礎代謝（BMR）、BMIと標準体重が表示されます。体脂肪率がわかれば入力すると、除脂肪体重ベースの高精度な式（Katch-McArdle式）でも計算できます。活動レベルは「ほぼ運動しない」から「非常に活動的」まで5段階から選びます。</p>
+    <p style="font-size:12px;line-height:1.9;color:var(--color-text-sub);">性別・年齢・身長・体重と活動レベルを入力して「計算する」を押すと、1日の消費カロリー（TDEE）と基礎代謝（BMR）、BMIと標準体重が表示されます。体脂肪率がわかれば入力すると、除脂肪体重ベースの高精度な式（Katch-McArdle式）でも計算できます。活動レベルは「ほぼ運動しない」から「非常に活動的」まで5段階から選びます。計算方式は自動のほか、標準式（Mifflin-St Jeor式）・簡易式・除脂肪体重ベースの2式から明示的に選ぶこともでき、結果はテキストコピー、入力値を埋め込んだURLコピー、QRコード、Excel用コピーで持ち出せます。食事管理アプリに目標カロリーを設定するときや、減量・増量の計画を立てるときの出発点として使えます。</p>
     <h2 style="font-size:14px;margin:2px 0 2px;">計算の具体例</h2>
-    <p style="font-size:12px;line-height:1.9;color:var(--color-text-sub);">たとえば男性35歳・身長175cm・体重70kg・活動レベル「普通」の場合、標準式（Mifflin-St Jeor式）の基礎代謝は10×70＋6.25×175−5×35＋5＝<strong>約1,624kcal</strong>で、活動係数1.55を掛けた1日の消費カロリーは<strong>約2,517kcal</strong>になります。BMIは22.9、標準体重は約67.4kgです。ダイエットで摂取カロリーの目安を決めるときは、このTDEEを基準に300〜500kcalほど少なくするのが一般的な考え方です。</p>
+    <p style="font-size:12px;line-height:1.9;color:var(--color-text-sub);">たとえば男性35歳・身長175cm・体重70kg・活動レベル「普通」の場合、標準式（Mifflin-St Jeor式）の基礎代謝は10×70＋6.25×175−5×35＋5＝<strong>約1,624kcal</strong>で、活動係数1.55を掛けた1日の消費カロリーは<strong>約2,517kcal</strong>になります。BMIは22.9、標準体重は約67.4kgです。同じ人でも活動レベル次第でTDEEは大きく変わり、「ほぼ運動しない」（係数1.2）なら約1,948kcal、「軽い運動」（1.375）で約2,233kcal、「かなり運動」（1.725）で約2,801kcal、「非常に活動的」（1.9）では約3,085kcalになります。活動レベルの選び違いは1日数百kcalの差になるため、迷ったら1段階低めから始めて体重の推移で調整するのが現実的です。女性の例では、30歳・身長160cm・体重55kg・「軽い運動」の場合、基礎代謝は10×55＋6.25×160−5×30−161＝1,239kcal、TDEEは約1,704kcal、BMIは21.5、標準体重は約56.3kgです。</p>
+    <h2 style="font-size:14px;margin:2px 0 2px;">結果の活かし方</h2>
+    <p style="font-size:12px;line-height:1.9;color:var(--color-text-sub);">体重を維持したい場合は摂取カロリーをTDEE前後に、減量したい場合はTDEEから300〜500kcalほど少なく、増量したい場合は200〜300kcalほど多くするのが一般的な考え方です。たとえばTDEE約2,517kcalの人が1日400kcalの不足を続けると、30日で約12,000kcalの不足となり、体脂肪1kgを約7,200kcalと換算すれば月約1.7kg分の計算になります。ただし実際の体重変化は水分量や代謝の適応でも動くため、2〜3週間単位の平均で見て、想定より速く減る・減らない場合は摂取量を100〜200kcal単位で微調整してください。体脂肪率がわかる場合は、同じ70kgでも体脂肪率20％なら除脂肪体重は56kgで、Katch-McArdle式の基礎代謝は370＋21.6×56＝約1,580kcalとなり、標準式の約1,624kcalと数十kcalの差が出ます。筋肉量が多い人・少ない人ほど、この差が実態に近づく場合があります。</p>
     <h2 style="font-size:14px;margin:2px 0 2px;">よくある質問</h2>
     <p style="font-size:12px;line-height:1.9;color:var(--color-text-sub);"><strong>Q. TDEEと基礎代謝（BMR）の違いは何ですか？</strong><br>A. BMRは生命維持に必要な最低限のエネルギー、TDEEはBMRに日常の活動や運動で使うエネルギーを足した「1日に消費する総カロリー」です。食事量の目安にはTDEEを使います。</p>
     <p style="font-size:12px;line-height:1.9;color:var(--color-text-sub);"><strong>Q. 活動レベルはどれを選べばいいですか？</strong><br>A. デスクワーク中心で運動習慣がなければ「ほぼ運動しない」、週1〜3回の軽い運動なら「軽い運動」、週3〜5回の運動や立ち仕事が多いなら「普通」を目安に選んでください。</p>
     <p style="font-size:12px;line-height:1.9;color:var(--color-text-sub);"><strong>Q. 体脂肪率を入れると何が変わりますか？</strong><br>A. 体脂肪率から除脂肪体重を算出し、Katch-McArdle式（Cunningham1991式）で計算できるようになります。筋肉量が多い・少ない人ほど、標準式より実態に近い推定になる場合があります。</p>
-    <p style="font-size:12px;line-height:1.9;color:var(--color-text-sub);"><strong>Q. 計算結果は正確ですか？</strong><br>A. どの式も統計的な推定式のため、実測値とは個人差があります。体重の増減を見ながら、自分の体感に合う式や活動レベルを選ぶのがおすすめです。</p>
+    <p style="font-size:12px;line-height:1.9;color:var(--color-text-sub);"><strong>Q. 筋肉量を入力しても結果が変わりません。</strong><br>A. 体組成計の「筋肉量」は骨格筋量であり、計算式が必要とする除脂肪体重（骨・臓器・水分を含む脂肪以外の重量）とは範囲が異なるため、現状は計算に使っていません。詳しくは上の「計算方法・計算根拠について」をご覧ください。</p>
+    <p style="font-size:12px;line-height:1.9;color:var(--color-text-sub);"><strong>Q. 計算結果は正確ですか？</strong><br>A. どの式も統計的な推定式のため、実測値とは個人差があります。体重の増減を見ながら、自分の体感に合う式や活動レベルを選ぶのがおすすめです。体重が数kg変わったら、入力し直して目安を更新してください。</p>
+    <h2 style="font-size:14px;margin:2px 0 2px;">ご注意</h2>
+    <p style="font-size:12px;line-height:1.9;color:var(--color-text-sub);">このツールの結果は一般的な推定式による目安であり、医療・栄養指導の助言ではありません。妊娠中・授乳中の方、未成年の方、持病のある方、極端な食事制限を考えている方は、自己判断せず医師や管理栄養士などの専門家にご相談ください。摂取カロリーを基礎代謝以下に大きく下回らせるような計画は、体調を崩す原因になるため避けてください。</p>
   </section>
 
   <!-- シェアエリア（共通・common.jsが自動注入） -->
