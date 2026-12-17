@@ -50,39 +50,39 @@
   .btns{ display:flex; gap:2px; margin-top:2px; }
   .btns > button{ flex:1; }
   .btn-sub{ background:var(--color-chip-bg); border:1px solid var(--color-primary-border); border-radius:var(--radius-btn);
-    color:var(--color-primary); font-family:inherit; font-size:15px; font-weight:700; min-height:50px; cursor:pointer; }
+    color:var(--color-primary); font-family:inherit; font-size:var(--fs-m); font-weight:700; min-height:50px; cursor:pointer; }
   .btn-sub:hover{ background:var(--color-chip-hover); }
 
   /* チップ（よく使うテキスト／画像ショートカット） */
   .chips{ display:flex; gap:2px; flex-wrap:wrap; }
   .chip{ padding:10px 14px; border-radius:999px; border:1px solid var(--color-border-input); background:var(--color-input-bg);
-    color:var(--color-text); font-family:inherit; font-size:13px; cursor:pointer; min-height:44px; }
+    color:var(--color-text); font-family:inherit; font-size:var(--fs-s); cursor:pointer; min-height:44px; }
   .chip:active{ background:var(--color-primary-bg); border-color:var(--color-primary); }
 
   /* 画像選択 */
   .fileRow{ display:flex; gap:2px; align-items:center; }
   .fileBtn{ padding:11px 14px; border:1px dashed var(--color-border-input); border-radius:var(--radius-input); background:var(--color-input-bg);
-    color:var(--color-text); font-size:14px; cursor:pointer; white-space:nowrap; min-height:44px; display:inline-flex; align-items:center; }
+    color:var(--color-text); font-size:var(--fs-m); cursor:pointer; white-space:nowrap; min-height:44px; display:inline-flex; align-items:center; }
   .fileBtn:active{ background:var(--color-primary-bg); }
-  .fileName{ font-size:12px; color:var(--color-text-muted); flex:1; min-width:0; overflow:hidden; text-overflow:ellipsis; white-space:nowrap; }
+  .fileName{ font-size:var(--fs-s); color:var(--color-text-muted); flex:1; min-width:0; overflow:hidden; text-overflow:ellipsis; white-space:nowrap; }
   #imgPreview{ max-width:64px; max-height:64px; border-radius:8px; background:var(--color-input-bg); border:1px solid var(--color-border); display:none; }
   .removeBtn{ padding:10px 12px; border:1px solid var(--color-border-input); border-radius:var(--radius-input); background:transparent;
-    color:var(--color-text-sub); font-family:inherit; font-size:12px; cursor:pointer; min-height:44px; }
+    color:var(--color-text-sub); font-family:inherit; font-size:var(--fs-s); cursor:pointer; min-height:44px; }
 
-  .hint{ font-size:12px; color:var(--color-text-muted); line-height:1.7; margin-top:2px; }
-  .ios-note{ display:none; font-size:12px; color:var(--color-warn-text); line-height:1.7; margin-top:2px; }
+  .hint{ font-size:var(--fs-s); color:var(--color-text-muted); line-height:1.7; margin-top:2px; }
+  .ios-note{ display:none; font-size:var(--fs-s); color:var(--color-warn-text); line-height:1.7; margin-top:2px; }
 
   /* 表示モード（全画面）：LED表示なので背景は常に黒系固定 */
   #display{ position:fixed; inset:0; background:#000; display:none; z-index:10; touch-action:manipulation; }
   #led{ display:block; }
   #exitHint{ position:fixed; bottom:calc(18px + env(safe-area-inset-bottom)); left:0; right:0; text-align:center;
-    color:#888; font-size:12px; pointer-events:none; opacity:0; transition:opacity .4s; }
+    color:#888; font-size:var(--fs-s); pointer-events:none; opacity:0; transition:opacity .4s; }
 
   /* 解説文（将来common.cssへ移動可） */
   .tool-desc{ background:var(--color-card); border:1px solid var(--color-border); border-radius:var(--radius-card);
-    padding:2px 2px; margin-bottom:2px; font-size:13px; line-height:1.9; color:var(--color-text-sub); }
-  .tool-desc h2{ font-size:15px; color:var(--color-primary); margin-bottom:2px; }
-  .tool-desc h3{ font-size:13px; color:var(--color-text); margin:2px 0 2px; }
+    padding:2px 2px; margin-bottom:2px; font-size:var(--fs-s); line-height:1.9; color:var(--color-text-sub); }
+  .tool-desc h2{ font-size:var(--fs-m); color:var(--color-primary); margin-bottom:2px; }
+  .tool-desc h3{ font-size:var(--fs-s); color:var(--color-text); margin:2px 0 2px; }
 </style>
 </head>
 <body>
