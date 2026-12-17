@@ -911,6 +911,19 @@ function renderAccountArea() {
   }
 }
 
+
+function __isDefaultTaskSettings(v) {
+  try {
+    const o = JSON.parse(v);
+    if (!o || !Array.isArray(o.boards)) return true;
+    const defIds = [5, 2, 1, 4, 3];
+    const ids = o.boards.map(b => b && b.id);
+    const sameBoards = ids.length === defIds.length && ids.every((id, i) => id === defIds[i]);
+    const noCustom = !(o.memos && o.memos.length) && !(o.tagMaster && o.tagMaster.length);
+    return sameBoards && noCustom;
+  } catch (e) { return true; }
+}
+
 let __syncInFlight = false;
 function __syncFingerprint(v) {
   let h = 0; const str = String(v || '');
@@ -938,6 +951,15 @@ async function __initAccountSyncInner() {
     for (const key of SYNC_KEYS) {
       const s = data.settings ? data.settings[key] : null;
       const local = localStorage.getItem(key);
+      // タスク管理の設定が初期状態のままの端末が先に送ると、カスタム構成の
+      // 端末がサーバー優先で初期状態に上書きされてしまう。初期状態は
+      // 「未設定」として扱い、カスタム構成の方を正にする。
+      if (key === 'task_manager_settings_v1') {
+        const serverDefault = !s || s.value === null || __isDefaultTaskSettings(s.value);
+        const localDefault = local === null || __isDefaultTaskSettings(local);
+        if (serverDefault && !localDefault) { syncPushKey(key); continue; }
+        if (serverDefault && localDefault) continue;
+      }
       if (s && s.value !== null && s.value !== local) {
         __syncOrigSetItem.call(localStorage, key, s.value);
         changed.push(key);
