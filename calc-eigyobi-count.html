@@ -53,7 +53,9 @@
   align-items: end;
   margin-bottom: 2px;
 }
-.arrow-center { text-align:center; color:var(--color-text-label); font-size:18px; padding-bottom:2px; }
+.arrow-center { text-align:center; color:var(--color-text-label); font-size:16px; padding-bottom:2px; }
+/* 日付・日数入力は文字に対して枠が大きいため、このページだけ高さを詰める（タップ領域38px確保） */
+.date-grid .input-group input { min-height:38px; padding:2px 6px; }
 .space-center { text-align:center; }
 
 /* =====================================================
@@ -61,7 +63,7 @@
    左：今日の日付／右：和暦⇔西暦変換
    ・スマホでも2分割のまま（変換側は中で折り返す）
    ・色はCSS変数のみ使用（ダークモード対応）
-   ・input/selectは16px以上、タップ領域44px以上
+   ・input/selectは16px以上、タップ領域38px以上
    ===================================================== */
 .date-info-row {
   display: grid;
@@ -69,7 +71,7 @@
   gap: 2px 2px;
   align-items: start;
   margin-bottom: 2px;
-  padding-bottom: 14px;
+  padding-bottom: 2px;
   border-bottom: 1px solid var(--color-border);
 }
 .date-info-row > div { min-width: 0; } /* 中身が長くても2分割を崩さない */
@@ -83,7 +85,7 @@
 }
 /* 今日の日付（2行表示：令和8 2026年／10月9日（金）） */
 .today-box { text-align: left; }
-.today-text { font-size: 15px; font-weight: 700; color: var(--color-text); line-height: 1.6; }
+.today-text { font-size: 15px; font-weight: 700; color: var(--color-text); line-height: 1.35; }
 
 /* 和暦⇔西暦変換：「元号＋年数＋年」と「⇔＋西暦＋年」の2グループ。幅が足りなければグループ単位で折り返す */
 .era-conv-row { display: flex; align-items: center; gap: 2px 2px; flex-wrap: wrap; }
@@ -96,17 +98,17 @@
   color: var(--color-text);
   font-family: 'BIZ UDPGothic', sans-serif;
   font-size: 16px; /* iPhoneの自動ズーム防止 */
-  min-height: 44px;
-  padding: 0 4px;
+  min-height: 38px;
+  padding: 2px 4px;
   outline: none;
 }
 .era-conv-row select:focus,
 .era-conv-row input:focus { border-color: var(--color-primary); }
-.era-conv-row select { width: 64px; }
-.era-conv-row input { width: 62px; }
+.era-conv-row select { width: 58px; }
+.era-conv-row input { width: 56px; }
 .era-conv-unit { font-size: 13px; color: var(--color-text-sub); }
 .era-conv-arrow { font-size: 16px; font-weight: 700; color: var(--color-primary); }
-.era-conv-note { font-size: 11px; color: var(--color-text-muted); margin-top: 2px; line-height: 1.6; min-height: 1.6em; }
+.era-conv-note { font-size: 11px; color: var(--color-text-muted); margin-top: 2px; line-height: 1.4; }
 .era-conv-note.error { color: var(--color-error-text); }
 
 /* オプション欄・有給休暇欄の区切り線（同じ見た目なので1クラスに共通化） */
