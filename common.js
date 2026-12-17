@@ -890,7 +890,7 @@ function showSyncSaveToast(msg) {
     el = document.createElement('div');
     el.id = 'syncSaveToast';
     el.setAttribute('role', 'status');
-    el.style.cssText = 'position:fixed;right:2px;bottom:2px;z-index:9999;margin:2px;padding:2px 8px;border-radius:6px;background:rgba(0,0,0,.78);color:#fff;font-size:13px;line-height:1.6;pointer-events:none;';
+    el.style.cssText = 'position:fixed;right:2px;bottom:2px;z-index:9999;margin:2px;padding:2px 8px;border-radius:6px;background:rgba(0,0,0,.78);color:#fff;font-size:var(--fs-s);line-height:1.6;pointer-events:none;';
     document.body.appendChild(el);
   }
   el.textContent = msg;
