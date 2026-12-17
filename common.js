@@ -876,12 +876,31 @@ function arigatoLogout() {
     .finally(() => { arigatoSyncUser = null; renderAccountArea(); });
 }
 
+function escapeHtml(s) {
+  return String(s).replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;');
+}
+function renderAccountBadge() {
+  let badge = document.getElementById('accountBadge');
+  if (!arigatoSyncUser) { if (badge) badge.remove(); return; }
+  const label = arigatoSyncUser.email || arigatoSyncUser.nickname || (IS_EN ? 'Logged in' : 'ログイン中');
+  if (!badge) {
+    badge = document.createElement('div');
+    badge.id = 'accountBadge';
+    badge.className = 'account-badge';
+    document.body.appendChild(badge);
+  }
+  badge.title = label;
+  const pic = arigatoSyncUser.picture;
+  badge.innerHTML =
+    (pic ? '<img src="' + escapeHtml(pic) + '" alt="" referrerpolicy="no-referrer" onerror="this.remove()">' : '') +
+    '<span>' + escapeHtml(label) + '</span>';
+}
 function renderAccountArea() {
+  renderAccountBadge();
   const area = document.getElementById('navAccountArea');
   if (!area) return;
   if (arigatoSyncUser) {
-    const name = String(arigatoSyncUser.nickname || (IS_EN ? 'Logged in' : 'ログイン中'))
-      .replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;');
+    const name = escapeHtml(arigatoSyncUser.email || arigatoSyncUser.nickname || (IS_EN ? 'Logged in' : 'ログイン中'));
     area.innerHTML =
       '<div class="nav-menu-row"><span class="nav-menu-label">👤 ' + name + L.loggedInSuffix + '</span></div>' +
       '<button type="button" class="nav-menu-item" onclick="arigatoLogout()">' + L.logout + '</button>';
