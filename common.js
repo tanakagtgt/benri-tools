@@ -891,9 +891,9 @@ function renderAccountBadge() {
   }
   badge.title = label;
   const pic = arigatoSyncUser.picture;
-  badge.innerHTML =
-    (pic ? '<img src="' + escapeHtml(pic) + '" alt="" referrerpolicy="no-referrer" onerror="this.remove()">' : '') +
-    '<span>' + escapeHtml(label) + '</span>';
+  badge.innerHTML = pic
+    ? '<img src="' + escapeHtml(pic) + '" alt="' + escapeHtml(label) + '" referrerpolicy="no-referrer" onerror="this.remove()">'
+    : '<span class="account-badge-fallback" role="img" aria-label="' + escapeHtml(label) + '"></span>';
 }
 function renderAccountArea() {
   renderAccountBadge();
