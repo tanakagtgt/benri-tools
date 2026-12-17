@@ -54,7 +54,7 @@
     margin-bottom: 5px;
   }
   .text-io-label label {
-    font-size: 11px;
+    font-size: var(--fs-s);
     font-weight: 700;
     color: var(--color-text-sub);
     letter-spacing: 0.08em;
@@ -69,7 +69,7 @@
     background: var(--color-input-bg);
     color: var(--color-text);
     font-family: 'BIZ UDPGothic', monospace;
-    font-size: 16px; /* iPhoneズーム防止のため16px以上を死守 */
+    font-size: var(--fs-m); /* iPhoneズーム防止のため16px以上を死守 */
     resize: vertical;
   }
   textarea.io-textarea:focus { outline: none; border-color: var(--color-primary); background: var(--color-card); }
@@ -85,7 +85,7 @@
   .setting-item { flex: 1; min-width: 140px; }
   .setting-note {
     display: block;
-    font-size: 10px;
+    font-size: var(--fs-s);
     color: var(--color-text-label);
     margin-top: 3px;
     line-height: 1.4;
@@ -100,7 +100,7 @@
     background: var(--color-input-bg);
     color: var(--color-text);
     font-family: 'BIZ UDPGothic', sans-serif;
-    font-size: 16px;
+    font-size: var(--fs-m);
     padding: 10px;
     min-height: 44px;
     outline: none;
@@ -114,7 +114,7 @@
     width: 100%;
     min-width: 480px; /* スマホでは横スクロールさせる前提 */
     border-collapse: collapse;
-    font-size: 12px;
+    font-size: var(--fs-s);
   }
   .matrix-table th, .matrix-table td {
     border: 1px solid var(--color-border);
@@ -134,7 +134,7 @@
     border: 1px solid var(--color-primary-border);
     border-radius: 5px;
     color: var(--color-primary);
-    font-size: 11px;
+    font-size: var(--fs-s);
     font-weight: 700;
     padding: 6px 8px;
     cursor: pointer;
@@ -143,7 +143,7 @@
 
   /* 解析グリッド（文章解析機能セクション：analysis-grid相当。breakdownを流用） */
   .analysis-section-title {
-    font-size: 11px;
+    font-size: var(--fs-s);
     font-weight: 700;
     color: var(--color-text-muted);
     letter-spacing: 0.06em;
@@ -160,7 +160,7 @@
     border-radius: var(--radius-card);
     padding: 12px 16px;
     margin-bottom: 14px;
-    font-size: 12px;
+    font-size: var(--fs-s);
     color: var(--color-text-sub);
     box-shadow: 0 1px 4px rgba(0,0,0,0.06);
   }
@@ -173,7 +173,7 @@
   details.rule-doc summary::-webkit-details-marker { display: none; }
   details.rule-doc summary::before { content: '▶ '; }
   details.rule-doc[open] summary::before { content: '▼ '; }
-  details.rule-doc h4 { margin: 10px 0 4px; font-size: 12px; color: var(--color-text); }
+  details.rule-doc h4 { margin: 10px 0 4px; font-size: var(--fs-s); color: var(--color-text); }
   details.rule-doc ul { padding-left: 18px; margin: 4px 0; }
   details.rule-doc li { margin-bottom: 4px; line-height: 1.6; }
 
@@ -188,13 +188,13 @@
     border-radius: var(--radius-card);
     padding: 16px 18px;
     margin-bottom: 14px;
-    font-size: 13px;
+    font-size: var(--fs-s);
     line-height: 1.8;
     color: var(--color-text-sub);
     box-shadow: 0 1px 4px rgba(0,0,0,0.06);
   }
-  .tool-desc h2 { font-size: 15px; color: var(--color-text); margin-bottom: 8px; }
-  .tool-desc h3 { font-size: 13px; color: var(--color-text); margin: 14px 0 4px; }
+  .tool-desc h2 { font-size: var(--fs-m); color: var(--color-text); margin-bottom: 8px; }
+  .tool-desc h3 { font-size: var(--fs-s); color: var(--color-text); margin: 14px 0 4px; }
   .tool-desc ul { padding-left: 18px; }
   .tool-desc li { margin-bottom: 2px; }
 </style>
@@ -223,7 +223,7 @@
 
     <div class="setting-row">
       <div class="setting-item">
-        <label for="wrapLength" style="display:block;font-size:11px;font-weight:700;color:var(--color-text-sub);margin-bottom:4px;">任意の文字数で改行（0で無効）</label>
+        <label for="wrapLength" style="display:block;font-size:var(--fs-s);font-weight:700;color:var(--color-text-sub);margin-bottom:4px;">任意の文字数で改行（0で無効）</label>
         <input type="number" id="wrapLength" class="input-text-short" value="0" min="0" inputmode="numeric">
       </div>
     </div>
@@ -237,13 +237,13 @@
 
     <div class="setting-row" style="margin-top:14px;">
       <div class="setting-item">
-        <label for="excludeChars" style="display:block;font-size:11px;font-weight:700;color:var(--color-text-sub);margin-bottom:4px;">⚠️ 変換から保護する（除外する）文字・記号</label>
+        <label for="excludeChars" style="display:block;font-size:var(--fs-s);font-weight:700;color:var(--color-text-sub);margin-bottom:4px;">⚠️ 変換から保護する（除外する）文字・記号</label>
         <input type="text" id="excludeChars" class="input-text-short" value="「」、。・">
         <span class="setting-note">※ここに入力した文字は、全半角マトリクス変換の対象外になります。</span>
       </div>
     </div>
 
-    <label class="textarea-label" style="display:block;font-size:11px;font-weight:700;color:var(--color-text-sub);margin:14px 0 8px;">文字の種類ごとの変換方法（マトリクス選択）</label>
+    <label class="textarea-label" style="display:block;font-size:var(--fs-s);font-weight:700;color:var(--color-text-sub);margin:14px 0 8px;">文字の種類ごとの変換方法（マトリクス選択）</label>
     <div class="matrix-scroll">
       <table class="matrix-table">
         <thead>
