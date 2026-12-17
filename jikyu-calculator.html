@@ -94,7 +94,7 @@
   margin-bottom: 2px;
 }
 .grid-operator {
-  font-size: 16px;
+  font-size: var(--fs-m);
   font-weight: 700;
   color: var(--color-text-muted);
   padding-bottom: 2px;
@@ -116,7 +116,7 @@
   display: inline-block;
   background: var(--color-primary-bg);
   color: var(--color-primary);
-  font-size: 9px;
+  font-size: var(--fs-s);
   font-weight: 700;
   border-radius: 4px;
   padding: 1px 5px;
@@ -127,7 +127,7 @@
 
 /* 補足ヒント文字 */
 .input-hint {
-  font-size: 10px;
+  font-size: var(--fs-s);
   color: var(--color-text-muted);
   margin-top: 2px;
   margin-bottom: 2px;
@@ -144,7 +144,7 @@
   border: 1px solid var(--color-primary-border);
   border-radius: var(--radius-input);
   color: var(--color-primary);
-  font-size: 11px;
+  font-size: var(--fs-s);
   font-weight: 700;
   text-decoration: none;
   text-align: center;
@@ -160,9 +160,9 @@
 .result-main { padding: 2px 2px 2px; }
 
 /* サブ結果は単位つきの3列ボックス */
-.b-num { font-size: 20px; line-height: 1.2; }
-.b-unit { font-size: 9px; color: var(--color-text-label); }
-.b-label { font-size: 10px; margin-top: 2px; line-height: 1.4; }
+.b-num { font-size: var(--fs-l); line-height: 1.2; }
+.b-unit { font-size: var(--fs-s); color: var(--color-text-label); }
+.b-label { font-size: var(--fs-s); margin-top: 2px; line-height: 1.4; }
 /* ハイライト（手取り時給を強調） */
 .breakdown-item.highlight { background: var(--color-primary-bg); border-color: var(--color-primary-border); }
 .breakdown-item.highlight .b-num { color: var(--color-primary); }
@@ -181,12 +181,12 @@
   border-radius: var(--radius-card);
   padding: 2px 2px;
   margin-bottom: 2px;
-  font-size: 13px;
+  font-size: var(--fs-s);
   line-height: 1.9;
   color: var(--color-text-sub);
   box-shadow: 0 1px 4px rgba(0,0,0,0.06);
 }
-.tool-desc h2 { font-size: 14px; color: var(--color-text); margin: 2px 0 2px; }
+.tool-desc h2 { font-size: var(--fs-m); color: var(--color-text); margin: 2px 0 2px; }
 .tool-desc h2:first-child { margin-top: 0; }
 .tool-desc p { margin-bottom: 2px; }
 </style>
