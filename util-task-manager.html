@@ -89,12 +89,12 @@ body{
   width:100%;
   max-width:none;          /* 上限なし。常に画面ギリギリまで使う */
   margin:0 auto;
-  padding:2px 2px 0;      /* ★左右2pxだけ残す（ボード同士の隙間と揃える） */
+  padding:50px 2px 0;     /* ★右上固定の共通☰メニュー＋ログイン画像バッジ（高さ約48px）の分だけ上を空ける */
 }
 /* =====================================================
    ヘッダー
    ===================================================== */
-header{margin-bottom:2px;text-align:left;} /* ★common.cssのheader{text-align:center}を打ち消す */
+header{margin:-48px 0 2px;text-align:left;min-height:46px;padding-right:158px;} /* ★空けた上部にタイトルを置き、右158pxは☰＋画像バッジ用に空ける */
 h1{
   font-size:var(--fs-l);
   font-weight:700;
@@ -807,7 +807,7 @@ footer{
    ===================================================== */
 .tab-bar{
   position:sticky;
-  top:0;
+  top:50px; /* ★右上固定の共通☰メニュー＋画像バッジの下で止める（右端タブが被らない） */
   z-index:40;
   display:grid;
   grid-template-columns:repeat(6,1fr);
