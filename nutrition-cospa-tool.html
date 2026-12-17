@@ -26,38 +26,38 @@
 body{background:var(--bg);color:var(--text);font-family:'BIZ UDPGothic',sans-serif;min-height:100vh;padding:2px 2px 2px;display:flex;flex-direction:column;align-items:center;}
 .container{width:100%;max-width:680px;}
 header{text-align:center;margin-bottom:2px;}
-h1{font-size:clamp(18px,5vw,24px);font-weight:700;color:var(--blue);margin-bottom:2px;line-height:1.3;}
-.subtitle{font-size:11px;color:var(--text-mute);line-height:1.8;}
+h1{font-size:var(--fs-l);font-weight:700;color:var(--blue);margin-bottom:2px;line-height:1.3;}
+.subtitle{font-size:var(--fs-s);color:var(--text-mute);line-height:1.8;}
 .card{background:var(--card);border:1px solid var(--border);border-radius:var(--radius);padding:2px 2px;margin-bottom:2px;box-shadow:var(--shadow);}
-.section-title{font-size:11px;font-weight:700;color:var(--text-mute);letter-spacing:.08em;margin-bottom:2px;}
+.section-title{font-size:var(--fs-s);font-weight:700;color:var(--text-mute);letter-spacing:.08em;margin-bottom:2px;}
 
 /* ===== 入力テーブル ===== */
 .input-table-wrap{background:var(--card);border:1px solid var(--border);border-radius:var(--radius);padding:16px;margin-bottom:2px;box-shadow:var(--shadow);overflow-x:auto;}
 .input-table{width:100%;border-collapse:collapse;min-width:360px;}
 .input-table th,.input-table td{padding:6px 8px;vertical-align:middle;}
-.input-table thead th{font-size:11px;font-weight:700;color:var(--text-mute);letter-spacing:.06em;text-align:center;border-bottom:2px solid var(--border);padding-bottom:8px;}
+.input-table thead th{font-size:var(--fs-s);font-weight:700;color:var(--text-mute);letter-spacing:.06em;text-align:center;border-bottom:2px solid var(--border);padding-bottom:8px;}
 .input-table thead th.row-header{text-align:left;width:130px;}
 .input-table tbody tr:not(:last-child) td{border-bottom:1px solid var(--border);}
-.input-table tbody td.row-label{font-size:12px;font-weight:700;color:var(--text-mute);white-space:nowrap;padding-right:12px;}
-.input-table tbody td.row-label .opt{font-weight:400;font-size:10px;}
-.input-table input{width:100%;border:1px solid #c7d0e0;border-radius:var(--radius-sm);background:#f8fafd;color:var(--text);font-family:'BIZ UDPGothic',sans-serif;font-size:15px;padding:7px 8px;outline:none;transition:border-color .18s;-webkit-appearance:none;min-width:80px;}
+.input-table tbody td.row-label{font-size:var(--fs-s);font-weight:700;color:var(--text-mute);white-space:nowrap;padding-right:12px;}
+.input-table tbody td.row-label .opt{font-weight:400;font-size:var(--fs-s);}
+.input-table input{width:100%;border:1px solid #c7d0e0;border-radius:var(--radius-sm);background:#f8fafd;color:var(--text);font-family:'BIZ UDPGothic',sans-serif;font-size:var(--fs-m);padding:7px 8px;outline:none;transition:border-color .18s;-webkit-appearance:none;min-width:80px;}
 .input-table input:focus{border-color:var(--blue);}
-.badge-a{display:inline-block;background:#e8f0fe;color:var(--blue);font-size:12px;font-weight:700;padding:2px 10px;border-radius:20px;border:1px solid #c3d4f8;}
-.badge-b{display:inline-block;background:#d1fae5;color:#065f46;font-size:12px;font-weight:700;padding:2px 10px;border-radius:20px;border:1px solid #6ee7b7;}
-.badge-c{display:inline-block;background:#fef3c7;color:#92400e;font-size:12px;font-weight:700;padding:2px 10px;border-radius:20px;border:1px solid #fcd34d;}
+.badge-a{display:inline-block;background:#e8f0fe;color:var(--blue);font-size:var(--fs-s);font-weight:700;padding:2px 10px;border-radius:20px;border:1px solid #c3d4f8;}
+.badge-b{display:inline-block;background:#d1fae5;color:#065f46;font-size:var(--fs-s);font-weight:700;padding:2px 10px;border-radius:20px;border:1px solid #6ee7b7;}
+.badge-c{display:inline-block;background:#fef3c7;color:#92400e;font-size:var(--fs-s);font-weight:700;padding:2px 10px;border-radius:20px;border:1px solid #fcd34d;}
 
-.error-msg{display:none;background:var(--red-light);border:1px solid #fca5a5;border-radius:var(--radius-sm);color:var(--red);font-size:13px;padding:9px 12px;margin-bottom:2px;}
+.error-msg{display:none;background:var(--red-light);border:1px solid #fca5a5;border-radius:var(--radius-sm);color:var(--red);font-size:var(--fs-s);padding:9px 12px;margin-bottom:2px;}
 .error-msg.show{display:block;}
 #resultArea{display:none;}
 #resultArea.show{display:block;}
 .best-banner{background:linear-gradient(135deg,var(--blue) 0%,#2563eb 100%);border-radius:var(--radius);padding:2px;margin-bottom:2px;text-align:center;box-shadow:var(--shadow);}
-.best-banner .crown{font-size:28px;margin-bottom:2px;}
-.best-banner .best-label{font-size:11px;font-weight:700;color:rgba(255,255,255,0.8);letter-spacing:.1em;margin-bottom:2px;}
-.best-banner .best-name{font-size:22px;font-weight:700;color:#fff;margin-bottom:2px;}
-.best-banner .best-price{font-size:14px;color:rgba(255,255,255,0.85);}
+.best-banner .crown{font-size:var(--fs-xl);margin-bottom:2px;}
+.best-banner .best-label{font-size:var(--fs-s);font-weight:700;color:rgba(255,255,255,0.8);letter-spacing:.1em;margin-bottom:2px;}
+.best-banner .best-name{font-size:var(--fs-l);font-weight:700;color:#fff;margin-bottom:2px;}
+.best-banner .best-price{font-size:var(--fs-m);color:rgba(255,255,255,0.85);}
 .summary-card{background:var(--card);border:1px solid var(--border);border-radius:var(--radius);padding:2px 2px;margin-bottom:2px;box-shadow:var(--shadow);}
-.summary-title{font-size:11px;font-weight:700;color:var(--text-mute);letter-spacing:.08em;margin-bottom:2px;}
-.summary-row{display:flex;justify-content:space-between;align-items:center;font-size:13px;padding:2px 0;border-bottom:1px solid var(--border);}
+.summary-title{font-size:var(--fs-s);font-weight:700;color:var(--text-mute);letter-spacing:.08em;margin-bottom:2px;}
+.summary-row{display:flex;justify-content:space-between;align-items:center;font-size:var(--fs-s);padding:2px 0;border-bottom:1px solid var(--border);}
 .summary-row:last-child{border-bottom:none;}
 .summary-row .s-label{color:var(--text-mute);}
 .summary-row .s-val{font-weight:700;color:var(--text);}
@@ -67,32 +67,32 @@ h1{font-size:clamp(18px,5vw,24px);font-weight:700;color:var(--blue);margin-botto
 .result-card.rank-1{border-left:4px solid #f59e0b;}
 .result-card.rank-2{border-left:4px solid #9ca3af;}
 .result-card.rank-3{border-left:4px solid #b45309;}
-.rank-badge{position:absolute;top:14px;right:14px;width:30px;height:30px;border-radius:50%;display:flex;align-items:center;justify-content:center;font-size:13px;font-weight:700;}
+.rank-badge{position:absolute;top:14px;right:14px;width:30px;height:30px;border-radius:50%;display:flex;align-items:center;justify-content:center;font-size:var(--fs-s);font-weight:700;}
 .rank-badge.r1{background:#fef3c7;color:#92400e;}
 .rank-badge.r2{background:#f3f4f6;color:#374151;}
 .rank-badge.r3{background:#fef3c7;color:#92400e;opacity:.7;}
-.result-card .p-name{font-size:15px;font-weight:700;color:var(--text);margin-bottom:2px;padding-right:38px;}
+.result-card .p-name{font-size:var(--fs-m);font-weight:700;color:var(--text);margin-bottom:2px;padding-right:38px;}
 .product-metrics{display:grid;grid-template-columns:1fr 1fr;gap:2px;}
 .metric-box{background:#f8fafd;border-radius:var(--radius-sm);padding:2px 2px;border:1px solid var(--border);}
-.m-label{font-size:11px;color:var(--text-mute);margin-bottom:2px;}
-.m-val{font-size:18px;font-weight:700;color:var(--text);}
+.m-label{font-size:var(--fs-s);color:var(--text-mute);margin-bottom:2px;}
+.m-val{font-size:var(--fs-l);font-weight:700;color:var(--text);}
 .m-val.highlight{color:var(--blue);}
 .share-area{background:var(--card);border:1px solid var(--border);border-radius:var(--radius);padding:2px 2px;margin-bottom:2px;box-shadow:var(--shadow);}
-.share-title{font-size:11px;font-weight:700;color:var(--text-mute);letter-spacing:.08em;margin-bottom:2px;}
+.share-title{font-size:var(--fs-s);font-weight:700;color:var(--text-mute);letter-spacing:.08em;margin-bottom:2px;}
 .share-btns{display:grid;grid-template-columns:1fr 1fr;gap:2px;}
-.btn-share{padding:10px 6px;border-radius:var(--radius-sm);border:1px solid var(--border);background:#f8fafd;font-family:'BIZ UDPGothic',sans-serif;font-size:13px;font-weight:700;color:var(--text-mute);cursor:pointer;text-align:center;transition:all .15s;}
+.btn-share{padding:10px 6px;border-radius:var(--radius-sm);border:1px solid var(--border);background:#f8fafd;font-family:'BIZ UDPGothic',sans-serif;font-size:var(--fs-s);font-weight:700;color:var(--text-mute);cursor:pointer;text-align:center;transition:all .15s;}
 .btn-share:hover{background:var(--blue-light);border-color:var(--blue);color:var(--blue);}
 .btn-share.copied{background:var(--green-light);border-color:var(--green);color:var(--green);}
 .faq-section{margin-bottom:2px;}
 .faq-item{background:var(--card);border:1px solid var(--border);border-radius:var(--radius);margin-bottom:2px;box-shadow:var(--shadow);overflow:hidden;}
-.faq-q{padding:14px 16px;font-size:14px;font-weight:700;color:var(--text);cursor:pointer;display:flex;align-items:flex-start;gap:2px;}
-.faq-q::before{content:'Q.';color:var(--blue);font-size:13px;flex-shrink:0;margin-top:1px;}
-.faq-q .faq-arrow{margin-left:auto;font-size:12px;transition:transform .2s;flex-shrink:0;}
-.faq-a{display:none;padding:0 16px 14px 36px;font-size:13px;color:var(--text-mute);line-height:1.7;}
+.faq-q{padding:14px 16px;font-size:var(--fs-m);font-weight:700;color:var(--text);cursor:pointer;display:flex;align-items:flex-start;gap:2px;}
+.faq-q::before{content:'Q.';color:var(--blue);font-size:var(--fs-s);flex-shrink:0;margin-top:1px;}
+.faq-q .faq-arrow{margin-left:auto;font-size:var(--fs-s);transition:transform .2s;flex-shrink:0;}
+.faq-a{display:none;padding:0 16px 14px 36px;font-size:var(--fs-s);color:var(--text-mute);line-height:1.7;}
 .faq-item.open .faq-a{display:block;}
 .faq-item.open .faq-arrow{transform:rotate(180deg);}
-.notice{background:#fffbeb;border:1px solid #fcd34d;border-radius:var(--radius-sm);padding:2px 2px;font-size:11px;color:#92400e;line-height:1.8;margin-bottom:2px;}
-footer{margin-top:2px;text-align:center;font-size:11px;color:var(--text-small);}
+.notice{background:#fffbeb;border:1px solid #fcd34d;border-radius:var(--radius-sm);padding:2px 2px;font-size:var(--fs-s);color:#92400e;line-height:1.8;margin-bottom:2px;}
+footer{margin-top:2px;text-align:center;font-size:var(--fs-s);color:var(--text-small);}
 </style>
 <style>
 /* ダークモード追随（共通枠組み導入に伴い、自前変数を暗色に切り替える） */
@@ -190,7 +190,7 @@ html[data-theme="dark"] .desc-box{background:#232529!important;border-color:#3a3
 
   <div class="faq-section tool-desc">
     <div class="section-title" style="padding:0 4px;">▶ このツールの使い方</div>
-    <div class="desc-box tool-desc" style="background:#fff;border:1px solid #e2e8f0;border-radius:10px;padding:14px;margin:2px 0 2px;font-size:14px;line-height:1.8;">
+    <div class="desc-box tool-desc" style="background:#fff;border:1px solid #e2e8f0;border-radius:10px;padding:14px;margin:2px 0 2px;font-size:var(--fs-m);line-height:1.8;">
       <p style="margin:0 0 2px;">比較したい食品（最大3つ）について、価格・内容量と、栄養成分表示に書かれた栄養量を入力すると、タンパク質・食物繊維・ビタミンなど、栄養素1gあたりの単価を自動で計算してランキング表示します。「値段は高いけど栄養が多い食品」と「安いけど栄養が少ない食品」を、同じ物差しで比べられます。</p>
       <p style="margin:0;">具体例：鶏むね肉100g（タンパク質23g入り）が100円なら、タンパク質1gあたり約4.3円。ホエイプロテイン1kg・4,000円（タンパク質の含有量750g）なら1gあたり約5.3円となり、この条件では鶏むね肉の方がお得、というように判断できます（価格は一例です）。</p>
     </div>
@@ -306,7 +306,7 @@ function calculate(){
   results.forEach((r,idx)=>{
     const div=document.createElement('div');
     div.className=`result-card ${rankClasses[idx]||''}`;
-    div.innerHTML=`<div class="rank-badge ${badgeClasses[idx]||''}">${rankEmojis[idx]||idx+1}</div><div class="p-name">${r.label}</div><div class="product-metrics"><div class="metric-box"><div class="m-label">栄養量1あたり</div><div class="m-val ${idx===0?'highlight':''}">${r.calc.unitCost.toFixed(2)}<span style="font-size:12px;font-weight:400;">円</span></div></div><div class="metric-box"><div class="m-label">100円あたり栄養量</div><div class="m-val">${r.calc.per100yen.toFixed(1)}</div></div></div>`;
+    div.innerHTML=`<div class="rank-badge ${badgeClasses[idx]||''}">${rankEmojis[idx]||idx+1}</div><div class="p-name">${r.label}</div><div class="product-metrics"><div class="metric-box"><div class="m-label">栄養量1あたり</div><div class="m-val ${idx===0?'highlight':''}">${r.calc.unitCost.toFixed(2)}<span style="font-size:var(--fs-s);font-weight:400;">円</span></div></div><div class="metric-box"><div class="m-label">100円あたり栄養量</div><div class="m-val">${r.calc.per100yen.toFixed(1)}</div></div></div>`;
     rankingList.appendChild(div);
   });
   saveToStorage();
