@@ -65,14 +65,14 @@ html[data-ot="party"] .res-main { animation:pop .5s; }
 @keyframes fl { 0%,100%{filter:none} 30%{filter:brightness(2) saturate(2)} }
 @keyframes fall { to { transform:translateY(105vh) rotate(360deg); opacity:.8; } }
 body.flash { animation: fl .5s; }
-.cf { position:fixed; top:-30px; font-size:24px; pointer-events:none; z-index:999; animation:fall 2.4s linear forwards; }
+.cf { position:fixed; top:-30px; font-size:var(--fs-l); pointer-events:none; z-index:999; animation:fall 2.4s linear forwards; }
 
 /* ---------- 部品 ---------- */
 .chips { display:flex; flex-wrap:wrap; gap:2px; margin-bottom:2px; }
-.chips .theme-btn { min-height:44px; padding:6px 12px; font-size:13px; }
+.chips .theme-btn { min-height:44px; padding:6px 12px; font-size:var(--fs-s); }
 textarea.ta {
   width:100%; min-height:90px; resize:vertical; border:1px solid var(--color-border-input); border-radius:var(--radius-input);
-  background:var(--color-input-bg); color:var(--color-text); font-family:'BIZ UDPGothic',sans-serif; font-size:16px; padding:10px;
+  background:var(--color-input-bg); color:var(--color-text); font-family:'BIZ UDPGothic',sans-serif; font-size:var(--fs-m); padding:10px;
 }
 .cards { display:grid; grid-template-columns:1fr 1fr; gap:2px; margin-bottom:2px; }
 .mode-card {
@@ -80,19 +80,19 @@ textarea.ta {
   font-family:'BIZ UDPGothic',sans-serif; padding:2px 2px; min-height:96px; cursor:pointer; text-align:center; transition:all .15s;
 }
 .mode-card:hover, .mode-card:active { border-color:var(--color-primary); background:var(--color-primary-bg); transform:translateY(-2px); }
-.mode-card .e { font-size:32px; display:block; }
-.mode-card .t { font-size:15px; font-weight:700; display:block; margin-top:2px; }
-.mode-card .d { font-size:11px; color:var(--color-text-muted); display:block; margin-top:2px; }
+.mode-card .e { font-size:var(--fs-xl); display:block; }
+.mode-card .t { font-size:var(--fs-m); font-weight:700; display:block; margin-top:2px; }
+.mode-card .d { font-size:var(--fs-s); color:var(--color-text-muted); display:block; margin-top:2px; }
 .mode-head { display:flex; align-items:center; gap:2px; margin-bottom:2px; }
-.mode-head h2 { font-size:18px; color:var(--color-primary); }
-.note { font-size:12px; color:var(--color-text-muted); margin-bottom:2px; }
+.mode-head h2 { font-size:var(--fs-l); color:var(--color-primary); }
+.note { font-size:var(--fs-s); color:var(--color-text-muted); margin-bottom:2px; }
 .res { background:var(--color-primary-bg); border:1px solid var(--color-primary-border); border-radius:var(--radius-card);
   padding:2px 2px; margin-top:2px; text-align:center; min-height:96px; display:flex; flex-direction:column; justify-content:center; }
 .res.shake { animation:shake .25s infinite; }
-.res-main { font-size:clamp(22px,7vw,34px); font-weight:700; color:var(--color-primary); word-break:break-all; line-height:1.3; }
-.res-line { font-size:14px; color:var(--color-text-sub); margin-top:2px; }
-.res-hint { color:var(--color-text-label); font-size:13px; }
-.hist-item { font-size:12px; color:var(--color-text-sub); padding:2px 0; border-bottom:1px dashed var(--color-border); word-break:break-all; }
+.res-main { font-size:var(--fs-xl); font-weight:700; color:var(--color-primary); word-break:break-all; line-height:1.3; }
+.res-line { font-size:var(--fs-m); color:var(--color-text-sub); margin-top:2px; }
+.res-hint { color:var(--color-text-label); font-size:var(--fs-s); }
+.hist-item { font-size:var(--fs-s); color:var(--color-text-sub); padding:2px 0; border-bottom:1px dashed var(--color-border); word-break:break-all; }
 .mode-card.wide { grid-column: span 2; }
 .wheel-wrap { text-align:center; margin:2px 0; }
 .wheel-wrap canvas { width:100%; max-width:320px; height:auto; }
@@ -104,8 +104,8 @@ textarea.ta {
 
 /* ---------- 解説文（将来common.cssへ移動可） ---------- */
 .tool-desc { background:var(--color-card); border:1px solid var(--color-border); border-radius:var(--radius-card);
-  padding:2px 2px; margin-bottom:2px; font-size:13px; line-height:1.9; color:var(--color-text-sub); }
-.tool-desc h2 { font-size:14px; color:var(--color-text); margin:2px 0 2px; }
+  padding:2px 2px; margin-bottom:2px; font-size:var(--fs-s); line-height:1.9; color:var(--color-text-sub); }
+.tool-desc h2 { font-size:var(--fs-m); color:var(--color-text); margin:2px 0 2px; }
 .tool-desc h2:first-child { margin-top:0; }
 </style>
 </head>
