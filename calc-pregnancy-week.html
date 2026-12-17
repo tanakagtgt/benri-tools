@@ -45,25 +45,25 @@
        ===================================================== */
 
     /* 大きい結果数字は「25週3日」のように文字数が多いので小さめに */
-    #resultNum { font-size: clamp(40px, 12vw, 58px); }
+    #resultNum { font-size: var(--fs-xl); }
 
     /* 出産予定日の表示行（結果パネル内） */
     .result-due {
-      font-size: 14px;
+      font-size: var(--fs-m);
       font-weight: 700;
       color: var(--color-text);
       margin-top: 2px;
     }
 
     /* 補足の小さい説明文（入力欄の下など） */
-    .hint { font-size: 11px; color: var(--color-text-muted); line-height: 1.7; }
+    .hint { font-size: var(--fs-s); color: var(--color-text-muted); line-height: 1.7; }
 
     /* 週数＋日数を横並びにする入力（⑤逆算用） */
     .target-result {
       margin-top: 2px;
       padding: 2px;
       text-align: center;
-      font-size: 16px;
+      font-size: var(--fs-m);
       font-weight: 700;
       color: var(--color-primary);
       background: var(--color-primary-bg);
@@ -73,10 +73,10 @@
 
     /* 妊娠カレンダー表（④＋⑥） */
     .cal-wrap { overflow-x: auto; }
-    .cal-table { width: 100%; border-collapse: collapse; font-size: 12px; }
+    .cal-table { width: 100%; border-collapse: collapse; font-size: var(--fs-s); }
     .cal-table th {
       text-align: left;
-      font-size: 11px;
+      font-size: var(--fs-s);
       color: var(--color-text-muted);
       border-bottom: 1px solid var(--color-border);
       padding: 6px 6px;
@@ -102,19 +102,19 @@
       border-radius: var(--radius-card);
       padding: 2px;
       margin-bottom: 2px;
-      font-size: 13px;
+      font-size: var(--fs-s);
       line-height: 1.9;
       color: var(--color-text-sub);
     }
-    .tool-desc h2 { font-size: 15px; color: var(--color-text); margin-bottom: 2px; }
-    .tool-desc h3 { font-size: 13px; color: var(--color-text); margin: 2px 0 2px; }
+    .tool-desc h2 { font-size: var(--fs-m); color: var(--color-text); margin-bottom: 2px; }
+    .tool-desc h3 { font-size: var(--fs-s); color: var(--color-text); margin: 2px 0 2px; }
     .tool-desc p { margin-bottom: 2px; }
     .tool-desc .note {
       background: var(--color-input-bg);
       border: 1px solid var(--color-border);
       border-radius: var(--radius-input);
       padding: 2px 2px;
-      font-size: 12px;
+      font-size: var(--fs-s);
     }
   </style>
 </head>
