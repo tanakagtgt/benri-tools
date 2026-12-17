@@ -56,7 +56,7 @@
   border: 1px solid var(--color-border-input);
   border-radius: var(--radius-input);
   padding: 10px 14px;
-  font-size: 20px;
+  font-size: var(--fs-l);
   font-weight: 700;
   text-align: right;
   color: var(--color-text);
@@ -84,7 +84,7 @@
   border: 1px solid var(--color-border-input);
   background: var(--color-card);
   font-family: 'BIZ UDPGothic', sans-serif;
-  font-size: 16px;
+  font-size: var(--fs-m);
   font-weight: 700;
   color: var(--color-text);
   cursor: pointer;
@@ -93,10 +93,10 @@
 .calc-key:active { background: var(--color-primary-bg); }
 
 /* 種類別の色分け（見た目で機能を区別しやすくする） */
-.calc-key.key-func  { background:#eef2ff; border-color:#c7d2fe; color:#4338ca; font-size:13px; }
+.calc-key.key-func  { background:#eef2ff; border-color:#c7d2fe; color:#4338ca; font-size:var(--fs-s); }
 .calc-key.key-op    { background:#fff7ed; border-color:#fed7aa; color:#c2410c; }
 .calc-key.key-digit { background: var(--color-card); }
-.calc-key.key-equals{ background: var(--color-primary); border-color: var(--color-primary); color:#fff; font-size:18px; }
+.calc-key.key-equals{ background: var(--color-primary); border-color: var(--color-primary); color:#fff; font-size:var(--fs-l); }
 .calc-key.key-clear { background: var(--color-error-bg); border-color: var(--color-error-border); color: var(--color-error-text); }
 
 /* 結果アクションボタンを結果パネル内で囲む余白
@@ -117,7 +117,7 @@
   margin-bottom: 8px;
 }
 .history-clear {
-  font-size: 11px;
+  font-size: var(--fs-s);
   color: var(--color-text-label);
   background: none;
   border: none;
@@ -150,22 +150,22 @@
 }
 .history-item:hover, .history-item:active { background: var(--color-primary-bg); }
 .history-expr {
-  font-size: 12px;
+  font-size: var(--fs-s);
   color: var(--color-text-muted);
   overflow: hidden;
   text-overflow: ellipsis;
   white-space: nowrap;
   flex: 1;
 }
-.history-eq { font-size: 11px; color: var(--color-text-label); flex-shrink: 0; }
+.history-eq { font-size: var(--fs-s); color: var(--color-text-label); flex-shrink: 0; }
 .history-result {
-  font-size: 14px;
+  font-size: var(--fs-m);
   font-weight: 700;
   color: var(--color-primary);
   flex-shrink: 0;
 }
 .history-empty {
-  font-size: 12px;
+  font-size: var(--fs-s);
   color: var(--color-text-label);
   text-align: center;
   padding: 10px 0;
@@ -173,7 +173,7 @@
 
 /* カードタイトル（common.cssには無いラベル見出し。解説文カードでも使う） */
 .card-title {
-  font-size: 12px;
+  font-size: var(--fs-s);
   font-weight: 700;
   color: var(--color-primary);
   letter-spacing: 0.05em;
@@ -188,34 +188,34 @@
    ===================================================== */
 .desc-card h2.card-title { margin-bottom: 10px; }
 .desc-card h3 {
-  font-size: 13px;
+  font-size: var(--fs-s);
   font-weight: 700;
   color: var(--color-primary);
   margin: 18px 0 8px;
 }
 .desc-card h3:first-of-type { margin-top: 4px; }
 .desc-card p {
-  font-size: 13px;
+  font-size: var(--fs-s);
   color: var(--color-text-sub);
   line-height: 1.9;
 }
 .desc-card ol,
 .desc-card ul {
   padding-left: 20px;
-  font-size: 13px;
+  font-size: var(--fs-s);
   color: var(--color-text-sub);
   line-height: 1.9;
 }
 .desc-card li { margin-bottom: 4px; }
 .desc-card .faq-item { margin-bottom: 12px; }
 .desc-card .faq-q {
-  font-size: 13px;
+  font-size: var(--fs-s);
   font-weight: 700;
   color: var(--color-text);
   margin-bottom: 3px;
 }
 .desc-card .faq-a {
-  font-size: 13px;
+  font-size: var(--fs-s);
   color: var(--color-text-sub);
   line-height: 1.9;
 }
