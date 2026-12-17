@@ -4864,8 +4864,8 @@ function deleteBoard(id) {
   renderSettingsLayout();
 }
 
-// ---------- 設定タブ：ボードのレイアウト（枠の形＋ドラッグ配置） ----------
-// ・枠の形＝行ごとの列数（例：2,2／3,3,3／4,2,3）。入力欄かプリセットボタンで決める
+// ---------- 設定タブ：ボードのレイアウト（行ごとの枠数＋ドラッグ配置） ----------
+// ・行ごとの枠数は各行の−／＋、行の追加・削除で調整する
 // ・できた枠にボードをドラッグして配置。枠にボードがある所へ落とすと入れ替わり、「未配置」へ落とすと外れる
 // ・未配置のボードはボードタブに表示されない
 let layoutSortables = [];
@@ -4898,8 +4898,6 @@ function renderSettingsLayout() {
       <label class="lay-limit"><span>表示</span><input type="number" class="lay-limit-input" min="0" max="999" inputmode="numeric" placeholder="全部" value="${lim}" aria-label="表示件数" oninput="setLimit('${key}', this.value)"><span>件</span></label>
     </div>`;
   };
-  const pattern = settings.slots.map(r => r.length).join(',');
-
   const rowsHtml = settings.slots.map((row, r) => `
     <div class="lay-row">
       <div class="set-row">
@@ -4917,19 +4915,8 @@ function renderSettingsLayout() {
     </div>`).join('');
 
   el.innerHTML = `
-    <div class="set-sub-label">枠の形（行ごとの列数を「,」区切りで入力）</div>
-    <div class="set-row">
-      <input type="text" class="set-input" id="layPatternInput" value="${pattern}" placeholder="例：2,2,3" aria-label="行ごとの列数" onkeydown="if(event.key==='Enter'){applyLayoutPatternFromInput();}">
-      <button type="button" class="set-icon-btn" onclick="applyLayoutPatternFromInput()">適用</button>
-    </div>
-    <div class="tag-btn-wrap" style="margin-bottom:10px;">
-      <button type="button" class="tag-btn" onclick="applyLayoutPattern([2,2])">2×2</button>
-      <button type="button" class="tag-btn" onclick="applyLayoutPattern([3,3,3])">3×3</button>
-      <button type="button" class="tag-btn" onclick="applyLayoutPattern([2,2,3])">2・2・3</button>
-      <button type="button" class="tag-btn" onclick="applyLayoutPattern([4,2,3])">4・2・3</button>
-    </div>
     <div class="set-sub-label">枠（⠿をつかんでドラッグして移動。色・名称・表示件数・🗑は各ボードの中で直接変えられます）</div>
-    ${rowsHtml || '<div class="set-empty">枠がありません。上の入力欄か「＋ 行を追加」で作れます</div>'}
+    ${rowsHtml || '<div class="set-empty">枠がありません。「＋ 行を追加」で作れます</div>'}
     <button type="button" class="set-add-btn" onclick="addRow()">＋ 行を追加</button>
     <button type="button" class="set-add-btn" onclick="addBoard()">＋ ボードを追加</button>
     <div class="set-sub-label">未配置のボード（⠿を枠へドラッグして配置）</div>
@@ -4973,23 +4960,6 @@ function onLayoutDrop(evt) {
   setTimeout(() => { renderSettingsLayout(); }, 0);
 }
 
-function parseLayoutPattern(s) {
-  return String(s).split(/[^0-9]+/).filter(Boolean).map(Number).filter(n => n >= 1);
-}
-function applyLayoutPatternFromInput() {
-  const input = document.getElementById('layPatternInput');
-  const cols = parseLayoutPattern(input ? input.value : '');
-  if (cols.length === 0) { alert('行ごとの列数を数字で入力してください（例：2,2,3）'); return; }
-  applyLayoutPattern(cols);
-}
-// 枠の形を変える：今ある位置（行・列）のボードはできるだけそのまま残し、はみ出したボードは未配置に戻る
-function applyLayoutPattern(cols) {
-  const old = settings.slots;
-  settings.slots = cols.map((n, r) =>
-    Array.from({ length: n }, (_, c) => (old[r] && old[r][c] !== undefined) ? old[r][c] : null));
-  commitSettings();
-  renderSettingsLayout();
-}
 function changeRowCols(r, d) {
   const row = settings.slots[r];
   if (!row) return;
