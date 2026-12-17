@@ -86,7 +86,7 @@ html[data-theme="dark"] {
 
 /* 「第〇子：」ラベル */
 .child-label {
-  font-size: 13px;
+  font-size: var(--fs-s);
   font-weight: 700;
   color: var(--color-text-sub);
   white-space: nowrap;
@@ -103,7 +103,7 @@ html[data-theme="dark"] {
   background: var(--color-card);
   color: var(--color-text);
   font-family: 'BIZ UDPGothic', sans-serif;
-  font-size: 16px;
+  font-size: var(--fs-m);
   padding: 8px 10px;
   outline: none;
   min-height: 44px; /* タップターゲット確保 */
@@ -118,7 +118,7 @@ html[data-theme="dark"] {
   border-radius: var(--radius-input);
   color: var(--color-error-text);
   font-family: 'BIZ UDPGothic', sans-serif;
-  font-size: 13px;
+  font-size: var(--fs-s);
   font-weight: 700;
   padding: 6px 10px;
   cursor: pointer;
@@ -136,7 +136,7 @@ html[data-theme="dark"] {
   border-radius: var(--radius-input);
   color: var(--color-text-muted);
   font-family: 'BIZ UDPGothic', sans-serif;
-  font-size: 14px;
+  font-size: var(--fs-m);
   font-weight: 700;
   padding: 10px;
   cursor: pointer;
@@ -158,13 +158,13 @@ html[data-theme="dark"] {
 #resultPanel { display: none; }
 
 /* 金額が5〜6桁のため、commonの巨大数字より少し小さめ */
-.result-number { font-size: clamp(48px, 14vw, 72px); }
+.result-number { font-size: var(--fs-xl); }
 .result-sub { margin-top: 2px; }
 
 /* 内訳（現在の子ども別） */
 .details-wrap { padding: 2px 2px 0; }
 .detail-item {
-  font-size: 13px;
+  font-size: var(--fs-s);
   color: var(--color-text-sub);
   padding: 2px 0;
   border-bottom: 1px solid var(--color-border);
@@ -177,7 +177,7 @@ html[data-theme="dark"] {
    ===================================================== */
 .simulation-wrap { padding: 2px 2px; border-top: 1px solid var(--color-border); }
 .simulation-title {
-  font-size: 11px;
+  font-size: var(--fs-s);
   font-weight: 700;
   color: var(--color-text-muted);
   letter-spacing: 0.08em;
@@ -195,7 +195,7 @@ html[data-theme="dark"] {
 .simulation-wrap table {
   width: 100%;
   border-collapse: collapse;
-  font-size: 13px;
+  font-size: var(--fs-s);
   text-align: center;
   white-space: nowrap; /* スクロールで崩れ防止 */
 }
@@ -223,7 +223,7 @@ html[data-theme="dark"] {
   font-weight: 700;
   border-top: 2px solid var(--t-green);
 }
-.simulation-wrap .tfoot-row td.col-grand-total { font-size: 14px; color: var(--t-green-text); }
+.simulation-wrap .tfoot-row td.col-grand-total { font-size: var(--fs-m); color: var(--t-green-text); }
 
 /* コピーボタンは1つだけなので横いっぱいに（common.cssの.copy-actionsに内側余白だけ足す） */
 .result-panel .copy-actions { grid-template-columns: 1fr; padding: 0 2px 2px; }
@@ -238,12 +238,12 @@ html[data-theme="dark"] {
   border-radius: var(--radius-card);
   padding: 2px 2px;
   margin-bottom: 2px;
-  font-size: 13px;
+  font-size: var(--fs-s);
   line-height: 1.9;
   color: var(--color-text-sub);
   box-shadow: 0 1px 4px rgba(0,0,0,0.06);
 }
-.tool-desc h2 { font-size: 14px; color: var(--color-text); margin: 2px 0 2px; }
+.tool-desc h2 { font-size: var(--fs-m); color: var(--color-text); margin: 2px 0 2px; }
 .tool-desc h2:first-child { margin-top: 0; }
 .tool-desc p { margin-bottom: 2px; }
 </style>
