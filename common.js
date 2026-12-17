@@ -842,6 +842,7 @@ const __syncOrigSetItem = Storage.prototype.setItem;
 const __syncOrigRemoveItem = Storage.prototype.removeItem;
 const __syncPushTimers = {};
 const __syncPushState = {}; // key -> { inFlight, dirty, waiters }
+let __syncLastError = '';
 
 // サーバーへ即時送信する。同じキーの送信は直列化し、送信中に新しい編集が
 // 入ったら完了後にもう一度最新値を送る（古い内容が後から上書きしないため）。
@@ -860,14 +861,29 @@ async function syncPushKeyNow(key) {
     do {
       st.dirty = false;
       const value = localStorage.getItem(key);
-      const res = await fetch(SYNC_API_BASE + '/api/sync/settings', {
-        method: 'PUT',
-        keepalive: true,
-        credentials: 'include',
-        headers: { 'Content-Type': 'application/json' },
-        body: JSON.stringify({ key: key, value: value }),
-      });
-      if (!res.ok) ok = false;
+      const body = JSON.stringify({ key: key, value: value });
+      // keepalive 付き fetch はブラウザ側で本文 64KB 上限があり、タスクが
+      // 増えると送信自体が失敗する。大きい本文では keepalive を付けない。
+      const bodyBytes = new TextEncoder().encode(body).length;
+      let res;
+      try {
+        res = await fetch(SYNC_API_BASE + '/api/sync/settings', {
+          method: 'PUT',
+          keepalive: bodyBytes < 60000,
+          credentials: 'include',
+          headers: { 'Content-Type': 'application/json' },
+          body: body,
+        });
+      } catch (e) {
+        // keepalive 上限等で送信できなかった場合は通常送信で再試行する
+        res = await fetch(SYNC_API_BASE + '/api/sync/settings', {
+          method: 'PUT',
+          credentials: 'include',
+          headers: { 'Content-Type': 'application/json' },
+          body: body,
+        });
+      }
+      if (!res.ok) { ok = false; __syncLastError = res.status; }
     } while (st.dirty);
   } catch (e) { ok = false; }
   st.inFlight = false;
@@ -917,7 +933,7 @@ async function syncSaveNow() {
       if (key === 'task_manager_settings_v1' && __isDefaultTaskSettings(localStorage.getItem(key))) continue;
       results.push(await syncPushKeyNow(key));
     }
-    showSyncSaveToast(results.every(Boolean) ? 'サーバーへ保存しました' : '保存に失敗しました');
+    showSyncSaveToast(results.every(Boolean) ? 'サーバーへ保存しました' : '保存に失敗しました' + (__syncLastError ? '（' + __syncLastError + '）' : ''));
   } finally { __syncManualSaving = false; }
 }
 document.addEventListener('keydown', e => {
