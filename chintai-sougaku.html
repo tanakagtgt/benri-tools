@@ -95,7 +95,7 @@
   display: flex;
   align-items: center;
   gap: 2px;
-  font-size: 13px;
+  font-size: var(--fs-s);
   font-weight: 700;
   color: var(--color-primary);
   cursor: pointer;
@@ -120,7 +120,7 @@
    結果パネルの調整（common.cssの値から差分だけ上書き）
    ===================================================== */
 /* ★数字桁数が多いツールのため、commonより控えめサイズ */
-.result-number { font-size: clamp(40px, 12vw, 64px); word-break: break-all; }
+.result-number { font-size: var(--fs-xl); word-break: break-all; }
 
 /* サブ結果が5つあるので、1行目は3列・2行目は2列 */
 .breakdown { margin-bottom: 2px; }
@@ -130,7 +130,7 @@
   gap: 2px;
   margin-bottom: 2px;
 }
-.b-num { font-size: 18px; word-break: break-all; } /* 5項目表示のため通常より小さめ */
+.b-num { font-size: var(--fs-l); word-break: break-all; } /* 5項目表示のため通常より小さめ */
 
 /* =====================================================
    解説文（AdSense有用性対策）
@@ -142,12 +142,12 @@
   border-radius: var(--radius-card);
   padding: 2px 2px;
   margin-bottom: 2px;
-  font-size: 13px;
+  font-size: var(--fs-s);
   line-height: 1.9;
   color: var(--color-text-sub);
   box-shadow: 0 1px 4px rgba(0,0,0,0.06);
 }
-.tool-desc h2 { font-size: 14px; color: var(--color-text); margin: 2px 0 2px; }
+.tool-desc h2 { font-size: var(--fs-m); color: var(--color-text); margin: 2px 0 2px; }
 .tool-desc h2:first-child { margin-top: 0; }
 .tool-desc p { margin-bottom: 2px; }
 
