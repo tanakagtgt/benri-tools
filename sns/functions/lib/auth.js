@@ -67,11 +67,19 @@ export async function getSessionUser(request, env) {
   ).bind(tokenHash).first();
   if (!session) return null;
   if (Date.parse(session.expires_at) <= Date.now()) return null;
-  const user = await env.CHISHIKI_DB.prepare(
-    'SELECT id, nickname, email FROM users WHERE id = ?'
-  ).bind(session.user_id).first();
+  let user;
+  try {
+    user = await env.CHISHIKI_DB.prepare(
+      'SELECT id, nickname, email, picture FROM users WHERE id = ?'
+    ).bind(session.user_id).first();
+  } catch (e) {
+    // picture 列がまだ無い環境（初回ログイン前）でも認証を止めない
+    user = await env.CHISHIKI_DB.prepare(
+      'SELECT id, nickname, email FROM users WHERE id = ?'
+    ).bind(session.user_id).first();
+  }
   if (!user) return null;
-  return { id: user.id, nickname: user.nickname, email: user.email };
+  return { id: user.id, nickname: user.nickname, email: user.email, picture: user.picture || '' };
 }
 
 // セッションをDBから削除する（ログアウト用）。トークンがなくても何もしない。
