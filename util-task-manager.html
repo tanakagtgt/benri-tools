@@ -338,6 +338,7 @@ h1{
 .task-card.sortable-ghost{opacity:0.3;}
 
 /* ドラッグハンドル：親指操作を邪魔しないよう右端に配置 */
+.hand-icon{width:1.15em;height:1.15em;flex:none;vertical-align:-0.22em;pointer-events:none;}
 .drag-handle{
   flex-shrink:0;
   color:#c6ccd6;
@@ -1330,7 +1331,7 @@ body.hide-title .container > header{display:none;}
   line-height:1.3;
   color:var(--color-text);
 }
-/* ★ボードの中で直接：色・名称・表示件数・削除（ドラッグは ✋ のつかみ部分だけで動く） */
+/* ★ボードの中で直接：色・名称・表示件数・削除（ドラッグは手アイコンのつかみ部分だけで動く） */
 .lay-chip-top{display:flex;align-items:center;gap:2px;}
 .lay-handle{
   flex:none;width:44px;height:44px;display:flex;align-items:center;justify-content:center;
@@ -1676,6 +1677,7 @@ body.wb-lock{overflow:hidden;}
 </script>
 </head>
 <body>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true"><defs><symbol id="handIcon" viewBox="0 0 24 24"><path d="M8.2 11.4V6.2a1.35 1.35 0 0 1 2.7 0v4.1V5a1.35 1.35 0 0 1 2.7 0v5.3V5.7a1.35 1.35 0 0 1 2.7 0v5.6V7.5a1.35 1.35 0 0 1 2.7 0v6c0 3.9-2.4 6.5-6 6.5-2.9 0-4.7-1.3-6.2-4L4.6 12.1c-.5-1 .1-2 1-2.2.7-.2 1.4.2 1.9 1l.7 1.1z" fill="#ffffff" stroke="#5b6472" stroke-width="1.1" stroke-linejoin="round" stroke-linecap="round"/></symbol></defs></svg>
 <div class="container">
 
   <!-- ナビ：ツール一覧に戻るボタン＋おすすめツール（共通・common.jsが自動注入。触らない） -->
@@ -1835,7 +1837,7 @@ body.wb-lock{overflow:hidden;}
 
   <!-- ================= タブ⑤：設定（ステップ③で本実装。今はデータ管理のみ） ================= -->
   <div class="tab-panel" id="tabPanel-settings">
-  <div class="settings-title">ボードの設定とレイアウト（枠を作って、✋をドラッグして配置。名称・色・表示件数・削除は各ボードの中で）</div>
+  <div class="settings-title">ボードの設定とレイアウト（枠を作って、<svg class="hand-icon" aria-hidden="true"><use href="#handIcon"/></svg>をドラッグして配置。名称・色・表示件数・削除は各ボードの中で）</div>
   <div class="set-card" id="settingsLayout"></div>
 
   <div class="settings-title">メモ枠（タスクではなく直接書き込めるメモ）</div>
@@ -2642,7 +2644,7 @@ function renderTaskCard(t) {
 
   return `
     <div class="task-card pri-${t.priority} ${t.completed ? 'done' : ''}" data-id="${t.id}">
-      <span class="drag-handle">✋</span>
+      <span class="drag-handle"><svg class="hand-icon" aria-hidden="true"><use href="#handIcon"/></svg></span>
       <input type="checkbox" class="task-check" ${t.completed ? 'checked' : ''} onchange="toggleComplete('${t.id}')">
       <div class="task-main" onclick="openModal('${t.id}')">
         <div class="task-title">${escapeHtml(t.title)}</div>
@@ -4933,13 +4935,13 @@ let layoutSortables = [];
 function renderSettingsLayout() {
   const el = document.getElementById('settingsLayout');
   if (!el) return;
-  // ★枠の中のボード：✋（ドラッグ用のつかみ）・色・名称・表示件数・削除（完了済みは🔒で削除不可）を直接持つ
+  // ★枠の中のボード：手アイコン（ドラッグ用のつかみ）・色・名称・表示件数・削除（完了済みは🔒で削除不可）を直接持つ
   const chip = b => {
     if (b.widget) { // ★日付・タイマーは色・名称・削除が無いので、移動用の表示だけ
-      return `<div class="lay-chip lay-chip-memo" data-id="${b.id}"><span class="lay-handle" title="ドラッグして移動">✋</span><span class="lay-chip-label">${escapeHtml(b.name)}</span></div>`;
+      return `<div class="lay-chip lay-chip-memo" data-id="${b.id}"><span class="lay-handle" title="ドラッグして移動"><svg class="hand-icon" aria-hidden="true"><use href="#handIcon"/></svg></span><span class="lay-chip-label">${escapeHtml(b.name)}</span></div>`;
     }
     if (b.memo) { // メモ枠は名称・色・行数・削除を「メモ枠」カードで設定するので、ここは移動用の表示だけ
-      return `<div class="lay-chip lay-chip-memo" data-id="${b.id}" style="--board-color:${b.color}"><span class="lay-handle" title="ドラッグして移動">✋</span><span class="lay-chip-label">${escapeHtml('📝 ' + (b.name || 'メモ'))}</span></div>`;
+      return `<div class="lay-chip lay-chip-memo" data-id="${b.id}" style="--board-color:${b.color}"><span class="lay-handle" title="ドラッグして移動"><svg class="hand-icon" aria-hidden="true"><use href="#handIcon"/></svg></span><span class="lay-chip-label">${escapeHtml('📝 ' + (b.name || 'メモ'))}</span></div>`;
     }
     const key = b.special ? 'done' : String(b.id);
     const lim = (settings.limits && settings.limits[key]) || '';
@@ -4950,7 +4952,7 @@ function renderSettingsLayout() {
       : `<button type="button" class="lay-del" onclick="deleteBoard(${b.id})" aria-label="削除">🗑</button>`;
     return `<div class="lay-chip" data-id="${b.id}" style="--board-color:${b.color}">
       <div class="lay-chip-top">
-        <span class="lay-handle" title="ドラッグして移動">✋</span>
+        <span class="lay-handle" title="ドラッグして移動"><svg class="hand-icon" aria-hidden="true"><use href="#handIcon"/></svg></span>
         <input type="color" class="lay-color" value="${b.color}" aria-label="色" oninput="${colorFn}">
         ${del}
       </div>
@@ -4975,17 +4977,17 @@ function renderSettingsLayout() {
     </div>`).join('');
 
   el.innerHTML = `
-    <div class="set-sub-label">枠（✋をつかんでドラッグして移動。色・名称・表示件数・🗑は各ボードの中で直接変えられます）</div>
+    <div class="set-sub-label">枠（<svg class="hand-icon" aria-hidden="true"><use href="#handIcon"/></svg>をつかんでドラッグして移動。色・名称・表示件数・🗑は各ボードの中で直接変えられます）</div>
     ${rowsHtml || '<div class="set-empty">枠がありません。「＋ 行を追加」で作れます</div>'}
     <button type="button" class="set-add-btn" onclick="addRow()">＋ 行を追加</button>
     <div class="set-sub-label">追加（枠へドラッグ＆ドロップ。その位置に割り込みます。タップでも追加できます）</div>
     <div class="lay-palette" id="layoutPalette">
-      <button type="button" class="lay-new-chip" data-new-type="board" onclick="paletteTap('board')">✋ ＋ 新規ボード</button>
-      <button type="button" class="lay-new-chip blank" data-new-type="blank" onclick="paletteTap('blank')">✋ 空白</button>
+      <button type="button" class="lay-new-chip" data-new-type="board" onclick="paletteTap('board')"><svg class="hand-icon" aria-hidden="true"><use href="#handIcon"/></svg> ＋ 新規ボード</button>
+      <button type="button" class="lay-new-chip blank" data-new-type="blank" onclick="paletteTap('blank')"><svg class="hand-icon" aria-hidden="true"><use href="#handIcon"/></svg> 空白</button>
     </div>
-    <div class="set-sub-label">未配置のボード（✋を枠へドラッグして配置）</div>
+    <div class="set-sub-label">未配置のボード（<svg class="hand-icon" aria-hidden="true"><use href="#handIcon"/></svg>を枠へドラッグして配置）</div>
     <div class="lay-tray" data-tray="1">${[...unplacedWidgets(), ...unplacedSpecials(), ...unplacedMemos(), ...unplacedBoards()].map(chip).join('')}</div>
-    <div class="set-note">📅日付・⏱タイマーもボードと同じように✋で移動・入れ替えできます（未配置にすると非表示）。未配置のボードはボードタブに表示されません（未配置にしたボードや完了済みのタスクは、ボードタブから見えなくなります。リスト・カレンダー・グラフには残ります。メモ枠も同じ配置の仕組みです）。枠を減らすと、はみ出したボードはここに戻ります。空の枠はボードタブでも空白のまま位置が保たれ、全部空の行は表示されません。「新規ボード」「空白」は枠へドラッグするとその位置に追加されます（タップでも追加可）。空白は枠の🗑で消せます。</div>
+    <div class="set-note">📅日付・⏱タイマーもボードと同じように<svg class="hand-icon" aria-hidden="true"><use href="#handIcon"/></svg>で移動・入れ替えできます（未配置にすると非表示）。未配置のボードはボードタブに表示されません（未配置にしたボードや完了済みのタスクは、ボードタブから見えなくなります。リスト・カレンダー・グラフには残ります。メモ枠も同じ配置の仕組みです）。枠を減らすと、はみ出したボードはここに戻ります。空の枠はボードタブでも空白のまま位置が保たれ、全部空の行は表示されません。「新規ボード」「空白」は枠へドラッグするとその位置に追加されます（タップでも追加可）。空白は枠の🗑で消せます。</div>
     <div class="set-note">表示件数：空欄または0＝全部表示。上限を超えた分は消えず、ボードの下の「あと◯件を表示」で開けます。完了済みは新しく完了した順に並びます。🔒の完了済みは削除できません。それ以外のボードは🗑で削除でき、中のタスクは「未分類」になります。</div>`;
   initLayoutSortables();
 }
@@ -4997,7 +4999,7 @@ function initLayoutSortables() {
     layoutSortables.push(new Sortable(el, {
       group: 'boardLayout',
       animation: 150,
-      handle: '.lay-handle',   // ★✋のつかみ部分だけでドラッグ開始（入力欄・色・削除ボタンはそのまま操作できる）
+      handle: '.lay-handle',   // ★手アイコンのつかみ部分だけでドラッグ開始（入力欄・色・削除ボタンはそのまま操作できる）
       ghostClass: 'lay-ghost',
       onEnd: onLayoutDrop,
     }));
