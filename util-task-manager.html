@@ -1366,6 +1366,16 @@ body.hide-title .container > header{display:none;}
   margin-bottom:2px;
 }
 .lay-tray .lay-chip{flex:0 0 auto;min-width:150px;}
+.lay-palette{display:flex;gap:2px;margin-bottom:2px;}
+.lay-new-chip{
+  flex:1;min-height:56px;display:flex;align-items:center;justify-content:center;gap:2px;
+  border:2px dashed var(--color-primary-border);border-radius:var(--radius-input);
+  background:var(--color-chip-bg);color:var(--color-primary);
+  font-family:inherit;font-size:var(--fs-s);font-weight:700;cursor:grab;
+  touch-action:none;user-select:none;-webkit-user-select:none;padding:2px;
+}
+.lay-new-chip:active{cursor:grabbing;}
+.lay-new-chip.blank{border-color:var(--color-border-input);background:var(--color-input-bg);color:var(--color-text-muted);}
 .lay-ghost{opacity:0.4;}
 .matrix-spacer{min-height:20px;}
 .settings-title{
@@ -4763,12 +4773,16 @@ function syncChipColor(dataId, color) {
   });
 }
 
-// ボードを追加：空いている最初の枠に入れる（空きが無ければ「未配置」に置く）
-function addBoard() {
+function createBoard() {
   const color = NEW_BOARD_COLORS[(settings.nextBoardId - 1) % NEW_BOARD_COLORS.length];
-  const nb = { id: settings.nextBoardId, name: '新しいボード', color };
+  const nb = { id: settings.nextBoardId, name: '新規ボード', color };
   settings.nextBoardId++;
   settings.boards.push(nb);
+  return nb;
+}
+// ボードを追加：空いている最初の枠に入れる（空きが無ければ「未配置」に置く）
+function addBoard() {
+  const nb = createBoard();
   outer: for (const row of settings.slots) {
     for (let c = 0; c < row.length; c++) {
       if (row[c] === null || row[c] === undefined) { row[c] = nb.id; break outer; }
@@ -4865,6 +4879,34 @@ function deleteBoard(id) {
   renderSettingsLayout();
 }
 
+// 「新規ボード」「空白」チップを枠へドロップ：その位置に割り込ませる（既存ボードは右へずれる）
+function addBoardAt(r, c) {
+  if (!settings.slots[r]) return;
+  const nb = createBoard();
+  if (settings.slots[r][c] === null || settings.slots[r][c] === undefined) settings.slots[r][c] = nb.id;
+  else settings.slots[r].splice(c, 0, nb.id);
+  commitSettings();
+}
+function addBlankAt(r, c) {
+  if (!settings.slots[r]) return;
+  if (settings.slots[r][c] === null || settings.slots[r][c] === undefined) return; // 既に空白
+  settings.slots[r].splice(c, 0, null);
+  commitSettings();
+}
+let paletteDragEndAt = 0;
+// タップ用（スマホ代替）。ドラッグ直後のクリックは二重追加になるので無視
+function paletteTap(type) {
+  if (Date.now() - paletteDragEndAt < 400) return;
+  if (type === 'board') addBoard(); else addBlank();
+}
+// 空白を最後の行の末尾へ追加
+function addBlank() {
+  if (!settings.slots.length) settings.slots.push([null]);
+  else settings.slots[settings.slots.length - 1].push(null);
+  commitSettings();
+  renderSettingsLayout();
+}
+
 // ---------- 設定タブ：ボードのレイアウト（行ごとの枠数＋ドラッグ配置） ----------
 // ・行ごとの枠数は各行の−／＋、行の追加・削除で調整する
 // ・できた枠にボードをドラッグして配置。枠にボードがある所へ落とすと入れ替わり、「未配置」へ落とすと外れる
@@ -4919,10 +4961,14 @@ function renderSettingsLayout() {
     <div class="set-sub-label">枠（⠿をつかんでドラッグして移動。色・名称・表示件数・🗑は各ボードの中で直接変えられます）</div>
     ${rowsHtml || '<div class="set-empty">枠がありません。「＋ 行を追加」で作れます</div>'}
     <button type="button" class="set-add-btn" onclick="addRow()">＋ 行を追加</button>
-    <button type="button" class="set-add-btn" onclick="addBoard()">＋ ボードを追加</button>
+    <div class="set-sub-label">追加（枠へドラッグ＆ドロップ。その位置に割り込みます。タップでも追加できます）</div>
+    <div class="lay-palette" id="layoutPalette">
+      <button type="button" class="lay-new-chip" data-new-type="board" onclick="paletteTap('board')">⠿ ＋ 新規ボード</button>
+      <button type="button" class="lay-new-chip blank" data-new-type="blank" onclick="paletteTap('blank')">⠿ 空白</button>
+    </div>
     <div class="set-sub-label">未配置のボード（⠿を枠へドラッグして配置）</div>
     <div class="lay-tray" data-tray="1">${[...unplacedWidgets(), ...unplacedSpecials(), ...unplacedMemos(), ...unplacedBoards()].map(chip).join('')}</div>
-    <div class="set-note">📅日付・⏱タイマーもボードと同じように⠿で移動・入れ替えできます（未配置にすると非表示）。未配置のボードはボードタブに表示されません（未配置にしたボードや完了済みのタスクは、ボードタブから見えなくなります。リスト・カレンダー・グラフには残ります。メモ枠も同じ配置の仕組みです）。枠を減らすと、はみ出したボードはここに戻ります。空の枠はボードタブでも空白のまま位置が保たれ、全部空の行は表示されません。</div>
+    <div class="set-note">📅日付・⏱タイマーもボードと同じように⠿で移動・入れ替えできます（未配置にすると非表示）。未配置のボードはボードタブに表示されません（未配置にしたボードや完了済みのタスクは、ボードタブから見えなくなります。リスト・カレンダー・グラフには残ります。メモ枠も同じ配置の仕組みです）。枠を減らすと、はみ出したボードはここに戻ります。空の枠はボードタブでも空白のまま位置が保たれ、全部空の行は表示されません。「新規ボード」「空白」は枠へドラッグするとその位置に追加されます（タップでも追加可）。</div>
     <div class="set-note">表示件数：空欄または0＝全部表示。上限を超えた分は消えず、ボードの下の「あと◯件を表示」で開けます。完了済みは新しく完了した順に並びます。🔒の完了済みは削除できません。それ以外のボードは🗑で削除でき、中のタスクは「未分類」になります。</div>`;
   initLayoutSortables();
 }
@@ -4939,10 +4985,34 @@ function initLayoutSortables() {
       onEnd: onLayoutDrop,
     }));
   });
+  // ★「新規ボード」「空白」は複製ドラッグ（何度でも使える）。ドロップ先の枠で新規作成する
+  const palette = document.getElementById('layoutPalette');
+  if (palette) {
+    layoutSortables.push(new Sortable(palette, {
+      group: { name: 'boardLayout', pull: 'clone', put: false },
+      sort: false,
+      animation: 150,
+      ghostClass: 'lay-ghost',
+      onEnd: onLayoutDrop,
+    }));
+  }
 }
 
 // ドロップ時：DOMではなくデータ（settings.slots）を書き換え、画面は作り直す（1枠1ボードを保つため）
 function onLayoutDrop(evt) {
+  const newType = evt.item.dataset.newType;
+  if (newType) {
+    paletteDragEndAt = Date.now();
+    const to = evt.to;
+    if (!to.dataset.tray && to.dataset.r !== undefined) {
+      const r = Number(to.dataset.r), c = Number(to.dataset.c);
+      if (newType === 'board') addBoardAt(r, c); else addBlankAt(r, c);
+    } else if (newType === 'board' && to.dataset.tray) {
+      createBoard(); commitSettings(); // 未配置へ落としたら未配置の新規ボード
+    }
+    setTimeout(() => { renderSettingsLayout(); }, 0);
+    return;
+  }
   const rawId = evt.item.dataset.id;
   const id = (rawId === 'done' || WIDGET_IDS.includes(rawId) || rawId.startsWith('memo:')) ? rawId : Number(rawId); // ★完了済み・日付・タイマー・メモ枠は文字列ID
   const from = evt.from, to = evt.to;
