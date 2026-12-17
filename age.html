@@ -42,10 +42,10 @@ body {
 ============================================================ */
 header { text-align: center; margin-bottom: 2px; }
 h1 {
-  font-size: clamp(20px,5vw,26px); font-weight: 700;
+  font-size: var(--fs-l); font-weight: 700;
   color: #1a56db; margin-bottom: 2px; letter-spacing: 0.03em;
 }
-.subtitle { font-size: 11px; color: #666; line-height: 1.8; }
+.subtitle { font-size: var(--fs-s); color: #666; line-height: 1.8; }
 
 /* ============================================================
    カード（人物ブロック共通）
@@ -68,14 +68,14 @@ h1 {
 .person-badge {
   width: 26px; height: 26px; border-radius: 50%;
   background: #1a56db; color: #fff;
-  font-size: 12px; font-weight: 700;
+  font-size: var(--fs-s); font-weight: 700;
   display: flex; align-items: center; justify-content: center;
   flex-shrink: 0;
 }
 .person-name-input {
   border: none; border-bottom: 1px solid #dde3ee;
   font-family: 'BIZ UDPGothic', sans-serif;
-  font-size: 13px; color: #333; background: transparent;
+  font-size: var(--fs-s); color: #333; background: transparent;
   padding: 2px 4px; width: 120px; outline: none;
   transition: border-color 0.18s;
 }
@@ -84,7 +84,7 @@ h1 {
 
 .btn-clear-person {
   border: none; background: none; cursor: pointer;
-  font-size: 11px; color: #aaa; padding: 4px 6px;
+  font-size: var(--fs-s); color: #aaa; padding: 4px 6px;
   border-radius: 5px; transition: color 0.15s, background 0.15s;
 }
 .btn-clear-person:hover { color: #dc2626; background: #fff1f1; }
@@ -98,7 +98,7 @@ h1 {
 }
 .mode-tab-btn {
   flex: 1; padding: 7px 4px; border: none; border-radius: 5px;
-  font-family: 'BIZ UDPGothic', sans-serif; font-size: 12px; font-weight: 700;
+  font-family: 'BIZ UDPGothic', sans-serif; font-size: var(--fs-s); font-weight: 700;
   cursor: pointer; transition: all 0.15s; color: #777; background: transparent;
   letter-spacing: 0.03em;
 }
@@ -117,12 +117,12 @@ h1 {
 .input-row.wareki-row  { grid-template-columns: 90px 1fr 1fr 1fr; }
 
 .input-group { display: flex; flex-direction: column; gap: 2px; }
-.input-label { font-size: 11px; font-weight: 700; color: #555; letter-spacing: 0.06em; }
+.input-label { font-size: var(--fs-s); font-weight: 700; color: #555; letter-spacing: 0.06em; }
 
 select, input[type="number"] {
   width: 100%; border: 1px solid #c7d0e0; border-radius: 7px;
   background: #f8fafd; color: #222;
-  font-family: 'BIZ UDPGothic', sans-serif; font-size: 15px;
+  font-family: 'BIZ UDPGothic', sans-serif; font-size: var(--fs-m);
   padding: 8px 10px; outline: none; transition: border-color 0.18s;
   -webkit-appearance: none; appearance: none;
 }
@@ -140,7 +140,7 @@ input[type="number"]::-webkit-outer-spin-button { -webkit-appearance: none; }
 .btn-calc-all {
   width: 100%; background: #1a56db; border: none; border-radius: 8px;
   color: #fff; font-family: 'BIZ UDPGothic', sans-serif;
-  font-size: 15px; font-weight: 700; padding: 13px;
+  font-size: var(--fs-m); font-weight: 700; padding: 13px;
   cursor: pointer; letter-spacing: 0.06em;
   transition: background 0.15s, transform 0.1s;
   margin-bottom: 2px;
@@ -153,7 +153,7 @@ input[type="number"]::-webkit-outer-spin-button { -webkit-appearance: none; }
 ============================================================ */
 .error-msg {
   display: none; background: #fff1f1; border: 1px solid #fca5a5;
-  border-radius: 6px; color: #b91c1c; font-size: 12px;
+  border-radius: 6px; color: #b91c1c; font-size: var(--fs-s);
   padding: 7px 11px; margin-top: 2px;
 }
 .error-msg.show { display: block; }
@@ -171,7 +171,7 @@ input[type="number"]::-webkit-outer-spin-button { -webkit-appearance: none; }
 .result-block.show { display: block; }
 
 .result-age-main {
-  font-size: clamp(22px,6vw,30px); font-weight: 700; color: #111;
+  font-size: var(--fs-xl); font-weight: 700; color: #111;
   margin-bottom: 2px; letter-spacing: 0.02em;
 }
 .result-age-main span.accent { color: #1a56db; }
@@ -183,9 +183,9 @@ input[type="number"]::-webkit-outer-spin-button { -webkit-appearance: none; }
   display: inline-flex; align-items: center; gap: 2px;
   background: #fff; border: 1px solid #dde3ee;
   border-radius: 99px; padding: 2px 2px;
-  font-size: 12px; color: #444;
+  font-size: var(--fs-s); color: #444;
 }
-.tag .tag-label { font-size: 10px; color: #888; font-weight: 700; letter-spacing: 0.06em; margin-right: 2px; }
+.tag .tag-label { font-size: var(--fs-s); color: #888; font-weight: 700; letter-spacing: 0.06em; margin-right: 2px; }
 
 /* ============================================================
    一括結果サマリーカード
@@ -197,7 +197,7 @@ input[type="number"]::-webkit-outer-spin-button { -webkit-appearance: none; }
 }
 .summary-card.show { display: block; animation: fadeUp 0.3s ease; }
 .summary-title {
-  font-size: 12px; font-weight: 700; color: #1a56db;
+  font-size: var(--fs-s); font-weight: 700; color: #1a56db;
   letter-spacing: 0.1em; margin-bottom: 2px;
   border-bottom: 2px solid #e8f0fe; padding-bottom: 2px;
 }
@@ -207,14 +207,14 @@ input[type="number"]::-webkit-outer-spin-button { -webkit-appearance: none; }
   flex-wrap: wrap;
 }
 .summary-row:last-child { border-bottom: none; }
-.summary-name { font-size: 13px; font-weight: 700; color: #333; min-width: 60px; flex-shrink: 0; }
-.summary-age  { font-size: 14px; font-weight: 700; color: #1a56db; }
-.summary-sub  { font-size: 11px; color: #888; }
+.summary-name { font-size: var(--fs-s); font-weight: 700; color: #333; min-width: 60px; flex-shrink: 0; }
+.summary-age  { font-size: var(--fs-m); font-weight: 700; color: #1a56db; }
+.summary-sub  { font-size: var(--fs-s); color: #888; }
 
 /* コピーボタン */
 .btn-copy {
   width: 100%; background: #f1f5fd; border: 1px solid #c3d4f8; border-radius: 7px;
-  color: #1a56db; font-family: 'BIZ UDPGothic', sans-serif; font-size: 13px; font-weight: 700;
+  color: #1a56db; font-family: 'BIZ UDPGothic', sans-serif; font-size: var(--fs-s); font-weight: 700;
   padding: 10px; cursor: pointer; transition: background 0.15s; margin-top: 2px;
 }
 .btn-copy:hover { background: #dbeafe; }
@@ -230,7 +230,7 @@ input[type="number"]::-webkit-outer-spin-button { -webkit-appearance: none; }
 /* ============================================================
    フッター
 ============================================================ */
-footer { margin-top: 2px; text-align: center; font-size: 11px; color: #aaa; }
+footer { margin-top: 2px; text-align: center; font-size: var(--fs-s); color: #aaa; }
 
 /* ============================================================
    レスポンシブ
@@ -238,7 +238,7 @@ footer { margin-top: 2px; text-align: center; font-size: 11px; color: #aaa; }
 @media (max-width: 420px) {
   .input-row.seireki-row { grid-template-columns: 1fr 1fr 1fr; }
   .input-row.wareki-row  { grid-template-columns: 80px 1fr 1fr 1fr; }
-  select, input[type="number"] { font-size: 16px; }
+  select, input[type="number"] { font-size: var(--fs-m); }
   .person-name-input { width: 90px; }
   .summary-row { flex-direction: column; gap: 2px; }
 }
@@ -303,19 +303,19 @@ html[data-theme="dark"] .desc-box h2{color:#8ab4ff!important}
   <button class="btn-copy" onclick="copySummary()">📋 結果をコピー</button>
 </div>
 
-<div class="desc-box tool-desc" style="background:#fff;border:1px solid #dde3ee;border-radius:10px;padding:18px;margin-bottom:2px;box-shadow:0 1px 4px rgba(0,0,0,0.06);font-size:14px;line-height:1.8;color:#222;">
-<h2 style="font-size:16px;color:#1a56db;margin:0 0 2px;">年齢計算ツールの使い方</h2>
+<div class="desc-box tool-desc" style="background:#fff;border:1px solid #dde3ee;border-radius:10px;padding:18px;margin-bottom:2px;box-shadow:0 1px 4px rgba(0,0,0,0.06);font-size:var(--fs-m);line-height:1.8;color:#222;">
+<h2 style="font-size:var(--fs-m);color:#1a56db;margin:0 0 2px;">年齢計算ツールの使い方</h2>
 <p style="margin:0 0 2px;">
 生年月日を西暦または和暦で入力すると、現在の満年齢を「歳・ヶ月・日」まで自動で計算します。和暦・星座・干支もあわせて表示され、最大5人まで同時に計算できるので、家族全員の年齢確認にも使えます。
 </p>
 
-<h3 style="font-size:14px;margin:2px 0 2px;">計算例</h3>
+<h3 style="font-size:var(--fs-m);margin:2px 0 2px;">計算例</h3>
 <p style="margin:0 0 2px;">
 例として、平成2年（1990年）4月1日生まれの人の年齢を計算してみます。2026年11月22日現在で、満年齢は<strong>36歳（36歳7ヶ月21日）</strong>です。数え年では37歳、干支は午年、星座は牡羊座になります。
 </p>
 
 <style>
-  .hayami-table { width: 100%; border-collapse: collapse; font-size: 12px; margin: 2px 0 2px; }
+  .hayami-table { width: 100%; border-collapse: collapse; font-size: var(--fs-s); margin: 2px 0 2px; }
   .hayami-table th, .hayami-table td { border: 1px solid var(--color-border); padding: 4px 6px; text-align: center; white-space: nowrap; }
   .hayami-table th { background: var(--color-input-bg); color: var(--color-text); }
 </style>
@@ -355,7 +355,7 @@ html[data-theme="dark"] .desc-box h2{color:#8ab4ff!important}
 <tr><td>1997年（平成9年）</td><td>29歳</td><td>1966年（昭和41年）</td><td>60歳</td><td></td><td></td></tr>
 <tr><td>1996年（平成8年）</td><td>30歳</td><td>1965年（昭和40年）</td><td>61歳</td><td></td><td></td></tr>
 </table>
-<h3 style="font-size:14px;margin:2px 0 2px;">よくある質問</h3>
+<h3 style="font-size:var(--fs-m);margin:2px 0 2px;">よくある質問</h3>
 <p style="margin:0 0 2px;">
 <strong>Q. 満年齢と数え年の違いは何ですか？</strong><br>
 A. 満年齢は、誕生日を迎えるごとに1歳増える現在の数え方です。数え年は、生まれた年を1歳としてお正月ごとに1歳増える昔の数え方で、厄年や古希・喜寿などの長寿祝いは数え年が基準になることがあります。本ツールが表示するのは満年齢です。
@@ -665,7 +665,7 @@ function calcOne(i){
   // 結果表示
   const nameRaw=document.getElementById('name'+i).value.trim();
   const ageEl=document.getElementById('resultAge'+i);
-  ageEl.innerHTML=`<span class="accent">${age}</span>歳 <span style="font-size:0.62em;color:#444">${months}ヶ月 ${days}日</span>`;
+  ageEl.innerHTML=`<span class="accent">${age}</span>歳 <span style="font-size:var(--fs-l);color:#444">${months}ヶ月 ${days}日</span>`;
 
   const tagsEl=document.getElementById('resultTags'+i);
   tagsEl.innerHTML='';
