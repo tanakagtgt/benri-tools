@@ -1046,6 +1046,15 @@ async function __initAccountSyncInner() {
         if (serverDefault && !localDefault) { syncPushKey(key); continue; }
         if (serverDefault && localDefault) continue;
       }
+      // 保存失敗等で手元のタスクだけ増えている場合、再読み込みでサーバーの
+      // 古い内容に上書きされて消えるのを防ぐ。手元の件数が多い時は手元を送る。
+      if (key === 'task_manager_tasks_v1' && s && s.value !== null && local !== null && s.value !== local) {
+        try {
+          const serverCount = JSON.parse(s.value).length;
+          const localCount = JSON.parse(local).length;
+          if (localCount > serverCount) { syncPushKey(key); continue; }
+        } catch (e) {}
+      }
       if (s && s.value !== null && s.value !== local) {
         __syncOrigSetItem.call(localStorage, key, s.value);
         changed.push(key);
