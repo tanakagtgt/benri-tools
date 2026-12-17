@@ -836,7 +836,7 @@ function closeQrOnOverlay(e) {
      ページ表示時はサーバーの内容を読み込んで反映する（サーバー優先）
    ===================================================== */
 const SYNC_API_BASE = 'https://sns.arigato-tools.com';
-const SYNC_KEYS = ['arigato_theme', 'arigato_header', 'arigato_desc', 'arigato_favorites', 'arigato_recent', 'arigato_sort', 'task_manager_tasks_v1', 'task_manager_list_sort_v1'];
+const SYNC_KEYS = ['arigato_theme', 'arigato_header', 'arigato_desc', 'arigato_favorites', 'arigato_recent', 'arigato_sort', 'task_manager_tasks_v1', 'task_manager_list_sort_v1', 'task_manager_settings_v1'];
 let arigatoSyncUser = null;
 const __syncOrigSetItem = Storage.prototype.setItem;
 const __syncOrigRemoveItem = Storage.prototype.removeItem;
@@ -849,6 +849,7 @@ function syncPushKey(key) {
     try {
       fetch(SYNC_API_BASE + '/api/sync/settings', {
         method: 'PUT',
+        keepalive: true,
         credentials: 'include',
         headers: { 'Content-Type': 'application/json' },
         body: JSON.stringify({ key: key, value: localStorage.getItem(key) }),
@@ -910,7 +911,18 @@ function renderAccountArea() {
   }
 }
 
+let __syncInFlight = false;
+function __syncFingerprint(v) {
+  let h = 0; const str = String(v || '');
+  for (let i = 0; i < str.length; i++) h = ((h << 5) - h + str.charCodeAt(i)) | 0;
+  return str.length + ':' + h;
+}
 async function initAccountSync() {
+  if (__syncInFlight) return;
+  __syncInFlight = true;
+  try { await __initAccountSyncInner(); } finally { __syncInFlight = false; }
+}
+async function __initAccountSyncInner() {
   renderAccountArea();
   let data;
   try {
@@ -938,11 +950,26 @@ async function initAccountSync() {
   try { applyTheme(getPreferredTheme()); updateThemeButtons(getPreferredTheme()); } catch (e) {}
   try { applyHeaderVisible(); } catch (e) {}
   try { applyDescVisible(); } catch (e) {}
-  // 表示中ツールの保存データが差し替わったら、1回だけ再読み込みして反映する
+  // 表示中ツールの保存データが差し替わったら再読み込みして反映する。
+  // 同じサーバー値を既に反映済みの場合は再読み込みしない（移行処理で
+  // ローカルが書き換わっても無限リロードにならないため）。
   try {
-    if (typeof STORAGE_KEY !== 'undefined' && changed.indexOf(STORAGE_KEY) >= 0 && !sessionStorage.getItem('arigato_sync_reloaded')) {
-      sessionStorage.setItem('arigato_sync_reloaded', '1');
-      location.reload();
+    const reloadKeys = ['task_manager_tasks_v1', 'task_manager_settings_v1'];
+    if (typeof STORAGE_KEY !== 'undefined') reloadKeys.push(STORAGE_KEY);
+    for (const key of reloadKeys) {
+      if (changed.indexOf(key) < 0) continue;
+      const fp = __syncFingerprint(data.settings[key].value);
+      if (sessionStorage.getItem('arigato_sync_applied_' + key) !== fp) {
+        sessionStorage.setItem('arigato_sync_applied_' + key, fp);
+        location.reload();
+        return;
+      }
     }
   } catch (e) {}
 }
+
+// 端末を行き来した時に最新を取り直す
+document.addEventListener('visibilitychange', () => {
+  if (document.visibilityState === 'visible' && arigatoSyncUser) initAccountSync();
+});
+window.addEventListener('focus', () => { if (arigatoSyncUser) initAccountSync(); });
