@@ -82,7 +82,7 @@
 
 .product-header { display: flex; align-items: center; gap: 2px; margin-bottom: 2px; flex-wrap: wrap; }
 .product-dot { width: 9px; height: 9px; border-radius: 50%; flex-shrink: 0; }
-.product-name { font-size: 13px; font-weight: 700; color: var(--color-text); }
+.product-name { font-size: var(--fs-s); font-weight: 700; color: var(--color-text); }
 
 /* 入力カード内のインライン結果バッジ（順位・単価をその場で表示） */
 .inline-result {
@@ -94,7 +94,7 @@
   border: 1px solid var(--color-primary-border);
   border-radius: 6px;
   padding: 2px 2px;
-  font-size: 12px;
+  font-size: var(--fs-s);
   font-weight: 700;
   color: var(--color-primary);
   white-space: nowrap;
@@ -107,8 +107,8 @@
 
 /* ===== 結果パネル（common.cssの.result-panelを土台に中身だけ定義） ===== */
 .result-list { padding: 2px; }
-.result-empty { text-align: center; padding: 2px 2px; color: var(--color-text-muted); font-size: 13px; line-height: 2; }
-.result-empty .icon { font-size: 28px; display: block; margin-bottom: 2px; }
+.result-empty { text-align: center; padding: 2px 2px; color: var(--color-text-muted); font-size: var(--fs-s); line-height: 2; }
+.result-empty .icon { font-size: var(--fs-xl); display: block; margin-bottom: 2px; }
 
 .result-item {
   display: flex;
@@ -128,19 +128,19 @@
 .rank-badge {
   width: 28px; height: 28px; border-radius: 50%;
   display: flex; align-items: center; justify-content: center;
-  font-size: 13px; font-weight: 700; flex-shrink: 0;
+  font-size: var(--fs-s); font-weight: 700; flex-shrink: 0;
   background: var(--color-border); color: var(--color-text-muted);
 }
 .result-item.is-best .rank-badge { background: var(--color-primary); color: #fff; }
 
 .result-info { flex: 1; min-width: 0; }
-.result-name { font-size: 13px; font-weight: 700; color: var(--color-text); display: flex; align-items: center; gap: 2px; }
+.result-name { font-size: var(--fs-s); font-weight: 700; color: var(--color-text); display: flex; align-items: center; gap: 2px; }
 .result-item.is-best .result-name { color: var(--color-primary); }
 .result-dot { display: inline-block; width: 8px; height: 8px; border-radius: 50%; }
-.result-price { font-size: 20px; font-weight: 700; letter-spacing: -0.5px; color: var(--color-text); margin-top: 1px; }
+.result-price { font-size: var(--fs-l); font-weight: 700; letter-spacing: -0.5px; color: var(--color-text); margin-top: 1px; }
 .result-item.is-best .result-price { color: var(--color-primary); }
 
-.diff-badge { font-size: 11px; font-weight: 700; padding: 3px 8px; border-radius: 20px; white-space: nowrap; flex-shrink: 0; }
+.diff-badge { font-size: var(--fs-s); font-weight: 700; padding: 3px 8px; border-radius: 20px; white-space: nowrap; flex-shrink: 0; }
 .diff-badge.best  { background: var(--color-primary); color: #fff; }
 .diff-badge.other { background: var(--color-border); color: var(--color-text-muted); }
 
@@ -156,12 +156,12 @@
   border-radius: var(--radius-card);
   padding: 2px 2px;
   margin-bottom: 2px;
-  font-size: 13px;
+  font-size: var(--fs-s);
   line-height: 1.9;
   color: var(--color-text-sub);
   box-shadow: 0 1px 4px rgba(0,0,0,0.06);
 }
-.tool-desc h2 { font-size: 14px; color: var(--color-text); margin: 2px 0 2px; }
+.tool-desc h2 { font-size: var(--fs-m); color: var(--color-text); margin: 2px 0 2px; }
 .tool-desc h2:first-child { margin-top: 0; }
 .tool-desc p { margin-bottom: 2px; }
 </style>
