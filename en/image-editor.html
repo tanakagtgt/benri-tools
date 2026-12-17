@@ -40,9 +40,9 @@ body {
 
 /* ヘッダー */
 header { text-align: center; margin-bottom: 2px; }
-h1 { font-size: clamp(18px,4vw,24px); font-weight:700; color:#1a56db; margin-bottom:2px; }
-.subtitle { font-size:11px; color:#666; line-height:2; }
-.subtitle span { display:inline-block; background:#e8f0fe; color:#1a56db; border-radius:4px; padding:1px 7px; margin:2px 2px; font-size:10px; font-weight:700; }
+h1 { font-size: var(--fs-l); font-weight:700; color:#1a56db; margin-bottom:2px; }
+.subtitle { font-size:var(--fs-s); color:#666; line-height:2; }
+.subtitle span { display:inline-block; background:#e8f0fe; color:#1a56db; border-radius:4px; padding:1px 7px; margin:2px 2px; font-size:var(--fs-s); font-weight:700; }
 
 /* カード */
 .card {
@@ -74,10 +74,10 @@ h1 { font-size: clamp(18px,4vw,24px); font-weight:700; color:#1a56db; margin-bot
   text-align: center;
 }
 .upload-zone:hover, .upload-zone.drag-over { border-color: #1a56db; background: #e8f0fe; }
-.upload-icon { font-size: 48px; margin-bottom: 2px; }
-.upload-text { font-size: 14px; color: #555; font-weight: 700; margin-bottom: 2px; }
-.upload-sub { font-size: 11px; color: #888; }
-.upload-formats { font-size: 10px; color: #aaa; margin-top: 2px; }
+.upload-icon { font-size: var(--fs-xl); margin-bottom: 2px; }
+.upload-text { font-size: var(--fs-m); color: #555; font-weight: 700; margin-bottom: 2px; }
+.upload-sub { font-size: var(--fs-s); color: #888; }
+.upload-formats { font-size: var(--fs-s); color: #aaa; margin-top: 2px; }
 
 /* プレビューキャンバスエリア */
 .canvas-wrap {
@@ -105,14 +105,14 @@ canvas#mainCanvas {
 }
 .ba-btn {
   padding: 5px 14px; border-radius: 6px; border: 1.5px solid #c7d0e0;
-  background: #f8fafd; font-family:'BIZ UDPGothic',sans-serif; font-size:12px; font-weight:700;
+  background: #f8fafd; font-family:'BIZ UDPGothic',sans-serif; font-size:var(--fs-s); font-weight:700;
   color: #555; cursor: pointer; transition: all 0.15s;
 }
 .ba-btn.active { border-color: #1a56db; background: #e8f0fe; color: #1a56db; }
 
 /* 画像情報バー */
 .img-info {
-  font-size: 11px; color: #888;
+  font-size: var(--fs-s); color: #888;
   display: flex; gap: 2px; flex-wrap: wrap; justify-content: center;
 }
 
@@ -120,7 +120,7 @@ canvas#mainCanvas {
 .tabs-wrap { display: flex; flex-wrap: wrap; gap: 2px; margin-bottom: 2px; }
 .tab-btn {
   padding: 7px 12px; border-radius: 7px; border: 1.5px solid #c7d0e0;
-  background: #f8fafd; font-family:'BIZ UDPGothic',sans-serif; font-size:12px; font-weight:700;
+  background: #f8fafd; font-family:'BIZ UDPGothic',sans-serif; font-size:var(--fs-s); font-weight:700;
   color: #555; cursor: pointer; transition: all 0.15s; white-space: nowrap;
 }
 .tab-btn.active { border-color: #1a56db; background: #1a56db; color: #fff; }
@@ -132,31 +132,31 @@ canvas#mainCanvas {
 
 /* ラベル＆input */
 .input-group { margin-bottom: 2px; }
-.input-group label { display:block; font-size:11px; font-weight:700; color:#555; letter-spacing:0.08em; margin-bottom:2px; }
+.input-group label { display:block; font-size:var(--fs-s); font-weight:700; color:#555; letter-spacing:0.08em; margin-bottom:2px; }
 .input-group input, .input-group select {
   width:100%; border:1px solid #c7d0e0; border-radius:7px;
   background:#f8fafd; color:#222; font-family:'BIZ UDPGothic',sans-serif;
-  font-size:14px; padding:8px 10px; outline:none; transition:border-color 0.18s;
+  font-size:var(--fs-m); padding:8px 10px; outline:none; transition:border-color 0.18s;
 }
 .input-group input:focus, .input-group select:focus { border-color:#1a56db; }
 
 /* スライダー */
 .slider-wrap { display:flex; align-items:center; gap:2px; }
 .slider-wrap input[type=range] { flex:1; accent-color:#1a56db; }
-.slider-val { min-width:38px; text-align:right; font-size:13px; font-weight:700; color:#1a56db; }
+.slider-val { min-width:38px; text-align:right; font-size:var(--fs-s); font-weight:700; color:#1a56db; }
 
 /* チェックボックス */
-.checkbox-item { display:flex; align-items:center; gap:2px; cursor:pointer; font-size:13px; color:#333; margin-bottom:2px; }
+.checkbox-item { display:flex; align-items:center; gap:2px; cursor:pointer; font-size:var(--fs-s); color:#333; margin-bottom:2px; }
 .checkbox-item input[type="checkbox"] { width:16px; height:16px; accent-color:#1a56db; }
 
 /* section-title */
-.section-title { font-size:11px; font-weight:700; color:#666; letter-spacing:0.08em; margin-bottom:2px; margin-top:2px; }
+.section-title { font-size:var(--fs-s); font-weight:700; color:#666; letter-spacing:0.08em; margin-bottom:2px; margin-top:2px; }
 
 /* 操作ボタン群 */
 .btn-row { display:flex; gap:2px; flex-wrap:wrap; margin-bottom:2px; }
 .btn-action {
   flex:1; min-width:100px; padding:9px 8px; border-radius:7px; border:1.5px solid #c7d0e0;
-  background:#f8fafd; font-family:'BIZ UDPGothic',sans-serif; font-size:13px; font-weight:700;
+  background:#f8fafd; font-family:'BIZ UDPGothic',sans-serif; font-size:var(--fs-s); font-weight:700;
   color:#333; cursor:pointer; transition:all 0.15s; text-align:center;
 }
 .btn-action:hover { border-color:#1a56db; background:#e8f0fe; color:#1a56db; }
@@ -165,7 +165,7 @@ canvas#mainCanvas {
 /* プライマリボタン */
 .btn-primary {
   width:100%; background:#1a56db; border:none; border-radius:8px;
-  color:#fff; font-family:'BIZ UDPGothic',sans-serif; font-size:14px; font-weight:700;
+  color:#fff; font-family:'BIZ UDPGothic',sans-serif; font-size:var(--fs-m); font-weight:700;
   padding:12px; cursor:pointer; letter-spacing:0.06em; transition:background 0.15s; margin-top:2px;
 }
 .btn-primary:hover { background:#1546b8; }
@@ -174,7 +174,7 @@ canvas#mainCanvas {
 /* 危険ボタン */
 .btn-danger {
   width:100%; background:#fff; border:1.5px solid #fca5a5; border-radius:8px;
-  color:#b91c1c; font-family:'BIZ UDPGothic',sans-serif; font-size:13px; font-weight:700;
+  color:#b91c1c; font-family:'BIZ UDPGothic',sans-serif; font-size:var(--fs-s); font-weight:700;
   padding:10px; cursor:pointer; transition:all 0.15s;
 }
 .btn-danger:hover { background:#fff1f1; }
@@ -182,7 +182,7 @@ canvas#mainCanvas {
 /* ダウンロードボタン */
 .btn-download {
   width:100%; background:#f0fdf4; border:1.5px solid #6ee7b7; border-radius:8px;
-  color:#065f46; font-family:'BIZ UDPGothic',sans-serif; font-size:14px; font-weight:700;
+  color:#065f46; font-family:'BIZ UDPGothic',sans-serif; font-size:var(--fs-m); font-weight:700;
   padding:12px; cursor:pointer; transition:all 0.15s;
 }
 .btn-download:hover { background:#d1fae5; }
@@ -191,7 +191,7 @@ canvas#mainCanvas {
 /* エラー */
 .error-msg {
   display:none; background:#fff1f1; border:1px solid #fca5a5; border-radius:7px;
-  color:#b91c1c; font-size:12px; padding:8px 12px; margin-top:2px;
+  color:#b91c1c; font-size:var(--fs-s); padding:8px 12px; margin-top:2px;
 }
 .error-msg.show { display:block; }
 
@@ -200,19 +200,19 @@ canvas#mainCanvas {
 .history-item {
   display:flex; align-items:center; justify-content:space-between;
   padding: 2px 2px; border-radius:6px; margin-bottom:2px;
-  background:#f8fafd; border:1px solid #dde3ee; font-size:12px;
+  background:#f8fafd; border:1px solid #dde3ee; font-size:var(--fs-s);
 }
 .history-item .h-label { color:#333; font-weight:700; flex:1; }
-.history-item .h-time { color:#aaa; font-size:10px; margin: 0 2px; }
+.history-item .h-time { color:#aaa; font-size:var(--fs-s); margin: 0 2px; }
 .history-item .h-btns { display:flex; gap:2px; }
 .h-btn {
   padding:3px 8px; border-radius:5px; border:1px solid #c7d0e0;
-  background:#fff; font-size:10px; font-weight:700; cursor:pointer;
+  background:#fff; font-size:var(--fs-s); font-weight:700; cursor:pointer;
   font-family:'BIZ UDPGothic',sans-serif; color:#555; transition:all 0.12s;
 }
 .h-btn:hover { border-color:#1a56db; color:#1a56db; }
 .h-btn.del:hover { border-color:#ef4444; color:#ef4444; }
-.history-empty { font-size:12px; color:#aaa; text-align:center; padding:2px; }
+.history-empty { font-size:var(--fs-s); color:#aaa; text-align:center; padding:2px; }
 
 /* 形式選択グリッド */
 .format-grid {
@@ -220,7 +220,7 @@ canvas#mainCanvas {
 }
 .format-btn {
   padding:6px 4px; border-radius:6px; border:1.5px solid #c7d0e0;
-  background:#f8fafd; font-family:'BIZ UDPGothic',sans-serif; font-size:11px; font-weight:700;
+  background:#f8fafd; font-family:'BIZ UDPGothic',sans-serif; font-size:var(--fs-s); font-weight:700;
   color:#555; cursor:pointer; transition:all 0.15s; text-align:center;
 }
 .format-btn.active { border-color:#1a56db; background:#e8f0fe; color:#1a56db; }
@@ -229,7 +229,7 @@ canvas#mainCanvas {
   border-style:dashed;
 }
 .format-btn.unsupported::after {
-  content:'N/A'; display:block; font-size:8px; color:#999; margin-top:2px;
+  content:'N/A'; display:block; font-size:var(--fs-s); color:#999; margin-top:2px;
 }
 
 /* ローディング */
@@ -251,7 +251,7 @@ canvas#mainCanvas {
 .undo-redo { display:flex; gap:2px; margin-bottom:2px; }
 .btn-undo-redo {
   flex:1; padding:7px; border-radius:7px; border:1.5px solid #c7d0e0;
-  background:#f8fafd; font-family:'BIZ UDPGothic',sans-serif; font-size:12px; font-weight:700;
+  background:#f8fafd; font-family:'BIZ UDPGothic',sans-serif; font-size:var(--fs-s); font-weight:700;
   color:#555; cursor:pointer; transition:all 0.15s;
 }
 .btn-undo-redo:hover:not(:disabled) { border-color:#1a56db; color:#1a56db; }
@@ -262,22 +262,22 @@ canvas#mainCanvas {
 
 /* サポートバッジ */
 .support-badge {
-  display:inline-block; font-size:9px; font-weight:700; padding:2px 5px;
+  display:inline-block; font-size:var(--fs-s); font-weight:700; padding:2px 5px;
   border-radius:3px; margin-left:2px; vertical-align:middle;
 }
 .badge-ok { background:#d1fae5; color:#065f46; }
 .badge-ng { background:#fee2e2; color:#991b1b; }
 
-footer { margin-top:2px; text-align:center; font-size:11px; color:#aaa; }
+footer { margin-top:2px; text-align:center; font-size:var(--fs-s); color:#aaa; }
 
 /* SEOテキスト */
 .seo-section { max-width:720px; margin:0 auto; padding:2px 0; }
-.seo-section h2 { font-size:15px; color:#1a56db; margin-bottom:2px; }
-.seo-section p { font-size:12px; color:#666; line-height:1.8; margin-bottom:2px; }
+.seo-section h2 { font-size:var(--fs-m); color:#1a56db; margin-bottom:2px; }
+.seo-section p { font-size:var(--fs-s); color:#666; line-height:1.8; margin-bottom:2px; }
 
 @media (max-width:600px) {
   .format-grid { grid-template-columns:repeat(3,1fr); }
-  .tabs-wrap .tab-btn { font-size:11px; padding:6px 8px; }
+  .tabs-wrap .tab-btn { font-size:var(--fs-s); padding:6px 8px; }
 }
 
 /* ===== アプリ型レイアウト（工事写真帳・PDF結合方式：広いグレーの作業領域＋サイドバーのスティッキー化） ===== */
@@ -442,7 +442,7 @@ html[data-theme="dark"] .seo-section p{color:#9aa0a6}
           <button class="format-btn unsupported" disabled title="Not supported by browsers">RAW</button>
           <button class="format-btn unsupported" disabled title="Not supported by browsers">SVG</button>
         </div>
-        <p style="font-size:10px;color:#aaa;margin-bottom:2px;">
+        <p style="font-size:var(--fs-s);color:#aaa;margin-bottom:2px;">
           ⚠️ Grayed-out formats marked "N/A" cannot be exported by the browser
         </p>
 
@@ -453,12 +453,12 @@ html[data-theme="dark"] .seo-section p{color:#9aa0a6}
         </div>
 
         <button class="btn-download" id="btnDownload" onclick="downloadImage()" disabled>⬇ Download</button>
-        <div id="dlInfo" style="font-size:11px;color:#888;text-align:center;margin-top:2px;"></div>
+        <div id="dlInfo" style="font-size:var(--fs-s);color:#888;text-align:center;margin-top:2px;"></div>
       </div>
 
       <!-- ▼ 新規作成&リセットタブ -->
       <div id="tab-upload" class="tab-content card" style="display:none;">
-        <p style="font-size:13px;color:#555;margin-bottom:2px;">Load a new image. Your current edits will be discarded.</p>
+        <p style="font-size:var(--fs-s);color:#555;margin-bottom:2px;">Load a new image. Your current edits will be discarded.</p>
         <button class="btn-primary" onclick="document.getElementById('fileInput2').click()">📂 Choose a new image</button>
         <input type="file" id="fileInput2" accept="image/*" style="display:none" onchange="loadFile(this.files[0])">
         <button class="btn-danger" style="margin-top:2px;" onclick="resetAll()">🗑️ Discard all changes and reset</button>
