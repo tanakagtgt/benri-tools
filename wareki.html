@@ -70,7 +70,7 @@
 <style>
 /* カード内タイトル（説明文を入れるので複数行OKにしてる） */
 .card-title {
-  font-size:12px; font-weight:700; color:var(--color-primary); letter-spacing:0.05em;
+  font-size:var(--fs-s); font-weight:700; color:var(--color-primary); letter-spacing:0.05em;
   margin-bottom:2px; border-bottom:2px solid var(--color-primary-bg); padding-bottom:2px;
   line-height:1.7;
 }
@@ -94,7 +94,7 @@
 .btn-jump {
   width:100%; background:var(--color-primary-bg); border:1px solid var(--color-primary-border);
   border-radius:var(--radius-input); color:var(--color-primary); font-family:'BIZ UDPGothic',sans-serif;
-  font-size:14px; font-weight:700; padding:10px; cursor:pointer; transition:background 0.15s;
+  font-size:var(--fs-m); font-weight:700; padding:10px; cursor:pointer; transition:background 0.15s;
   min-height:44px;
 }
 .btn-jump:hover { background:#dbeafe; }
@@ -102,10 +102,10 @@
 /* 十干・十二支表示 */
 .etto-display {
   display:flex; justify-content:center; gap:2px;
-  font-size:13px; color:var(--color-text-sub);
+  font-size:var(--fs-s); color:var(--color-text-sub);
   margin:2px 0; letter-spacing:0.05em;
 }
-.etto-display strong { color:var(--color-primary); font-size:16px; margin-left:2px; }
+.etto-display strong { color:var(--color-primary); font-size:var(--fs-m); margin-left:2px; }
 
 /* =====================================================
    ①追加：学年・厄年・長寿祝い（入力年＝生まれ年扱いで計算した「今現在」の状態）
@@ -115,7 +115,7 @@
   margin:0 0 2px;
 }
 .extra-info-item {
-  font-size:12px; color:var(--color-text-sub);
+  font-size:var(--fs-s); color:var(--color-text-sub);
   background:var(--color-input-bg); border:1px solid var(--color-border);
   border-radius:20px; padding:2px 2px;
   transition:all 0.15s;
@@ -140,7 +140,7 @@
    年表（前後年一覧）
    ===================================================== */
 .table-section { margin-bottom:2px; }
-.table-note { font-size:11px; color:var(--color-text-muted); margin-bottom:2px; line-height:1.6; }
+.table-note { font-size:var(--fs-s); color:var(--color-text-muted); margin-bottom:2px; line-height:1.6; }
 
 /* ②追加：年表の追加列（学年／厄年／長寿祝い）の表示切り替えトグル */
 .col-toggle-wrap {
@@ -152,7 +152,7 @@
   border:1px solid var(--color-border-input);
   background:var(--color-input-bg);
   font-family:'BIZ UDPGothic',sans-serif;
-  font-size:12px; font-weight:700; color:var(--color-text-sub);
+  font-size:var(--fs-s); font-weight:700; color:var(--color-text-sub);
   cursor:pointer; transition:all 0.15s; min-height:36px;
   user-select:none;
 }
@@ -165,15 +165,15 @@
 
 /* 補足キャプション（学年・厄年・長寿祝いの算出根拠を明記） */
 .col-note {
-  font-size:10px; color:#98a2b8; line-height:1.7; margin-bottom:2px;
+  font-size:var(--fs-s); color:#98a2b8; line-height:1.7; margin-bottom:2px;
 }
 
 .era-table-wrap { overflow-x:auto; max-height:620px; overflow-y:auto; }
-.era-table { width:100%; border-collapse:collapse; font-size:13px; }
+.era-table { width:100%; border-collapse:collapse; font-size:var(--fs-s); }
 .era-table th {
   background:#f0f4fb; color:var(--color-primary); font-weight:700;
   padding:8px 5px; text-align:center; border:1px solid var(--color-border);
-  font-size:11px; letter-spacing:0.02em;
+  font-size:var(--fs-s); letter-spacing:0.02em;
   position:sticky; top:0;
   white-space:nowrap;
 }
@@ -227,21 +227,21 @@
    ===================================================== */
 .desc-card h2.card-title { margin-bottom: 2px; }
 .desc-card h3 {
-  font-size: 13px;
+  font-size: var(--fs-s);
   font-weight: 700;
   color: var(--color-primary);
   margin: 2px 0 2px;
 }
 .desc-card h3:first-of-type { margin-top: 2px; }
 .desc-card p {
-  font-size: 13px;
+  font-size: var(--fs-s);
   color: var(--color-text-sub);
   line-height: 1.9;
 }
 .desc-card ol,
 .desc-card ul {
   padding-left: 20px;
-  font-size: 13px;
+  font-size: var(--fs-s);
   color: var(--color-text-sub);
   line-height: 1.9;
 }
@@ -249,18 +249,18 @@
 .desc-card li { margin-bottom: 2px; }
 .desc-card .faq-item { margin-bottom: 2px; }
 .desc-card .faq-q {
-  font-size: 13px;
+  font-size: var(--fs-s);
   font-weight: 700;
   color: var(--color-text);
   margin-bottom: 2px;
 }
 .desc-card .faq-a {
-  font-size: 13px;
+  font-size: var(--fs-s);
   color: var(--color-text-sub);
   line-height: 1.9;
 }
 .desc-card .note-small {
-  font-size: 11px;
+  font-size: var(--fs-s);
   color: var(--color-text-muted);
   line-height: 1.8;
 }
@@ -456,7 +456,7 @@
     </p>
 
     <style>
-  .hayami-table { width: 100%; border-collapse: collapse; font-size: 12px; margin: 2px 0 2px; }
+  .hayami-table { width: 100%; border-collapse: collapse; font-size: var(--fs-s); margin: 2px 0 2px; }
   .hayami-table th, .hayami-table td { border: 1px solid var(--color-border); padding: 4px 6px; text-align: center; white-space: nowrap; }
   .hayami-table th { background: var(--color-input-bg); color: var(--color-text); }
 </style>
