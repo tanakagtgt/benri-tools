@@ -58,7 +58,7 @@
 .section-title { margin-top: 2px; }
 
 /* トグルは2行折り返しを避けるため13pxに（common側は14px） */
-.toggle-btn { font-size: 13px; }
+.toggle-btn { font-size: var(--fs-s); }
 
 /* 入力欄を隠す共通クラス（返済方法の表示切替用） */
 .hidden { display: none !important; }
@@ -73,7 +73,7 @@
 }
 .optional-details summary {
   cursor: pointer;
-  font-size: 12px;
+  font-size: var(--fs-s);
   font-weight: 700;
   color: var(--color-text-sub);
   letter-spacing: 0.06em;
@@ -87,7 +87,7 @@
 
 /* ローン種別の豆知識ノート */
 .note-box {
-  font-size: 11px;
+  font-size: var(--fs-s);
   color: var(--color-text-muted);
   background: var(--color-input-bg);
   border: 1px solid var(--color-border);
@@ -98,14 +98,14 @@
 }
 
 /* メイン結果は「8年3か月」のような文字列なので、commonの巨大数字より小さく */
-.result-number { font-size: clamp(30px, 9vw, 44px); line-height: 1.2; }
+.result-number { font-size: var(--fs-xl); line-height: 1.2; }
 .result-main { padding: 2px 2px 2px; }
 
 /* サブ結果は「30,000円～31,000円」のような長めの文字列も入るので小さめ */
 .breakdown-wrap { padding: 2px 2px 2px; }
 .breakdown-item { padding: 2px 2px; }
-.b-num { font-size: 15px; word-break: break-all; }
-.b-label { font-size: 10px; }
+.b-num { font-size: var(--fs-m); word-break: break-all; }
+.b-label { font-size: var(--fs-s); }
 
 /* 追加表示（初回・最終回・回数・節約額など） */
 .info-list { padding: 2px 2px 2px; }
@@ -113,7 +113,7 @@
   display: flex;
   justify-content: space-between;
   align-items: baseline;
-  font-size: 12px;
+  font-size: var(--fs-s);
   padding: 2px 0;
   border-bottom: 1px dashed var(--color-border);
 }
@@ -135,7 +135,7 @@
 }
 .schedule-details summary {
   cursor: pointer;
-  font-size: 12px;
+  font-size: var(--fs-s);
   font-weight: 700;
   color: var(--color-primary);
   outline: none;
@@ -152,7 +152,7 @@
   border: 1px solid var(--color-border);
   border-radius: var(--radius-input);
 }
-.schedule-scroll table { width: 100%; border-collapse: collapse; font-size: 11px; }
+.schedule-scroll table { width: 100%; border-collapse: collapse; font-size: var(--fs-s); }
 .schedule-scroll th, .schedule-scroll td {
   padding: 6px 5px;
   text-align: right;
@@ -166,7 +166,7 @@
   top: 0;
   background: var(--color-input-bg);
   color: var(--color-text-muted);
-  font-size: 10px;
+  font-size: var(--fs-s);
 }
 .schedule-empty { text-align: center; color: var(--color-text-label); }
 
@@ -178,12 +178,12 @@
   border-radius: var(--radius-card);
   padding: 2px 2px;
   margin-bottom: 2px;
-  font-size: 13px;
+  font-size: var(--fs-s);
   line-height: 1.9;
   color: var(--color-text-sub);
   box-shadow: 0 1px 4px rgba(0,0,0,0.06);
 }
-.tool-desc h2 { font-size: 14px; color: var(--color-text); margin: 2px 0 2px; }
+.tool-desc h2 { font-size: var(--fs-m); color: var(--color-text); margin: 2px 0 2px; }
 .tool-desc h2:first-child { margin-top: 0; }
 .tool-desc p { margin-bottom: 2px; }
 
