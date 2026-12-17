@@ -54,7 +54,7 @@
   right: 12px;
   top: 50%;
   transform: translateY(-50%);
-  font-size: 12px;
+  font-size: var(--fs-s);
   font-weight: 700;
   color: var(--color-text-muted);
   pointer-events: none; /* クリックをinputに通す */
@@ -66,7 +66,7 @@
   align-items: center;
   gap: 2px;
   margin: 2px 0;
-  font-size: 11px;
+  font-size: var(--fs-s);
   font-weight: 700;
   color: var(--color-text-label);
   letter-spacing: 0.1em;
@@ -82,7 +82,7 @@
 /* 濃度ボタン内の比率サブテキスト（例：1:15） */
 .strength-ratio-sub {
   display: block;
-  font-size: 10px;
+  font-size: var(--fs-s);
   font-weight: 400;
   margin-top: 2px;
   opacity: 0.75;
@@ -90,7 +90,7 @@
 
 /* 注意書きボックス */
 .note {
-  font-size: 11px;
+  font-size: var(--fs-s);
   color: var(--color-text-muted);
   line-height: 1.7;
   padding: 2px 2px;
@@ -220,20 +220,20 @@
 
   <!-- 解説文（使い方・具体例・FAQ） -->
   <section class="card tool-desc" style="margin-bottom:2px;">
-    <h2 style="font-size:14px;margin:0 0 2px;">このツールの使い方</h2>
-    <p style="font-size:12px;line-height:1.9;color:var(--color-text-sub);">まず「薄め（1:18）」「標準（1:15）」「濃いめ（1:13）」から抽出の濃さを選び、コーヒー豆の量か出来上がり量のどちらかを入力します。豆の量を入れると必要なお湯の量と出来上がり量が、出来上がり量を入れると必要な豆の量とお湯の量が自動で計算されます。豆1gにつき約2mlのお湯を吸収する前提で、実際の出来上がり量を出しています。手元にある豆を使い切りたいときは豆の量から、飲みたい量が決まっているときは出来上がり量から計算するのが便利です。</p>
-    <h2 style="font-size:14px;margin:2px 0 2px;">抽出比率の選び方</h2>
-    <p style="font-size:12px;line-height:1.9;color:var(--color-text-sub);">比率は「豆1gに対してお湯何mlか」を表します。標準の1:15はドリップコーヒーの一般的な目安で、まずはこちらから試すのがおすすめです。すっきり軽く飲みたいときや、浅煎りの豆の酸味を楽しみたいときは薄め（1:18）、ミルクを加える場合やアイスコーヒー用に濃く淹れて氷で冷やす場合は、薄まらないよう濃いめ（1:13）が向いています。ただし濃さは比率だけでなく、挽き目（細かいほど濃く出やすい）、お湯の温度、抽出時間でも変わります。比率を固定して他の条件を少しずつ変えると、好みの味に近づけやすくなります。</p>
-    <h2 style="font-size:14px;margin:2px 0 2px;">計算の具体例</h2>
-    <p style="font-size:12px;line-height:1.9;color:var(--color-text-sub);">たとえば標準（1:15）で豆20gを使う場合、お湯は20g×15＝<strong>300ml</strong>、豆が吸収する約40mlを引いた出来上がり量は<strong>約260ml</strong>で、マグカップ1杯分になります。逆に出来上がり300mlがほしいときは、豆は300÷（15−2）＝<strong>約23.1g</strong>、お湯は約346mlが必要です。濃いめ（1:13）なら同じ豆20gでもお湯260ml・出来上がり約220mlと、少なく濃いコーヒーになり、薄め（1:18）ならお湯360ml・出来上がり約320mlと、多く薄いコーヒーになります。</p>
-    <p style="font-size:12px;line-height:1.9;color:var(--color-text-sub);">標準（1:15）での早見表は、豆10g→お湯150ml・出来上がり約130ml、豆15g→お湯225ml・約195ml、豆20g→お湯300ml・約260ml、豆30g→お湯450ml・約390mlです。出来上がり量から逆算する場合は、200mlなら豆約15.4g・お湯約231ml、2人分の520mlなら豆40g・お湯600ml、3人分の780mlなら豆60g・お湯900mlが目安になります。人数分を作るときは、1人分の出来上がり量を人数分に増やして入力するだけです。</p>
-    <h2 style="font-size:14px;margin:2px 0 2px;">おいしく淹れるための注意点</h2>
-    <p style="font-size:12px;line-height:1.9;color:var(--color-text-sub);">計算されるお湯の量は、蒸らしに使う分も含めた総量です。最初に豆全体が湿る程度のお湯を注いで30秒ほど蒸らしてから、残りを数回に分けて注ぐと味が安定しやすくなります。豆の量はスプーンの山盛り具合でばらつくため、キッチンスケールで量ると毎回同じ味を再現しやすくなります。お湯は1mlがほぼ1gなので、スケールで注湯量を量る方法も使えます。なお、豆の吸収量は焙煎度や挽き方で変わるため、出来上がり量は数十ml程度ずれることがあります。</p>
-    <h2 style="font-size:14px;margin:2px 0 2px;">よくある質問</h2>
-    <p style="font-size:12px;line-height:1.9;color:var(--color-text-sub);"><strong>Q. 抽出比率の1:15とは何を意味しますか？</strong><br>A. 豆1gに対してお湯15mlを使う割合です。比率の数字が小さいほど濃く、大きいほど薄いコーヒーになります。</p>
-    <p style="font-size:12px;line-height:1.9;color:var(--color-text-sub);"><strong>Q. お湯の量と出来上がり量が違うのはなぜですか？</strong><br>A. コーヒー豆がお湯を吸収するためです。このツールでは豆1gにつき約2ml吸収する前提で、注いだお湯の量から吸収分を引いて出来上がり量を計算しています。</p>
-    <p style="font-size:12px;line-height:1.9;color:var(--color-text-sub);"><strong>Q. アイスコーヒーを作るときはどうすればいいですか？</strong><br>A. 氷で薄まる分を見込んで「濃いめ（1:13）」で淹れるのがおすすめです。出来上がり量は、氷を入れる前のコーヒーの量として入力してください。</p>
-    <p style="font-size:12px;line-height:1.9;color:var(--color-text-sub);"><strong>Q. 計算結果は正確ですか？</strong><br>A. 豆の種類や挽き方、抽出方法によって実際の吸収量は変わるため、あくまで目安です。好みの濃さに合わせて比率を調整してお使いください。</p>
+    <h2 style="font-size:var(--fs-m);margin:0 0 2px;">このツールの使い方</h2>
+    <p style="font-size:var(--fs-s);line-height:1.9;color:var(--color-text-sub);">まず「薄め（1:18）」「標準（1:15）」「濃いめ（1:13）」から抽出の濃さを選び、コーヒー豆の量か出来上がり量のどちらかを入力します。豆の量を入れると必要なお湯の量と出来上がり量が、出来上がり量を入れると必要な豆の量とお湯の量が自動で計算されます。豆1gにつき約2mlのお湯を吸収する前提で、実際の出来上がり量を出しています。手元にある豆を使い切りたいときは豆の量から、飲みたい量が決まっているときは出来上がり量から計算するのが便利です。</p>
+    <h2 style="font-size:var(--fs-m);margin:2px 0 2px;">抽出比率の選び方</h2>
+    <p style="font-size:var(--fs-s);line-height:1.9;color:var(--color-text-sub);">比率は「豆1gに対してお湯何mlか」を表します。標準の1:15はドリップコーヒーの一般的な目安で、まずはこちらから試すのがおすすめです。すっきり軽く飲みたいときや、浅煎りの豆の酸味を楽しみたいときは薄め（1:18）、ミルクを加える場合やアイスコーヒー用に濃く淹れて氷で冷やす場合は、薄まらないよう濃いめ（1:13）が向いています。ただし濃さは比率だけでなく、挽き目（細かいほど濃く出やすい）、お湯の温度、抽出時間でも変わります。比率を固定して他の条件を少しずつ変えると、好みの味に近づけやすくなります。</p>
+    <h2 style="font-size:var(--fs-m);margin:2px 0 2px;">計算の具体例</h2>
+    <p style="font-size:var(--fs-s);line-height:1.9;color:var(--color-text-sub);">たとえば標準（1:15）で豆20gを使う場合、お湯は20g×15＝<strong>300ml</strong>、豆が吸収する約40mlを引いた出来上がり量は<strong>約260ml</strong>で、マグカップ1杯分になります。逆に出来上がり300mlがほしいときは、豆は300÷（15−2）＝<strong>約23.1g</strong>、お湯は約346mlが必要です。濃いめ（1:13）なら同じ豆20gでもお湯260ml・出来上がり約220mlと、少なく濃いコーヒーになり、薄め（1:18）ならお湯360ml・出来上がり約320mlと、多く薄いコーヒーになります。</p>
+    <p style="font-size:var(--fs-s);line-height:1.9;color:var(--color-text-sub);">標準（1:15）での早見表は、豆10g→お湯150ml・出来上がり約130ml、豆15g→お湯225ml・約195ml、豆20g→お湯300ml・約260ml、豆30g→お湯450ml・約390mlです。出来上がり量から逆算する場合は、200mlなら豆約15.4g・お湯約231ml、2人分の520mlなら豆40g・お湯600ml、3人分の780mlなら豆60g・お湯900mlが目安になります。人数分を作るときは、1人分の出来上がり量を人数分に増やして入力するだけです。</p>
+    <h2 style="font-size:var(--fs-m);margin:2px 0 2px;">おいしく淹れるための注意点</h2>
+    <p style="font-size:var(--fs-s);line-height:1.9;color:var(--color-text-sub);">計算されるお湯の量は、蒸らしに使う分も含めた総量です。最初に豆全体が湿る程度のお湯を注いで30秒ほど蒸らしてから、残りを数回に分けて注ぐと味が安定しやすくなります。豆の量はスプーンの山盛り具合でばらつくため、キッチンスケールで量ると毎回同じ味を再現しやすくなります。お湯は1mlがほぼ1gなので、スケールで注湯量を量る方法も使えます。なお、豆の吸収量は焙煎度や挽き方で変わるため、出来上がり量は数十ml程度ずれることがあります。</p>
+    <h2 style="font-size:var(--fs-m);margin:2px 0 2px;">よくある質問</h2>
+    <p style="font-size:var(--fs-s);line-height:1.9;color:var(--color-text-sub);"><strong>Q. 抽出比率の1:15とは何を意味しますか？</strong><br>A. 豆1gに対してお湯15mlを使う割合です。比率の数字が小さいほど濃く、大きいほど薄いコーヒーになります。</p>
+    <p style="font-size:var(--fs-s);line-height:1.9;color:var(--color-text-sub);"><strong>Q. お湯の量と出来上がり量が違うのはなぜですか？</strong><br>A. コーヒー豆がお湯を吸収するためです。このツールでは豆1gにつき約2ml吸収する前提で、注いだお湯の量から吸収分を引いて出来上がり量を計算しています。</p>
+    <p style="font-size:var(--fs-s);line-height:1.9;color:var(--color-text-sub);"><strong>Q. アイスコーヒーを作るときはどうすればいいですか？</strong><br>A. 氷で薄まる分を見込んで「濃いめ（1:13）」で淹れるのがおすすめです。出来上がり量は、氷を入れる前のコーヒーの量として入力してください。</p>
+    <p style="font-size:var(--fs-s);line-height:1.9;color:var(--color-text-sub);"><strong>Q. 計算結果は正確ですか？</strong><br>A. 豆の種類や挽き方、抽出方法によって実際の吸収量は変わるため、あくまで目安です。好みの濃さに合わせて比率を調整してお使いください。</p>
   </section>
 
   <!-- シェアエリア（共通・触らない） -->
