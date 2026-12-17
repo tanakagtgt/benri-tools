@@ -96,12 +96,12 @@ body{
    ===================================================== */
 header{margin-bottom:2px;text-align:left;} /* ★common.cssのheader{text-align:center}を打ち消す */
 h1{
-  font-size:clamp(18px,5vw,22px);
+  font-size:var(--fs-l);
   font-weight:700;
   color:var(--color-primary);
   margin-bottom:2px;
 }
-.subtitle{font-size:11px;color:var(--color-text-muted);line-height:normal;} /* ★common.cssのline-height:1.8を打ち消す */
+.subtitle{font-size:var(--fs-s);color:var(--color-text-muted);line-height:normal;} /* ★common.cssのline-height:1.8を打ち消す */
 
 /* =====================================================
    現在日時カード（令和／西暦／曜日／時分）
@@ -116,13 +116,13 @@ h1{
   box-shadow:0 1px 3px rgba(0,0,0,0.05);
 }
 .now-card .now-date{
-  font-size:12.5px;
+  font-size:var(--fs-s);
   font-weight:700;
   color:var(--color-text-sub);
   margin-bottom:2px;
 }
 .now-card .now-time{
-  font-size:26px;
+  font-size:var(--fs-xl);
   font-weight:700;
   color:var(--color-primary);
   letter-spacing:0.03em;
@@ -132,13 +132,13 @@ h1{
    共通：ゾーン見出し（今からやること／タイマー／完了済みで共用）
    ===================================================== */
 .zone-title{
-  font-size:11px;
+  font-size:var(--fs-s);
   font-weight:700;
   letter-spacing:0.05em;
   margin-bottom:2px;
 }
 .zone-empty-hint{
-  font-size:10.5px;
+  font-size:var(--fs-s);
   color:var(--color-text-label);
   text-align:center;
   padding:2px 2px;
@@ -188,7 +188,7 @@ h1{
 }
 .timer-placeholder-zone .zone-title{color:var(--color-text-muted);}
 .timer-placeholder-text{
-  font-size:10.5px;
+  font-size:var(--fs-s);
   color:var(--color-text-label);
   line-height:1.6;
 }
@@ -229,7 +229,7 @@ h1{
   border-radius:var(--radius-input);
   background:var(--color-card);
   font-family:inherit;
-  font-size:16px; /* iPhoneズーム防止のため16px以上必須 */
+  font-size:var(--fs-m); /* iPhoneズーム防止のため16px以上必須 */
   padding:10px 12px;
   min-height:44px;
 }
@@ -244,7 +244,7 @@ h1{
   background:var(--color-card);
   border:none;
   font-family:inherit;
-  font-size:12px;
+  font-size:var(--fs-s);
   font-weight:700;
   color:var(--color-text-sub);
   padding:0 10px;
@@ -272,7 +272,7 @@ h1{
   border:1px solid var(--color-border-input);
   border-radius:999px;
   font-family:inherit;
-  font-size:12px;
+  font-size:var(--fs-s);
   font-weight:700;
   color:var(--color-text-sub);
   padding:8px 14px;
@@ -303,7 +303,7 @@ h1{
   background:var(--color-primary-bg);
   border:1px solid var(--color-primary-border);
   border-radius:999px;
-  font-size:11px;
+  font-size:var(--fs-s);
   font-weight:700;
   color:var(--color-primary);
   padding:5px 10px;
@@ -341,7 +341,7 @@ h1{
 .drag-handle{
   flex-shrink:0;
   color:#c6ccd6;
-  font-size:18px;
+  font-size:var(--fs-l);
   cursor:grab;
   padding:2px 2px;
   min-width:26px;
@@ -361,9 +361,9 @@ h1{
 }
 
 .task-main{flex:1;min-width:0;}
-.task-title{font-size:14px;font-weight:700;color:var(--color-text);word-break:break-word;}
+.task-title{font-size:var(--fs-m);font-weight:700;color:var(--color-text);word-break:break-word;}
 .task-note{
-  font-size:11.5px;
+  font-size:var(--fs-s);
   color:var(--color-text-muted);
   margin-top:2px;
   word-break:break-word;
@@ -376,7 +376,7 @@ h1{
   margin-top:2px;
 }
 .meta-badge{
-  font-size:10px;
+  font-size:var(--fs-s);
   font-weight:700;
   border-radius:5px;
   padding:2px 7px;
@@ -392,7 +392,7 @@ h1{
   flex-shrink:0;
   background:none;
   border:none;
-  font-size:16px;
+  font-size:var(--fs-m);
   color:var(--color-text-label);
   min-width:36px;
   min-height:36px;
@@ -402,7 +402,7 @@ h1{
 .empty-msg{
   text-align:center;
   color:var(--color-text-label);
-  font-size:13px;
+  font-size:var(--fs-s);
   padding:2px 2px;
 }
 
@@ -432,14 +432,14 @@ h1{
 }
 
 .matrix-title{
-  font-size:11px;
+  font-size:var(--fs-s);
   font-weight:700;
   margin-bottom:2px;
   display:flex;
   justify-content:space-between;
 }
 .matrix-title{color:var(--board-text);gap:2px;flex-wrap:wrap;}
-.matrix-title span:last-child{font-weight:400;font-size:10px;opacity:0.85;}
+.matrix-title span:last-child{font-weight:400;font-size:var(--fs-s);opacity:0.85;}
 
 .matrix-list{
   flex:1;
@@ -452,7 +452,7 @@ h1{
   background:var(--color-card);
   border-radius:6px;
   padding:2px 2px;
-  font-size:11.5px;
+  font-size:var(--fs-s);
   font-weight:700;
   color:var(--color-text);
   box-shadow:0 1px 2px rgba(0,0,0,0.06);
@@ -473,7 +473,7 @@ h1{
   background:var(--color-primary);
   color:#fff;
   border:none;
-  font-size:26px;
+  font-size:var(--fs-xl);
   box-shadow:0 4px 12px rgba(26,86,219,0.4);
   cursor:pointer;
   z-index:50;
@@ -497,7 +497,7 @@ h1{
   border-radius:var(--radius-input);
   color:var(--color-primary);
   font-family:inherit;
-  font-size:12px;
+  font-size:var(--fs-s);
   font-weight:700;
   padding:10px;
   min-height:42px;
@@ -519,7 +519,7 @@ h1{
   display:flex;
   align-items:center;
   gap:2px;
-  font-size:13px;
+  font-size:var(--fs-s);
   color:var(--color-text-sub);
   min-height:38px;
   cursor:pointer;
@@ -531,7 +531,7 @@ h1{
   flex-shrink:0;
 }
 .ics-tag-hint{
-  font-size:11px;
+  font-size:var(--fs-s);
   color:var(--color-text-label);
   margin-bottom:2px;
 }
@@ -545,7 +545,7 @@ h1{
   border:1px solid var(--color-border-input);
   border-radius:999px;
   font-family:inherit;
-  font-size:11px;
+  font-size:var(--fs-s);
   font-weight:700;
   color:var(--color-text-sub);
   padding:7px 12px;
@@ -560,14 +560,14 @@ h1{
   background:var(--color-input-bg, #f8fafd);
   border:1px solid var(--color-border);
   border-radius:var(--radius-input);
-  font-size:12.5px;
+  font-size:var(--fs-s);
   font-weight:700;
   color:var(--color-text-sub);
   text-align:center;
   padding:2px;
   margin:2px 0;
 }
-.ics-match-count .count-num{color:var(--color-primary);font-size:15px;}
+.ics-match-count .count-num{color:var(--color-primary);font-size:var(--fs-m);}
 
 /* =====================================================
    タスク編集モーダル（スマホは全画面に近い形で表示）
@@ -592,11 +592,11 @@ h1{
   border-radius:16px 16px 0 0;
   padding:2px 2px 2px;
 }
-.modal-title{font-size:15px;font-weight:700;margin-bottom:2px;color:var(--color-primary);}
+.modal-title{font-size:var(--fs-m);font-weight:700;margin-bottom:2px;color:var(--color-primary);}
 .field-group{margin-bottom:2px;}
 .field-group label{
   display:block;
-  font-size:11px;
+  font-size:var(--fs-s);
   font-weight:700;
   color:var(--color-text-sub);
   letter-spacing:0.05em;
@@ -612,7 +612,7 @@ h1{
   background:var(--color-input-bg); /* ★ダークモード対応：固定色だと暗背景時に入力欄が浮いて見えるためCSS変数化 */
   color:var(--color-text);           /* ★念のため明示指定（input/textareaは色継承されない環境があるため） */
   font-family:inherit;
-  font-size:16px;
+  font-size:var(--fs-m);
   padding:10px;
   min-height:44px;
 }
@@ -634,7 +634,7 @@ h1{
   border-radius:var(--radius-input);
   background:var(--color-input-bg); /* ★ダークモード対応 */
   font-family:inherit;
-  font-size:13px;
+  font-size:var(--fs-s);
   font-weight:700;
   padding:10px 4px;
   min-height:44px;
@@ -655,7 +655,7 @@ h1{
   border-radius:var(--radius-input);
   background:var(--color-input-bg); /* ★ダークモード対応 */
   font-family:inherit;
-  font-size:11.5px;
+  font-size:var(--fs-s);
   font-weight:700;
   padding:9px 4px;
   min-height:44px;
@@ -677,7 +677,7 @@ h1{
   border:none;
   border-radius:var(--radius-btn);
   font-family:inherit;
-  font-size:15px;
+  font-size:var(--fs-m);
   font-weight:700;
   padding:13px;
   min-height:48px;
@@ -689,7 +689,7 @@ h1{
   color:#c05a00;
   border-radius:var(--radius-btn);
   font-family:inherit;
-  font-size:13px;
+  font-size:var(--fs-s);
   font-weight:700;
   padding:13px 16px;
   min-height:48px;
@@ -700,7 +700,7 @@ h1{
   border:none;
   color:var(--color-text-muted);
   font-family:inherit;
-  font-size:13px;
+  font-size:var(--fs-s);
   padding:13px 10px;
   cursor:pointer;
 }
@@ -717,7 +717,7 @@ h1{
   color:#1a56db;
   border-radius:var(--radius-btn);
   font-family:inherit;
-  font-size:13px;
+  font-size:var(--fs-s);
   font-weight:700;
   padding:11px;
   min-height:44px;
@@ -732,7 +732,7 @@ h1{
   flex-shrink:0;
   background:none;
   border:none;
-  font-size:15px;
+  font-size:var(--fs-m);
   color:var(--color-text-label);
   min-width:32px;
   min-height:36px;
@@ -744,7 +744,7 @@ h1{
 
 footer{
   text-align:center;
-  font-size:10.5px;
+  font-size:var(--fs-s);
   color:var(--color-text-label);
   padding:10px 0 20px;
   margin-top:0; /* ★common.cssのfooter{margin-top:2px}を打ち消す */
@@ -761,19 +761,19 @@ footer{
   margin-bottom:2px;
 }
 .tool-desc-title{
-  font-size:13px;
+  font-size:var(--fs-s);
   font-weight:700;
   color:var(--color-primary);
   margin-bottom:2px;
 }
 .tool-desc-text{
-  font-size:12.5px;
+  font-size:var(--fs-s);
   line-height:1.8;
   color:var(--color-text-sub);
   margin-bottom:2px;
 }
 .tool-desc-list{
-  font-size:12.5px;
+  font-size:var(--fs-s);
   line-height:1.9;
   color:var(--color-text-sub);
   padding-left:2px;
@@ -781,19 +781,19 @@ footer{
 }
 .tool-desc-list li{margin-bottom:2px;}
 .tool-desc-subtitle{
-  font-size:12.5px;
+  font-size:var(--fs-s);
   font-weight:700;
   color:var(--color-text);
   margin:2px 0 2px;
 }
 .tool-desc-faq dt{
-  font-size:12.5px;
+  font-size:var(--fs-s);
   font-weight:700;
   color:var(--color-text);
   margin-top:2px;
 }
 .tool-desc-faq dd{
-  font-size:12.5px;
+  font-size:var(--fs-s);
   line-height:1.8;
   color:var(--color-text-sub);
   margin:2px 0 0 0;
@@ -827,13 +827,13 @@ footer{
   border:1px solid var(--color-border-input);
   border-radius:var(--radius-input);
   font-family:inherit;
-  font-size:11px;
+  font-size:var(--fs-s);
   font-weight:700;
   color:var(--color-text-sub);
   cursor:pointer;
   padding:4px 2px;
 }
-.tab-btn .tab-emoji{font-size:16px;line-height:1;}
+.tab-btn .tab-emoji{font-size:var(--fs-m);line-height:1;}
 .tab-btn.active{
   background:var(--color-primary);
   border-color:var(--color-primary);
@@ -848,7 +848,7 @@ footer{
   border:1px dashed var(--color-border-input);
   border-radius:var(--radius-card);
   color:var(--color-text-muted);
-  font-size:13px;
+  font-size:var(--fs-s);
   line-height:1.8;
   text-align:center;
   padding:40px 14px;
@@ -867,7 +867,7 @@ footer{
   background:var(--color-card);
   color:var(--color-text);
   font-family:inherit;
-  font-size:16px;
+  font-size:var(--fs-m);
   padding:10px 10px;
   min-height:44px;
 }
@@ -879,7 +879,7 @@ footer{
   border-radius:var(--radius-input);
   color:var(--color-primary);
   font-family:inherit;
-  font-size:13px;
+  font-size:var(--fs-s);
   font-weight:700;
   min-height:44px;
   cursor:pointer;
@@ -921,7 +921,7 @@ footer{
   background:var(--color-input-bg);
   color:var(--color-text);
   font-family:inherit;
-  font-size:16px; /* iPhoneの自動ズーム防止 */
+  font-size:var(--fs-m); /* iPhoneの自動ズーム防止 */
   padding:10px;
   min-height:44px;
 }
@@ -944,7 +944,7 @@ footer{
   background:var(--color-chip-bg);
   color:var(--color-primary);
   font-family:inherit;
-  font-size:14px;
+  font-size:var(--fs-m);
   font-weight:700;
   cursor:pointer;
 }
@@ -962,7 +962,7 @@ footer{
   background:var(--color-chip-bg);
   color:var(--color-primary);
   font-family:inherit;
-  font-size:13px;
+  font-size:var(--fs-s);
   font-weight:700;
   cursor:pointer;
   margin-bottom:2px;
@@ -975,16 +975,16 @@ footer{
   background:var(--color-error-bg);
   color:var(--color-error-text);
   font-family:inherit;
-  font-size:13px;
+  font-size:var(--fs-s);
   font-weight:700;
   cursor:pointer;
   margin:2px 0 2px;
 }
-.set-row-label{flex:1;font-size:13px;font-weight:700;color:var(--color-text);}
-.set-col-num{min-width:44px;text-align:center;font-weight:700;font-size:14px;color:var(--color-text);}
-.set-note{font-size:11px;color:var(--color-text-muted);line-height:1.7;margin:2px 0 2px;}
-.set-sub-label{font-size:11px;font-weight:700;color:var(--color-text-sub);margin:2px 0 2px;}
-.set-empty{font-size:13px;color:var(--color-text-label);text-align:center;padding:2px;}
+.set-row-label{flex:1;font-size:var(--fs-s);font-weight:700;color:var(--color-text);}
+.set-col-num{min-width:44px;text-align:center;font-weight:700;font-size:var(--fs-m);color:var(--color-text);}
+.set-note{font-size:var(--fs-s);color:var(--color-text-muted);line-height:1.7;margin:2px 0 2px;}
+.set-sub-label{font-size:var(--fs-s);font-weight:700;color:var(--color-text-sub);margin:2px 0 2px;}
+.set-empty{font-size:var(--fs-s);color:var(--color-text-label);text-align:center;padding:2px;}
 .layout-preview{display:flex;flex-direction:column;gap:2px;margin-top:2px;}
 .lp-row{display:grid;gap:2px;}
 .lp-cell{
@@ -992,7 +992,7 @@ footer{
   border:1px solid color-mix(in srgb,var(--board-color) 55%,var(--color-card));
   border-radius:6px;
   padding:2px 2px;
-  font-size:10.5px;
+  font-size:var(--fs-s);
   font-weight:700;
   color:var(--color-text);
   text-align:center;
@@ -1005,7 +1005,7 @@ footer{
    ・色はCSS変数のみ（ダークモード対応）。タスクの色は所属ボードの色（--board-color）
    ===================================================== */
 .cal-head{display:flex;align-items:center;gap:2px;margin-bottom:2px;}
-.cal-title{flex:1;text-align:center;font-size:16px;font-weight:700;color:var(--color-text);}
+.cal-title{flex:1;text-align:center;font-size:var(--fs-m);font-weight:700;color:var(--color-text);}
 .cal-nav-btn{
   flex-shrink:0;
   min-width:44px;
@@ -1015,13 +1015,13 @@ footer{
   background:var(--color-chip-bg);
   color:var(--color-primary);
   font-family:inherit;
-  font-size:14px;
+  font-size:var(--fs-m);
   font-weight:700;
   cursor:pointer;
 }
 .cal-dow,.cal-grid{display:grid;grid-template-columns:repeat(7,minmax(0,1fr));}
 .cal-dow{margin-bottom:2px;}
-.cal-dow span{text-align:center;font-size:11px;font-weight:700;color:var(--color-text-muted);padding:3px 0;}
+.cal-dow span{text-align:center;font-size:var(--fs-s);font-weight:700;color:var(--color-text-muted);padding:3px 0;}
 .cal-dow span.sun,.cal-daynum.sun{color:var(--color-error-text);}
 .cal-dow span.sat,.cal-daynum.sat{color:var(--color-primary);}
 .cal-grid{
@@ -1050,7 +1050,7 @@ footer{
   min-width:20px;
   height:20px;
   border-radius:10px;
-  font-size:11px;
+  font-size:var(--fs-s);
   font-weight:700;
   color:var(--color-text);
   margin-bottom:2px;
@@ -1061,7 +1061,7 @@ footer{
   border-left:3px solid var(--board-color,#8a8f98);
   border-radius:3px;
   color:var(--color-text);
-  font-size:9.5px;
+  font-size:var(--fs-s);
   font-weight:700;
   line-height:1.4;
   padding:1px 3px;
@@ -1071,10 +1071,10 @@ footer{
   text-overflow:ellipsis;
 }
 .cal-chip.done{opacity:0.5;text-decoration:line-through;}
-.cal-more{font-size:9.5px;color:var(--color-text-muted);padding-left:2px;}
+.cal-more{font-size:var(--fs-s);color:var(--color-text-muted);padding-left:2px;}
 @media (min-width:600px){
   .cal-cell{min-height:104px;}
-  .cal-chip{font-size:11px;padding:2px 4px;}
+  .cal-chip{font-size:var(--fs-s);padding:2px 4px;}
 }
 .cal-day-panel{
   background:var(--color-card);
@@ -1084,7 +1084,7 @@ footer{
   margin-bottom:2px;
 }
 .cal-day-head{display:flex;align-items:center;gap:2px;margin-bottom:2px;}
-.cal-day-label{flex:1;font-size:14px;font-weight:700;color:var(--color-text);}
+.cal-day-label{flex:1;font-size:var(--fs-m);font-weight:700;color:var(--color-text);}
 .cal-add-btn{
   flex-shrink:0;
   min-height:44px;
@@ -1094,7 +1094,7 @@ footer{
   background:var(--color-chip-bg);
   color:var(--color-primary);
   font-family:inherit;
-  font-size:13px;
+  font-size:var(--fs-s);
   font-weight:700;
   cursor:pointer;
 }
@@ -1119,11 +1119,11 @@ footer{
 }
 .cal-check input{width:20px;height:20px;accent-color:var(--color-primary);}
 .cal-task-main{flex:1;min-width:0;}
-.cal-task-title{font-size:14px;font-weight:700;color:var(--color-text);word-break:break-word;}
+.cal-task-title{font-size:var(--fs-m);font-weight:700;color:var(--color-text);word-break:break-word;}
 .cal-task-meta{display:flex;flex-wrap:wrap;gap:2px;margin-top:2px;}
-.cal-task-tag{font-size:10.5px;color:var(--color-text-muted);}
-.cal-empty{text-align:center;font-size:13px;color:var(--color-text-label);padding:2px 2px;}
-.cal-note{font-size:11px;color:var(--color-text-muted);line-height:1.7;margin-bottom:2px;}
+.cal-task-tag{font-size:var(--fs-s);color:var(--color-text-muted);}
+.cal-empty{text-align:center;font-size:var(--fs-s);color:var(--color-text-label);padding:2px 2px;}
+.cal-note{font-size:var(--fs-s);color:var(--color-text-muted);line-height:1.7;margin-bottom:2px;}
 
 .set-seg{display:flex;gap:2px;margin-bottom:2px;}
 .set-seg-btn{
@@ -1134,7 +1134,7 @@ footer{
   background:var(--color-input-bg);
   color:var(--color-text-sub);
   font-family:inherit;
-  font-size:14px;
+  font-size:var(--fs-m);
   font-weight:700;
   cursor:pointer;
 }
@@ -1147,7 +1147,7 @@ footer{
    【グラフタブ】Chart.js＋絞り込みUI（色はCSS変数のみ）
    ===================================================== */
 .gr-seg{margin-bottom:2px;}
-.gr-seg .set-seg-btn{font-size:13px;padding:0 2px;}
+.gr-seg .set-seg-btn{font-size:var(--fs-s);padding:0 2px;}
 .gr-card{
   background:var(--color-card);
   border:1px solid var(--color-border);
@@ -1163,7 +1163,7 @@ footer{
   background:var(--color-input-bg);
   color:var(--color-text-sub);
   font-family:inherit;
-  font-size:13px;
+  font-size:var(--fs-s);
   font-weight:700;
   cursor:pointer;
 }
@@ -1180,14 +1180,14 @@ footer{
   background:var(--color-input-bg);
   color:var(--color-text-sub);
   font-family:inherit;
-  font-size:13px;
+  font-size:var(--fs-s);
   font-weight:700;
   cursor:pointer;
 }
 .gr-chart-wrap{position:relative;height:260px;}
 .gr-summary{
   text-align:center;
-  font-size:13px;
+  font-size:var(--fs-s);
   font-weight:700;
   color:var(--color-text);
   margin-top:2px;
@@ -1204,7 +1204,7 @@ footer{
   background:var(--color-input-bg);
   color:var(--color-text-sub);
   font-family:inherit;
-  font-size:14px;
+  font-size:var(--fs-m);
   font-weight:700;
   cursor:pointer;
 }
@@ -1216,7 +1216,7 @@ footer{
 .tag-btn-new{border-style:dashed;color:var(--color-primary);}
 .tag-add-row{display:flex;gap:2px;margin-top:2px;}
 .tag-sub-row{padding-left:2px;}
-.tag-sub-mark{flex-shrink:0;color:var(--color-text-label);font-size:14px;width:16px;}
+.tag-sub-mark{flex-shrink:0;color:var(--color-text-label);font-size:var(--fs-m);width:16px;}
 /* =====================================================
    【ボード上段】日付カード（左）＋タイマー（右）
    ===================================================== */
@@ -1228,7 +1228,7 @@ footer{
   padding:2px 2px;
 }
 .now-card .now-line{
-  font-size:16px;            /* ★3行（令和＋西暦／月日(曜日)／時刻）すべて同じ大きさ・同じ色 */
+  font-size:var(--fs-m);            /* ★3行（令和＋西暦／月日(曜日)／時刻）すべて同じ大きさ・同じ色 */
   font-weight:700;
   color:var(--color-text);
   line-height:1.4;
@@ -1253,7 +1253,7 @@ footer{
   display:block;width:100%;margin-top:2px;min-height:36px;
   border:1px dashed var(--color-border-input);border-radius:var(--radius-input);
   background:var(--color-input-bg);color:var(--color-text-sub);
-  font-family:inherit;font-size:12px;font-weight:700;cursor:pointer;
+  font-family:inherit;font-size:var(--fs-s);font-weight:700;cursor:pointer;
 }
 .limit-more:hover{background:var(--color-primary-bg);color:var(--color-primary);}
 /* ★メモ枠（タスクではなく直接書き込む枠）。色は--board-colorとCSS変数だけで作る（ダークモード対応） */
@@ -1267,7 +1267,7 @@ footer{
 .memo-box .zone-title{color:var(--board-text);margin-bottom:0;}
 .memo-text{
   width:100%;min-height:44px;resize:vertical;
-  font-family:inherit;font-size:16px;line-height:1.5; /* 16px以上＝iPhoneの自動ズーム防止 */
+  font-family:inherit;font-size:var(--fs-m);line-height:1.5; /* 16px以上＝iPhoneの自動ズーム防止 */
   color:var(--color-text);background:var(--color-input-bg);
   border:1px solid var(--color-border-input);border-radius:var(--radius-input);
   padding:2px 2px;
@@ -1278,7 +1278,7 @@ footer{
 .matrix-row .now-action-zone,.matrix-row .completed-zone{margin-bottom:0;min-width:0;min-height:100px;}
 /* 設定タブ：セレクト（16px以上でiPhoneのズーム防止／44px以上のタップ領域） */
 .set-select{
-  width:100%;min-height:44px;font-family:inherit;font-size:16px;
+  width:100%;min-height:44px;font-family:inherit;font-size:var(--fs-m);
   color:var(--color-text);background:var(--color-input-bg);
   border:1px solid var(--color-border-input);border-radius:var(--radius-input);
   padding:8px 10px;margin-bottom:2px;
@@ -1317,7 +1317,7 @@ body.hide-title .container > header{display:none;}
   border-radius:6px;
   background:color-mix(in srgb,var(--board-color) 22%,var(--color-card));
   border:1px solid color-mix(in srgb,var(--board-color) 60%,var(--color-card));
-  font-size:12px;
+  font-size:var(--fs-s);
   font-weight:700;
   line-height:1.3;
   color:var(--color-text);
@@ -1327,7 +1327,7 @@ body.hide-title .container > header{display:none;}
 .lay-handle{
   flex:none;width:44px;height:44px;display:flex;align-items:center;justify-content:center;
   cursor:grab;touch-action:none;user-select:none;-webkit-user-select:none;
-  font-size:20px;color:var(--color-text-muted);
+  font-size:var(--fs-l);color:var(--color-text-muted);
   border-radius:6px;background:color-mix(in srgb,var(--board-color) 14%,var(--color-card));
 }
 .lay-color{
@@ -1336,7 +1336,7 @@ body.hide-title .container > header{display:none;}
 }
 .lay-del,.lay-lock{
   flex:none;width:44px;height:44px;display:flex;align-items:center;justify-content:center;
-  font-size:16px;border-radius:6px;
+  font-size:var(--fs-m);border-radius:6px;
 }
 .lay-del{
   cursor:pointer;font-family:inherit;
@@ -1345,7 +1345,7 @@ body.hide-title .container > header{display:none;}
 .lay-del:hover{background:var(--color-warn-hover);}
 .lay-lock{color:var(--color-text-muted);}
 .lay-name,.lay-limit-input{
-  width:100%;min-width:0;min-height:44px;font-family:inherit;font-size:16px; /* 16px以上＝iPhoneの自動ズーム防止 */
+  width:100%;min-width:0;min-height:44px;font-family:inherit;font-size:var(--fs-m); /* 16px以上＝iPhoneの自動ズーム防止 */
   color:var(--color-text);background:var(--color-input-bg);
   border:1px solid var(--color-border-input);border-radius:6px;padding:6px 8px;
 }
@@ -1369,7 +1369,7 @@ body.hide-title .container > header{display:none;}
 .lay-ghost{opacity:0.4;}
 .matrix-spacer{min-height:20px;}
 .settings-title{
-  font-size:11px;
+  font-size:var(--fs-s);
   font-weight:700;
   color:var(--color-text-muted);
   letter-spacing:0.05em;
@@ -1434,7 +1434,7 @@ body.wb-lock{overflow:hidden;}
   border:1px solid var(--color-primary-border);
   border-radius:var(--radius-input);
   color:var(--color-primary);
-  font-family:inherit;font-size:13px;font-weight:700;
+  font-family:inherit;font-size:var(--fs-s);font-weight:700;
   cursor:pointer;white-space:nowrap;
   flex:1 1 auto;
 }
@@ -1445,15 +1445,15 @@ body.wb-lock{overflow:hidden;}
 .wb-btn.wb-primary:hover{background:var(--color-primary-hover);}
 .wb-btn.wb-danger{background:var(--color-warn-bg);border-color:var(--color-warn-border);color:var(--color-warn-text);}
 .wb-btn.wb-danger:hover{background:var(--color-warn-hover);}
-.wb-btn.sm{min-height:40px;font-size:12px;padding:0 8px;}
+.wb-btn.sm{min-height:40px;font-size:var(--fs-s);padding:0 8px;}
 .wb-sel{
   flex:2 1 140px;min-width:0;min-height:44px;
   border:1px solid var(--color-border-input);border-radius:var(--radius-input);
   background:var(--color-input-bg);color:var(--color-text);
-  font-family:inherit;font-size:16px; /* iPhoneの自動ズーム防止 */
+  font-family:inherit;font-size:var(--fs-m); /* iPhoneの自動ズーム防止 */
   padding:0 8px;
 }
-.wb-save{font-size:11px;color:var(--color-text-muted);margin-left:auto;white-space:nowrap;}
+.wb-save{font-size:var(--fs-s);color:var(--color-text-muted);margin-left:auto;white-space:nowrap;}
 
 /* ボードメニュー（⋯） */
 .wb-menu{
@@ -1467,7 +1467,7 @@ body.wb-lock{overflow:hidden;}
 .wb-menu button{
   min-height:44px;text-align:left;padding:0 12px;
   background:transparent;border:none;border-radius:var(--radius-input);
-  color:var(--color-text);font-family:inherit;font-size:14px;font-weight:700;cursor:pointer;
+  color:var(--color-text);font-family:inherit;font-size:var(--fs-m);font-weight:700;cursor:pointer;
 }
 .wb-menu button:hover{background:var(--color-primary-bg);}
 .wb-menu .wb-menu-sep{height:1px;background:var(--color-border);margin:2px 0;}
@@ -1487,7 +1487,7 @@ body.wb-lock{overflow:hidden;}
 .wb-viewport.wb-nogrid{background-image:none;}
 .wb-viewport.tool-frame,.wb-viewport.tool-arrow,.wb-viewport.tool-multi{cursor:crosshair;}
 .wb-marquee{position:absolute;border:1.5px dashed var(--color-primary);background:var(--color-primary-bg);opacity:.5;pointer-events:none;}
-.wb-ctx-label{font-size:11px;font-weight:700;color:var(--color-text-muted);}
+.wb-ctx-label{font-size:var(--fs-s);font-weight:700;color:var(--color-text-muted);}
 .wb-world{position:absolute;left:0;top:0;width:0;height:0;transform-origin:0 0;--inv:1;}
 .wb-item{position:absolute;box-sizing:border-box;}
 
@@ -1506,20 +1506,20 @@ body.wb-lock{overflow:hidden;}
 .wb-chk{
   flex:0 0 auto;width:26px;height:26px;margin:-2px 0 0 -3px;
   background:transparent;border:none;color:inherit;
-  font-size:18px;line-height:1;cursor:pointer;padding:0;
+  font-size:var(--fs-l);line-height:1;cursor:pointer;padding:0;
 }
 .wb-note-title{
-  flex:1;min-width:0;font-size:14px;font-weight:700;line-height:1.35;
+  flex:1;min-width:0;font-size:var(--fs-m);font-weight:700;line-height:1.35;
   overflow:hidden;word-break:break-word;
 }
 .wb-edit{
   flex:1;min-width:0;width:100%;height:100%;resize:none;
   border:1px solid var(--color-primary);border-radius:4px;
   background:var(--color-card);color:var(--color-text);
-  font-family:inherit;font-size:16px;line-height:1.3;padding:2px 2px;outline:none;
+  font-family:inherit;font-size:var(--fs-m);line-height:1.3;padding:2px 2px;outline:none;
   -webkit-user-select:text;user-select:text;
 }
-.wb-note-meta{display:flex;gap:2px;flex-wrap:wrap;font-size:11px;opacity:.85;}
+.wb-note-meta{display:flex;gap:2px;flex-wrap:wrap;font-size:var(--fs-s);opacity:.85;}
 .wb-due.over{color:var(--color-error-text);font-weight:700;}
 
 /* 枠（グループ）：本体はクリックを通し、見出しとハンドルだけ操作できる */
@@ -1533,10 +1533,10 @@ body.wb-lock{overflow:hidden;}
   display:flex;align-items:center;gap:2px;padding:0 2px;
   background:color-mix(in srgb,var(--nbd) 28%,transparent);
   border-radius:8px 8px 0 0;
-  font-size:13px;font-weight:700;color:var(--color-text);
+  font-size:var(--fs-s);font-weight:700;color:var(--color-text);
 }
 .wb-frame-name{overflow:hidden;text-overflow:ellipsis;white-space:nowrap;}
-.wb-frame-prog{font-size:11px;color:var(--color-text-muted);background:var(--color-card);border-radius:8px;padding:1px 2px;}
+.wb-frame-prog{font-size:var(--fs-s);color:var(--color-text-muted);background:var(--color-card);border-radius:8px;padding:1px 2px;}
 .wb-frame-preview{position:absolute;border:2px dashed var(--color-primary);background:var(--color-primary-bg);opacity:.6;border-radius:10px;pointer-events:none;}
 
 /* 選択・矢印の始点・サイズ変更ハンドル */
@@ -1557,7 +1557,7 @@ body.wb-lock{overflow:hidden;}
 .wb-arrow.sel .wb-arrow-line{stroke:var(--color-primary);stroke-width:4;}
 .wb-arrow.sel .wb-arrow-head{fill:var(--color-primary);}
 .wb-arrow-label{
-  font-size:13px;font-weight:700;fill:var(--color-text);
+  font-size:var(--fs-s);font-weight:700;fill:var(--color-text);
   paint-order:stroke;stroke:var(--color-card);stroke-width:5px;stroke-linejoin:round;
   text-anchor:middle;dominant-baseline:middle;pointer-events:all;cursor:pointer;
 }
@@ -1568,23 +1568,23 @@ body.wb-lock{overflow:hidden;}
   align-items:center;gap:2px;justify-content:space-between;
   background:var(--color-card);border:1px solid var(--color-primary);
   border-radius:var(--radius-input);padding:2px 2px 2px 2px;
-  font-size:12px;font-weight:700;color:var(--color-primary);
+  font-size:var(--fs-s);font-weight:700;color:var(--color-primary);
 }
 .wb-hint button{
   min-height:36px;padding:0 12px;border:1px solid var(--color-primary-border);
   border-radius:var(--radius-input);background:var(--color-chip-bg);color:var(--color-primary);
-  font-family:inherit;font-size:12px;font-weight:700;cursor:pointer;
+  font-family:inherit;font-size:var(--fs-s);font-weight:700;cursor:pointer;
 }
 .wb-zoomctl{position:absolute;right:8px;bottom:8px;z-index:5;display:flex;gap:2px;}
 .wb-zoomctl button{
   min-width:40px;height:40px;padding:0 6px;
   background:var(--color-card);border:1px solid var(--color-border-input);
   border-radius:var(--radius-input);color:var(--color-text);
-  font-family:inherit;font-size:14px;font-weight:700;cursor:pointer;opacity:.92;
+  font-family:inherit;font-size:var(--fs-m);font-weight:700;cursor:pointer;opacity:.92;
 }
 .wb-empty{
   position:absolute;inset:0;display:none;align-items:center;justify-content:center;
-  text-align:center;padding:2px;font-size:13px;line-height:1.8;
+  text-align:center;padding:2px;font-size:var(--fs-s);line-height:1.8;
   color:var(--color-text-muted);pointer-events:none;
 }
 
@@ -1595,7 +1595,7 @@ body.wb-lock{overflow:hidden;}
   display:flex;flex-direction:column;gap:2px;min-height:56px;justify-content:center;
 }
 .wb-ctx-row{display:flex;gap:2px;flex-wrap:wrap;align-items:center;}
-.wb-ctx-hint{font-size:12px;color:var(--color-text-muted);line-height:1.7;}
+.wb-ctx-hint{font-size:var(--fs-s);color:var(--color-text-muted);line-height:1.7;}
 .wb-pal{display:flex;gap:2px;flex-wrap:wrap;}
 .wb-sw{
   width:36px;height:36px;border-radius:50%;
@@ -1606,13 +1606,13 @@ body.wb-lock{overflow:hidden;}
   flex:1;min-width:0;min-height:44px;
   border:1px solid var(--color-border-input);border-radius:var(--radius-input);
   background:var(--color-input-bg);color:var(--color-text);
-  font-family:inherit;font-size:16px;padding:0 10px;outline:none;
+  font-family:inherit;font-size:var(--fs-m);padding:0 10px;outline:none;
 }
 .wb-input:focus{border-color:var(--color-primary);}
 .wb-chip{
   min-height:36px;padding:0 12px;border-radius:18px;
   border:1px solid var(--color-primary-border);background:var(--color-primary-bg);color:var(--color-primary);
-  font-family:inherit;font-size:12px;font-weight:700;cursor:pointer;
+  font-family:inherit;font-size:var(--fs-s);font-weight:700;cursor:pointer;
 }
 
 /* 既存タスクをボードに追加するダイアログ */
@@ -1627,24 +1627,24 @@ body.wb-lock{overflow:hidden;}
   border-radius:var(--radius-card);padding:2px;
   display:flex;flex-direction:column;gap:2px;
 }
-.wb-picker-title{font-size:14px;font-weight:700;color:var(--color-primary);}
-.wb-picker-opt{display:flex;align-items:center;gap:2px;font-size:13px;min-height:36px;}
+.wb-picker-title{font-size:var(--fs-m);font-weight:700;color:var(--color-primary);}
+.wb-picker-opt{display:flex;align-items:center;gap:2px;font-size:var(--fs-s);min-height:36px;}
 .wb-picker-opt input{width:18px;height:18px;accent-color:var(--color-primary);}
 .wb-picker-list{flex:1;overflow:auto;min-height:120px;border:1px solid var(--color-border);border-radius:var(--radius-input);}
 .wb-pick-item{
   display:flex;align-items:center;gap:2px;min-height:44px;padding:2px 2px;
-  border-bottom:1px solid var(--color-border);cursor:pointer;font-size:13px;
+  border-bottom:1px solid var(--color-border);cursor:pointer;font-size:var(--fs-s);
 }
 .wb-pick-item:last-child{border-bottom:none;}
 .wb-pick-item input{width:18px;height:18px;accent-color:var(--color-primary);flex:0 0 auto;}
 .wb-pick-main{flex:1;min-width:0;}
 .wb-pick-title{font-weight:700;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;}
-.wb-pick-sub{font-size:11px;color:var(--color-text-muted);}
+.wb-pick-sub{font-size:var(--fs-s);color:var(--color-text-muted);}
 .wb-picker-btns{display:flex;gap:2px;}
 
 @media (max-width:420px){
   .tab-bar{gap:2px;}
-  .tab-btn{font-size:10px;}
+  .tab-btn{font-size:var(--fs-s);}
 }
 </style>
 <script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-2195458991382480" crossorigin="anonymous"></script>
@@ -6368,7 +6368,7 @@ function wbMsToggle(id) {
 }
 function wbMultiCtxHtml() {
   const al = (m, label) => '<button type="button" class="wb-btn sm" onclick="wbAlign(\'' + m + '\')">' + label + '</button>';
-  return '<div class="wb-ctx-row"><b style="font-size:13px;color:var(--color-text)">☑ ' + wb.ms.size + '個を選択中</b>' +
+  return '<div class="wb-ctx-row"><b style="font-size:var(--fs-s);color:var(--color-text)">☑ ' + wb.ms.size + '個を選択中</b>' +
     '<button type="button" class="wb-btn sm" onclick="wbMsAll()">全選択</button>' +
     '<button type="button" class="wb-btn sm" onclick="wbMsClear()">選択解除</button></div>' +
     wbPaletteHtml('', 'wbMsColor') +
