@@ -248,17 +248,17 @@ def build_category_page(cat_id, slug, title, intro, tools) -> str:
     border-radius: var(--radius-card);
     padding: 2px 2px;
     margin-bottom: 2px;
-    font-size: 13px;
+    font-size: var(--fs-s);
     line-height: 1.8;
     color: var(--color-text-sub);
     box-shadow: 0 1px 4px rgba(0,0,0,0.06);
   }}
-  .tool-desc h2 {{ font-size: 15px; color: var(--color-text); margin-bottom: 2px; }}
-  .tool-desc h3 {{ font-size: 13px; color: var(--color-text); margin: 2px 0 2px; }}
+  .tool-desc h2 {{ font-size: var(--fs-m); color: var(--color-text); margin-bottom: 2px; }}
+  .tool-desc h3 {{ font-size: var(--fs-s); color: var(--color-text); margin: 2px 0 2px; }}
   .tool-desc p {{ margin-bottom: 2px; }}
   .update-item {{ display: flex; gap: 2px; padding: 2px 0; border-bottom: 1px solid var(--color-border); }}
   .update-item:last-child {{ border-bottom: none; }}
-  .update-body {{ font-size: 13px; line-height: 1.8; color: var(--color-text-sub); }}
+  .update-body {{ font-size: var(--fs-s); line-height: 1.8; color: var(--color-text-sub); }}
 </style>
 </head>
 <body>
