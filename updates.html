@@ -35,29 +35,29 @@
     border-radius: var(--radius-card);
     padding: 2px 2px;
     margin-bottom: 2px;
-    font-size: 13px;
+    font-size: var(--fs-s);
     line-height: 1.8;
     color: var(--color-text-sub);
     box-shadow: 0 1px 4px rgba(0,0,0,0.06);
   }
-  .tool-desc h2 { font-size: 15px; color: var(--color-text); margin-bottom: 2px; }
-  .tool-desc h3 { font-size: 13px; color: var(--color-text); margin: 2px 0 2px; }
+  .tool-desc h2 { font-size: var(--fs-m); color: var(--color-text); margin-bottom: 2px; }
+  .tool-desc h3 { font-size: var(--fs-s); color: var(--color-text); margin: 2px 0 2px; }
   .tool-desc p { margin-bottom: 2px; }
   .tool-desc ul { padding-left: 18px; }
   .tool-desc li { margin-bottom: 2px; }
   .update-item { display: flex; gap: 2px; padding: 2px 0; border-bottom: 1px solid var(--color-border); }
   .update-item:last-child { border-bottom: none; }
-  .update-date { font-size: 12px; color: var(--color-text-muted); white-space: nowrap; padding-top: 2px; }
-  .update-body { font-size: 13px; line-height: 1.8; color: var(--color-text-sub); }
+  .update-date { font-size: var(--fs-s); color: var(--color-text-muted); white-space: nowrap; padding-top: 2px; }
+  .update-body { font-size: var(--fs-s); line-height: 1.8; color: var(--color-text-sub); }
   .credit-box {
     background: var(--color-input-bg); border: 1px solid var(--color-border); border-radius: 8px;
-    padding: 2px 2px; font-size: 13px; color: var(--color-text); margin: 2px 0;
+    padding: 2px 2px; font-size: var(--fs-s); color: var(--color-text); margin: 2px 0;
     display: flex; align-items: center; gap: 2px; flex-wrap: wrap;
   }
   .credit-box code { flex: 1; min-width: 200px; word-break: break-all; }
   .copy-btn {
     padding: 6px 14px; border: 1px solid var(--color-border); border-radius: 8px;
-    background: var(--color-card); color: var(--color-text); font-size: 12px; cursor: pointer; min-height: 36px;
+    background: var(--color-card); color: var(--color-text); font-size: var(--fs-s); cursor: pointer; min-height: 36px;
   }
 </style>
 </head>
@@ -73,6 +73,7 @@
 
   <section class="tool-desc">
     <h2>更新情報</h2>
+        <div class="update-item"><div class="update-date">2026-12-17</div><div class="update-body">サイト全体の文字サイズを4段階（注釈13px・本文16px・見出し20px・大きい数字36px）に統一しました。</div></div>
         <div class="update-item"><div class="update-date">2026-12-17</div><div class="update-body"><a href="/calc-eigyobi-count">営業日計算ツール</a>の入力枠と余白を詰めて、間延びしない表示にしました。</div></div>
         <div class="update-item"><div class="update-date">2026-12-17</div><div class="update-body">タスク管理の設定から、共通☰メニューと重複する画面表示の項目（上部ナビ・タイトル・表示テーマ）を削除しました。テーマやタイトルの表示切替は☰メニューから行えます。</div></div>
         <div class="update-item"><div class="update-date">2026-12-17</div><div class="update-body">タスク管理でCtrl+S（MacはCmd+S）を押すと、ログイン中はサーバーへ即時保存できるようにしました。</div></div>
