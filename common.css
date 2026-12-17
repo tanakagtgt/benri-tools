@@ -45,11 +45,11 @@
   --cal-head-sun:#dc2626;         --cal-head-sat:#1d4ed8;
   --cal-today:#f59e0b;
   /* ---- 文字サイズはこの4段階だけ使う（2026-12-17統一） ----
-     注釈・ラベル=--fs-s / 本文・入力・ボタン=--fs-m /
+     注釈・ラベル=--fs-s / 本文・ボタン=--fs-m（入力欄のみ16px固定: iPhoneズーム防止） /
      見出し=--fs-l / 大きい数字・結果=--fs-xl
      例外: 工事写真帳・見積書シート・印刷CSS・盤面/電光掲示板等の機能文字 */
   --fs-s:  13px;
-  --fs-m:  16px;
+  --fs-m:  14px;
   --fs-l:  20px;
   --fs-xl: 36px;
   --radius-card:       10px;
@@ -128,6 +128,9 @@ body {
   /* テーマ切替時のチラつきを軽減 */
   transition: background-color 0.2s ease, color 0.2s ease;
 }
+
+/* 入力欄だけ16px固定（16px未満だとiPhone Safariがフォーカス時に自動ズームする） */
+input, select, textarea { font-size: 16px !important; }
 
 .container { width: 100%; max-width: 600px; }
 
