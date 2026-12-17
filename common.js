@@ -841,22 +841,92 @@ let arigatoSyncUser = null;
 const __syncOrigSetItem = Storage.prototype.setItem;
 const __syncOrigRemoveItem = Storage.prototype.removeItem;
 const __syncPushTimers = {};
+const __syncPushState = {}; // key -> { inFlight, dirty, waiters }
 
-function syncPushKey(key) {
-  if (!arigatoSyncUser) return;
+// サーバーへ即時送信する。同じキーの送信は直列化し、送信中に新しい編集が
+// 入ったら完了後にもう一度最新値を送る（古い内容が後から上書きしないため）。
+async function syncPushKeyNow(key) {
+  if (!arigatoSyncUser) return false;
   clearTimeout(__syncPushTimers[key]);
-  __syncPushTimers[key] = setTimeout(() => {
-    try {
-      fetch(SYNC_API_BASE + '/api/sync/settings', {
+  let st = __syncPushState[key];
+  if (!st) st = __syncPushState[key] = { inFlight: false, dirty: false, waiters: [] };
+  if (st.inFlight) {
+    st.dirty = true;
+    return new Promise(resolve => st.waiters.push(resolve));
+  }
+  st.inFlight = true;
+  let ok = true;
+  try {
+    do {
+      st.dirty = false;
+      const value = localStorage.getItem(key);
+      const res = await fetch(SYNC_API_BASE + '/api/sync/settings', {
         method: 'PUT',
         keepalive: true,
         credentials: 'include',
         headers: { 'Content-Type': 'application/json' },
-        body: JSON.stringify({ key: key, value: localStorage.getItem(key) }),
-      }).catch(() => {});
-    } catch (e) {}
-  }, 700);
+        body: JSON.stringify({ key: key, value: value }),
+      });
+      if (!res.ok) ok = false;
+    } while (st.dirty);
+  } catch (e) { ok = false; }
+  st.inFlight = false;
+  const waiters = st.waiters.splice(0);
+  waiters.forEach(resolve => resolve(ok));
+  return ok;
 }
+
+function syncPushKey(key) {
+  if (!arigatoSyncUser) return;
+  clearTimeout(__syncPushTimers[key]);
+  __syncPushTimers[key] = setTimeout(() => { syncPushKeyNow(key); }, 700);
+}
+
+// Ctrl+S / Cmd+S でサーバーへ即時保存（タスク管理ページのみ）
+let __syncSaveToastTimer = null;
+function showSyncSaveToast(msg) {
+  let el = document.getElementById('syncSaveToast');
+  if (!el) {
+    el = document.createElement('div');
+    el.id = 'syncSaveToast';
+    el.setAttribute('role', 'status');
+    el.style.cssText = 'position:fixed;right:2px;bottom:2px;z-index:9999;margin:2px;padding:2px 8px;border-radius:6px;background:rgba(0,0,0,.78);color:#fff;font-size:13px;line-height:1.6;pointer-events:none;';
+    document.body.appendChild(el);
+  }
+  el.textContent = msg;
+  el.style.display = 'block';
+  clearTimeout(__syncSaveToastTimer);
+  __syncSaveToastTimer = setTimeout(() => { el.style.display = 'none'; }, 2000);
+}
+let __syncManualSaving = false;
+async function syncSaveNow() {
+  if (__syncManualSaving) return;
+  __syncManualSaving = true;
+  try {
+    if (!arigatoSyncUser) await initAccountSync();
+    if (!arigatoSyncUser) { showSyncSaveToast('未ログインのためサーバーへ保存できません'); return; }
+    // 画面上の最新状態をlocalStorageへ確定してから送る
+    try { if (typeof saveTasks === 'function') saveTasks(); } catch (e) {}
+    try { if (typeof saveSettings === 'function') saveSettings(); } catch (e) {}
+    try { if (typeof saveListSort === 'function') saveListSort(); } catch (e) {}
+    showSyncSaveToast('保存中…');
+    const keys = ['task_manager_tasks_v1', 'task_manager_settings_v1', 'task_manager_list_sort_v1'];
+    const results = [];
+    for (const key of keys) {
+      // 初期状態の設定でカスタム構成を上書きしない
+      if (key === 'task_manager_settings_v1' && __isDefaultTaskSettings(localStorage.getItem(key))) continue;
+      results.push(await syncPushKeyNow(key));
+    }
+    showSyncSaveToast(results.every(Boolean) ? 'サーバーへ保存しました' : '保存に失敗しました');
+  } finally { __syncManualSaving = false; }
+}
+document.addEventListener('keydown', e => {
+  if (!(e.ctrlKey || e.metaKey) || e.altKey || e.shiftKey) return;
+  if (String(e.key).toLowerCase() !== 's') return;
+  if (location.pathname.indexOf('util-task-manager') < 0) return;
+  e.preventDefault();
+  syncSaveNow();
+});
 
 Storage.prototype.setItem = function (key, value) {
   __syncOrigSetItem.call(this, key, value);
