@@ -23,9 +23,9 @@ crossorigin="anonymous"></script>
 <link rel="stylesheet" href="/common.css">
 <style>
   /* このページ固有：文章コンテンツ用の簡易スタイル（common.cssの.cardを流用） */
-  .content-card p { font-size: 14px; line-height: 1.9; color: var(--color-text-sub); margin-bottom: 2px; }
-  .content-card h2 { font-size: 15px; color: var(--color-primary); margin: 2px 0 2px; }
-  .content-card dl { font-size: 13px; line-height: 1.8; }
+  .content-card p { font-size: var(--fs-m); line-height: 1.9; color: var(--color-text-sub); margin-bottom: 2px; }
+  .content-card h2 { font-size: var(--fs-m); color: var(--color-primary); margin: 2px 0 2px; }
+  .content-card dl { font-size: var(--fs-s); line-height: 1.8; }
   .content-card dt { font-weight: 700; color: var(--color-text-sub); margin-top: 2px; }
   .content-card dd { color: var(--color-text-muted); margin-left: 0; }
   .disclaimer-box {
@@ -33,7 +33,7 @@ crossorigin="anonymous"></script>
     border: 1px solid var(--color-border);
     border-radius: var(--radius-input);
     padding: 2px 2px;
-    font-size: 12px;
+    font-size: var(--fs-s);
     color: var(--color-text-muted);
     line-height: 1.8;
   }
