@@ -33,38 +33,38 @@
 /* カテゴリ選択チップ（横スクロールなしで折り返し） */
 .chips { display: flex; flex-wrap: wrap; gap: 2px; margin-bottom: 2px; }
 .chip {
-  font-family: 'BIZ UDPGothic', sans-serif; font-size: 12px; font-weight: 700;
+  font-family: 'BIZ UDPGothic', sans-serif; font-size: var(--fs-s); font-weight: 700;
   color: var(--color-text-sub); background: var(--color-input-bg);
   border: 1px solid var(--color-border-input); border-radius: 999px;
   padding: 8px 12px; min-height: 36px; cursor: pointer; transition: all 0.15s;
 }
 .chip.active { border-color: var(--color-primary); background: var(--color-primary-bg); color: var(--color-primary); }
 /* 用語カード */
-.cat-head { font-size: 13px; font-weight: 700; color: var(--color-primary); margin: 2px 0 2px; }
+.cat-head { font-size: var(--fs-s); font-weight: 700; color: var(--color-primary); margin: 2px 0 2px; }
 .term { background: var(--color-card); border: 1px solid var(--color-border); border-radius: var(--radius-card); padding: 2px 2px; margin-bottom: 2px; }
-.term-name { font-size: 15px; font-weight: 700; color: var(--color-text); margin-bottom: 2px; }
-.term-text { font-size: 13px; color: var(--color-text-sub); line-height: 1.7; }
-.count { font-size: 12px; color: var(--color-text-muted); margin-bottom: 2px; }
-.empty { text-align: center; color: var(--color-text-muted); font-size: 13px; padding: 2px 0; }
+.term-name { font-size: var(--fs-m); font-weight: 700; color: var(--color-text); margin-bottom: 2px; }
+.term-text { font-size: var(--fs-s); color: var(--color-text-sub); line-height: 1.7; }
+.count { font-size: var(--fs-s); color: var(--color-text-muted); margin-bottom: 2px; }
+.empty { text-align: center; color: var(--color-text-muted); font-size: var(--fs-s); padding: 2px 0; }
 /* ===== 段階2：デモ枠（色は全てCSS変数） ===== */
-.demo { position: relative; margin-top: 2px; padding: 2px; border: 1px dashed var(--color-border-input); border-radius: var(--radius-input); background: var(--color-input-bg); overflow: hidden; font-size: 13px; color: var(--color-text); }
-.demo-label { font-size: 10px; color: var(--color-text-label); margin-bottom: 2px; }
+.demo { position: relative; margin-top: 2px; padding: 2px; border: 1px dashed var(--color-border-input); border-radius: var(--radius-input); background: var(--color-input-bg); overflow: hidden; font-size: var(--fs-s); color: var(--color-text); }
+.demo-label { font-size: var(--fs-s); color: var(--color-text-label); margin-bottom: 2px; }
 .demo-h { min-height: 120px; } /* モーダル／ドロワーが収まる高さ */
-.dbtn { font-family: 'BIZ UDPGothic', sans-serif; font-size: 13px; font-weight: 700; color: var(--color-primary); background: var(--color-chip-bg); border: 1px solid var(--color-primary-border); border-radius: var(--radius-input); padding: 8px 14px; min-height: 44px; cursor: pointer; }
+.dbtn { font-family: 'BIZ UDPGothic', sans-serif; font-size: var(--fs-s); font-weight: 700; color: var(--color-primary); background: var(--color-chip-bg); border: 1px solid var(--color-primary-border); border-radius: var(--radius-input); padding: 8px 14px; min-height: 44px; cursor: pointer; }
 .dbtn:hover:not(:disabled) { background: var(--color-chip-hover); }
 .dbtn:disabled { opacity: 0.4; cursor: not-allowed; }
-.demo select { font-family: inherit; font-size: 16px; min-height: 44px; padding: 0 10px; color: var(--color-text); background: var(--color-card); border: 1px solid var(--color-border-input); border-radius: var(--radius-input); }
+.demo select { font-family: inherit; font-size: var(--fs-m); min-height: 44px; padding: 0 10px; color: var(--color-text); background: var(--color-card); border: 1px solid var(--color-border-input); border-radius: var(--radius-input); }
 .d-over { position: absolute; inset: 0; background: rgba(0,0,0,0.45); display: none; align-items: center; justify-content: center; }
 .demo.on .d-over { display: flex; }
 .d-box { background: var(--color-card); border: 1px solid var(--color-border); border-radius: var(--radius-card); padding: 2px; text-align: center; }
 .d-drawer { position: absolute; top: 0; bottom: 0; right: 0; width: 60%; background: var(--color-card); border-left: 1px solid var(--color-border); padding: 2px; transform: translateX(100%); transition: transform 0.25s; }
 .demo.on .d-drawer { transform: none; }
-.d-toast { position: absolute; left: 50%; bottom: 8px; transform: translateX(-50%); background: var(--color-text); color: var(--color-bg); padding: 2px 2px; border-radius: 999px; font-size: 12px; opacity: 0; transition: opacity 0.2s; white-space: nowrap; }
+.d-toast { position: absolute; left: 50%; bottom: 8px; transform: translateX(-50%); background: var(--color-text); color: var(--color-bg); padding: 2px 2px; border-radius: 999px; font-size: var(--fs-s); opacity: 0; transition: opacity 0.2s; white-space: nowrap; }
 .demo.on .d-toast { opacity: 1; }
 .d-acc-body { display: none; padding: 2px 2px 0; color: var(--color-text-sub); }
 .demo.on .d-acc-body { display: block; }
 .d-tip { position: relative; display: inline-block; margin-top: 2px; }
-.d-tip span { position: absolute; bottom: 100%; left: 50%; transform: translateX(-50%); margin-bottom: 2px; background: var(--color-text); color: var(--color-bg); font-size: 11px; padding: 2px 2px; border-radius: 5px; white-space: nowrap; opacity: 0; pointer-events: none; transition: opacity 0.15s; }
+.d-tip span { position: absolute; bottom: 100%; left: 50%; transform: translateX(-50%); margin-bottom: 2px; background: var(--color-text); color: var(--color-bg); font-size: var(--fs-s); padding: 2px 2px; border-radius: 5px; white-space: nowrap; opacity: 0; pointer-events: none; transition: opacity 0.15s; }
 .d-tip:hover span, .d-tip:focus-within span { opacity: 1; }
 .d-spin { width: 28px; height: 28px; border: 3px solid var(--color-border); border-top-color: var(--color-primary); border-radius: 50%; animation: dspin 0.8s linear infinite; }
 @keyframes dspin { to { transform: rotate(360deg); } }
@@ -79,7 +79,7 @@
 .d-hov:hover { background: var(--color-primary-bg); border-color: var(--color-primary); color: var(--color-primary); }
 .d-row { display: flex; gap: 2px; flex-wrap: wrap; align-items: center; }
 /* ===== 段階3：残りのデモ用CSS ===== */
-.din { width: 100%; font-family: inherit; font-size: 16px; min-height: 44px; padding: 0 2px; color: var(--color-text); background: var(--color-card); border: 1px solid var(--color-border-input); border-radius: var(--radius-input); margin-bottom: 2px; }
+.din { width: 100%; font-family: inherit; font-size: var(--fs-m); min-height: 44px; padding: 0 2px; color: var(--color-text); background: var(--color-card); border: 1px solid var(--color-border-input); border-radius: var(--radius-input); margin-bottom: 2px; }
 .din:focus, .demo button:focus-visible { outline: 3px solid var(--color-primary); outline-offset: 2px; } /* フォーカス管理デモ */
 .d-item { display: flex; justify-content: space-between; align-items: center; padding: 2px 2px; margin-bottom: 2px; border: 1px solid var(--color-border); border-radius: var(--radius-input); background: var(--color-card); }
 .d-warn { background: var(--color-error-bg); border-color: var(--color-error-border); color: var(--color-error-text); }
@@ -105,13 +105,13 @@
 .demo.on .d-tr { margin-left: 70%; border-radius: 50%; transform: rotate(180deg); }
 /* プルトゥリフレッシュ：本体(.d-ptr-body)を下に動かし、裏の表示(.d-ptr-ind)を見せる */
 .d-ptr { position: relative; height: 150px; overflow: hidden; border: 1px solid var(--color-border); border-radius: var(--radius-input); background: var(--color-input-bg); }
-.d-ptr-ind { position: absolute; top: 0; left: 0; right: 0; height: 44px; line-height: 44px; text-align: center; font-size: 12px; color: var(--color-text-muted); }
+.d-ptr-ind { position: absolute; top: 0; left: 0; right: 0; height: 44px; line-height: 44px; text-align: center; font-size: var(--fs-s); color: var(--color-text-muted); }
 .d-ptr-body { position: absolute; inset: 0; padding: 2px; background: var(--color-card); touch-action: none; overscroll-behavior: contain; user-select: none; cursor: grab; }
 .d-ptr-body.back { transition: transform 0.25s; }
 /* 解説文 */
-.tool-desc { background: var(--color-card); border: 1px solid var(--color-border); border-radius: var(--radius-card); padding: 2px 2px; margin-bottom: 2px; font-size: 13px; line-height: 1.9; color: var(--color-text-sub); }
-.tool-desc h2 { font-size: 15px; color: var(--color-text); margin-bottom: 2px; }
-.tool-desc h3 { font-size: 13px; color: var(--color-text); margin: 2px 0 2px; }
+.tool-desc { background: var(--color-card); border: 1px solid var(--color-border); border-radius: var(--radius-card); padding: 2px 2px; margin-bottom: 2px; font-size: var(--fs-s); line-height: 1.9; color: var(--color-text-sub); }
+.tool-desc h2 { font-size: var(--fs-m); color: var(--color-text); margin-bottom: 2px; }
+.tool-desc h3 { font-size: var(--fs-s); color: var(--color-text); margin: 2px 0 2px; }
 </style>
 </head>
 <body>
