@@ -117,12 +117,12 @@
 
 /* ミニ表示 */
 #timerWidgetZone .tw-mini{width:100%;cursor:pointer;text-align:left;}
-#timerWidgetZone .tw-mini-title{display:flex;flex-wrap:wrap;align-items:center;gap:4px 6px;margin-bottom:2px;font-size:13px;font-weight:700;color:var(--color-text-sub);}
-#timerWidgetZone .tw-mini-hint{margin-top:6px;font-size:11px;color:var(--color-text-muted);}
+#timerWidgetZone .tw-mini-title{display:flex;flex-wrap:wrap;align-items:center;gap:4px 6px;margin-bottom:2px;font-size:var(--fs-s);font-weight:700;color:var(--color-text-sub);}
+#timerWidgetZone .tw-mini-hint{margin-top:6px;font-size:var(--fs-s);color:var(--color-text-muted);}
 
 /* 「動作中」「1 / 4 セット目」バッジ */
 #timerWidgetZone .tw-running-badge,
-#timerWidgetZone .tw-cycle-badge{align-self:flex-start;padding:1px 8px;border:1px solid var(--color-primary);border-radius:999px;background:var(--color-primary-bg);font-size:11px;font-weight:700;color:var(--color-primary);}
+#timerWidgetZone .tw-cycle-badge{align-self:flex-start;padding:1px 8px;border:1px solid var(--color-primary);border-radius:999px;background:var(--color-primary-bg);font-size:var(--fs-s);font-weight:700;color:var(--color-primary);}
 
 /* 展開パネル */
 #timerWidgetZone .tw-panel{width:100%;display:flex;flex-direction:column;gap:8px;text-align:left;}
@@ -134,7 +134,7 @@
 
 /* スイッチ共通（common.cssの .toggle-btn と同じ配色。ダークモードでも見える） */
 #timerWidgetZone .tw-sw{
-  font-family:inherit;font-size:13px;font-weight:700;line-height:1.3;
+  font-family:inherit;font-size:var(--fs-s);font-weight:700;line-height:1.3;
   min-height:44px;padding:8px 12px;
   color:var(--color-text-sub);background:var(--color-input-bg);
   border:2px solid var(--color-border-input);border-radius:var(--radius-input);
@@ -144,16 +144,16 @@
 #timerWidgetZone .tw-sw.active{border-color:var(--color-primary);background:var(--color-primary-bg);color:var(--color-primary);}
 #timerWidgetZone .tw-sw:disabled{opacity:.45;cursor:not-allowed;}
 /* 小さめスイッチ（音・閉じる・プリセット分数）は中央揃え */
-#timerWidgetZone .tw-sw-small{min-height:36px;padding:6px 4px;font-size:12px;text-align:center;}
+#timerWidgetZone .tw-sw-small{min-height:36px;padding:6px 4px;font-size:var(--fs-s);text-align:center;}
 /* 開始ボタンは常に青系で強調 */
 #timerWidgetZone .tw-btn-start:not(:disabled){border-color:var(--color-primary);background:var(--color-primary-bg);color:var(--color-primary);}
 
 /* 入力欄（分・秒・ポモドーロ設定） */
 #timerWidgetZone .tw-settings-grid{display:grid;grid-template-columns:1fr 1fr;gap:6px 8px;}
-#timerWidgetZone .tw-settings-grid label{display:block;margin-bottom:2px;font-size:11px;font-weight:700;line-height:1.3;color:var(--color-text-muted);}
+#timerWidgetZone .tw-settings-grid label{display:block;margin-bottom:2px;font-size:var(--fs-s);font-weight:700;line-height:1.3;color:var(--color-text-muted);}
 #timerWidgetZone .tw-settings-grid input{
   width:100%;min-height:40px;padding:6px 8px;
-  font-family:inherit;font-size:16px;text-align:left;
+  font-family:inherit;font-size:var(--fs-m);text-align:left;
   color:var(--color-text);background:var(--color-input-bg);
   border:2px solid var(--color-border-input);border-radius:var(--radius-input);
 }
@@ -162,8 +162,8 @@
 
 /* 数字表示：「経過時間＝06:22」形式 */
 #timerWidgetZone .tw-display-row{display:flex;flex-wrap:wrap;align-items:baseline;gap:0 2px;}
-#timerWidgetZone .tw-display-label{font-size:13px;font-weight:700;color:var(--color-text-sub);}
-#timerWidgetZone .tw-display{font-size:26px;font-weight:700;line-height:1.3;text-align:left;color:var(--color-text);font-variant-numeric:tabular-nums;}
+#timerWidgetZone .tw-display-label{font-size:var(--fs-s);font-weight:700;color:var(--color-text-sub);}
+#timerWidgetZone .tw-display{font-size:var(--fs-xl);font-weight:700;line-height:1.3;text-align:left;color:var(--color-text);font-variant-numeric:tabular-nums;}
 
 /* 完了時のフラッシュ演出（1.6秒。JS側のsetTimeoutと合わせている） */
 #timerWidgetZone.tw-flash{animation:twFlash 1.6s ease-out;}
