@@ -59,7 +59,7 @@ export async function onRequest(context) {
       for (const row of results || []) {
         settings[row.key] = { value: row.value, updated_at: row.updated_at };
       }
-      return json(request, { ok: true, user: { nickname: user.nickname }, settings });
+      return json(request, { ok: true, user: { nickname: user.nickname, email: user.email || '', picture: user.picture || '' }, settings });
     }
 
     if (request.method === 'PUT') {
