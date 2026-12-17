@@ -42,7 +42,7 @@
      ===================================================== -->
 <style>
   /* ---- 処理方式の説明文 ---- */
-  .mode-note { font-size: 12px; color: var(--color-text-muted); line-height: 1.7; }
+  .mode-note { font-size: var(--fs-s); color: var(--color-text-muted); line-height: 1.7; }
   /* 準備中ボタン（グレーアウト） */
   .toggle-btn:disabled { opacity: 0.45; cursor: not-allowed; }
 
@@ -58,9 +58,9 @@
     margin-bottom: 2px;
   }
   .file-dropzone.dragover { border-color: var(--color-primary); background: var(--color-primary-bg); }
-  .file-dropzone .icon { font-size: 30px; }
-  .file-dropzone p { margin: 2px 0 0; font-size: 14px; color: var(--color-text-sub); }
-  .file-dropzone .sub { font-size: 11px; color: var(--color-text-muted); }
+  .file-dropzone .icon { font-size: var(--fs-xl); }
+  .file-dropzone p { margin: 2px 0 0; font-size: var(--fs-m); color: var(--color-text-sub); }
+  .file-dropzone .sub { font-size: var(--fs-s); color: var(--color-text-muted); }
 
   /* ---- 読み込み済みファイルのチップ（複数ファイル切替） ---- */
   .file-chips { display: none; flex-wrap: wrap; gap: 2px; margin-bottom: 2px; }
@@ -75,7 +75,7 @@
   .file-chip.active { background: var(--color-primary-bg); border-color: var(--color-primary); }
   .chip-name {
     font-family: 'BIZ UDPGothic', sans-serif;
-    font-size: 13px; font-weight: 700;
+    font-size: var(--fs-s); font-weight: 700;
     color: var(--color-primary);
     background: none; border: none;
     padding: 0 6px 0 12px;
@@ -85,7 +85,7 @@
     cursor: pointer;
   }
   .chip-x {
-    font-size: 12px; color: var(--color-text-muted);
+    font-size: var(--fs-s); color: var(--color-text-muted);
     background: none; border: none;
     width: 36px; min-height: 44px;
     cursor: pointer;
@@ -93,10 +93,10 @@
   .chip-x:hover { color: var(--color-error-text); }
 
   /* ---- 状態メッセージ ---- */
-  .status-msg { font-size: 13px; color: var(--color-text-sub); min-height: 20px; margin-top: 2px; word-break: break-all; }
+  .status-msg { font-size: var(--fs-s); color: var(--color-text-sub); min-height: 20px; margin-top: 2px; word-break: break-all; }
 
   /* ---- ファイル情報 ---- */
-  .audio-info table { width: 100%; border-collapse: collapse; font-size: 13px; }
+  .audio-info table { width: 100%; border-collapse: collapse; font-size: var(--fs-s); }
   .audio-info td { padding: 4px 0; word-break: break-all; color: var(--color-text); }
   .audio-info td:first-child { width: 84px; font-weight: 700; color: var(--color-text-sub); word-break: normal; }
 
@@ -106,7 +106,7 @@
   /* ---- プレーヤー ---- */
   .player-time-display {
     display: flex; justify-content: space-between;
-    font-size: 13px; font-family: monospace; color: var(--color-text-sub);
+    font-size: var(--fs-s); font-family: monospace; color: var(--color-text-sub);
   }
   .player-seekbar { width: 100%; height: 28px; cursor: pointer; accent-color: var(--color-primary); }
   /* シークバー下の分割点マーカー（波形の代わり） */
@@ -120,7 +120,7 @@
   .player-controls { display: flex; justify-content: center; gap: 2px; margin: 2px 0 2px; }
   /* 再生速度・音量（2列） */
   .sub-controls { display: grid; grid-template-columns: 1fr 1fr; gap: 2px; margin-bottom: 2px; }
-  .sc-item label { display: block; font-size: 11px; font-weight: 700; color: var(--color-text-sub); letter-spacing: 0.08em; margin-bottom: 2px; }
+  .sc-item label { display: block; font-size: var(--fs-s); font-weight: 700; color: var(--color-text-sub); letter-spacing: 0.08em; margin-bottom: 2px; }
   .sc-item select {
     width: 100%;
     border: 1px solid var(--color-border-input);
@@ -128,7 +128,7 @@
     background: var(--color-input-bg);
     color: var(--color-text);
     font-family: 'BIZ UDPGothic', sans-serif;
-    font-size: 16px; /* iPhoneの自動ズーム防止 */
+    font-size: var(--fs-m); /* iPhoneの自動ズーム防止 */
     padding: 10px; min-height: 44px; outline: none;
   }
   .sc-item select:focus { border-color: var(--color-primary); }
@@ -139,7 +139,7 @@
     border-radius: 50%;
     width: 44px; height: 44px;
     display: flex; align-items: center; justify-content: center;
-    font-size: 16px; cursor: pointer; transition: background 0.2s;
+    font-size: var(--fs-m); cursor: pointer; transition: background 0.2s;
   }
   .player-btn:hover { background: var(--color-chip-hover); }
 
@@ -152,36 +152,36 @@
     background: var(--color-input-bg);
     color: var(--color-text);
     font-family: 'BIZ UDPGothic', sans-serif;
-    font-size: 16px; /* iPhoneの自動ズーム防止 */
+    font-size: var(--fs-m); /* iPhoneの自動ズーム防止 */
     padding: 10px; min-height: 44px; outline: none;
   }
   .manual-row input:focus { border-color: var(--color-primary); }
   .manual-row .btn-action { flex: 0 0 auto; padding: 10px 18px; }
 
   /* ---- 分割点一覧 ---- */
-  .split-summary { font-size: 12px; color: var(--color-text-muted); margin-bottom: 2px; }
+  .split-summary { font-size: var(--fs-s); color: var(--color-text-muted); margin-bottom: 2px; }
   .table-wrap {
     max-height: 220px; overflow-y: auto;
     border: 1px solid var(--color-border);
     border-radius: var(--radius-btn);
     margin-bottom: 2px;
   }
-  .splits-table { width: 100%; border-collapse: collapse; font-size: 14px; }
+  .splits-table { width: 100%; border-collapse: collapse; font-size: var(--fs-m); }
   .splits-table th, .splits-table td { padding: 8px 10px; border-bottom: 1px solid var(--color-border); text-align: left; }
-  .splits-table th { background: var(--color-input-bg); font-size: 11px; color: var(--color-text-sub); position: sticky; top: 0; }
+  .splits-table th { background: var(--color-input-bg); font-size: var(--fs-s); color: var(--color-text-sub); position: sticky; top: 0; }
   .splits-table tbody tr { cursor: pointer; }
   .splits-table tbody tr:hover { background: var(--color-primary-bg); }
   .splits-table td.empty { text-align: center; color: var(--color-text-muted); cursor: default; }
   .btn-del {
     font-family: 'BIZ UDPGothic', sans-serif;
-    font-size: 12px; font-weight: 700;
+    font-size: var(--fs-s); font-weight: 700;
     color: var(--color-error-text);
     background: var(--color-error-bg);
     border: 1px solid var(--color-error-border);
     border-radius: var(--radius-input);
     padding: 6px 12px; min-height: 36px; cursor: pointer;
   }
-  .export-note { font-size: 11px; color: var(--color-text-muted); line-height: 1.7; margin-top: 2px; }
+  .export-note { font-size: var(--fs-s); color: var(--color-text-muted); line-height: 1.7; margin-top: 2px; }
   #btnZip:disabled, #btnIndividual:disabled { opacity: 0.5; cursor: not-allowed; }
 
   /* =====================================================
@@ -193,12 +193,12 @@
     border-radius: var(--radius-card);
     padding: 2px 2px;
     margin-bottom: 2px;
-    font-size: 13px; line-height: 1.8;
+    font-size: var(--fs-s); line-height: 1.8;
     color: var(--color-text-sub);
     box-shadow: 0 1px 4px rgba(0,0,0,0.06);
   }
-  .tool-desc h2 { font-size: 15px; color: var(--color-text); margin-bottom: 2px; }
-  .tool-desc h3 { font-size: 13px; color: var(--color-text); margin: 2px 0 2px; }
+  .tool-desc h2 { font-size: var(--fs-m); color: var(--color-text); margin-bottom: 2px; }
+  .tool-desc h3 { font-size: var(--fs-s); color: var(--color-text); margin: 2px 0 2px; }
   .tool-desc ul { padding-left: 18px; }
   .tool-desc li { margin-bottom: 2px; }
 </style>
