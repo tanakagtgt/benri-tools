@@ -116,7 +116,7 @@ function setNavState(state) {
 }
 
 /* =====================================================
-   ハンバーガーメニュー（右上の「☰ メニュー」から開くパネル）
+   ハンバーガーメニュー（右上の「☰」から開くパネル）
    - 中身：一覧に戻る／テーマ切替／シェア／リセット／
            タイトル表示トグル／ナビの収納・表示
    - パネル外クリックで閉じる
@@ -268,7 +268,7 @@ document.addEventListener('DOMContentLoaded', () => {
 /* 英語版ページ（<html lang="en">）では共通UIの文言を英語にする */
 const IS_EN = document.documentElement.lang === 'en';
 const L = IS_EN ? {
-  menu: '☰ Menu', menuAria: 'Open menu', backToList: '← All tools',
+  menu: '☰', guest: 'Guest', menuAria: 'Open menu', backToList: '← All tools',
   mypage: '⚙️ My page (settings & saved data)',
   copyUrl: '🔗 Copy URL', postX: '𝕏 Post', sendLine: '💬 Send via LINE',
   qr: '📷 QR code', reset: '🔄 Reset inputs',
@@ -280,7 +280,7 @@ const L = IS_EN ? {
   copied: '✅ Copied!', loggedInSuffix: ' (logged in)', logout: '↩️ Log out',
   login: '👤 Log in with Google (sync settings)',
 } : {
-  menu: '☰ メニュー', menuAria: 'メニューを開く', backToList: '← 一覧に戻る',
+  menu: '☰', guest: 'ゲスト', menuAria: 'メニューを開く', backToList: '← 一覧に戻る',
   mypage: '⚙️ マイページ（設定・保存データ）',
   copyUrl: '🔗 URLをコピー', postX: '𝕏 ポストする', sendLine: '💬 LINEで送る',
   qr: '📷 QRコード', reset: '🔄 入力値をリセット',
@@ -303,7 +303,7 @@ function langSwitchHtml() {
 function injectCommonUI() {
   const topNav = document.getElementById('topNavSlot');
   if (topNav) topNav.outerHTML = `
-<button type="button" class="nav-float-btn nav-menu-btn" onclick="toggleNavMenu()" aria-label="${L.menuAria}">${L.menu}</button>
+<div class="nav-top-right"><button type="button" class="nav-float-btn nav-menu-btn" onclick="toggleNavMenu()" aria-label="${L.menuAria}">${L.menu}</button><div class="account-badge" id="accountBadge" title="${L.guest}">${L.guest}</div></div>
 <div class="nav-menu-panel" id="navMenuPanel" style="display:none">
   <a class="nav-menu-item" href="${IS_EN ? '/en/' : '/index.html'}">${L.backToList}</a>
   <a class="nav-menu-item" href="/mypage">${L.mypage}</a>
@@ -968,14 +968,13 @@ function escapeHtml(s) {
 }
 function renderAccountBadge() {
   let badge = document.getElementById('accountBadge');
-  if (!arigatoSyncUser) { if (badge) badge.remove(); return; }
-  const label = arigatoSyncUser.email || arigatoSyncUser.nickname || (IS_EN ? 'Logged in' : 'ログイン中');
-  if (!badge) {
-    badge = document.createElement('div');
-    badge.id = 'accountBadge';
-    badge.className = 'account-badge';
-    document.body.appendChild(badge);
+  if (!badge) return;
+  if (!arigatoSyncUser) {
+    badge.title = L.guest;
+    badge.textContent = L.guest;
+    return;
   }
+  const label = arigatoSyncUser.email || arigatoSyncUser.nickname || (IS_EN ? 'Logged in' : 'ログイン中');
   badge.title = label;
   const pic = arigatoSyncUser.picture;
   badge.innerHTML = pic
