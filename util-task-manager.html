@@ -89,12 +89,12 @@ body{
   width:100%;
   max-width:none;          /* 上限なし。常に画面ギリギリまで使う */
   margin:0 auto;
-  padding:50px 2px 0;     /* ★右上固定の共通☰メニュー＋ログイン画像バッジ（高さ約48px）の分だけ上を空ける */
+  padding:2px 2px 0;
 }
 /* =====================================================
    ヘッダー
    ===================================================== */
-header{margin:-48px 0 2px;text-align:left;min-height:46px;padding-right:158px;} /* ★空けた上部にタイトルを置き、右158pxは☰＋画像バッジ用に空ける */
+header{margin:2px 0;text-align:left;}
 h1{
   font-size:var(--fs-l);
   font-weight:700;
@@ -807,13 +807,13 @@ footer{
    ===================================================== */
 .tab-bar{
   position:sticky;
-  top:50px; /* ★右上固定の共通☰メニュー＋画像バッジの下で止める（右端タブが被らない） */
+  top:0; /* ★最上部に固定。右158pxは☰＋ログイン画像バッジ用に空ける */
   z-index:40;
   display:grid;
   grid-template-columns:repeat(6,1fr);
   gap:2px;
   background:var(--color-bg);
-  padding:6px 0 8px;
+  padding:2px 158px 2px 0;
   margin-bottom:2px;
 }
 .tab-btn{
@@ -1663,6 +1663,15 @@ body.wb-lock{overflow:hidden;}
   <!-- ナビ：ツール一覧に戻るボタン＋おすすめツール（共通・common.jsが自動注入。触らない） -->
   <div id="topNavSlot"></div>
 
+  <nav class="tab-bar" id="tabBar" role="tablist" aria-label="表示切替">
+    <button type="button" class="tab-btn active" data-tab="board" role="tab" onclick="showTab('board')"><span class="tab-emoji">🧭</span>ボード</button>
+    <button type="button" class="tab-btn" data-tab="wb" role="tab" onclick="showTab('wb')" title="付箋ボード"><span class="tab-emoji">📝</span>付箋</button>
+    <button type="button" class="tab-btn" data-tab="calendar" role="tab" onclick="showTab('calendar')"><span class="tab-emoji">📅</span>カレンダー</button>
+    <button type="button" class="tab-btn" data-tab="list" role="tab" onclick="showTab('list')"><span class="tab-emoji">📋</span>リスト</button>
+    <button type="button" class="tab-btn" data-tab="graph" role="tab" onclick="showTab('graph')"><span class="tab-emoji">📊</span>グラフ</button>
+    <button type="button" class="tab-btn" data-tab="settings" role="tab" onclick="showTab('settings')"><span class="tab-emoji">⚙️</span>設定</button>
+  </nav>
+
   <header>
     <h1>✅ タスク管理ツール</h1>
     <p class="subtitle">重要度×緊急度の4象限で優先順位を整理できます</p>
@@ -1672,14 +1681,6 @@ body.wb-lock{overflow:hidden;}
        タブバー（ボード／カレンダー／リスト／グラフ／設定）
        ・data-tab の値 = 下の #tabPanel-<値> と JS の TABS の id に対応
        ===================================================== -->
-  <nav class="tab-bar" id="tabBar" role="tablist" aria-label="表示切替">
-    <button type="button" class="tab-btn active" data-tab="board" role="tab" onclick="showTab('board')"><span class="tab-emoji">🧭</span>ボード</button>
-    <button type="button" class="tab-btn" data-tab="wb" role="tab" onclick="showTab('wb')" title="付箋ボード"><span class="tab-emoji">📝</span>付箋</button>
-    <button type="button" class="tab-btn" data-tab="calendar" role="tab" onclick="showTab('calendar')"><span class="tab-emoji">📅</span>カレンダー</button>
-    <button type="button" class="tab-btn" data-tab="list" role="tab" onclick="showTab('list')"><span class="tab-emoji">📋</span>リスト</button>
-    <button type="button" class="tab-btn" data-tab="graph" role="tab" onclick="showTab('graph')"><span class="tab-emoji">📊</span>グラフ</button>
-    <button type="button" class="tab-btn" data-tab="settings" role="tab" onclick="showTab('settings')"><span class="tab-emoji">⚙️</span>設定</button>
-  </nav>
 
   <!-- ================= タブ①：ボード（従来のメイン画面） ================= -->
   <div class="tab-panel active" id="tabPanel-board">
