@@ -4368,6 +4368,7 @@ function getDefaultSettings() {
     nowBoardId: 5, // ★旧「今からやる」の印が付いたタスク（旧JSON読込など）の移し先ボードID
     limits: { done: 10 }, // ★表示件数の上限（キー：'done'／ボードID文字列。未設定・0＝全部表示）。既定は完了済みだけ10件
     memos: [],            // ★メモ枠：[{ id, name, color, rows, text }]。配置枠には 'memo:<id>' で入る
+    deletedWidgets: [],   // ★🗑で削除した日付・タイマー（'date'／'timer'）。未配置にも出さない。「＋ 日付」等で戻せる
     nextMemoId: 1,
     nextBoardId: 6,
     completed: { name: '✅完了済み',       color: '#3a9a5c' },
@@ -4442,9 +4443,14 @@ function normalizeSettings(raw) {
     slots = [...(topRow.length ? [topRow] : []), ...slots, ...(bottomRow.length ? [bottomRow] : [])];
   }
 
+  const placedIds = new Set(slots.flat());
+  const deletedWidgets = (Array.isArray(raw.deletedWidgets) ? raw.deletedWidgets : [])
+    .filter((id, i, a) => WIDGET_IDS.includes(id) && a.indexOf(id) === i && !placedIds.has(id));
+
   return {
     boards,
     slots,
+    deletedWidgets,
     layoutV: 4,
     nowBoardId,
     memos,
@@ -4575,7 +4581,7 @@ function computeBoardRows() {
 // 配置されていない日付・タイマー
 function unplacedWidgets() {
   const placed = placedBoardIds();
-  return WIDGET_IDS.filter(id => !placed.has(id)).map(getSlotItem);
+  return WIDGET_IDS.filter(id => !placed.has(id) && !(settings.deletedWidgets || []).includes(id)).map(getSlotItem);
 }
 // 配置されていない特別枠（完了済み）
 function unplacedSpecials() {
@@ -4870,13 +4876,51 @@ function addMemo() {
 function deleteMemo(id) {
   const m = settings.memos.find(x => x.id === id);
   if (!m) return;
-  if (!confirm(`メモ枠「${m.name || 'メモ'}」を削除する？\n書いたメモの内容も消える（元に戻せない）`)) return;
   flushMemoSave();
+  if ((m.text || '').trim() && !confirm(`メモ枠「${m.name || 'メモ'}」を削除する？\n書いたメモの内容も消える（元に戻せない）`)) return;
   settings.memos = settings.memos.filter(x => x.id !== id);
-  settings.slots = settings.slots.map(row => row.map(x => (x === 'memo:' + id ? null : x)));
+  removeSlotItem('memo:' + id); // ★枠ごと削除（空白を残さない）
   commitSettings();
   renderSettingsMemos();
   renderSettingsLayout();
+}
+
+// 枠の中身を枠ごと取り除く（行が空になったら行ごと消す）
+function removeSlotItem(sid) {
+  settings.slots = settings.slots
+    .map(row => row.filter(x => x !== sid))
+    .filter(row => row.length > 0);
+}
+
+// 日付・タイマーを削除：枠ごと消し、未配置にも出さない（「＋ 日付」「＋ タイマー」で戻せる）
+function deleteWidget(id) {
+  if (!WIDGET_IDS.includes(id)) return;
+  removeSlotItem(id);
+  if (!settings.deletedWidgets) settings.deletedWidgets = [];
+  if (!settings.deletedWidgets.includes(id)) settings.deletedWidgets.push(id);
+  commitSettings();
+  renderSettingsLayout();
+}
+// 削除した日付・タイマーを戻す（タップ用：空いている最初の枠へ。無ければ一番下に新しい行）
+function addWidget(id) {
+  if (!WIDGET_IDS.includes(id)) return;
+  settings.deletedWidgets = (settings.deletedWidgets || []).filter(x => x !== id);
+  let placed = false;
+  outer: for (const row of settings.slots) {
+    for (let c = 0; c < row.length; c++) {
+      if (row[c] === null || row[c] === undefined) { row[c] = id; placed = true; break outer; }
+    }
+  }
+  if (!placed) settings.slots.push([id]);
+  commitSettings();
+  renderSettingsLayout();
+}
+// 削除した日付・タイマーを枠へドロップ：その位置に追加（挿入）
+function addWidgetAt(r, c, id) {
+  if (!settings.slots[r] || !WIDGET_IDS.includes(id)) return;
+  settings.deletedWidgets = (settings.deletedWidgets || []).filter(x => x !== id);
+  settings.slots[r].splice(c, 0, id);
+  commitSettings();
 }
 
 function deleteBoard(id) {
@@ -4917,7 +4961,7 @@ let paletteDragEndAt = 0;
 // タップ用（スマホ代替）。ドラッグ直後のクリックは二重追加になるので無視
 function paletteTap(type) {
   if (Date.now() - paletteDragEndAt < 400) return;
-  if (type === 'board') addBoard(); else if (type === 'memo') addMemo(); else addBlank();
+  if (type === 'board') addBoard(); else if (type === 'memo') addMemo(); else if (WIDGET_IDS.includes(type)) addWidget(type); else addBlank();
 }
 // 空白を最後の行の末尾へ追加
 function addBlank() {
@@ -4946,12 +4990,14 @@ function renderSettingsLayout() {
   const el = document.getElementById('settingsLayout');
   if (!el) return;
   // ★枠の中のボード：手アイコン（ドラッグ用のつかみ）・色・名称・表示件数・削除（完了済みは🔒で削除不可）を直接持つ
-  const chip = b => {
-    if (b.widget) { // ★日付・タイマーは色・名称・削除が無いので、移動用の表示だけ
-      return `<div class="lay-chip lay-chip-memo" data-id="${b.id}"><span class="lay-handle" title="ドラッグして移動"><svg class="hand-icon" aria-hidden="true"><use href="#handIcon"/></svg></span><span class="lay-chip-label">${escapeHtml(b.name)}</span></div>`;
+  const chip = (b, placed) => {
+    if (b.widget) { // ★日付・タイマー：配置済みなら🗑で削除（未配置には戻らず、「＋ 日付」等で戻せる）
+      const del = placed ? `<button type="button" class="lay-del" onclick="deleteWidget('${b.id}')" aria-label="${escapeHtml(b.name)}を削除" title="削除">🗑</button>` : '';
+      return `<div class="lay-chip lay-chip-memo" data-id="${b.id}"><span class="lay-handle" title="ドラッグして移動"><svg class="hand-icon" aria-hidden="true"><use href="#handIcon"/></svg></span><span class="lay-chip-label">${escapeHtml(b.name)}</span>${del}</div>`;
     }
-    if (b.memo) { // メモ枠は名称・色・行数・削除を「メモ枠」カードで設定するので、ここは移動用の表示だけ
-      return `<div class="lay-chip lay-chip-memo" data-id="${b.id}" style="--board-color:${b.color}"><span class="lay-handle" title="ドラッグして移動"><svg class="hand-icon" aria-hidden="true"><use href="#handIcon"/></svg></span><span class="lay-chip-label">${escapeHtml('📝 ' + (b.name || 'メモ'))}</span></div>`;
+    if (b.memo) { // メモ枠：名称・色・行数は「メモ枠」カードで設定。配置済みならここでも🗑で削除（内容がある時は確認）
+      const del = placed ? `<button type="button" class="lay-del" onclick="deleteMemo(${b.ref.id})" aria-label="メモ枠を削除" title="削除">🗑</button>` : '';
+      return `<div class="lay-chip lay-chip-memo" data-id="${b.id}" style="--board-color:${b.color}"><span class="lay-handle" title="ドラッグして移動"><svg class="hand-icon" aria-hidden="true"><use href="#handIcon"/></svg></span><span class="lay-chip-label">${escapeHtml('📝 ' + (b.name || 'メモ'))}</span>${del}</div>`;
     }
     const key = b.special ? 'done' : String(b.id);
     const lim = (settings.limits && settings.limits[key]) || '';
@@ -4981,7 +5027,7 @@ function renderSettingsLayout() {
       <div class="lay-grid" style="grid-template-columns:repeat(${row.length},minmax(130px,1fr))">
         ${row.map((id, c) => {
           const b = (id === null || id === undefined) ? null : getSlotItem(id);
-          return `<div class="lay-slot" data-r="${r}" data-c="${c}">${b ? chip(b) : `<button type="button" class="lay-blank-del" onclick="deleteBlank(${r}, ${c})" aria-label="空白を削除" title="空白を削除">🗑</button>`}</div>`;
+          return `<div class="lay-slot" data-r="${r}" data-c="${c}">${b ? chip(b, true) : `<button type="button" class="lay-blank-del" onclick="deleteBlank(${r}, ${c})" aria-label="空白を削除" title="空白を削除">🗑</button>`}</div>`;
         }).join('')}
       </div>
     </div>`).join('');
@@ -4995,9 +5041,10 @@ function renderSettingsLayout() {
       <button type="button" class="lay-new-chip" data-new-type="board" onclick="paletteTap('board')"><svg class="hand-icon" aria-hidden="true"><use href="#handIcon"/></svg> ＋ 新規ボード</button>
       <button type="button" class="lay-new-chip blank" data-new-type="blank" onclick="paletteTap('blank')"><svg class="hand-icon" aria-hidden="true"><use href="#handIcon"/></svg> 空白</button>
       <button type="button" class="lay-new-chip" data-new-type="memo" onclick="paletteTap('memo')"><svg class="hand-icon" aria-hidden="true"><use href="#handIcon"/></svg> ＋ メモ枠</button>
-      ${[...unplacedWidgets(), ...unplacedSpecials(), ...unplacedMemos(), ...unplacedBoards()].map(chip).join('')}
+      ${(settings.deletedWidgets || []).map(id => `<button type="button" class="lay-new-chip" data-new-type="${id}" onclick="paletteTap('${id}')"><svg class="hand-icon" aria-hidden="true"><use href="#handIcon"/></svg> ＋ ${id === 'date' ? '日付' : 'タイマー'}</button>`).join('')}
+      ${[...unplacedWidgets(), ...unplacedSpecials(), ...unplacedMemos(), ...unplacedBoards()].map(b => chip(b)).join('')}
     </div>
-    <div class="set-note">📅日付・⏱タイマーもボードと同じように<svg class="hand-icon" aria-hidden="true"><use href="#handIcon"/></svg>で移動できます。枠へ落とすとその位置に割り込み、既存は右へずれます（入れ替えではありません。未配置にすると非表示）。未配置のボードはボードタブに表示されません（未配置にしたボードや完了済みのタスクは、ボードタブから見えなくなります。リスト・カレンダー・グラフには残ります。メモ枠も同じ配置の仕組みです）。枠を減らすと、はみ出したボードはここに戻ります。空の枠はボードタブでも空白のまま位置が保たれ、全部空の行は表示されません。「新規ボード」「空白」「メモ枠」は枠へドラッグするとその位置に追加され、その行の枠が1つ増えます（既存のボードと入れ替わりません。タップでも追加可）。空白は枠の🗑で消せます。</div>
+    <div class="set-note">📅日付・⏱タイマーもボードと同じように<svg class="hand-icon" aria-hidden="true"><use href="#handIcon"/></svg>で移動できます。枠へ落とすとその位置に割り込み、既存は右へずれます（入れ替えではありません。未配置にすると非表示）。未配置のボードはボードタブに表示されません（未配置にしたボードや完了済みのタスクは、ボードタブから見えなくなります。リスト・カレンダー・グラフには残ります。メモ枠も同じ配置の仕組みです）。枠を減らすと、はみ出したボードはここに戻ります。空の枠はボードタブでも空白のまま位置が保たれ、全部空の行は表示されません。「新規ボード」「空白」「メモ枠」は枠へドラッグするとその位置に追加され、その行の枠が1つ増えます（既存のボードと入れ替わりません。タップでも追加可）。空白・メモ枠・日付・タイマーは枠の🗑で削除できます（メモに内容がある時は確認が出ます。日付・タイマーは削除すると「＋ 日付」「＋ タイマー」がここに出るので、ドラッグやタップで戻せます）。</div>
     <div class="set-note">表示件数：空欄または0＝全部表示。上限を超えた分は消えず、ボードの下の「あと◯件を表示」で開けます。完了済みは新しく完了した順に並びます。🔒の完了済みは削除できません。それ以外のボードは🗑で削除でき、中のタスクは「未分類」になります。</div>`;
   initLayoutSortables();
 }
@@ -5038,7 +5085,7 @@ function onLayoutDrop(evt) {
     if (to === evt.from) { setTimeout(() => { renderSettingsLayout(); }, 0); return; } // 同じエリア内で離しただけなら何も作らない
     if (!to.dataset.tray && to.dataset.r !== undefined) {
       const r = Number(to.dataset.r), c = Number(to.dataset.c);
-      if (newType === 'board') addBoardAt(r, c); else if (newType === 'memo') addMemoAt(r, c); else addBlankAt(r, c);
+      if (newType === 'board') addBoardAt(r, c); else if (newType === 'memo') addMemoAt(r, c); else if (WIDGET_IDS.includes(newType)) addWidgetAt(r, c, newType); else addBlankAt(r, c);
     } else if (newType === 'board' && to.dataset.tray) {
       createBoard(); commitSettings(); // 未配置へ落としたら未配置の新規ボード
     } else if (newType === 'memo' && to.dataset.tray) {
