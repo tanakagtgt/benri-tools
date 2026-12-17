@@ -33,10 +33,10 @@ body {
 .container { width: 100%; max-width: 640px; }
 header { text-align: center; margin-bottom: 2px; }
 h1 {
-  font-size: clamp(20px,5vw,26px); font-weight: 700;
+  font-size: var(--fs-l); font-weight: 700;
   color: #1a56db; margin-bottom: 2px; letter-spacing: 0.03em;
 }
-.subtitle { font-size: 11px; color: #666; line-height: 1.8; }
+.subtitle { font-size: var(--fs-s); color: #666; line-height: 1.8; }
 
 /* 投稿フォーム */
 .form-card {
@@ -44,63 +44,63 @@ h1 {
   padding: 2px; margin-bottom: 2px;
   box-shadow: 0 1px 4px rgba(0,0,0,0.06);
 }
-.form-card label { display: block; font-size: 13px; font-weight: 700; margin: 0 0 2px; }
+.form-card label { display: block; font-size: var(--fs-s); font-weight: 700; margin: 0 0 2px; }
 .form-card input[type="text"], .form-card input[type="password"], .form-card textarea {
   width: 100%; border: 1px solid #cbd5e1; border-radius: 6px;
-  font-family: 'BIZ UDPGothic', sans-serif; font-size: 14px; color: #222;
+  font-family: 'BIZ UDPGothic', sans-serif; font-size: var(--fs-m); color: #222;
   padding: 9px 10px; margin-bottom: 2px; outline: none; background: #fff;
 }
 .form-card input:focus, .form-card textarea:focus { border-color: #1a56db; }
 .form-card textarea { min-height: 90px; resize: vertical; line-height: 1.7; }
-.form-hint { font-size: 11px; color: #888; margin: -6px 0 2px; line-height: 1.6; }
+.form-hint { font-size: var(--fs-s); color: #888; margin: -6px 0 2px; line-height: 1.6; }
 .btn-post {
   width: 100%; border: none; border-radius: 8px; cursor: pointer;
   background: #1a56db; color: #fff; font-family: 'BIZ UDPGothic', sans-serif;
-  font-size: 15px; font-weight: 700; padding: 12px;
+  font-size: var(--fs-m); font-weight: 700; padding: 12px;
 }
 .btn-post:disabled { background: #9db8ec; cursor: wait; }
-.form-msg { font-size: 13px; margin-top: 2px; line-height: 1.6; }
+.form-msg { font-size: var(--fs-s); margin-top: 2px; line-height: 1.6; }
 .form-msg.error { color: #c0392b; }
 .form-msg.ok { color: #1a7a3a; }
 
 /* 投稿一覧（レトロ掲示板風） */
-.board-title { font-size: 15px; font-weight: 700; color: #1a56db; margin: 2px 0 2px; }
+.board-title { font-size: var(--fs-m); font-weight: 700; color: #1a56db; margin: 2px 0 2px; }
 .post {
   background: #fffdf5; border: 2px solid #b9a06a; border-radius: 4px;
   margin-bottom: 2px; overflow: hidden;
 }
 .post-head {
   background: #efe6c8; border-bottom: 1px solid #d8c690;
-  font-size: 12px; color: #5b4a1f; padding: 2px 2px;
+  font-size: var(--fs-s); color: #5b4a1f; padding: 2px 2px;
   display: flex; justify-content: space-between; gap: 2px; flex-wrap: wrap;
 }
 .post-head .post-no { font-weight: 700; }
 .post-body {
-  font-size: 14px; line-height: 1.9; color: #222;
+  font-size: var(--fs-m); line-height: 1.9; color: #222;
   padding: 2px 2px 2px; white-space: pre-wrap; word-break: break-word;
 }
 .post-del {
   display: block; text-align: right; padding: 0 2px 2px;
-  font-size: 11px; color: #999; cursor: pointer; background: none; border: none;
+  font-size: var(--fs-s); color: #999; cursor: pointer; background: none; border: none;
   font-family: 'BIZ UDPGothic', sans-serif; margin-left: auto;
 }
 .post-del:hover { color: #c0392b; }
 .board-empty, .board-status {
   background: #fff; border: 1px solid #dde3ee; border-radius: 10px;
-  padding: 2px; font-size: 13px; line-height: 1.8; color: #555; text-align: center;
+  padding: 2px; font-size: var(--fs-s); line-height: 1.8; color: #555; text-align: center;
 }
 
 /* 説明カード */
 .desc-card {
   background: #fff; border: 1px solid #dde3ee; border-radius: 10px;
   padding: 2px; margin-top: 2px; margin-bottom: 2px;
-  box-shadow: 0 1px 4px rgba(0,0,0,0.06); font-size: 14px; line-height: 1.8; color: #222;
+  box-shadow: 0 1px 4px rgba(0,0,0,0.06); font-size: var(--fs-m); line-height: 1.8; color: #222;
 }
-.desc-card h2 { font-size: 16px; color: #1a56db; margin: 0 0 2px; }
-.desc-card h3 { font-size: 14px; margin: 2px 0 2px; }
+.desc-card h2 { font-size: var(--fs-m); color: #1a56db; margin: 0 0 2px; }
+.desc-card h3 { font-size: var(--fs-m); margin: 2px 0 2px; }
 .desc-card p { margin: 0 0 2px; }
 .desc-card a { color: #1a56db; }
-footer { text-align: center; font-size: 11px; color: #999; margin-top: 2px; }
+footer { text-align: center; font-size: var(--fs-s); color: #999; margin-top: 2px; }
 </style>
 <style>
 /* ダークモード追随（共通枠組み導入に伴う表面色。投稿カードの紙色はレトロ感を保つため共通） */
