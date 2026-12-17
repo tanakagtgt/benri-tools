@@ -4980,8 +4980,8 @@ function deleteBlank(r, c) {
   renderSettingsLayout();
 }
 
-// ---------- 設定タブ：ボードのレイアウト（行ごとの枠数＋ドラッグ配置） ----------
-// ・行ごとの枠数は各行の−／＋、行の追加・削除で調整する
+// ---------- 設定タブ：ボードのレイアウト（ドラッグ配置） ----------
+// ・行の見出し・−／＋／行削除は出さない。枠はドラッグ挿入で増え、空白は🗑で消える
 // ・できた枠にボードをドラッグして配置。枠へ落とすとその位置に割り込んで追加され（既存は右へずれる。入れ替えではない）、「未配置」へ落とすと外れる
 // ・未配置のボードはボードタブに表示されない
 let layoutSortables = [];
@@ -5018,12 +5018,6 @@ function renderSettingsLayout() {
   };
   const rowsHtml = settings.slots.map((row, r) => `
     <div class="lay-row">
-      <div class="set-row">
-        <span class="set-row-label">${r + 1}行目（${row.length}枠）</span>
-        <button type="button" class="set-icon-btn" ${row.length <= 1 ? 'disabled' : ''} onclick="changeRowCols(${r}, -1)" aria-label="枠を減らす">−</button>
-        <button type="button" class="set-icon-btn" onclick="changeRowCols(${r}, 1)" aria-label="枠を増やす">＋</button>
-        <button type="button" class="set-icon-btn danger" onclick="deleteRow(${r})" aria-label="行を削除">🗑</button>
-      </div>
       <div class="lay-grid" style="grid-template-columns:repeat(${row.length},minmax(130px,1fr))">
         ${row.map((id, c) => {
           const b = (id === null || id === undefined) ? null : getSlotItem(id);
@@ -5044,7 +5038,7 @@ function renderSettingsLayout() {
       ${(settings.deletedWidgets || []).map(id => `<button type="button" class="lay-new-chip" data-new-type="${id}" onclick="paletteTap('${id}')"><svg class="hand-icon" aria-hidden="true"><use href="#handIcon"/></svg> ＋ ${id === 'date' ? '日付' : 'タイマー'}</button>`).join('')}
       ${[...unplacedWidgets(), ...unplacedSpecials(), ...unplacedMemos(), ...unplacedBoards()].map(b => chip(b)).join('')}
     </div>
-    <div class="set-note">📅日付・⏱タイマーもボードと同じように<svg class="hand-icon" aria-hidden="true"><use href="#handIcon"/></svg>で移動できます。枠へ落とすとその位置に割り込み、既存は右へずれます（入れ替えではありません。未配置にすると非表示）。未配置のボードはボードタブに表示されません（未配置にしたボードや完了済みのタスクは、ボードタブから見えなくなります。リスト・カレンダー・グラフには残ります。メモ枠も同じ配置の仕組みです）。枠を減らすと、はみ出したボードはここに戻ります。空の枠はボードタブでも空白のまま位置が保たれ、全部空の行は表示されません。「新規ボード」「空白」「メモ枠」は枠へドラッグするとその位置に追加され、その行の枠が1つ増えます（既存のボードと入れ替わりません。タップでも追加可）。空白・メモ枠・日付・タイマーは枠の🗑で削除できます（メモに内容がある時は確認が出ます。日付・タイマーは削除すると「＋ 日付」「＋ タイマー」がここに出るので、ドラッグやタップで戻せます）。</div>
+    <div class="set-note">📅日付・⏱タイマーもボードと同じように<svg class="hand-icon" aria-hidden="true"><use href="#handIcon"/></svg>で移動できます。枠へ落とすとその位置に割り込み、既存は右へずれます（入れ替えではありません。未配置にすると非表示）。未配置のボードはボードタブに表示されません（未配置にしたボードや完了済みのタスクは、ボードタブから見えなくなります。リスト・カレンダー・グラフには残ります。メモ枠も同じ配置の仕組みです）。空の枠はボードタブでも空白のまま位置が保たれ、全部空の行は表示されません。「新規ボード」「空白」「メモ枠」は枠へドラッグするとその位置に追加され、その行の枠が1つ増えます（既存のボードと入れ替わりません。タップでも追加可）。空白・メモ枠・日付・タイマーは枠の🗑で削除できます（メモに内容がある時は確認が出ます。日付・タイマーは削除すると「＋ 日付」「＋ タイマー」がここに出るので、ドラッグやタップで戻せます）。</div>
     <div class="set-note">表示件数：空欄または0＝全部表示。上限を超えた分は消えず、ボードの下の「あと◯件を表示」で開けます。完了済みは新しく完了した順に並びます。🔒の完了済みは削除できません。それ以外のボードは🗑で削除でき、中のタスクは「未分類」になります。</div>`;
   initLayoutSortables();
 }
@@ -5116,23 +5110,9 @@ function onLayoutDrop(evt) {
   setTimeout(() => { renderSettingsLayout(); }, 0);
 }
 
-function changeRowCols(r, d) {
-  const row = settings.slots[r];
-  if (!row) return;
-  if (d > 0) row.push(null);
-  else if (row.length > 1) row.pop(); // 末尾の枠を削除（中のボードは未配置に戻る）
-  commitSettings();
-  renderSettingsLayout();
-}
 function addRow() {
   const last = settings.slots[settings.slots.length - 1];
   settings.slots.push(Array.from({ length: last ? last.length : 2 }, () => null));
-  commitSettings();
-  renderSettingsLayout();
-}
-function deleteRow(r) {
-  if (!settings.slots[r]) return;
-  settings.slots.splice(r, 1); // 行内のボードは未配置に戻る
   commitSettings();
   renderSettingsLayout();
 }
