@@ -1816,9 +1816,6 @@ body.wb-lock{overflow:hidden;}
 
   <!-- ================= タブ⑤：設定（ステップ③で本実装。今はデータ管理のみ） ================= -->
   <div class="tab-panel" id="tabPanel-settings">
-  <div class="settings-title">画面表示（ヘッダー・日付・タイマー・テーマ）</div>
-  <div class="set-card" id="settingsView"></div>
-
   <div class="settings-title">ボードの設定とレイアウト（枠を作って、⠿をドラッグして配置。名称・色・表示件数・削除は各ボードの中で）</div>
   <div class="set-card" id="settingsLayout"></div>
 
@@ -4728,7 +4725,6 @@ function detachTasksFromMissingBoards() {
 
 // ---------- 設定タブ：ボード編集 ----------
 function renderSettingsTab() {
-  renderSettingsView();
   renderSettingsMemos();
   renderSettingsLayout();
   renderSettingsTags();
@@ -5016,45 +5012,13 @@ function deleteRow(r) {
 }
 
 /* =====================================================
-   【画面表示】ヘッダー表示
-   ・ヘッダー：bodyにhide-topnav／hide-titleクラスを付けてCSSで隠す（common.jsは触らない）
+   【画面表示】ヘッダー表示は共通☰メニュー側で操作（設定タブの重複項目は削除済み）
    ・日付・タイマーの配置は「ボードのレイアウト」（settings.slots）に統合した（renderPriorityBoard参照）
    ===================================================== */
 function applyViewSettings() {
-  document.body.classList.toggle('hide-topnav', !settings.showNav);
-  document.body.classList.toggle('hide-title', !settings.showTitle);
-}
-
-function renderSettingsView() {
-  const el = document.getElementById('settingsView');
-  if (!el) return;
-  const theme = document.documentElement.getAttribute('data-theme') === 'dark' ? 'dark' : 'light';
-  const onoff = (key, label) => `
-    <div class="set-sub-label">${label}</div>
-    <div class="set-seg">
-      <button type="button" class="set-seg-btn ${settings[key] ? 'active' : ''}" onclick="setViewFlag('${key}', true)">表示</button>
-      <button type="button" class="set-seg-btn ${!settings[key] ? 'active' : ''}" onclick="setViewFlag('${key}', false)">非表示</button>
-    </div>`;
-  el.innerHTML = `
-    ${onoff('showNav', '上部ナビ（← 一覧に戻る／ライト・ダーク切替）')}
-    ${onoff('showTitle', 'タイトル・サブタイトル')}
-    <div class="set-sub-label">表示テーマ</div>
-    <div class="set-seg">
-      <button type="button" class="set-seg-btn ${theme === 'light' ? 'active' : ''}" onclick="setThemeFromSettings('light')">☀️ ライト</button>
-      <button type="button" class="set-seg-btn ${theme === 'dark' ? 'active' : ''}" onclick="setThemeFromSettings('dark')">🌙 ダーク</button>
-    </div>
-    <div class="set-note">上部ナビを非表示にしても、テーマはここで切り替えられます。「一覧に戻る」は、非表示中でもブラウザの戻る操作かURLで移動できます。日付・タイマーの位置は、下の「ボードのレイアウト」でボードと同じように動かせます（未配置にすると非表示）。</div>`;
-}
-function setViewFlag(key, val) {
-  if (key !== 'showNav' && key !== 'showTitle') return;
-  settings[key] = !!val;
-  saveSettings();
-  applyViewSettings();
-  renderSettingsView();
-}
-function setThemeFromSettings(t) {
-  setTheme(t); // common.js側のテーマ切替（保存＋反映）
-  renderSettingsView();
+  // 画面表示の切替は共通☰メニュー（ダークテーマ／タイトルと説明）に一本化した。
+  // 旧設定（showNav/showTitle）で隠れたままにならないよう、非表示クラスは付けない。
+  document.body.classList.remove('hide-topnav', 'hide-title');
 }
 
 function resetSettings() {
