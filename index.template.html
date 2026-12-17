@@ -54,7 +54,7 @@
     width: 100%;
     min-height: 48px;
     font-family: 'BIZ UDPGothic', sans-serif;
-    font-size: 16px;
+    font-size: var(--fs-m);
     padding: 12px 48px 12px 14px;
     border: 1px solid var(--color-border-input);
     border-radius: var(--radius-input);
@@ -72,14 +72,14 @@
     border: none;
     background: transparent;
     color: var(--color-text-label);
-    font-size: 18px;
+    font-size: var(--fs-l);
     min-width: 44px;
     min-height: 44px;
     cursor: pointer;
     display: none; /* 入力があるときだけJSで表示 */
   }
   .search-count {
-    font-size: 12px;
+    font-size: var(--fs-s);
     color: var(--color-text-muted);
     margin: 0 0 12px 2px;
   }
@@ -87,7 +87,7 @@
     display: none; /* 該当0件のときだけJSで表示 */
     text-align: center;
     color: var(--color-text-muted);
-    font-size: 14px;
+    font-size: var(--fs-m);
     padding: 24px 0;
   }
 
@@ -104,14 +104,14 @@
   .tool-list li a {
     display: inline-block;
     padding: 2px 0;
-    font-size: 16px;
+    font-size: var(--fs-m);
     font-weight: 700;
     color: var(--color-primary);
     text-decoration: none;
   }
   .tool-list li a:hover { text-decoration: underline; }
   .desc {
-    font-size: 13px;
+    font-size: var(--fs-s);
     color: var(--color-text-muted);
     margin-top: 4px;
     line-height: 1.7;
@@ -127,12 +127,12 @@
     border-radius: var(--radius-card);
     padding: 16px 18px;
     margin-bottom: 14px;
-    font-size: 13px;
+    font-size: var(--fs-s);
     line-height: 1.8;
     color: var(--color-text-sub);
     box-shadow: 0 1px 4px rgba(0,0,0,0.06);
   }
-  .tool-desc h2 { font-size: 15px; color: var(--color-text); margin-bottom: 8px; }
+  .tool-desc h2 { font-size: var(--fs-m); color: var(--color-text); margin-bottom: 8px; }
   .tool-desc p + p { margin-top: 8px; }
 </style>
 </head>
