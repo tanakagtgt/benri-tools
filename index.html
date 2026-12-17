@@ -310,7 +310,7 @@
     width: 100%;
     min-height: 48px;
     font-family: 'BIZ UDPGothic', sans-serif;
-    font-size: 16px;
+    font-size: var(--fs-m);
     padding: 12px 48px 12px 14px;
     border: 1px solid var(--color-border-input);
     border-radius: var(--radius-input);
@@ -328,14 +328,14 @@
     border: none;
     background: transparent;
     color: var(--color-text-label);
-    font-size: 18px;
+    font-size: var(--fs-l);
     min-width: 44px;
     min-height: 44px;
     cursor: pointer;
     display: none; /* 入力があるときだけJSで表示 */
   }
   .search-count {
-    font-size: 12px;
+    font-size: var(--fs-s);
     color: var(--color-text-muted);
     margin: 0 0 2px 2px;
   }
@@ -343,7 +343,7 @@
     display: none; /* 該当0件のときだけJSで表示 */
     text-align: center;
     color: var(--color-text-muted);
-    font-size: 14px;
+    font-size: var(--fs-m);
     padding: 2px 0;
   }
 
@@ -368,7 +368,7 @@
     .tool-groups { width: min(1180px, calc(100vw - 32px)); margin-left: 50%; transform: translateX(-50%); }
   }
   .tool-group { background: var(--color-card); border: 1px solid var(--color-border); border-radius: var(--radius-card); padding: 2px 2px; box-shadow: 0 1px 4px rgba(0,0,0,0.06); }
-  .tool-group h2 { font-size: 16px; color: var(--color-text); margin: 0 0 2px; }
+  .tool-group h2 { font-size: var(--fs-m); color: var(--color-text); margin: 0 0 2px; }
   /* カードの中のツールは区切り線だけのコンパクトな行にする（カード風にはしない） */
   .tool-group .tool-list { margin-bottom: 0; }
   .tool-group .tool-list li { background: transparent; border: none; box-shadow: none; border-radius: 0; margin-bottom: 0; padding: 10px 60px 10px 0; }
@@ -376,14 +376,14 @@
   .tool-list li a {
     display: inline-block;
     padding: 2px 0;
-    font-size: 16px;
+    font-size: var(--fs-m);
     font-weight: 700;
     color: var(--color-primary);
     text-decoration: none;
   }
   .tool-list li a:hover { text-decoration: underline; }
   .desc {
-    font-size: 13px;
+    font-size: var(--fs-s);
     color: var(--color-text-muted);
     margin-top: 2px;
     line-height: 1.7;
@@ -398,7 +398,7 @@
   .cat-chips { display: flex; flex-wrap: wrap; gap: 2px; margin: 0 0 2px; }
   .cat-chip {
     padding: 6px 12px; border: 1px solid var(--color-border); border-radius: 999px;
-    background: var(--color-card); color: var(--color-text-sub); font-size: 12px;
+    background: var(--color-card); color: var(--color-text-sub); font-size: var(--fs-s);
     cursor: pointer; min-height: 34px;
   }
   .cat-chip:hover { border-color: var(--color-primary); color: var(--color-primary); }
@@ -408,7 +408,7 @@
     min-width: 0;
     min-height: 44px;
     font-family: 'BIZ UDPGothic', sans-serif;
-    font-size: 16px;
+    font-size: var(--fs-m);
     padding: 8px 10px;
     border: 1px solid var(--color-border-input);
     border-radius: var(--radius-input);
@@ -425,7 +425,7 @@
     background: var(--color-input-bg);
     color: var(--color-text-sub);
     font-family: 'BIZ UDPGothic', sans-serif;
-    font-size: 14px;
+    font-size: var(--fs-m);
     font-weight: 700;
     white-space: nowrap;
     cursor: pointer;
@@ -452,13 +452,13 @@
     justify-content: space-between;
     margin-bottom: 2px;
   }
-  .recent-title { font-size: 12px; font-weight: 700; color: var(--color-text-muted); }
+  .recent-title { font-size: var(--fs-s); font-weight: 700; color: var(--color-text-muted); }
   .recent-clear {
     border: none;
     background: transparent;
     color: var(--color-text-label);
     font-family: 'BIZ UDPGothic', sans-serif;
-    font-size: 12px;
+    font-size: var(--fs-s);
     min-height: 44px;
     padding: 0 2px;
     margin: -8px -6px -8px 0; /* タップ領域は確保しつつ見た目の高さは詰める */
@@ -473,7 +473,7 @@
     border: 1px solid var(--color-primary-border);
     border-radius: var(--radius-input);
     color: var(--color-primary);
-    font-size: 13px;
+    font-size: var(--fs-s);
     font-weight: 700;
     line-height: 1.2;
     text-decoration: none;
@@ -494,7 +494,7 @@
     border: none;
     background: transparent;
     color: var(--color-text-label);
-    font-size: 22px;
+    font-size: var(--fs-l);
     line-height: 1;
     cursor: pointer;
   }
@@ -507,7 +507,7 @@
     background: var(--color-warn-bg);
     border: 1px solid var(--color-warn-border);
     color: var(--color-warn-text);
-    font-size: 10px;
+    font-size: var(--fs-s);
     font-weight: 700;
     letter-spacing: 0.06em;
     vertical-align: middle;
@@ -523,12 +523,12 @@
     border-radius: var(--radius-card);
     padding: 2px 2px;
     margin-bottom: 2px;
-    font-size: 13px;
+    font-size: var(--fs-s);
     line-height: 1.8;
     color: var(--color-text-sub);
     box-shadow: 0 1px 4px rgba(0,0,0,0.06);
   }
-  .tool-desc h2 { font-size: 15px; color: var(--color-text); margin-bottom: 2px; }
+  .tool-desc h2 { font-size: var(--fs-m); color: var(--color-text); margin-bottom: 2px; }
   .tool-desc p + p { margin-top: 2px; }
   .tool-desc ul { padding-left: 18px; }
   .tool-desc li { margin-bottom: 2px; }
