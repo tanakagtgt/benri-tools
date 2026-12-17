@@ -102,7 +102,7 @@ html[data-theme="dark"] {
 .view-tab {
   flex: 0 0 auto;
   font-family: 'BIZ UDPGothic', sans-serif;
-  font-size: 13px;
+  font-size: var(--fs-s);
   font-weight: 700;
   color: var(--color-text-sub);
   background: var(--color-input-bg);
@@ -131,7 +131,7 @@ html[data-theme="dark"] {
 }
 .month-btn {
   font-family: 'BIZ UDPGothic', sans-serif;
-  font-size: 14px;
+  font-size: var(--fs-m);
   font-weight: 700;
   color: var(--color-primary);
   background: var(--color-chip-bg);
@@ -143,17 +143,17 @@ html[data-theme="dark"] {
   cursor: pointer;
 }
 .month-btn:hover { background: var(--color-chip-hover); }
-.month-label { font-size: 17px; font-weight: 700; color: var(--color-text); }
+.month-label { font-size: var(--fs-m); font-weight: 700; color: var(--color-text); }
 
 /* 共通の.result-mainより小さく（1画面に収めるため） */
 .result-panel .result-main { padding: 2px 2px 2px; }
-#resultNum { font-size: clamp(30px, 9vw, 44px); }
+#resultNum { font-size: var(--fs-xl); }
 #resultNum.plus  { color: var(--pl-plus); }
 #resultNum.minus { color: var(--pl-minus); }
 #resultNum.zero  { color: var(--color-text); }
 .result-panel .breakdown-wrap { padding: 2px; }
 .result-panel .breakdown { margin-bottom: 0; }
-.result-panel .b-num { font-size: 16px; }
+.result-panel .b-num { font-size: var(--fs-m); }
 
 /* ---------- カレンダー ---------- */
 .cal-card { padding: 2px; }
@@ -164,7 +164,7 @@ html[data-theme="dark"] {
 }
 .cal-dow {
   text-align: center;
-  font-size: 11px;
+  font-size: var(--fs-s);
   font-weight: 700;
   color: var(--color-text-muted);
   padding: 4px 0;
@@ -193,10 +193,10 @@ html[data-theme="dark"] {
 .cal-cell.has-minus { background: var(--pl-minus-bg); }
 .cal-cell.today     { border: 2px solid var(--color-primary); }
 .cal-cell.selected  { outline: 2px solid var(--color-primary); outline-offset: 1px; }
-.cal-day { font-size: 12px; font-weight: 700; line-height: 1; }
+.cal-day { font-size: var(--fs-s); font-weight: 700; line-height: 1; }
 .cal-cell.sun .cal-day { color: var(--color-sun); }
 .cal-cell.sat .cal-day { color: var(--color-sat); }
-.cal-pl  { font-size: 10px; font-weight: 700; line-height: 1.1; white-space: nowrap; }
+.cal-pl  { font-size: var(--fs-s); font-weight: 700; line-height: 1.1; white-space: nowrap; }
 
 /* ---------- 選択日パネル ---------- */
 .day-head {
@@ -205,9 +205,9 @@ html[data-theme="dark"] {
   justify-content: space-between;
   margin-bottom: 2px;
 }
-.day-title { font-size: 14px; font-weight: 700; color: var(--color-text); }
-.day-total { font-size: 15px; font-weight: 700; }
-.day-empty { font-size: 13px; color: var(--color-text-muted); padding: 6px 0 12px; }
+.day-title { font-size: var(--fs-m); font-weight: 700; color: var(--color-text); }
+.day-total { font-size: var(--fs-m); font-weight: 700; }
+.day-empty { font-size: var(--fs-s); color: var(--color-text-muted); padding: 6px 0 12px; }
 
 .trade-item {
   width: 100%;
@@ -230,7 +230,7 @@ html[data-theme="dark"] {
 .trade-tags { display: block; margin-bottom: 2px; }
 .chip {
   display: inline-block;
-  font-size: 11px;
+  font-size: var(--fs-s);
   font-weight: 700;
   color: var(--color-primary);
   background: var(--color-primary-bg);
@@ -238,17 +238,17 @@ html[data-theme="dark"] {
   padding: 2px 7px;
   margin: 0 2px 2px 0;
 }
-.trade-amounts { display: block; font-size: 12px; color: var(--color-text-sub); }
+.trade-amounts { display: block; font-size: var(--fs-s); color: var(--color-text-sub); }
 .trade-memo {
   display: block;
-  font-size: 11px;
+  font-size: var(--fs-s);
   color: var(--color-text-muted);
   margin-top: 2px;
   overflow: hidden;
   text-overflow: ellipsis;
   white-space: nowrap;
 }
-.trade-pl { font-size: 16px; font-weight: 700; white-space: nowrap; }
+.trade-pl { font-size: var(--fs-m); font-weight: 700; white-space: nowrap; }
 
 /* ---------- ボトムシート（取引入力・タグ管理） ---------- */
 .sheet-overlay {
@@ -278,10 +278,10 @@ html[data-theme="dark"] {
   justify-content: space-between;
   margin-bottom: 14px;
 }
-.sheet-title { font-size: 16px; font-weight: 700; color: var(--color-text); }
+.sheet-title { font-size: var(--fs-m); font-weight: 700; color: var(--color-text); }
 .sheet-close {
   font-family: 'BIZ UDPGothic', sans-serif;
-  font-size: 16px;
+  font-size: var(--fs-m);
   color: var(--color-text-muted);
   background: transparent;
   border: none;
@@ -293,12 +293,12 @@ html[data-theme="dark"] {
 .sheet input[type="date"] { -webkit-appearance: none; appearance: none; }
 
 .pl-preview {
-  font-size: 13px;
+  font-size: var(--fs-s);
   color: var(--color-text-sub);
   margin: 0 0 2px;
   text-align: right;
 }
-.pl-preview b { font-size: 16px; }
+.pl-preview b { font-size: var(--fs-m); }
 .sheet-sub-actions {
   display: grid;
   grid-template-columns: 1fr 1fr;
@@ -309,7 +309,7 @@ html[data-theme="dark"] {
 .btn-tag-manage { width: 100%; margin: 2px 0 2px; }
 
 /* ---------- タグ管理 ---------- */
-.tag-hint { font-size: 11px; color: var(--color-text-muted); margin-bottom: 2px; line-height: 1.7; }
+.tag-hint { font-size: var(--fs-s); color: var(--color-text-muted); margin-bottom: 2px; line-height: 1.7; }
 .tag-row {
   display: grid;
   grid-template-columns: 1fr auto;
@@ -324,7 +324,7 @@ html[data-theme="dark"] {
   background: var(--color-input-bg);
   color: var(--color-text);
   font-family: 'BIZ UDPGothic', sans-serif;
-  font-size: 16px;
+  font-size: var(--fs-m);
   padding: 10px;
   min-height: 44px;
   outline: none;
@@ -333,7 +333,7 @@ html[data-theme="dark"] {
 .tag-add input:focus { border-color: var(--color-primary); }
 .tag-del {
   font-family: 'BIZ UDPGothic', sans-serif;
-  font-size: 13px;
+  font-size: var(--fs-s);
   font-weight: 700;
   color: var(--color-error-text);
   background: var(--color-error-bg);
@@ -345,7 +345,7 @@ html[data-theme="dark"] {
 }
 .tag-add { display: grid; grid-template-columns: 1fr auto; gap: 2px; margin: 2px 0; }
 .tag-add .btn-action { padding: 0 14px; }
-.tag-empty { font-size: 13px; color: var(--color-text-muted); padding: 2px 0 2px; }
+.tag-empty { font-size: var(--fs-s); color: var(--color-text-muted); padding: 2px 0 2px; }
 
 /* ---------- 月ナビ（全画面共通バー） ---------- */
 .month-bar .month-nav { border-bottom: none; }
@@ -356,7 +356,7 @@ html[data-theme="dark"] {
 .l-zero  { color: var(--color-text); }
 
 /* サマリー（月間損益＋取引件数） */
-.l-head { padding: 2px 2px 2px; font-size: 16px; font-weight: 700; color: var(--color-text); }
+.l-head { padding: 2px 2px 2px; font-size: var(--fs-m); font-weight: 700; color: var(--color-text); }
 .l-summary { display: grid; grid-template-columns: 1fr 1fr; gap: 2px; padding: 2px 2px 2px; }
 .l-sum-item {
   background: var(--color-input-bg);
@@ -365,9 +365,9 @@ html[data-theme="dark"] {
   padding: 2px 2px;
   text-align: center;
 }
-.l-sum-label { font-size: 11px; color: var(--color-text-muted); margin-bottom: 2px; }
-.l-sum-num { font-size: 20px; font-weight: 700; color: var(--color-text); }
-.l-note { font-size: 11px; color: var(--color-text-muted); text-align: center; padding: 0 2px 2px; }
+.l-sum-label { font-size: var(--fs-s); color: var(--color-text-muted); margin-bottom: 2px; }
+.l-sum-num { font-size: var(--fs-l); font-weight: 700; color: var(--color-text); }
+.l-note { font-size: var(--fs-s); color: var(--color-text-muted); text-align: center; padding: 0 2px 2px; }
 .l-note:empty { display: none; }
 
 /* 検索・絞り込み・並び替え（縦幅を詰めて1画面に収める） */
@@ -395,35 +395,35 @@ html[data-theme="dark"] {
   box-shadow: 0 1px 4px rgba(0,0,0,0.06);
 }
 .l-top { display: flex; align-items: center; justify-content: space-between; gap: 2px; margin-bottom: 2px; }
-.l-date { font-size: 13px; font-weight: 700; }
+.l-date { font-size: var(--fs-s); font-weight: 700; }
 .l-tags { text-align: right; }
 .l-vals { display: grid; grid-template-columns: 1.1fr 1.1fr 0.8fr 1fr; gap: 2px; }
 .l-cell { display: block; min-width: 0; }
-.l-label { display: block; font-size: 10px; color: var(--color-text-muted); margin-bottom: 1px; }
-.l-val { display: block; font-size: clamp(11px, 3.5vw, 14px); font-weight: 700; white-space: nowrap; }
+.l-label { display: block; font-size: var(--fs-s); color: var(--color-text-muted); margin-bottom: 1px; }
+.l-val { display: block; font-size: var(--fs-s); font-weight: 700; white-space: nowrap; }
 .l-invest { color: var(--color-invest); }
 .l-payout { color: var(--color-payout); }
 .l-rate   { color: var(--color-text); }
 .l-memo {
   display: block;
   margin-top: 2px;
-  font-size: 11px;
+  font-size: var(--fs-s);
   color: var(--color-text-muted);
   overflow: hidden;
   text-overflow: ellipsis;
   white-space: nowrap;
 }
-.l-empty { text-align: center; font-size: 13px; color: var(--color-text-muted); padding: 2px 0; }
+.l-empty { text-align: center; font-size: var(--fs-s); color: var(--color-text-muted); padding: 2px 0; }
 
 /* ---------- 収支表画面 ---------- */
-.t-title { font-size: 16px; font-weight: 700; color: var(--color-text); margin-bottom: 2px; }
+.t-title { font-size: var(--fs-m); font-weight: 700; color: var(--color-text); margin-bottom: 2px; }
 .t-card { padding: 2px; }
 
 /* 左右2分割（左＝投資／右＝回収） */
 .t-cols { display: grid; grid-template-columns: 1fr 1fr; gap: 2px; }
 .t-col { min-width: 0; }
 .t-col + .t-col { border-left: 1px solid var(--color-border); padding-left: 2px; }
-.t-col-head { font-size: 13px; font-weight: 700; margin-bottom: 2px; }
+.t-col-head { font-size: var(--fs-s); font-weight: 700; margin-bottom: 2px; }
 .t-col-head.t-invest { color: var(--color-invest); }
 .t-col-head.t-payout { color: var(--color-payout); }
 .t-row {
@@ -435,8 +435,8 @@ html[data-theme="dark"] {
   border-bottom: 1px solid var(--color-border);
 }
 .t-row:last-child { border-bottom: none; }
-.t-label { font-size: 11px; color: var(--color-text-muted); white-space: nowrap; }
-.t-val { font-size: clamp(11px, 3.4vw, 14px); font-weight: 700; color: var(--color-text); white-space: nowrap; }
+.t-label { font-size: var(--fs-s); color: var(--color-text-muted); white-space: nowrap; }
+.t-val { font-size: var(--fs-s); font-weight: 700; color: var(--color-text); white-space: nowrap; }
 
 /* 下段：2列×4行のタイル */
 .t-tiles { display: grid; grid-template-columns: 1fr 1fr; gap: 2px; }
@@ -447,8 +447,8 @@ html[data-theme="dark"] {
   padding: 9px 6px;
   text-align: center;
 }
-.t-tile-label { font-size: 11px; color: var(--color-text-muted); margin-bottom: 2px; }
-.t-tile-num { font-size: 18px; font-weight: 700; color: var(--color-text); }
+.t-tile-label { font-size: var(--fs-s); color: var(--color-text-muted); margin-bottom: 2px; }
+.t-tile-num { font-size: var(--fs-l); font-weight: 700; color: var(--color-text); }
 
 /* ---------- データ管理バー（JSON保存／読込）util-task-managerと同じ形式 ---------- */
 .data-bar { display: flex; flex-wrap: wrap; gap: 2px; margin: 2px 0 2px; }
@@ -460,7 +460,7 @@ html[data-theme="dark"] {
   border-radius: var(--radius-input);
   color: var(--color-primary);
   font-family: inherit;
-  font-size: 13px;
+  font-size: var(--fs-s);
   font-weight: 700;
   padding: 10px;
   min-height: 44px;
@@ -468,15 +468,15 @@ html[data-theme="dark"] {
 }
 .btn-data:hover { background: var(--color-primary-bg); }
 #importFileInput { display: none; }
-.data-note { font-size: 11px; color: var(--color-text-muted); line-height: 1.7; margin-bottom: 2px; }
+.data-note { font-size: var(--fs-s); color: var(--color-text-muted); line-height: 1.7; margin-bottom: 2px; }
 
 /* ---------- チャート画面（インラインSVGの棒グラフ） ---------- */
 .c-toggle { margin-bottom: 2px; }
-.c-toggle .toggle-btn { font-size: 13px; padding: 8px 4px; }
-.c-summary { font-size: 12px; color: var(--color-text-sub); line-height: 1.7; margin-bottom: 2px; }
+.c-toggle .toggle-btn { font-size: var(--fs-s); padding: 8px 4px; }
+.c-summary { font-size: var(--fs-s); color: var(--color-text-sub); line-height: 1.7; margin-bottom: 2px; }
 .c-box { width: 100%; -webkit-tap-highlight-color: transparent; }
 .c-box svg { display: block; width: 100%; height: auto; }
-.c-axis  { fill: var(--color-text-muted); font-size: 9px; }
+.c-axis  { fill: var(--color-text-muted); font-size: var(--fs-s); }
 .c-grid  { stroke: var(--color-border); stroke-width: 1; }
 .c-zero  { stroke: var(--color-border-input); stroke-width: 1.2; }
 .c-ref   { stroke: var(--color-text-muted); stroke-width: 1; stroke-dasharray: 4 3; }
@@ -486,16 +486,16 @@ html[data-theme="dark"] {
 .c-pos   { fill: var(--list-plus); }     /* プラス（回収率なら100%以上）＝青 */
 .c-neg   { fill: var(--list-minus); }    /* マイナス（回収率なら100%未満）＝赤 */
 .c-neu   { fill: var(--color-primary); } /* 取引数 */
-.c-empty { fill: var(--color-text-muted); font-size: 12px; text-anchor: middle; }
-.c-detail { font-size: 12px; color: var(--color-text-sub); line-height: 1.7; margin-top: 2px; min-height: 3.4em; }
+.c-empty { fill: var(--color-text-muted); font-size: var(--fs-s); text-anchor: middle; }
+.c-detail { font-size: var(--fs-s); color: var(--color-text-sub); line-height: 1.7; margin-top: 2px; min-height: 3.4em; }
 
 /* ---------- 設定画面 ---------- */
-.set-note { font-size: 12px; color: var(--color-text-sub); line-height: 1.7; margin-bottom: 2px; }
+.set-note { font-size: var(--fs-s); color: var(--color-text-sub); line-height: 1.7; margin-bottom: 2px; }
 .set-wide { width: 100%; }
-.set-sub { font-size: 12px; font-weight: 700; color: var(--color-text-sub); margin: 2px 0 2px; }
+.set-sub { font-size: var(--fs-s); font-weight: 700; color: var(--color-text-sub); margin: 2px 0 2px; }
 .set-sub:first-of-type { margin-top: 0; }
 .set-sub b { color: var(--color-text); }
-.set-kind { font-size: 11px; color: var(--color-text-muted); margin: 2px 0 2px; }
+.set-kind { font-size: var(--fs-s); color: var(--color-text-muted); margin: 2px 0 2px; }
 .set-kind:first-of-type { margin-top: 0; }
 .set-card .data-bar { margin: 0 0 2px; }
 
@@ -507,13 +507,13 @@ html[data-theme="dark"] {
   border: 2px solid transparent;
   background: var(--c);
   cursor: pointer;
-  font-size: 16px;
+  font-size: var(--fs-m);
   font-weight: 700;
 }
 .sw.on { border-color: var(--color-text); box-shadow: inset 0 0 0 2px var(--color-card); }
 .sw.on::after { content: '✓'; color: #fff; text-shadow: 0 0 3px rgba(0, 0, 0, 0.6); } /* 色の上に載せるチェックだけ白固定 */
-.set-preview { font-size: 13px; color: var(--color-text-sub); margin: 2px 0 2px; }
-.set-preview b { font-size: 15px; }
+.set-preview { font-size: var(--fs-s); color: var(--color-text-sub); margin: 2px 0 2px; }
+.set-preview b { font-size: var(--fs-m); }
 
 /* ---------- 解説文 ---------- */
 .tool-desc {
@@ -522,12 +522,12 @@ html[data-theme="dark"] {
   border-radius: var(--radius-card);
   padding: 2px 2px;
   margin-bottom: 2px;
-  font-size: 13px;
+  font-size: var(--fs-s);
   line-height: 1.9;
   color: var(--color-text-sub);
 }
-.tool-desc h2 { font-size: 14px; color: var(--color-text); margin-bottom: 2px; }
-.tool-desc h3 { font-size: 12px; color: var(--color-text); margin: 2px 0 2px; }
+.tool-desc h2 { font-size: var(--fs-m); color: var(--color-text); margin-bottom: 2px; }
+.tool-desc h3 { font-size: var(--fs-s); color: var(--color-text); margin: 2px 0 2px; }
 </style>
 <script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-2195458991382480" crossorigin="anonymous"></script>
 <!-- Google tag (gtag.js) -->
