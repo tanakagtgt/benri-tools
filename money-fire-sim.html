@@ -11,10 +11,10 @@
   .family-toggle { display: grid; grid-template-columns: repeat(3, 1fr); gap: 8px; margin-bottom: 14px; }
   .family-btn {
     padding: 12px 4px; border-radius: var(--radius-input); border: 2px solid var(--color-border-input);
-    background: var(--color-input-bg); font-family: 'BIZ UDPGothic', sans-serif; font-size: 13px; font-weight: 700;
+    background: var(--color-input-bg); font-family: 'BIZ UDPGothic', sans-serif; font-size: var(--fs-s); font-weight: 700;
     color: var(--color-text-sub); cursor: pointer; text-align: center; min-height: 54px; transition: all .15s;
   }
-  .family-btn small { display: block; font-size: 10px; font-weight: 400; color: var(--color-text-muted); margin-top: 3px; }
+  .family-btn small { display: block; font-size: var(--fs-s); font-weight: 400; color: var(--color-text-muted); margin-top: 3px; }
   .family-btn.active { border-color: var(--color-primary); background: var(--color-primary-bg); color: var(--color-primary); }
 
   .asset-total-box {
@@ -22,34 +22,34 @@
     background: var(--color-primary-bg); border: 1px solid var(--color-primary-border);
     border-radius: var(--radius-input); padding: 10px 14px; margin-bottom: 14px; font-weight: 700;
   }
-  .asset-total-box span:first-child { font-size: 12px; color: var(--color-text-sub); }
-  .asset-total-box span:last-child { font-size: 18px; color: var(--color-primary); }
+  .asset-total-box span:first-child { font-size: var(--fs-s); color: var(--color-text-sub); }
+  .asset-total-box span:last-child { font-size: var(--fs-l); color: var(--color-primary); }
 
-  .hint-text { font-size: 11px; color: var(--color-text-muted); margin-top: 4px; line-height: 1.6; }
+  .hint-text { font-size: var(--fs-s); color: var(--color-text-muted); margin-top: 4px; line-height: 1.6; }
 
   details.card { padding: 0 20px 16px; }
   details.card summary {
     cursor: pointer; list-style: none; font-weight: 700; color: var(--color-primary);
-    font-size: 13px; padding: 16px 0; user-select: none;
+    font-size: var(--fs-s); padding: 16px 0; user-select: none;
   }
   details.card summary::before { content: "⚙ "; }
   details.card summary::-webkit-details-marker { display: none; }
   .sub-field { border-top: 1px dashed var(--color-border); padding-top: 12px; margin-top: 4px; }
 
   .range-row { display: flex; justify-content: space-between; align-items: center; }
-  .range-val { font-weight: 700; color: var(--color-primary); font-size: 14px; }
+  .range-val { font-weight: 700; color: var(--color-primary); font-size: var(--fs-m); }
   input[type="range"] { width: 100%; accent-color: var(--color-primary); margin-top: 6px; }
 
   .ev-row { display: flex; gap: 6px; align-items: center; margin-top: 8px; flex-wrap: wrap; }
-  .ev-row input[type="number"] { min-height: 40px; font-size: 14px; width: 64px; flex: 0 0 auto; }
-  .ev-row select { min-height: 40px; font-size: 12px; flex: 1; min-width: 90px; }
+  .ev-row input[type="number"] { min-height: 40px; font-size: var(--fs-m); width: 64px; flex: 0 0 auto; }
+  .ev-row select { min-height: 40px; font-size: var(--fs-s); flex: 1; min-width: 90px; }
   .ev-del {
     flex: 0 0 32px; height: 32px; border-radius: 50%; border: 1px solid var(--color-border-input);
     background: #fff; color: #b91c1c; font-weight: 700; cursor: pointer;
   }
   .ev-add {
     margin-top: 10px; width: 100%; border: 1.5px dashed var(--color-primary-border);
-    background: var(--color-primary-bg); color: var(--color-primary); font-weight: 700; font-size: 13px;
+    background: var(--color-primary-bg); color: var(--color-primary); font-weight: 700; font-size: var(--fs-s);
     padding: 10px; border-radius: var(--radius-input); cursor: pointer; min-height: 40px;
   }
 
@@ -57,31 +57,31 @@
   #expchgBlock { display: none; }
 
   /* 結果まわり */
-  .result-verdict { font-size: 13px; color: var(--color-text-sub); margin-top: 6px; }
-  .result-weak, .result-mc { font-size: 11.5px; color: var(--color-text-muted); margin-top: 6px; line-height: 1.7; padding: 0 10px; }
+  .result-verdict { font-size: var(--fs-s); color: var(--color-text-sub); margin-top: 6px; }
+  .result-weak, .result-mc { font-size: var(--fs-s); color: var(--color-text-muted); margin-top: 6px; line-height: 1.7; padding: 0 10px; }
   .result-mc { color: var(--color-primary); font-weight: 700; }
 
   #chartWrap { overflow-x: auto; -webkit-overflow-scrolling: touch; }
   #chartWrap svg { display: block; }
-  .chart-legend { display: flex; gap: 10px; flex-wrap: wrap; justify-content: center; font-size: 10.5px; color: var(--color-text-muted); margin-top: 8px; }
+  .chart-legend { display: flex; gap: 10px; flex-wrap: wrap; justify-content: center; font-size: var(--fs-s); color: var(--color-text-muted); margin-top: 8px; }
   .chart-legend i { display: inline-block; width: 9px; height: 9px; border-radius: 2px; margin-right: 4px; vertical-align: -1px; }
 
-  .bd-row2 { display: flex; justify-content: space-between; align-items: baseline; padding: 8px 2px; border-bottom: 1px dashed var(--color-border); font-size: 13px; }
+  .bd-row2 { display: flex; justify-content: space-between; align-items: baseline; padding: 8px 2px; border-bottom: 1px dashed var(--color-border); font-size: var(--fs-s); }
   .bd-row2:last-child { border-bottom: none; }
-  .bd-row2 .bd-sub2 { display: block; font-size: 10.5px; color: var(--color-text-muted); font-weight: 400; }
+  .bd-row2 .bd-sub2 { display: block; font-size: var(--fs-s); color: var(--color-text-muted); font-weight: 400; }
   .bd-row2 .bd-val2 { font-weight: 700; white-space: nowrap; }
 
   .mo-card {
     display: flex; justify-content: space-between; align-items: center; gap: 10px;
     background: var(--color-input-bg); border: 1px solid var(--color-border); border-radius: var(--radius-input);
-    padding: 12px 14px; margin-top: 8px; font-size: 12.5px;
+    padding: 12px 14px; margin-top: 8px; font-size: var(--fs-s);
   }
   .mo-card.up { border-color: #34d399; background: #f0fdf4; }
   .mo-card.down { border-color: #fca5a5; background: #fff1f1; }
   .mo-card .mo-val { font-weight: 700; text-align: right; white-space: nowrap; }
 
-  .msg-box { font-size: 13px; line-height: 1.9; color: var(--color-text); }
-  .msg-from { font-size: 10px; letter-spacing: .1em; color: var(--color-primary); font-weight: 700; margin-bottom: 6px; }
+  .msg-box { font-size: var(--fs-s); line-height: 1.9; color: var(--color-text); }
+  .msg-from { font-size: var(--fs-s); letter-spacing: .1em; color: var(--color-primary); font-weight: 700; margin-bottom: 6px; }
 </style>
 </head>
 <body>
@@ -581,9 +581,9 @@ function addEvent() {
   const row = document.createElement('div');
   row.className = 'ev-row';
   row.innerHTML = `<input type="number" class="ev-age" min="18" max="100" value="${Math.min(100, startAge + 10)}" oninput="onInputChange()">
-    <span style="font-size:11px">歳に</span>
+    <span style="font-size:var(--fs-s)">歳に</span>
     <input type="number" class="ev-amt" min="0" max="10000" value="200" oninput="onInputChange()">
-    <span style="font-size:11px">万円</span>
+    <span style="font-size:var(--fs-s)">万円</span>
     <select class="ev-name" onchange="onInputChange()">${EV_NAMES.map(n => `<option>${n}</option>`).join('')}</select>
     <button type="button" class="ev-del" onclick="this.parentNode.remove(); toggleAddBtns(); onInputChange()">×</button>`;
   box.appendChild(row); toggleAddBtns();
@@ -596,9 +596,9 @@ function addWindfall() {
   const row = document.createElement('div');
   row.className = 'ev-row';
   row.innerHTML = `<input type="number" class="ev-age" min="18" max="100" value="${Math.min(100, startAge + 15)}" oninput="onInputChange()">
-    <span style="font-size:11px">歳に</span>
+    <span style="font-size:var(--fs-s)">歳に</span>
     <input type="number" class="ev-amt" min="0" max="50000" value="500" oninput="onInputChange()">
-    <span style="font-size:11px">万円</span>
+    <span style="font-size:var(--fs-s)">万円</span>
     <select class="ev-name" onchange="onInputChange()">${WF_NAMES.map(n => `<option>${n}</option>`).join('')}</select>
     <select class="ev-to" onchange="onInputChange()"><option value="invest">投資に回す</option><option value="cash">現金にしまう</option></select>
     <button type="button" class="ev-del" onclick="this.parentNode.remove(); toggleAddBtns(); onInputChange()">×</button>`;
