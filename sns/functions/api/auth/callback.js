@@ -82,6 +82,9 @@ export async function onRequest(context) {
     if (!info.sub) return json({ ok: false, error: 'userinfo_failed' }, 400);
     const sub = String(info.sub);
     const email = String(info.email || '');
+    const picture = String(info.picture || '');
+    // プロフィール画像URL保存用の列（無ければ追加。既にあればエラーになるので握りつぶす）
+    try { await env.CHISHIKI_DB.prepare('ALTER TABLE users ADD COLUMN picture TEXT').run(); } catch (e) {}
 
     // users に upsert（google_sub で検索、なければ INSERT。nickname は空文字で作成）
     const now = new Date().toISOString();
@@ -90,13 +93,13 @@ export async function onRequest(context) {
     ).bind(sub).first();
     if (user) {
       await env.CHISHIKI_DB.prepare(
-        'UPDATE users SET email = ?, updated_at = ? WHERE id = ?'
-      ).bind(email, now, user.id).run();
+        'UPDATE users SET email = ?, picture = ?, updated_at = ? WHERE id = ?'
+      ).bind(email, picture, now, user.id).run();
     } else {
       const id = crypto.randomUUID();
       await env.CHISHIKI_DB.prepare(
-        'INSERT INTO users (id, google_sub, email, nickname, created_at, updated_at) VALUES (?, ?, ?, ?, ?, ?)'
-      ).bind(id, sub, email, '', now, now).run();
+        'INSERT INTO users (id, google_sub, email, picture, nickname, created_at, updated_at) VALUES (?, ?, ?, ?, ?, ?, ?)'
+      ).bind(id, sub, email, picture, '', now, now).run();
       user = { id, nickname: '' };
     }
 
