@@ -1,0 +1,154 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="UTF-8">
+<link rel="icon" type="image/png" sizes="32x32" href="/icons/fin-ideco-tax-calc-32.png">
+<link rel="icon" type="image/png" sizes="192x192" href="/icons/fin-ideco-tax-calc-192.png">
+<link rel="apple-touch-icon" href="/icons/fin-ideco-tax-calc-180.png">
+<script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-2195458991382480" crossorigin="anonymous"></script>
+<link rel="canonical" href="https://arigato-tools.com/fin-ideco-tax-calc">
+<script async src="https://www.googletagmanager.com/gtag/js?id=G-NXJCSR0EX1"></script>
+<script>window.dataLayer=window.dataLayer||[];function gtag(){dataLayer.push(arguments);}gtag('js',new Date());gtag('config','G-NXJCSR0EX1');</script>
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>iDeCoいくらやる？年金・退職金・iDeCoの税金と相互作用を計算</title>
+<meta name="description" content="公的年金・退職金・iDeCoにかかる税金と相互作用を解説し、掛金の節税額・受取時の税額・手取り・おすすめ掛金目安を計算。地方公務員（退職手当＋年金払い退職給付）前提の注意、2026年12月からの公務員上限月5.4万円、10年・19年ルールまで。">
+<meta property="og:title" content="iDeCoいくらやる？年金・退職金・iDeCoの税金計算">
+<meta property="og:description" content="節税額・受取時税額・手取り・おすすめ掛金を計算。退職金との控除の重なりも解説。">
+<meta property="og:url" content="https://arigato-tools.com/fin-ideco-tax-calc">
+<meta property="og:image" content="https://arigato-tools.com/ogp-default.png">
+<meta property="og:type" content="website">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=BIZ+UDPGothic:wght@400;700&display=swap" rel="stylesheet">
+<script src="https://cdnjs.cloudflare.com/ajax/libs/qrcodejs/1.0.0/qrcode.min.js"></script>
+<link rel="stylesheet" href="/common.css">
+<style>
+.tool-desc{background:var(--color-card);border:1px solid var(--color-border);border-radius:var(--radius-card);padding:2px;margin-bottom:2px;font-size:var(--fs-m);line-height:1.8;color:var(--color-text-sub);box-shadow:0 1px 4px rgba(0,0,0,.06)}
+.tool-desc h2{font-size:var(--fs-l);color:var(--color-text);margin:2px 0}
+.tool-desc h3{font-size:var(--fs-m);color:var(--color-text);margin:2px 0}
+.tool-desc p{margin-bottom:2px}.tool-desc ul{padding-left:18px;margin-bottom:2px}.tool-desc li{margin-bottom:2px}
+.tool-desc table{width:100%;border-collapse:collapse;margin-bottom:2px;font-size:var(--fs-s)}
+.tool-desc th,.tool-desc td{border:1px solid var(--color-border);padding:4px;text-align:left;vertical-align:top}
+.tool-desc th{background:var(--color-input-bg);color:var(--color-text)}
+.card{background:var(--color-card);border:1px solid var(--color-border);border-radius:var(--radius-card);padding:2px;margin-bottom:2px}
+.grid{display:grid;grid-template-columns:1fr 1fr;gap:2px}@media(max-width:640px){.grid{grid-template-columns:1fr}}
+label{font-size:var(--fs-s);color:var(--color-text-sub);display:block}
+input,select{width:100%;font-size:16px;padding:8px;box-sizing:border-box}
+.big{font-size:var(--fs-xl);font-weight:700;color:var(--color-text)}
+.note{font-size:var(--fs-s);color:var(--color-text-muted)}
+button{font-size:var(--fs-m);padding:10px 16px;cursor:pointer}
+</style>
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"WebApplication","name":"iDeCo掛金・税金計算ツール","url":"https://arigato-tools.com/fin-ideco-tax-calc","applicationCategory":"FinanceApplication","inLanguage":"ja"}</script>
+</head>
+<body>
+<div class="container">
+<div id="topNavSlot"></div>
+<header><h1>🧾 iDeCoいくらやる？税金計算</h1><p class="subtitle">年金・退職金・iDeCoの税金と相互作用を解説し、おすすめ掛金の目安を計算</p></header>
+
+<section class="card">
+<div class="grid">
+<div><label>現在の年齢（歳）</label><input id="age" type="number" value="35" min="20" max="69"></div>
+<div><label>所得税率の目安（住民税10%は別途加算）</label><select id="rate"><option value="0.05">5%（年収〜約400万円）</option><option value="0.10" selected>10%（年収約400〜650万円）</option><option value="0.20">20%（年収約650〜900万円）</option><option value="0.23">23%（年収約900〜1,200万円）</option><option value="0.33">33%以上</option></select></div>
+<div><label>月掛金（円・公務員上限54,000円）</label><input id="monthly" type="number" value="20000" min="5000" max="54000" step="1000"></div>
+<div><label>運用年数（年）</label><input id="years" type="number" value="25" min="1" max="45"></div>
+<div><label>想定利回り（年%）</label><input id="ret" type="number" value="3" step="0.1" min="-5" max="15"></div>
+<div><label>受取方法</label><select id="method"><option value="lump" selected>一時金（退職所得）</option><option value="annuity">年金（公的年金等・10年受取）</option></select></div>
+<div><label>退職金の見込み（万円）</label><input id="retire" type="number" value="2000" min="0"></div>
+<div><label>勤続年数（年）</label><input id="service" type="number" value="38" min="1" max="50"></div>
+<div><label>公的年金等の見込み（年額・万円）</label><input id="pension" type="number" value="180" min="0"></div>
+</div>
+<p><button id="calc">計算する</button></p>
+<div id="result" aria-live="polite"></div>
+<p class="note">概算です。一時金は「退職金と近い時期に受け取り、控除が重なる」前提で、退職金だけの税額との差額をiDeCo受取時の税額としています。年金は公的年金と合算し、65歳以上の公的年金等控除で10年受取として計算します。</p>
+</section>
+
+<section class="tool-desc">
+<h2>年金・退職金・iDeCo、税金はかかる？</h2>
+<table>
+<tr><th>もの</th><th>税金の扱い</th><th>ポイント</th></tr>
+<tr><td>公的年金（老齢基礎・老齢厚生・年金払い退職給付の年金部分）</td><td>雑所得（公的年金等）。公的年金等控除を引いた残りに所得税・住民税</td><td>65歳以上は年金収入110万円まで、65歳未満は60万円まで控除で相殺されるのが目安（他所得1,000万円以下）</td></tr>
+<tr><td>退職金（地方公務員の退職手当）</td><td>退職所得（分離課税）。（収入−退職所得控除）×1/2に課税</td><td>控除は勤続20年以下40万円×年数（最低80万円）、20年超800万円＋70万円×（年数−20年）。勤続38年なら2,060万円まで控除</td></tr>
+<tr><td>iDeCo 掛金</td><td>全額が所得控除</td><td>所得税率10%＋住民税10%なら、年24万円の掛金で年約4.9万円の節税</td></tr>
+<tr><td>iDeCo 運用益</td><td>非課税</td><td>通常の課税口座なら利益に約20.315%かかる分がかからない</td></tr>
+<tr><td>iDeCo 受取・一時金</td><td>退職所得。加入（拠出）年数で退職所得控除、残り×1/2に課税</td><td>退職金と近い時期だと控除の重なり調整が入る（下記）</td></tr>
+<tr><td>iDeCo 受取・年金</td><td>公的年金等として雑所得。公的年金と合算して公的年金等控除は1つ</td><td>公的年金が多い年は控除の余裕が小さく、iDeCo年金分に税金がかかりやすい</td></tr>
+</table>
+</section>
+
+<section class="tool-desc">
+<h2>相互作用の核心：控除は「二重取り」できない</h2>
+<ul>
+<li><strong>一時金どうし：</strong>iDeCo一時金を先に受け取り、その後9年以内（前年以前9年内・いわゆる10年ルール、2026年1月以後に受けたDC一時金から）に退職金を受け取ると、勤続期間と加入期間が重なる分だけ退職金の退職所得控除が減ります。逆に退職金が先でiDeCo一時金が後なら、前年以前19年内が調整対象です。同じ年に受け取る場合も合算して調整されます。</li>
+<li><strong>つまり地方公務員は要注意：</strong>退職手当が大きく勤続年数も長いと、退職所得控除は退職手当だけでほぼ使い切ります。その状態でiDeCoを一時金で受け取ると、控除の上乗せは小さく、超えた分の1/2に課税されます。</li>
+<li><strong>年金どうし：</strong>公的年金・年金払い退職給付・iDeCo年金を同じ年に受け取ると、公的年金等控除は合算収入に対して1つだけです。受取時期をずらす（公的年金が始まる前にiDeCo年金を受け取る等）と控除を別々に使いやすくなります。</li>
+<li><strong>年金払い退職給付（3階部分）：</strong>終身年金・有期年金で受け取る分は公的年金等として課税され、一時金で受け取る分は退職所得の扱いになります。退職手当・iDeCoと合わせて、どの控除をいつ使うかの設計が必要です。</li>
+<li><strong>掛金の上限（公務員）：</strong>2026年12月分（2027年1月引落し）から月2万円→月5.4万円に引き上げられました（共通枠6.2万円−共済掛金相当額8,000円）。自動では増えないため、増額には手続きが必要です。掛金は月5,000円から1,000円単位です。</li>
+</ul>
+<h3>結局いくらやったらいい？</h3>
+<p>上の計算で「おすすめ掛金」は、節税額＋運用益−受取時税額が最大になる額を上限5.4万円の範囲で探した目安です。ただしiDeCoは原則60歳まで引き出せないため、生活費の予備（半年〜1年分）を確保したうえで、無理のない額にするのが前提です。所得税率が高い人ほど掛金の節税効果が大きく、上限まで出す価値が上がります。逆に退職金が大きく一時金受取の税金が増える見込みなら、年金受取や受取時期の分散も合わせて検討してください。</p>
+<p>制度の仕組みは<a href="/fin-chiho-koumuin-nenkin">地方公務員の年金制度</a>、年金額の確認は<a href="/fin-nenkin-teikibin-guide">ねんきん定期便の見方ガイド</a>へ。</p>
+<h3>免責・最終確認について</h3>
+<p>本ページは国税庁・厚生労働省などの公式情報をもとにした概算・解説です。税制改正で変わる場合があり、実際の税額は受取時期・他の所得・控除の重なり方で異なります。最終確認は税務署・共済組合・運営管理機関へお願いします。本ページの内容に基づいて生じた損害について、当サイトは責任を負いかねます。</p>
+<h3>出典・参考</h3>
+<ul>
+<li><a href="https://www.nta.go.jp/taxes/shiraberu/taxanswer/shotoku/1420.htm">国税庁 No.1420 退職金を受け取ったとき（退職所得）</a></li>
+<li><a href="https://www.nta.go.jp/taxes/shiraberu/taxanswer/shotoku/1600.htm">国税庁 No.1600 公的年金等の課税関係</a></li>
+<li><a href="https://www.nta.go.jp/taxes/shiraberu/taxanswer/gensen/2732.htm">国税庁 No.2732 退職手当等に対する源泉徴収</a></li>
+<li><a href="https://www.mhlw.go.jp/stf/seisakunitsuite/bunya/nenkin/nenkin/ideco.html">厚生労働省 iDeCo（個人型確定拠出年金）</a></li>
+</ul>
+</section>
+
+<div id="shareAreaSlot"></div><div id="resetBtnSlot"></div><div id="bottomNavSlot"></div><div id="adAreaSlot"></div>
+</div>
+<div id="qrModalSlot"></div><div id="footerSlot"></div>
+<script>
+const yen=n=>Math.round(n).toLocaleString('ja-JP')+'円';
+const man=n=>(n/10000).toLocaleString('ja-JP',{maximumFractionDigits:1})+'万円';
+function retireDeduction(y){y=Math.ceil(y);return y<=20?Math.max(800000,400000*y):8000000+700000*(y-20);}
+function incomeTax(t){const b=[[1950000,.05,0],[3300000,.10,97500],[6950000,.20,427500],[9000000,.23,636000],[18000000,.33,1536000],[40000000,.40,2796000],[Infinity,.45,4796000]];for(const[l,r,d]of b)if(t<=l)return Math.max(0,t*r-d);return 0;}
+function retireTax(income,ded){const t=Math.max(0,(income-ded)/2);const tt=Math.floor(t/1000)*1000;return incomeTax(tt)*1.021+tt*0.10;}
+function pensionDeduction(a){ // 65歳以上・他所得1000万円以下
+if(a<=3300000)return 1100000; if(a<=4100000)return a*.25+275000; if(a<=7700000)return a*.15+685000; if(a<=10000000)return a*.05+1455000; return 1955000;}
+function pensionTax(total){const misc=Math.max(0,total-pensionDeduction(total));const ti=Math.max(0,misc-580000),tr=Math.max(0,misc-430000);return incomeTax(Math.floor(ti/1000)*1000)*1.021+Math.floor(tr/1000)*1000*0.10;}
+function calcFor(monthly){
+const years=+document.getElementById('years').value, ret=+document.getElementById('ret').value/100, rate=+document.getElementById('rate').value;
+const method=document.getElementById('method').value;
+const retire=+document.getElementById('retire').value*10000, service=+document.getElementById('service').value;
+const pension=+document.getElementById('pension').value*10000;
+const contrib=monthly*12*years;
+const r=ret/12,n=years*12;
+const fv=r===0?monthly*n:monthly*((Math.pow(1+r,n)-1)/r)*(1+r);
+const saving=monthly*12*(rate*1.021+0.10)*years;
+let receiptTax;
+if(method==='lump'){
+const dedCombined=retireDeduction(Math.max(service,years));
+receiptTax=Math.max(0,retireTax(retire+fv,dedCombined)-retireTax(retire,retireDeduction(service)));
+}else{
+const annual=fv/10;
+receiptTax=Math.max(0,pensionTax(pension+annual)-pensionTax(pension))*10;
+}
+return {contrib,fv,saving,receiptTax,net:fv-receiptTax,benefit:saving+(fv-contrib)-receiptTax};
+}
+function run(){
+const monthly=Math.min(54000,Math.max(5000,+document.getElementById('monthly').value||5000));
+const a=calcFor(monthly);
+let best=5000,bestVal=-Infinity;
+for(let m=5000;m<=54000;m+=1000){const v=calcFor(m).benefit;if(v>bestVal){bestVal=v;best=m;}}
+document.getElementById('result').innerHTML=
+'<p>おすすめ掛金の目安（上限54,000円内）</p><p class="big">月 '+yen(best)+'</p>'+
+'<table><tr><th>項目</th><th>金額</th></tr>'+
+'<tr><td>掛金総額</td><td>'+man(a.contrib)+'</td></tr>'+
+'<tr><td>受取見込み額（運用後）</td><td>'+man(a.fv)+'</td></tr>'+
+'<tr><td>掛金の節税額（合計）</td><td>'+man(a.saving)+'（年 '+man(a.saving/(+document.getElementById('years').value))+'）</td></tr>'+
+'<tr><td>受取時の税額（iDeCo分・概算）</td><td>'+man(a.receiptTax)+'</td></tr>'+
+'<tr><td>手取り（受取額−受取時税額）</td><td>'+man(a.net)+'</td></tr>'+
+'<tr><td>節税＋運用益−受取時税額</td><td>'+man(a.benefit)+'</td></tr></table>'+
+'<p class="note">おすすめはこの差額が最大になる掛金です。60歳まで引き出せないため、生活費の予備を確保したうえで無理のない額にしてください。</p>';
+try{localStorage.setItem('fin-ideco-tax-calc_inputs',JSON.stringify({monthly}));}catch(e){}
+}
+document.getElementById('calc').addEventListener('click',run);run();
+</script>
+<script src="/common.js"></script>
+</body>
+</html>
