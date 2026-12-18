@@ -426,5 +426,16 @@
   "desc": "ねんきん定期便の各欄の見方を地方公務員・共済組合加入者向けに解説。50歳未満／以上の違い、電子版、間違いの確認先まで。",
   "yomi": "ねんきんていきびんのみかた",
   "date": "2026-12-18"
+ },
+ {
+  "id": "fin-ideco-tax-calc",
+  "name": "iDeCoいくらやる？税金計算ツール",
+  "url": "https://arigato-tools.com/fin-ideco-tax-calc",
+  "file": "fin-ideco-tax-calc.html",
+  "emoji": "🧾",
+  "category": "fin",
+  "desc": "年金・退職金・iDeCoの税金と相互作用を解説し、節税額・受取時税額・手取り・おすすめ掛金を計算。",
+  "yomi": "いでこいくらやるぜいきんけいさん",
+  "date": "2026-12-18"
  }
 ]
