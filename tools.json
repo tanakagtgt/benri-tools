@@ -415,5 +415,16 @@
   "desc": "地方公務員の年金（国民年金・厚生年金・年金払い退職給付）と令和7年改正を公式情報で詳しく解説。",
   "yomi": "ちほうこうむいんのねんきんせいど",
   "date": "2026-12-18"
+ },
+ {
+  "id": "fin-nenkin-teikibin-guide",
+  "name": "ねんきん定期便の見方ガイド【解説】",
+  "url": "https://arigato-tools.com/fin-nenkin-teikibin-guide",
+  "file": "fin-nenkin-teikibin-guide.html",
+  "emoji": "✉️",
+  "category": "fin",
+  "desc": "ねんきん定期便の各欄の見方を地方公務員・共済組合加入者向けに解説。50歳未満／以上の違い、電子版、間違いの確認先まで。",
+  "yomi": "ねんきんていきびんのみかた",
+  "date": "2026-12-18"
  }
 ]
