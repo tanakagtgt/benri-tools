@@ -404,5 +404,16 @@
   "desc": "登録不要のオンラインホワイトボード。部屋を作って招待URLを送るだけで、みんなで付箋を貼って共有できます",
   "yomi": "きょうゆうふせんぼーど",
   "date": "2026-12-16"
+ },
+ {
+  "id": "fin-chiho-koumuin-nenkin",
+  "name": "地方公務員の年金制度【解説】",
+  "url": "https://arigato-tools.com/fin-chiho-koumuin-nenkin",
+  "file": "fin-chiho-koumuin-nenkin.html",
+  "emoji": "🏛️",
+  "category": "fin",
+  "desc": "地方公務員の年金（国民年金・厚生年金・年金払い退職給付）と令和7年改正を公式情報で詳しく解説。",
+  "yomi": "ちほうこうむいんのねんきんせいど",
+  "date": "2026-12-18"
  }
 ]
