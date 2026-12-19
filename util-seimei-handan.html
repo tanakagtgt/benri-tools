@@ -12,7 +12,7 @@
 <script>window.dataLayer=window.dataLayer||[];function gtag(){dataLayer.push(arguments);}gtag('js',new Date());gtag('config','G-NXJCSR0EX1');</script>
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>姓名判断（画数）｜天格・人格・地格・外格・総格を無料診断・名付け候補の比較</title>
-<meta name="description" content="姓と名を入れるだけで画数から天格・人格・地格・外格・総格（五格）の吉凶を診断。漢字・ひらがな・カタカナ対応、画数は手で修正可能。名付けの候補を複数入れて一括比較もできます。入力した名前は外部に送信されません。無料・登録不要。">
+<meta name="description" content="姓と名を入れるだけで画数から天格・人格・地格・外格・総格（五格）の吉凶を診断。漢字・ひらがな・カタカナ対応、画数は手で修正可能。名付けの候補を複数入れて一括比較もでき、名の字が子の名に使える漢字（常用漢字・人名用漢字）かどうかも表示します。入力した名前は外部に送信されません。無料・登録不要。">
 <meta property="og:title" content="姓名判断（画数）｜五格の吉凶を無料診断">
 <meta property="og:description" content="姓と名から天格・人格・地格・外格・総格を診断。名付け候補の一括比較つき。名前は外部送信なし。">
 <meta property="og:url" content="https://arigato-tools.com/util-seimei-handan">
@@ -29,11 +29,16 @@
 .btn-row{display:flex;gap:2px;flex-wrap:wrap;margin-bottom:2px}
 .btn-row .btn-calc{flex:2}.btn-row .btn-action{flex:1}
 .goku-diagram{display:grid;grid-template-columns:46px minmax(104px,1fr) 46px 46px 46px;gap:2px;margin-bottom:2px;align-items:stretch}
-.char-chip{grid-column:2;border:1px solid var(--color-border);border-radius:var(--radius-input);background:var(--color-input-bg);padding:2px;display:flex;align-items:center;justify-content:center;gap:2px}
+.char-chip{grid-column:2;border:1px solid var(--color-border);border-radius:var(--radius-input);background:var(--color-input-bg);padding:2px;display:flex;flex-wrap:wrap;align-items:center;justify-content:center;gap:2px}
 .char-chip .ch{font-size:var(--fs-l);font-weight:700;line-height:1.3;min-width:28px;text-align:center}
 .char-chip .part{font-size:var(--fs-s);color:var(--color-text-muted)}
 .char-chip input{width:48px;text-align:center;border:1px solid var(--color-border-input);border-radius:var(--radius-input);background:var(--color-card);color:var(--color-text);min-height:44px;padding:2px}
 .char-chip.unknown{border-color:var(--color-error-border);background:var(--color-error-bg)}
+.name-badge{font-size:var(--fs-s);font-weight:700;border-radius:999px;padding:2px 6px;white-space:nowrap}
+.nb-ok{background:var(--color-success-bg);color:var(--color-success-text);border:1px solid var(--color-success-border)}
+.nb-ng{background:var(--color-error-bg);color:var(--color-error-text);border:1px solid var(--color-error-border)}
+.nb-check{background:var(--color-warn-bg);color:var(--color-warn-text);border:1px solid var(--color-warn-border)}
+.ok-mark{font-weight:700}.ok-mark.nb-ok,.ok-mark.nb-ng,.ok-mark.nb-check{background:none;border:none;padding:0}
 .bracket{display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;font-size:var(--fs-s);line-height:1.35;padding:2px 0;border:2px solid var(--bc,var(--color-border))}
 .bracket .bname{font-weight:700;color:var(--bc)}
 .bracket .bnum{font-weight:700}
@@ -69,7 +74,7 @@ table.cand-table td.cname{font-size:var(--fs-m);font-weight:700;text-align:left}
 <body>
 <div class="container">
 <div id="topNavSlot"></div>
-<header><h1>🔮 姓名判断（画数）</h1><p class="subtitle">※ 姓と名を入れると、天格・人格・地格・外格・総格の吉凶がわかります<br>※ 名付けの候補を並べて比べることもできます。入力した名前は外部に送信されません</p></header>
+<header><h1>🔮 姓名判断（画数）</h1><p class="subtitle">※ 姓と名を入れると、天格・人格・地格・外格・総格の吉凶がわかります<br>※ 名付けの候補を並べて比べることもできます。名の字が子の名に使えるかも表示します<br>※ 入力した名前は外部に送信されません</p></header>
 <div class="card">
 <div class="name-grid">
 <div class="input-group"><label for="sei">姓（名字）</label><input id="sei" type="text" placeholder="例：山田" autocomplete="off"></div>
@@ -83,6 +88,7 @@ table.cand-table td.cname{font-size:var(--fs-m);font-weight:700;text-align:left}
 <div id="resultArea" style="display:none">
 <div class="result-name" id="resultName"></div>
 <div class="goku-diagram" id="charChips"></div>
+<p class="note" id="nameOkNote"></p>
 <p class="note" id="unknownNote" style="display:none">赤い枠の字は画数辞書にないため、画数を手で入れてください。入れるまで五格は計算されません。</p>
 <div class="goku-grid" id="gokuGrid"></div>
 <p class="note">吉凶は、熊崎式で広く使われている1〜81画の区分（大吉・吉・半吉・凶）で判定しています。81画を超えた格は80を引いて読みます。姓・名が1文字のときは、霊数として1画を足して天格・地格・外格を出します（総格には足しません）。</p>
@@ -111,10 +117,13 @@ table.cand-table td.cname{font-size:var(--fs-m);font-weight:700;text-align:left}
 <p>このツールは、普段書く字形（新字体）の画数を約13,400字分の辞書で数えます。一方、昭和初期に広まった熊崎式では「桜」を旧字体の「櫻」（21画）で数えたり、「花」のくさかんむりを元の「艸」（6画）で数えて10画にしたりします。そのため、同じ名前でもサイトによって画数と結果が変わります。どちらが正しいという決まりはありません。旧字体の数え方で見たい場合は、結果の下に表示される1文字ずつの画数を手で直してください。直した画数は候補比較にも反映されます。ひらがな・カタカナは姓名判断で広く使われている仮名の画数表で数え、濁点は2画、半濁点は1画を足し、長音「ー」は1画、「々」は直前の字と同じ画数で数えます。仮名の画数も流派で1画ほど違う字があるため、気になる字は手で直して比べてください。</p>
 <h3>名付け候補の比べ方のコツ</h3>
 <p>候補を比べるときは、まず人格と総格が吉数（大吉・吉）かどうかを見て、次に地格・外格を確認するのがおすすめです。天格は名字だけで決まるので、候補選びでは気にしなくて大丈夫です。ただし、画数だけで名前を決める必要はありません。読みやすさ、響き、字の意味、家族の願いが何より大切で、画数は「候補が絞れたあとの後押し」くらいに使うのがちょうどよい距離感です。凶数が出た候補でも、意味や響きが気に入っているなら、それだけで外す理由にはなりません。</p>
+<h3>子の名に使える漢字かどうか</h3>
+<p>診断結果の名の字ごとに、子の名に使える字かどうかを表示します。使える漢字は、常用漢字表の2,136字と、戸籍法施行規則第60条の別表第三に掲げる人名用漢字864字（2026年6月26日の改正で「勒」が追加された後の数）の合わせて3,000字です。ひらがな・カタカナも使えます。「使えない」と出た字は、どちらの表にもないため、出生届では原則として受理されません。例えば「齊」「櫻」は人名用漢字なので使えますが、「齋」「龜」は表にないので使えません。「要確認」は、表に載っている字形とパソコン・スマホで出やすい形が違う字（「侠」と表の「俠」、「頬」と表の「頰」など）です。届け出る字形は市区町村の窓口で確かめてください。なお、この判別は法令の表に入っているかどうかまでで、読み方（振り仮名として認められるか）や届出の受理そのものは市区町村が判断します。名字（氏）の字は対象外です。</p>
 <h3>よくある質問</h3>
 <p><strong>Q. 姓や名が1文字のときはどうなりますか？</strong><br>A. 霊数として1画を足して天格・地格・外格を計算します。例えば名が1文字なら地格はその字の画数＋1です。総格には霊数を足しません。</p>
 <p><strong>Q. 総格が81画を超えたら？</strong><br>A. 80を引いた数で吉凶を読みます。82画なら2画、85画なら5画として判定し、画面には元の画数と読み替えた数を示します。</p>
 <p><strong>Q. 辞書にない字や、画数が違う字は？</strong><br>A. 辞書にない字は赤い枠で表示されるので、画数を手で入れてください。流派で画数が違う字も、数字を書き換えるだけで再計算できます。</p>
+<p><strong>Q. 「使えない」と出た漢字は、どうすればいいですか？</strong><br>A. 常用漢字・人名用漢字の表にない字なので、そのままでは出生届に使えません。似た意味・読みで表にある字（例えば「齋」なら「斎」や「齊」）に替えるのがおすすめです。「要確認」の字は字形の違いなので、届け出る前に市区町村の窓口で確かめてください。</p>
 <p><strong>Q. 入力した名前は保存されますか？</strong><br>A. 保存されません。計算はブラウザの中だけで行い、名前を外部へ送信することもありません。</p>
 <h3>注意書き</h3>
 <p>姓名判断は占いの一つで、画数が人生を決めるわけではありません。結果は参考程度に楽しんでください。凶数が出ても、名前を変える必要はありません。名付けでは、画数よりも「呼びやすく、意味を込められる名前かどうか」を優先するのがおすすめです。</p>
@@ -153,6 +162,20 @@ const GOKU_INFO=[
  ['chi','地格','名の合計','若い頃の運と才能の芽を表すとされます。'],
  ['gai','外格','総格−人格','家族の外の人との関わりや、周囲からの助けを表すとされます。'],
  ['sou','総格','姓と名の全部の合計','一生を通した運を表すとされます。']];
+// 子の名に使える漢字3,000字（常用漢字2,136字＋人名用漢字864字。戸籍法施行規則第60条・別表第三、2026-06-26改正で「勒」追加後。Unihan kJoyoKanji/kJinmeiyoKanji から作成し「勒」を追加）
+const NAME_OK_KANJI=new Set("一丁七万丈三上下不与丑且世丘丙丞両並中串丸丹主丼乃久之乎乏乗乘乙九乞也乱乳乾亀了予争事二云互五井亘亙些亜亞亡交亥亦亨享京亭亮人仁今介仏仔仕他付仙代令以仮仰仲件任企伊伍伎伏伐休会伝伯伴伶伸伺似伽佃但位低住佐佑体何余佛作佳併使侃來例侍侑供依価侮侯侵侶便係促俄俊俐俗保俠信俣修俱俳俵俸俺倉個倍倒倖候借倣値倦倫倭倹偉偏停健偲側偵偶偽傍傑傘備催傭傲傳債傷傾僅働像僕僚僞僧價儀億儉儒償優儲允元兄充兆先光克免兎児兒党兜入全八公六共兵其具典兼内円冊再冒冗写冠冥冨冬冴冶冷凄准凉凌凍凛凜凝凡処凧凪凰凱凶凸凹出函刀刃分切刈刊刑列初判別利到制刷券刹刺刻則削前剖剛剝剣剤剩副剰割創劇劉劍力功加劣助努劫励労効劾勁勃勅勇勉勒動勘務勝募勢勤勧勲勳勺勾勿匁匂包化北匠匡匹区医匿十千升午半卑卒卓協南単博卜占卯印危即却卵卷卸卽卿厄厘厚原厨厩厳去参又叉及友双反収叔取受叙叡叢口古句只叫召可台史右叶号司各合吉同名后吏吐向君吞吟否含吸吹吻吾呂呈呉告周呪味呼命和咲咽哀品哉員哨哩哲哺唄唆唇唐唯唱唾啄商問啓善喉喋喚喜喝喧喩喪喫喬單喰営嗅嗣嘆嘉嘗嘩嘱嘲噂噌器噴嚇嚴囚四回因団困囲図固国圃圈國圏園圓團土圧在圭地坂均坊坐坑坦坪垂型垣埋城埜域埴執培基埼堀堂堅堆堕堤堪堯堰報場堵堺塀塁塊塑塔塗塙塚塞塡塩塾境墓増墜增墨墳墾壁壇壊壌壕壘壞士壬壮壯声壱売壽変夏夕外多夜夢大天太夫央失夷奄奇奈奉奎奏契奔套奥奧奨奪奬奮女奴好如妃妄妊妖妙妥妨妬妹妻姉始姓委姥姪姫姻姿威娃娘娠娩娯婆婚婦婿媒媛嫁嫉嫌嫡嬉嬢孃子孔字存孜孝孟季孤学孫宅宇守安宋完宏宕宗官宙定宛宜宝実客宣室宥宮宰害宴宵家容宿寂寄寅密富寒寓寛寝察寡寢實寧審寬寮寵寸寺対寿封専射将將專尉尊尋導小少尖尚尤尭就尺尻尼尽尾尿局居屈届屋屑展属層履屯山岐岡岩岬岳岸峠峡峨峯峰島峻峽崇崎崖崚崩嵐嵩嵯嶋嶺巌巖川州巡巢巣工左巧巨巫差己已巳巴巷巻巽巾市布帆希帖帝帥師席帯帰帳帶常帽幅幌幕幡幣干平年幸幹幻幼幽幾庁広庄庇床序底店庚府度座庫庭庵庶康庸廃廉廊廟廣廳延廷建廻廿弁弄弊式弐弓弔引弘弛弟弥弦弧弱張強弾彈彌当彗彙形彦彩彪彫彬彰影役彼往征径待律後徐徒従得從徠御復循微徳徴徵德徹徽心必忌忍志忘忙応忠快念忽怒怖怜思怠急性怨怪恆恋恐恒恕恢恣恥恨恩恭息恰恵悉悌悔悟悠患悦悩悪悲悼情惇惑惚惜惟惠惡惣惧惨惰想惹惺愁愉意愚愛感愼慄慈態慌慎慕慢慣慧慨慮慰慶憂憎憐憤憧憩憬憲憶憾懇應懐懲懷懸戊成我戒或戚戟戦戯戰戲戴戸戻房所扇扉手才打払托扱扶批承技抄把抑投抗折抜択披抱抵抹押抽拂担拉拍拐拒拓拔拘拙招拜拝拠拡括拭拳拶拷拾持指按挑挙挟挨挫振挺挽挿捉捕捗捜捧捨据捲捷捺捻掃授掌排掘掛掠採探接控推措掬掲揃描提揚換握揭揮援揺損搖搜搬搭携搾摂摑摘摩摯摺撃撒撞撤撫播撮撰撲擁擊操擢擦擬攝支收改攻放政故敍敏救敗教敢散敦敬数整敵敷文斉斎斐斑斗料斜斡斤斥斧斬断斯新方於施旅旋族旗既日旦旧旨早旬旭旺昂昆昇昊昌明昏易昔星映春昧昨昭是昴昼時晃晄晋晏晒晚晝晟晦晨晩普景晴晶智暁暇暉暑暖暗暢暦暫暮暴曆曇曉曖曙曜曝曲曳更書曹曽曾替最月有朋服朔朕朗望朝期木未末本札朱朴机朽杉李杏材村杖杜束条来杭杯東杵杷松板枇析枕林枚果枝枠枢枯架柄柊柏某柑染柔柘柚柱柳柴柵査柾柿栃栄栓栖栗栞校株核根格栽桁桂桃案桐桑桔桜桟桧桶梁梅梓梗梛條梢梧梨梯械梶棄棋棒棚棟森棲棺椀椅椋植椎椛検椰椿楊楓楕楚楠楢業楯極楷楼楽概榊榎榛榮槇構槌槍様槙槻槽樂樋標樟模樣権横樫樹樺樽橋橘橙機橫檀檎檜檢櫂櫓櫛櫻欄欠次欣欧欲欺欽款歌歎歓止正此步武歩歯歳歴歷死殆殉殊残殖殴段殺殻殿毀毅母毎每毒比毘毛毬氏民気氣水氷永氾汀汁求汎汐汗汚汝江池汰汲決汽沃沈沌沓沖沙没沢沫河沸油治沼沿況泉泊泌法泡波泣泥注泰泳洋洗洛洞津洪洲洵洸活派流浄浅浜浦浩浪浬浮浴海浸消涉涙涯液涼淀淋淑淚淡淨淫深淳淵混添清渇済渉渋渓渚減渡渥渦温測港渴渾湊湖湘湛湧湯湾湿満源準溜溝溢溫溶溺滅滉滋滑滝滞滯滴漁漂漆漏演漕漠漢漣漫漬漱漸潔潜潟潤潮潰澁澄澪激濁濃濕濡濫濯瀕瀧瀨瀬灘火灯灰灸灼災炉炊炎炭点為烈烏焚無焦焰然焼煉煌煎煙煤照煩煮熊熙熟熱燃燈燎燒燕燥燦燭燿爆爪爭爲爵父爽爾片版牒牙牛牟牡牧物牲特牽犀犠犬犯状狀狂狙狩独狭狹狼猛猟猪猫献猶猿獄獅獣獲獸玄率玉王玖玩玲珀珂珈珊珍珠班現球理琉琢琥琳琴琵琶瑚瑛瑞瑠瑳瑶璃璧環璽瓜瓢瓦瓶甘甚生産甥用甫田由甲申男町画界畏畑畔留畜畝畠畢略番異畳畿疊疋疎疏疑疫疲疾病症痕痘痛痢痩痴瘍瘦療癒癖発登白百的皆皇皐皓皮皿盃盆益盗盛盜盟盡監盤目盲直相盾省眉看県眞真眠眸眺眼着睡督睦瞥瞬瞭瞳矛矢知矩短矯石砂研砕砥砦砧砲破硝硫硬硯碁碎碑碓碗碧碩確磁磐磨磯礁礎示礼社祁祇祈祉祐祕祖祝神祢祥票祭祷祿禁禄禅禍禎福禪禮禰禱禽禾秀私秋科秒秘租秤秦秩称移稀程税稔稚稜稟種稲稻稼稽稿穀穂積穏穗穣穫穰穴究穹空穿突窃窄窒窓窟窪窮窯窺立竜章竣童竪端競竹竺竿笈笑笙笛笠符第笹筆筈等筋筑筒答策箇箋箔箕算管箱箸節範篇築篠篤簞簡簾簿籍籠米籾粉粋粒粗粘粛粟粥粧粹精糊糖糧糸系糾紀約紅紋納紐純紗紘紙級紛素紡索紫紬累細紳紹紺終絃組絆経結絞絡絢給統絵絶絹継続綜綠維綱網綴綸綺綻綾綿緊緋総緑緒緖線締緣編緩緯練緻縁縄縛縞縣縦縫縮縱績繁繊織繕繡繫繭繰纂纏纖缶罪置罰署罵罷羅羊美羚羞群羨義羽翁翌習翔翠翻翼耀老考者而耐耕耗耳耶耽聖聞聡聴職聽肇肉肋肌肖肘肝股肢肥肩肪肯育肴肺胃胆背胎胞胡胤胴胸能脂脅脇脈脊脚脩脱脳脹腎腐腔腕腫腰腸腹腺膏膚膜膝膨膳臆臓臟臣臥臨自臭至致臼與興舌舎舗舜舞舟航般舵舶舷船艇艦良色艶芋芙芝芥芦芭芯花芳芸芹芽苑苔苗苛若苦英苺茂茄茅茉茎茜茨茶茸草荒荘荷荻莉莊莞莫菅菊菌菓菖菜菩菫華菱萄萊萌萎萠萩萬萱落葉著葛葡董葦葬葵葺蒐蒔蒙蒲蒸蒼蓄蓉蓋蓑蓬蓮蔑蔓蔣蔦蔭蔵蔽蕃蕉蕎蕗蕨蕪蕾薄薗薙薦薩薪薫薬薰藁藍藏藝藤藥藩藻蘇蘭虎虐虚虛虜虞虫虹蚊蚕蛇蛍蛮蜂蜜蝦蝶融螺蟬蟹蠟血衆行術街衛衝衞衡衣表衰衷衿袈袋袖被袴裁裂装裏裕補裝裟裡裳裸製裾複褐褒襖襟襲西要覆覇見規視覚覧親観覽角解触言訂訃計訊討訓託記訟訣訪設許訳訴診註証詐詔評詞詠詢詣試詩詫詮詰話該詳誇誉誌認誓誕誘語誠誤説読誰課誼調諄談請諏諒論諦諧諭諮諸諺諾謀謁謂謄謎謙講謝謠謡謹識譜警議譲護讃讓谷豆豊豚象豪豹貌貝貞負財貢貧貨販貪貫責貯貰貴買貸費貼貿賀賂賃賄資賊賑賓賛賜賞賠賢賣賦質賭賴購贈赤赦走赳赴起超越趣足距跡跨路跳践踊踏踪蹄蹟蹴躍身車軌軍軒軟転軸軽較載輔輝輩輪輯輸輿轄轉轟辛辞辣辰辱農辺辻込辿迂迄迅迎近返迦迪迫迭述迷追退送逃逆透逐逓途逗這通逝逞速造逢連逮週進逸遁遂遅遇遊運遍過道達違遙遜遠遡遣遥適遭遮遵遷選遺遼避還邑那邦邪邸郁郊郎郞郡部郭郵郷都鄭酉酌配酎酒酔酢酪酬酵酷酸醇醉醍醐醒醜醬醸釀采釈釉里重野量金釘釜針釣釧鈍鈴鉄鉛鉢鉱銀銃銅銑銘銭鋒鋭鋳鋸鋼錄錆錐錘錠錦錫錬錮錯録鍊鍋鍛鍬鍵鎌鎖鎧鎭鎮鏡鐘鑄鑑長門閃閉開閏閑間関閣閤閥閲闇闘阜阪防阻阿陀附降限陛院陣除陥陪陰陳陵陶陷陸険陽隅隆隈隊階随隔隙際障隠隣險隷隻隼雀雁雄雅集雇雌雑雛雜離難雨雪雫雰雲零雷電需震霊霜霞霧露青靖静靜非面革靴鞄鞍鞘鞠鞭韓音韻響頁頂頃項順須頌預頑頒頓頗領頭頰頻頼題額顎顔顕願顚類顧顯風颯飛飜食飢飯飲飼飽飾餅養餌餓館饗首香馨馬馳馴駄駅駆駈駐駒駕駿騎騒験騰騷驍驗驚骨骸髄高髪髮鬱鬼魁魂魅魔魚魯鮎鮮鯉鯛鯨鰯鱒鱗鳥鳩鳳鳴鳶鴨鴻鵜鵬鶏鶴鷄鷗鷲鷹鷺鹿麒麓麗麟麦麺麻麿黃黄黎黑黒默黙黛鼎鼓鼻齊齢龍欄廊朗虜類猪神祥福諸都侮僧勉勤卑嘆器墨層悔憎懲敏暑梅海渚漢煮琢碑社祉祈祐祖祝禍禎穀突節練繁署者臭著視謁謹賓贈逸難響𠮟");
+// 表の字形と出やすい形が違う字（要確認）
+const NAME_VARIANT={'剥':'剝','叱':'𠮟','填':'塡','頬':'頰','侠':'俠','鴎':'鷗','繋':'繫'};
+function nameCharStatus(ch,prevCh){
+  if(NAME_OK_KANJI.has(ch))return 'ok';
+  if(ch in NAME_VARIANT)return 'check';
+  if(ch==='ゔ'||ch==='ヴ'||ch==='ヵ'||ch==='ヶ')return 'check';
+  const c=ch.codePointAt(0);
+  if((c>=0x3041&&c<=0x3096)||(c>=0x30A1&&c<=0x30FA)||c===0x30FC||c===0x309D||c===0x309E||c===0x30FD||c===0x30FE)return 'ok'; // ひらがな・カタカナ・長音・繰り返し
+  if(ch==='々')return prevCh?'ok':'ng';
+  return 'ng';
+}
+const NAME_STATUS_LABEL={ok:'使える',ng:'使えない',check:'要確認'};
 const overrides={}; // 手で直した画数（字→画数）。候補比較にも使う
 let currentChars=[]; // {ch, part:'sei'|'mei', strokes:null|number}
 function normalizeName(s){
@@ -230,7 +253,21 @@ function renderChips(){
       div.classList.toggle('unknown',c.strokes==null);renderGoku();};
     div.appendChild(input);
     const unit=document.createElement('div');unit.className='part';unit.textContent='画';div.appendChild(unit);
+    if(c.part==='mei'){
+      const prev=i>0?currentChars[i-1].ch:null;
+      const st=nameCharStatus(c.ch,prev);
+      const b=document.createElement('span');b.className='name-badge nb-'+st;b.textContent=NAME_STATUS_LABEL[st];
+      b.title=st==='check'&&NAME_VARIANT[c.ch]?'表の字形は「'+NAME_VARIANT[c.ch]+'」です。届け出る字形を市区町村で確かめてください':'';
+      div.appendChild(b);
+    }
     wrap.appendChild(div);});
+  const meiChars=currentChars.filter(c=>c.part==='mei');
+  const ngChars=meiChars.filter((c,idx)=>nameCharStatus(c.ch,currentChars[currentChars.indexOf(c)-1]?currentChars[currentChars.indexOf(c)-1].ch:null)==='ng').map(c=>c.ch);
+  const checkChars=meiChars.filter(c=>nameCharStatus(c.ch,null)==='check').map(c=>c.ch+(NAME_VARIANT[c.ch]?'（表の字形は「'+NAME_VARIANT[c.ch]+'」）':''));
+  const noteEl=document.getElementById('nameOkNote');
+  if(ngChars.length)noteEl.textContent='名の「'+ngChars.join('」「')+'」は常用漢字・人名用漢字の表にないため、子の名には使えません。';
+  else if(checkChars.length)noteEl.textContent='名の「'+checkChars.join('」「')+'」は字形の確認が要ります。届け出る字形を市区町村の窓口で確かめてください。';
+  else noteEl.textContent='名の字はすべて、子の名に使える字です（常用漢字・人名用漢字・ひらがな・カタカナ）。';
   document.getElementById('unknownNote').style.display=currentChars.some(c=>c.strokes==null)?'block':'none';
 }
 function formulaOf(key){
@@ -282,14 +319,15 @@ function compare(){
   if(!lines.length){err.textContent='名の候補を1行に1つずつ入れてください。';err.classList.add('show');return;}
   err.classList.remove('show');
   const cell=function(n){const j=judge(n);return '<td>'+j.n+'画<br><span class="badge '+badgeClass(j.label)+'">'+j.label+'</span></td>';};
-  let html='<table class="cand-table"><tr><th>候補</th><th>画数</th><th>人格</th><th>地格</th><th>外格</th><th>総格</th><th>吉数の数</th><th></th></tr>';
+  let html='<table class="cand-table"><tr><th>候補</th><th>画数</th><th>使える字</th><th>人格</th><th>地格</th><th>外格</th><th>総格</th><th>吉数の数</th><th></th></tr>';
   lines.forEach(function(mei,idx){
     const chars=charsOf(sei,mei);const g=calcGoku(chars);
     const strokesText=chars.filter(c=>c.part==='mei').map(c=>c.strokes==null?'？':c.strokes).join('・');
-    if(!g){html+='<tr><td class="cname">'+esc(sei)+' '+esc(mei)+'</td><td>'+strokesText+'</td><td colspan="5">画数が分からない字があります。「診断」で画数を手で入れてください</td><td><button type="button" class="mini-btn" data-mei="'+esc(mei)+'">診断</button></td></tr>';return;}
+    const okText=chars.map(function(c,i){if(c.part!=='mei')return '';const st=nameCharStatus(c.ch,i>0?chars[i-1].ch:null);const mark=st==='ok'?'○':st==='check'?'△':'×';return esc(c.ch)+'<span class="ok-mark nb-'+st+'">'+mark+'</span>';}).join(' ');
+    if(!g){html+='<tr><td class="cname">'+esc(sei)+' '+esc(mei)+'</td><td>'+strokesText+'</td><td>'+okText+'</td><td colspan="5">画数が分からない字があります。「診断」で画数を手で入れてください</td><td><button type="button" class="mini-btn" data-mei="'+esc(mei)+'">診断</button></td></tr>';return;}
     const good=[g.jin,g.chi,g.gai,g.sou].filter(n=>{const l=judge(n).label;return l==='大吉'||l==='吉';}).length;
-    html+='<tr><td class="cname">'+esc(sei)+' '+esc(mei)+'</td><td>'+strokesText+'</td>'+cell(g.jin)+cell(g.chi)+cell(g.gai)+cell(g.sou)+'<td>'+good+'／4</td><td><button type="button" class="mini-btn" data-mei="'+esc(mei)+'">診断</button></td></tr>';});
-  html+='</table><p class="note">「吉数の数」は人格・地格・外格・総格のうち大吉・吉だった格の数です（天格は名字だけで決まるため除いています）。数の多さだけで決めず、響きや字の意味と合わせて見てください。</p>';
+    html+='<tr><td class="cname">'+esc(sei)+' '+esc(mei)+'</td><td>'+strokesText+'</td><td>'+okText+'</td>'+cell(g.jin)+cell(g.chi)+cell(g.gai)+cell(g.sou)+'<td>'+good+'／4</td><td><button type="button" class="mini-btn" data-mei="'+esc(mei)+'">診断</button></td></tr>';});
+  html+='</table><p class="note">「使える字」は名の1文字ごとに、○＝子の名に使える、△＝字形の確認が要る、×＝使えない、を示します。「吉数の数」は人格・地格・外格・総格のうち大吉・吉だった格の数です（天格は名字だけで決まるため除いています）。数の多さだけで決めず、響きや字の意味と合わせて見てください。</p>';
   out.innerHTML=html;
   out.querySelectorAll('button[data-mei]').forEach(function(b){b.onclick=function(){
     document.getElementById('mei').value=b.getAttribute('data-mei');diagnose();
