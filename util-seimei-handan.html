@@ -12,7 +12,7 @@
 <script>window.dataLayer=window.dataLayer||[];function gtag(){dataLayer.push(arguments);}gtag('js',new Date());gtag('config','G-NXJCSR0EX1');</script>
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>姓名判断（画数）｜天格・人格・地格・外格・総格を無料診断・名付け候補の比較</title>
-<meta name="description" content="姓と名を入れるだけで画数から天格・人格・地格・外格・総格（五格）の吉凶を診断。漢字・ひらがな・カタカナ対応、画数は手で修正可能。名付けの候補を複数入れて一括比較もでき、名の字が子の名に使える漢字（常用漢字・人名用漢字）かどうかも表示します。入力した名前は外部に送信されません。無料・登録不要。">
+<meta name="description" content="姓と名を入れるだけで画数から天格・人格・地格・外格・総格（五格）の吉凶を診断。漢字・ひらがな・カタカナ対応、画数は手で修正可能。名付けの候補を複数入れて総合点順に一括比較もでき、三才（五行）・陰陽配列も表示。名の字が子の名に使える漢字（常用漢字・人名用漢字）かどうかも表示します。入力した名前は外部に送信されません。無料・登録不要。">
 <meta property="og:title" content="姓名判断（画数）｜五格の吉凶を無料診断">
 <meta property="og:description" content="姓と名から天格・人格・地格・外格・総格を診断。名付け候補の一括比較つき。名前は外部送信なし。">
 <meta property="og:url" content="https://arigato-tools.com/util-seimei-handan">
@@ -67,6 +67,17 @@ table.cand-table th{background:var(--color-input-bg);color:var(--color-text-sub)
 table.cand-table td.cname{font-size:var(--fs-m);font-weight:700;text-align:left}
 .mini-btn{border:1px solid var(--color-primary-border);background:var(--color-chip-bg);color:var(--color-primary);border-radius:var(--radius-input);font-size:var(--fs-s);font-weight:700;padding:6px 8px;cursor:pointer;min-height:36px}
 .result-name{font-size:var(--fs-l);font-weight:700;text-align:center;margin-bottom:2px}
+.summary-box{border:1px solid var(--color-border);border-radius:var(--radius-card);background:var(--color-card);padding:2px;margin-bottom:2px}
+.summary-box .score-line{display:flex;align-items:baseline;gap:2px;flex-wrap:wrap}
+.summary-box .score-num{font-size:var(--fs-xl);font-weight:700;line-height:1.2}
+.summary-box .score-label{font-size:var(--fs-m);font-weight:700}
+.summary-box .sum-note{font-size:var(--fs-s);color:var(--color-text-muted);line-height:1.7}
+.summary-box .sansai{font-size:var(--fs-m);line-height:1.7;margin-top:2px}
+.share-row{display:flex;gap:2px;flex-wrap:wrap;margin-top:2px}
+.share-row .mini-btn{flex:1}
+.copy-msg{font-size:var(--fs-s);color:var(--color-success-text);min-height:1.4em;margin-top:2px}
+table.cand-table tr.top-score td{background:var(--color-success-bg)}
+.sort-row{display:flex;gap:2px;flex-wrap:wrap;margin-bottom:2px;align-items:center}
 .tool-desc{background:var(--color-card);border:1px solid var(--color-border);border-radius:var(--radius-card);padding:2px;margin-bottom:2px;font-size:var(--fs-s);line-height:1.8;color:var(--color-text-sub);box-shadow:0 1px 4px rgba(0,0,0,.06)}
 .tool-desc h2{font-size:var(--fs-m);color:var(--color-text);margin-bottom:2px}.tool-desc h3{font-size:var(--fs-s);color:var(--color-text);margin:2px 0}.tool-desc p{margin-bottom:2px}.tool-desc ul{padding-left:18px;margin-bottom:2px}
 </style>
@@ -91,6 +102,7 @@ table.cand-table td.cname{font-size:var(--fs-m);font-weight:700;text-align:left}
 <p class="note" id="nameOkNote"></p>
 <p class="note" id="unknownNote" style="display:none">赤い枠の字は画数辞書にないため、画数を手で入れてください。入れるまで五格は計算されません。</p>
 <div class="goku-grid" id="gokuGrid"></div>
+<div id="summaryArea"></div>
 <p class="note">吉凶は、熊崎式で広く使われている1〜81画の区分（大吉・吉・半吉・凶）で判定しています。81画を超えた格は80を引いて読みます。姓・名が1文字のときは、霊数として1画を足して天格・地格・外格を出します（総格には足しません）。</p>
 </div>
 </div>
@@ -117,6 +129,10 @@ table.cand-table td.cname{font-size:var(--fs-m);font-weight:700;text-align:left}
 <p>このツールは、普段書く字形（新字体）の画数を約13,400字分の辞書で数えます。一方、昭和初期に広まった熊崎式では「桜」を旧字体の「櫻」（21画）で数えたり、「花」のくさかんむりを元の「艸」（6画）で数えて10画にしたりします。そのため、同じ名前でもサイトによって画数と結果が変わります。どちらが正しいという決まりはありません。旧字体の数え方で見たい場合は、結果の下に表示される1文字ずつの画数を手で直してください。直した画数は候補比較にも反映されます。ひらがな・カタカナは姓名判断で広く使われている仮名の画数表で数え、濁点は2画、半濁点は1画を足し、長音「ー」は1画、「々」は直前の字と同じ画数で数えます。仮名の画数も流派で1画ほど違う字があるため、気になる字は手で直して比べてください。</p>
 <h3>名付け候補の比べ方のコツ</h3>
 <p>候補を比べるときは、まず人格と総格が吉数（大吉・吉）かどうかを見て、次に地格・外格を確認するのがおすすめです。天格は名字だけで決まるので、候補選びでは気にしなくて大丈夫です。ただし、画数だけで名前を決める必要はありません。読みやすさ、響き、字の意味、家族の願いが何より大切で、画数は「候補が絞れたあとの後押し」くらいに使うのがちょうどよい距離感です。凶数が出た候補でも、意味や響きが気に入っているなら、それだけで外す理由にはなりません。</p>
+<h3>総合点・三才・陰陽配列の見方</h3>
+<p>総合点は100点満点で、人格40点・総格30点・地格20点・外格10点の重みで計算します。天格は名字だけで決まるため点数に入れていません。各格は大吉で満点、吉で8割、半吉で5割、凶で2割の点数です。候補比較の表は「点数順に並べ替える」ボタンで総合点の高い順に並べ替えられます。点数は候補を比べやすくするための目安で、このツール独自の重み付けです。</p>
+<p>三才配置は、天格・人格・地格の下一桁を五行（1・2＝木、3・4＝火、5・6＝土、7・8＝金、9・0＝水）に当てはめ、隣り合う五行が相生（生かし合う）・比和（同じ）・相剋（ぶつかりやすい）のどれかを見る方法です。陰陽配列は、1文字ずつの画数が奇数なら陽、偶数なら陰として並びを見ます。どちらも流派で解釈が分かれるため、五格の吉凶と合わせて参考程度に見てください。</p>
+<p>結果の下のボタンで、共有用URL・結果テキスト・AIに貼るまとめをコピーできます。共有用URLは「#」の後ろに名前を載せる形で、#以降はサーバーへ送信されません。ただしURLを受け取った人には名前が見えるので、送る相手を選んでください。コピーはボタンを押したときだけ行い、名前を保存することはありません。</p>
 <h3>子の名に使える漢字かどうか</h3>
 <p>診断結果の名の字ごとに、子の名に使える字かどうかを表示します。使える漢字は、常用漢字表の2,136字と、戸籍法施行規則第60条の別表第三に掲げる人名用漢字864字（2026年6月26日の改正で「勒」が追加された後の数）の合わせて3,000字です。ひらがな・カタカナも使えます。「使えない」と出た字は、どちらの表にもないため、出生届では原則として受理されません。例えば「齊」「櫻」は人名用漢字なので使えますが、「齋」「龜」は表にないので使えません。「要確認」は、表に載っている字形とパソコン・スマホで出やすい形が違う字（「侠」と表の「俠」、「頬」と表の「頰」など）です。届け出る字形は市区町村の窓口で確かめてください。なお、この判別は法令の表に入っているかどうかまでで、読み方（振り仮名として認められるか）や届出の受理そのものは市区町村が判断します。名字（氏）の字は対象外です。</p>
 <h3>よくある質問</h3>
@@ -280,6 +296,121 @@ function formulaOf(key){
     return (parts.length?f(parts):'')+(rei?(parts.length?'＋':'')+'霊数'+rei:'');}
   return f(currentChars);
 }
+
+// 総合点（人格40・総格30・地格20・外格10。天格は名字だけで決まるため除外）
+const SCORE_WEIGHTS={jin:40,sou:30,chi:20,gai:10};
+const SCORE_RATE={'大吉':1,'吉':0.8,'半吉':0.5,'凶':0.2};
+function totalScore(g){
+  let total=0;const parts={};
+  for(const key in SCORE_WEIGHTS){const label=judge(g[key]).label;const pt=Math.round(SCORE_WEIGHTS[key]*SCORE_RATE[label]);parts[key]={label:label,weight:SCORE_WEIGHTS[key],point:pt};total+=pt;}
+  return {total:total,parts:parts};
+}
+// 三才（五行）: 下一桁 1・2木 3・4火 5・6土 7・8金 9・0水
+function gogyoOf(n){const d=((n%10)+10)%10;return (d===1||d===2)?'木':(d===3||d===4)?'火':(d===5||d===6)?'土':(d===7||d===8)?'金':'水';}
+const GOGYO_GENERATES={'木':'火','火':'土','土':'金','金':'水','水':'木'};
+const GOGYO_CONTROLS={'木':'土','土':'水','水':'火','火':'金','金':'木'};
+function gogyoRelation(a,b){
+  if(a===b)return {type:'比和',text:a+'と'+b+'は同じ五行（比和）で、安定しやすい組み合わせとされます'};
+  if(GOGYO_GENERATES[a]===b)return {type:'相生',text:a+'が'+b+'を生む相生で、流れがよい組み合わせとされます'};
+  if(GOGYO_GENERATES[b]===a)return {type:'相生',text:b+'が'+a+'を生む相生で、支えられやすい組み合わせとされます'};
+  if(GOGYO_CONTROLS[a]===b)return {type:'相剋',text:a+'が'+b+'を抑える相剋で、ぶつかりやすい組み合わせとされます'};
+  return {type:'相剋',text:b+'が'+a+'を抑える相剋で、ぶつかりやすい組み合わせとされます'};
+}
+function sansaiOf(g){
+  const ten=gogyoOf(g.ten),jin=gogyoOf(g.jin),chi=gogyoOf(g.chi);
+  const r1=gogyoRelation(ten,jin),r2=gogyoRelation(jin,chi);
+  const bad=[r1,r2].filter(r=>r.type==='相剋').length;
+  const comment=bad===0?'相剋がなく、五行の流れは穏やかとされます。':bad===1?'一方に相剋がありますが、五格の吉凶と合わせて見てください。':'相剋が重なる配置です。気になる場合は候補と比べてみてください。';
+  return {ten:ten,jin:jin,chi:chi,r1:r1,r2:r2,comment:comment};
+}
+function inyoOf(chars){
+  const seq=chars.map(c=>c.strokes%2===1?'陽':'陰');
+  const allSame=seq.every(x=>x===seq[0]);
+  const alternating=seq.every((x,i)=>i===0||x!==seq[i-1]);
+  const comment=allSame?'すべて'+seq[0]+'に偏っています。陰陽が混ざる方がバランスがよいとされます。':alternating?'陽と陰が交互に並び、バランスがよい配列とされます。':'陽と陰が混ざった配列です。';
+  return {seq:seq,comment:comment};
+}
+function currentSeiMei(){
+  return {sei:currentChars.filter(c=>c.part==='sei').map(c=>c.ch).join(''),
+          mei:currentChars.filter(c=>c.part==='mei').map(c=>c.ch).join('')};
+}
+function shareHashUrl(){
+  const sm=currentSeiMei();
+  const params=new URLSearchParams();
+  params.set('sei',sm.sei);params.set('mei',sm.mei);
+  const cand=document.getElementById('candidates').value.split('\n').map(x=>normalizeName(x)).filter(Boolean).slice(0,30);
+  if(cand.length)params.set('cand',cand.join(','));
+  const ov=Object.keys(overrides).map(ch=>ch+':'+overrides[ch]);
+  if(ov.length)params.set('ov',ov.join(','));
+  return 'https://arigato-tools.com/util-seimei-handan#'+params.toString();
+}
+function resultLines(){
+  const g=calcGoku(currentChars);if(!g)return null;
+  const sm=currentSeiMei();const sc=totalScore(g);const ss=sansaiOf(g);const iy=inyoOf(currentChars);
+  const gokuLines=GOKU_INFO.map(function(info){const j=judge(g[info[0]]);
+    return {key:info[0],name:info[1],n:j.n,read:j.read,label:j.label,word:j.word,formula:formulaOf(info[0])};});
+  return {g:g,sei:sm.sei,mei:sm.mei,score:sc,sansai:ss,inyo:iy,gokuLines:gokuLines};
+}
+function buildResultText(){
+  const r=resultLines();if(!r)return '';
+  const lines=[r.sei+' '+r.mei+' さんの姓名判断（画数）','総合点：'+r.score.total+'／100点（人格40・総格30・地格20・外格10の重み）'];
+  r.gokuLines.forEach(function(x){lines.push(x.name+'：'+x.n+'画（'+x.label+'）'+(x.read!==x.n?' ※'+x.read+'画として判定':'')+'／「'+x.word+'」の数');});
+  lines.push('三才（五行）：天格＝'+r.sansai.ten+'・人格＝'+r.sansai.jin+'・地格＝'+r.sansai.chi+'（'+r.sansai.r1.type+'／'+r.sansai.r2.type+'）');
+  lines.push('陰陽配列：'+r.inyo.seq.join(''));
+  lines.push('https://arigato-tools.com/util-seimei-handan');
+  return lines.join('\n');
+}
+function buildAiText(){
+  const r=resultLines();if(!r)return '';
+  const charRows=currentChars.map(function(c,i){
+    const st=c.part==='mei'?NAME_STATUS_LABEL[nameCharStatus(c.ch,i>0?currentChars[i-1].ch:null)]:'―';
+    return '| '+(c.part==='sei'?'姓':'名')+' | '+c.ch+' | '+c.strokes+'画 | '+st+' |';}).join('\n');
+  const gokuRows=r.gokuLines.map(function(x){
+    return '| '+x.name+' | '+x.n+'画'+(x.read!==x.n?'（'+x.read+'画として判定）':'')+' | '+x.label+' | '+x.formula+' |';}).join('\n');
+  return ['以下は姓名判断ツールで計算済みの結果です。画数や五格を数え直さず、この数字を前提に読み解いてください。','',
+  '名前：'+r.sei+' '+r.mei,
+  '数え方：新字体の字形の画数。姓・名が1文字のときは霊数1画を天格・地格・外格に加算（総格には加算しない）。81画超は80を引いて判定。','',
+  '| 区分 | 字 | 画数 | 子の名に使えるか |','|---|---|---|---|',charRows,'',
+  '| 格 | 画数 | 吉凶 | 計算式 |','|---|---|---|---|',gokuRows,'',
+  '総合点：'+r.score.total+'／100点（重み：人格40・総格30・地格20・外格10、天格は除外。大吉=満点・吉=8割・半吉=5割・凶=2割）',
+  '三才（五行）：天格＝'+r.sansai.ten+'・人格＝'+r.sansai.jin+'・地格＝'+r.sansai.chi+'。天格→人格は'+r.sansai.r1.type+'、人格→地格は'+r.sansai.r2.type+'。',
+  '陰陽配列：'+r.inyo.seq.join('')+'（奇数画＝陽、偶数画＝陰）','',
+  'この結果の良い点・気になる点と、名付け候補としてどう見るかを教えてください。'].join('\n');
+}
+function copyText(text,msgEl,doneMsg){
+  const done=function(){if(msgEl)msgEl.textContent=doneMsg;};
+  const fallback=function(){
+    const ta=document.createElement('textarea');ta.value=text;ta.style.position='fixed';ta.style.opacity='0';
+    document.body.appendChild(ta);ta.select();
+    try{document.execCommand('copy');done();}catch(e){if(msgEl)msgEl.textContent='コピーできませんでした。';}
+    document.body.removeChild(ta);};
+  if(navigator.clipboard&&navigator.clipboard.writeText){navigator.clipboard.writeText(text).then(done,fallback);}
+  else fallback();
+}
+function renderSummary(){
+  const area=document.getElementById('summaryArea');const g=calcGoku(currentChars);
+  if(!g){area.innerHTML='';return;}
+  const sc=totalScore(g);const ss=sansaiOf(g);const iy=inyoOf(currentChars);
+  const partText=['jin','sou','chi','gai'].map(function(k){
+    const name={jin:'人格',sou:'総格',chi:'地格',gai:'外格'}[k];const p=sc.parts[k];
+    return name+' '+p.point+'／'+p.weight+'点（'+p.label+'）';}).join('・');
+  area.innerHTML='<div class="summary-box">'+
+    '<div class="score-line"><span class="score-label">総合点</span><span class="score-num">'+sc.total+'</span><span class="sum-note">／100点</span></div>'+
+    '<p class="sum-note">重みは人格40・総格30・地格20・外格10（天格は名字だけで決まるため除外）。大吉＝満点、吉＝8割、半吉＝5割、凶＝2割で計算しています。<br>'+esc(partText)+'</p>'+
+    '<p class="sansai"><strong>三才（五行）：</strong>天格＝'+ss.ten+'・人格＝'+ss.jin+'・地格＝'+ss.chi+'<br>'+
+    '<span class="sum-note">天格→人格：'+esc(ss.r1.text)+'。人格→地格：'+esc(ss.r2.text)+'。'+esc(ss.comment)+'</span></p>'+
+    '<p class="sansai"><strong>陰陽配列：</strong>'+iy.seq.join('')+'<br><span class="sum-note">'+esc(iy.comment)+'（奇数画＝陽、偶数画＝陰）</span></p>'+
+    '<div class="share-row">'+
+    '<button type="button" class="mini-btn" id="btnShareUrl">🔗 共有URLをコピー</button>'+
+    '<button type="button" class="mini-btn" id="btnCopyResult">📋 結果をコピー</button>'+
+    '<button type="button" class="mini-btn" id="btnCopyAi">🤖 AIに貼るまとめをコピー</button></div>'+
+    '<p class="copy-msg" id="copyMsg"></p>'+
+    '<p class="sum-note">共有URLは「#」の後ろに名前が入ります（サーバーへは送信されません）。URLを受け取った人には名前が見えるので、送る相手を選んでください。</p></div>';
+  const msg=document.getElementById('copyMsg');
+  document.getElementById('btnShareUrl').onclick=function(){copyText(shareHashUrl(),msg,'共有URLをコピーしました。');};
+  document.getElementById('btnCopyResult').onclick=function(){copyText(buildResultText(),msg,'結果テキストをコピーしました。');};
+  document.getElementById('btnCopyAi').onclick=function(){copyText(buildAiText(),msg,'AIに貼るまとめをコピーしました。');};
+}
 function renderGoku(){
   const grid=document.getElementById('gokuGrid');const g=calcGoku(currentChars);
   document.getElementById('unknownNote').style.display=currentChars.some(c=>c.strokes==null)?'block':'none';
@@ -289,7 +420,7 @@ function renderGoku(){
     const j=judge(g[key]);
     el.querySelector('.bnum').textContent=j.n+'画';
     el.querySelector('.blabel').textContent=j.label;});
-  if(!g){grid.innerHTML='';return;}
+  if(!g){grid.innerHTML='';renderSummary();return;}
   grid.innerHTML=GOKU_INFO.map(function(info){
     const j=judge(g[info[0]]);
     const readNote=j.read!==j.n?'（'+j.read+'画として判定）':'';
@@ -298,6 +429,7 @@ function renderGoku(){
       '<div class="formula">'+esc(formulaOf(info[0]))+'（'+info[2]+'）／「'+j.word+'」の数</div>'+
       '<div class="nature"><strong>'+j.read+'画の性質：</strong>'+j.nature+'</div>'+
       '<div class="meaning">'+info[1]+'とは：'+info[3]+'</div></div>';}).join('');
+  renderSummary();
 }
 function diagnose(){
   const sei=normalizeName(document.getElementById('sei').value);
@@ -311,24 +443,43 @@ function diagnose(){
   document.getElementById('resultArea').style.display='block';
   renderChips();renderGoku();
 }
+let compareState=null; // {sei, lines, sortByScore}
 function compare(){
   const sei=normalizeName(document.getElementById('sei').value);
   const lines=document.getElementById('candidates').value.split('\n').map(s=>normalizeName(s)).filter(Boolean).slice(0,30);
-  const err=document.getElementById('errorMsg');const out=document.getElementById('candResult');
+  const err=document.getElementById('errorMsg');
   if(!sei){err.textContent='候補を比べるには、まず上の「姓」を入れてください。';err.classList.add('show');return;}
   if(!lines.length){err.textContent='名の候補を1行に1つずつ入れてください。';err.classList.add('show');return;}
   err.classList.remove('show');
+  compareState={sei:sei,lines:lines,sortByScore:compareState?compareState.sortByScore:false};
+  renderCompare();
+}
+function renderCompare(){
+  if(!compareState)return;
+  const sei=compareState.sei;const out=document.getElementById('candResult');
   const cell=function(n){const j=judge(n);return '<td>'+j.n+'画<br><span class="badge '+badgeClass(j.label)+'">'+j.label+'</span></td>';};
-  let html='<table class="cand-table"><tr><th>候補</th><th>画数</th><th>使える字</th><th>人格</th><th>地格</th><th>外格</th><th>総格</th><th>吉数の数</th><th></th></tr>';
-  lines.forEach(function(mei,idx){
+  const rows=compareState.lines.map(function(mei,idx){
     const chars=charsOf(sei,mei);const g=calcGoku(chars);
+    return {mei:mei,idx:idx,chars:chars,g:g,score:g?totalScore(g).total:null};});
+  const maxScore=rows.reduce(function(m,r){return r.score==null?m:Math.max(m,r.score);},null);
+  const ordered=compareState.sortByScore?rows.slice().sort(function(a,b){
+    if(a.score==null&&b.score==null)return a.idx-b.idx;
+    if(a.score==null)return 1;if(b.score==null)return -1;
+    return b.score-a.score||a.idx-b.idx;}):rows;
+  let html='<div class="sort-row"><button type="button" class="mini-btn" id="btnSortScore">'+(compareState.sortByScore?'入力順に戻す':'点数順に並べ替える')+'</button>'+
+    '<span class="note">'+(compareState.sortByScore?'総合点の高い順に表示しています。':'入力した順に表示しています。')+'</span></div>';
+  html+='<table class="cand-table"><tr><th>候補</th><th>画数</th><th>使える字</th><th>人格</th><th>地格</th><th>外格</th><th>総格</th><th>総合点</th><th>吉数の数</th><th></th></tr>';
+  ordered.forEach(function(r){
+    const mei=r.mei,chars=r.chars,g=r.g;
     const strokesText=chars.filter(c=>c.part==='mei').map(c=>c.strokes==null?'？':c.strokes).join('・');
     const okText=chars.map(function(c,i){if(c.part!=='mei')return '';const st=nameCharStatus(c.ch,i>0?chars[i-1].ch:null);const mark=st==='ok'?'○':st==='check'?'△':'×';return esc(c.ch)+'<span class="ok-mark nb-'+st+'">'+mark+'</span>';}).join(' ');
-    if(!g){html+='<tr><td class="cname">'+esc(sei)+' '+esc(mei)+'</td><td>'+strokesText+'</td><td>'+okText+'</td><td colspan="5">画数が分からない字があります。「診断」で画数を手で入れてください</td><td><button type="button" class="mini-btn" data-mei="'+esc(mei)+'">診断</button></td></tr>';return;}
+    if(!g){html+='<tr><td class="cname">'+esc(sei)+' '+esc(mei)+'</td><td>'+strokesText+'</td><td>'+okText+'</td><td colspan="6">画数が分からない字があります。「診断」で画数を手で入れてください</td><td><button type="button" class="mini-btn" data-mei="'+esc(mei)+'">診断</button></td></tr>';return;}
     const good=[g.jin,g.chi,g.gai,g.sou].filter(n=>{const l=judge(n).label;return l==='大吉'||l==='吉';}).length;
-    html+='<tr><td class="cname">'+esc(sei)+' '+esc(mei)+'</td><td>'+strokesText+'</td><td>'+okText+'</td>'+cell(g.jin)+cell(g.chi)+cell(g.gai)+cell(g.sou)+'<td>'+good+'／4</td><td><button type="button" class="mini-btn" data-mei="'+esc(mei)+'">診断</button></td></tr>';});
-  html+='</table><p class="note">「使える字」は名の1文字ごとに、○＝子の名に使える、△＝字形の確認が要る、×＝使えない、を示します。「吉数の数」は人格・地格・外格・総格のうち大吉・吉だった格の数です（天格は名字だけで決まるため除いています）。数の多さだけで決めず、響きや字の意味と合わせて見てください。</p>';
+    const topClass=(maxScore!=null&&r.score===maxScore)?' class="top-score"':'';
+    html+='<tr'+topClass+'><td class="cname">'+esc(sei)+' '+esc(mei)+'</td><td>'+strokesText+'</td><td>'+okText+'</td>'+cell(g.jin)+cell(g.chi)+cell(g.gai)+cell(g.sou)+'<td><strong>'+r.score+'</strong>／100</td><td>'+good+'／4</td><td><button type="button" class="mini-btn" data-mei="'+esc(mei)+'">診断</button></td></tr>';});
+  html+='</table><p class="note">「総合点」は人格40・総格30・地格20・外格10の重みで、大吉＝満点・吉＝8割・半吉＝5割・凶＝2割として計算した100点満点の目安です（天格は名字だけで決まるため除いています）。緑の行が最高点の候補です。「使える字」は名の1文字ごとに、○＝子の名に使える、△＝字形の確認が要る、×＝使えない、を示します。「吉数の数」は人格・地格・外格・総格のうち大吉・吉だった格の数です。点数だけで決めず、響きや字の意味と合わせて見てください。</p>';
   out.innerHTML=html;
+  document.getElementById('btnSortScore').onclick=function(){compareState.sortByScore=!compareState.sortByScore;renderCompare();};
   out.querySelectorAll('button[data-mei]').forEach(function(b){b.onclick=function(){
     document.getElementById('mei').value=b.getAttribute('data-mei');diagnose();
     document.getElementById('resultArea').scrollIntoView({behavior:'smooth',block:'start'});};});
@@ -347,8 +498,24 @@ function buildShareUrl(){return 'https://arigato-tools.com/util-seimei-handan';}
 function onResetExtra(){
   document.getElementById('sei').value='';document.getElementById('mei').value='';
   document.getElementById('candidates').value='';document.getElementById('candResult').innerHTML='';
-  document.getElementById('resultArea').style.display='none';currentChars=[];
+  document.getElementById('resultArea').style.display='none';currentChars=[];compareState=null;
+  document.getElementById('summaryArea').innerHTML='';
   for(const k in overrides)delete overrides[k];}
+// 共有URL（#以降）から復元。#以降はサーバーへ送信されない
+(function(){
+  if(!location.hash||location.hash.length<2)return;
+  let params;try{params=new URLSearchParams(location.hash.slice(1));}catch(e){return;}
+  const sei=params.get('sei'),mei=params.get('mei');
+  if(!sei||!mei)return;
+  const ov=params.get('ov');
+  if(ov)ov.split(',').forEach(function(pair){const i=pair.lastIndexOf(':');if(i>0){const v=parseInt(pair.slice(i+1),10);if(v>0)overrides[pair.slice(0,i)]=v;}});
+  document.getElementById('sei').value=sei;
+  document.getElementById('mei').value=mei;
+  const cand=params.get('cand');
+  if(cand)document.getElementById('candidates').value=cand.split(',').filter(Boolean).join('\n');
+  diagnose();
+  if(cand)compare();
+})();
 </script>
 </body>
 </html>
