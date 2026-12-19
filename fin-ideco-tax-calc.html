@@ -38,6 +38,15 @@ input,select{width:100%;font-size:16px;padding:8px;box-sizing:border-box}
 .big{font-size:var(--fs-xl);font-weight:700;color:var(--color-text)}
 .note{font-size:var(--fs-s);color:var(--color-text-muted)}
 button{font-size:var(--fs-m);padding:10px 16px;cursor:pointer}
+.chart-wrap{margin-top:2px}
+.chart-title{font-size:var(--fs-l);color:var(--color-text);margin:2px 0}
+.legend{display:flex;flex-wrap:wrap;gap:2px 12px;font-size:var(--fs-s);color:var(--color-text-sub);margin-bottom:2px}
+.legend .sw{display:inline-block;width:12px;height:12px;margin-right:4px;vertical-align:-1px}
+.sw-ideco{background:var(--color-primary)}
+.sw-normal{background:#f59e0b}
+.chart-svg{width:100%;height:auto;display:block}
+.chart-diff{font-size:var(--fs-l);font-weight:700;color:var(--color-text);margin:2px 0}
+
 </style>
 <script type="application/ld+json">{"@context":"https://schema.org","@type":"WebApplication","name":"iDeCo掛金・税金計算ツール","url":"https://arigato-tools.com/fin-ideco-tax-calc","applicationCategory":"FinanceApplication","inLanguage":"ja"}</script>
 </head>
@@ -60,6 +69,13 @@ button{font-size:var(--fs-m);padding:10px 16px;cursor:pointer}
 </div>
 <p><button id="calc">計算する</button></p>
 <div id="result" aria-live="polite"></div>
+<div class="chart-wrap">
+<h2 class="chart-title">資産の増え方：iDeCoした場合／しなかった場合</h2>
+<div class="legend"><span><span class="sw sw-ideco"></span>iDeCoした場合（掛金＋運用益＋節税分の再投資、最終年に受取時の税金を差引）</span><span><span class="sw sw-normal"></span>しなかった場合（同じ額を通常投資、運用益に20.315%課税）</span></div>
+<div id="chart" role="img" aria-label="iDeCoした場合としなかった場合の資産推移の棒グラフ"></div>
+<p class="chart-diff" id="chartDiff"></p>
+<p class="note" id="chartNote"></p>
+</div>
 <p class="note">概算です。一時金は「退職金と近い時期に受け取り、控除が重なる」前提で、退職金だけの税額との差額をiDeCo受取時の税額としています。年金は公的年金と合算し、65歳以上の公的年金等控除で10年受取として計算します。</p>
 </section>
 
@@ -145,9 +161,59 @@ document.getElementById('result').innerHTML=
 '<tr><td>手取り（受取額−受取時税額）</td><td>'+man(a.net)+'</td></tr>'+
 '<tr><td>節税＋運用益−受取時税額</td><td>'+man(a.benefit)+'</td></tr></table>'+
 '<p class="note">おすすめはこの差額が最大になる掛金です。60歳まで引き出せないため、生活費の予備を確保したうえで無理のない額にしてください。</p>';
+drawChart(monthly);
 try{localStorage.setItem('fin-ideco-tax-calc_inputs',JSON.stringify({monthly}));}catch(e){}
 }
-document.getElementById('calc').addEventListener('click',run);run();
+
+function seriesFor(monthly){
+const years=Math.max(1,Math.round(+document.getElementById('years').value||1));
+const ret=+document.getElementById('ret').value/100, rate=+document.getElementById('rate').value;
+const savingAnnual=monthly*12*(rate*1.021+0.10);
+const receiptTax=calcFor(monthly).receiptTax;
+const rows=[];
+for(let y=1;y<=years;y++){
+const r=ret/12,n=y*12;
+const fv=r===0?monthly*n:monthly*((Math.pow(1+r,n)-1)/r)*(1+r);
+const contrib=monthly*12*y;
+const savingFv=ret===0?savingAnnual*y:savingAnnual*((Math.pow(1+ret,y)-1)/ret);
+let ideco=fv+savingFv;
+if(y===years)ideco-=receiptTax;
+const gainTax=Math.max(0,fv-contrib)*0.20315;
+const normal=fv-gainTax;
+rows.push({y,contrib,fv,savingFv,ideco,normal,gainTax});
+}
+return {rows,receiptTax,savingAnnual};
+}
+function drawChart(monthly){
+const {rows,receiptTax}=seriesFor(monthly);
+const years=rows.length;
+const W=720,H=360,L=68,R=8,T=12,B=30,pw=W-L-R,ph=H-T-B;
+const maxV=Math.max(...rows.map(d=>Math.max(d.ideco,d.normal)),1);
+const step0=maxV/4, mag=Math.pow(10,Math.floor(Math.log10(step0)));
+const step=[1,2,2.5,5,10].map(m=>m*mag).find(v=>v>=step0)||10*mag;
+const top=Math.ceil(maxV/step)*step;
+const yPos=v=>T+ph-(v/top)*ph;
+let g='';
+for(let v=0;v<=top+1;v+=step){
+g+='<line x1="'+L+'" y1="'+yPos(v)+'" x2="'+(W-R)+'" y2="'+yPos(v)+'" stroke="var(--color-border)" stroke-width="1"/>';
+g+='<text x="'+(L-4)+'" y="'+(yPos(v)+4)+'" text-anchor="end" font-size="13" fill="var(--color-text-muted)">'+Math.round(v/10000).toLocaleString('ja-JP')+'万</text>';
+}
+const slot=pw/years, bw=Math.max(1,slot*0.36), xStep=Math.ceil(years/12);
+rows.forEach((d,i)=>{
+const x=L+slot*i+slot/2;
+const h1=Math.max(0,(d.ideco/top)*ph), h2=Math.max(0,(d.normal/top)*ph);
+g+='<rect x="'+(x-bw-1)+'" y="'+(T+ph-h1)+'" width="'+bw+'" height="'+h1+'" fill="var(--color-primary)"><title>'+d.y+'年目 iDeCo '+man(d.ideco)+'</title></rect>';
+g+='<rect x="'+(x+1)+'" y="'+(T+ph-h2)+'" width="'+bw+'" height="'+h2+'" fill="#f59e0b"><title>'+d.y+'年目 通常投資 '+man(d.normal)+'</title></rect>';
+if(d.y%xStep===0||d.y===years)g+='<text x="'+x+'" y="'+(H-8)+'" text-anchor="middle" font-size="13" fill="var(--color-text-muted)">'+d.y+'年</text>';
+});
+document.getElementById('chart').innerHTML='<svg class="chart-svg" viewBox="0 0 '+W+' '+H+'" xmlns="http://www.w3.org/2000/svg">'+g+'</svg>';
+const last=rows[rows.length-1], diff=last.ideco-last.normal;
+document.getElementById('chartDiff').textContent=years+'年後の差額：iDeCoの方が '+man(Math.abs(diff))+(diff>=0?' 多い':' 少ない');
+document.getElementById('chartNote').textContent='最終年の内訳（iDeCo）：掛金合計 '+man(last.contrib)+'＋運用益 '+man(last.fv-last.contrib)+'＋節税分の再投資 '+man(last.savingFv)+'−受取時の税金 '+man(receiptTax)+'＝'+man(last.ideco)+'。しなかった場合：掛金相当 '+man(last.contrib)+'＋運用益 '+man(last.fv-last.contrib)+'−運用益への税金（20.315%）'+man(last.gainTax)+'＝'+man(last.normal)+'。節税分は毎年末に戻り同じ利回りで再投資する前提、通常投資の税金はその年に利益を確定した場合の概算です。';
+}
+document.getElementById('calc').addEventListener('click',run);
+document.querySelectorAll('input,select').forEach(el=>{el.addEventListener('input',run);el.addEventListener('change',run);});
+run();
 </script>
 <script src="/common.js"></script>
 </body>
