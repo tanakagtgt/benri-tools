@@ -12,7 +12,7 @@
 <script>window.dataLayer=window.dataLayer||[];function gtag(){dataLayer.push(arguments);}gtag('js',new Date());gtag('config','G-NXJCSR0EX1');</script>
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>姓名判断（画数）｜天格・人格・地格・外格・総格を無料診断・名付け候補の比較</title>
-<meta name="description" content="姓と名を入れるだけで画数から天格・人格・地格・外格・総格（五格）の吉凶を診断。漢字・ひらがな・カタカナ対応、画数は手で修正可能。名付けの候補を複数入れて総合点順に一括比較もでき、三才（五行）・陰陽配列も表示。熊崎式（旧字体）との並列表示、霊数・「々」・漢数字の数え方切替、男女別の読み方の注記つき。名字から吉画数を逆算して子の名に使える漢字だけで名付け候補を自動生成、人格の性格文、改姓前後・二人の五格の並べ比べもできます。名の字が子の名に使える漢字（常用漢字・人名用漢字）かどうかも表示します。入力した名前は外部に送信されません。無料・登録不要。">
+<meta name="description" content="姓と名を入れるだけで画数から天格・人格・地格・外格・総格（五格）の吉凶を診断。漢字・ひらがな・カタカナ対応、画数は手で修正可能。名付けの候補を複数入れて総合点順に一括比較もでき、三才（五行）・陰陽配列も表示。熊崎式（旧字体）との並列表示、霊数・「々」・漢数字の数え方切替、男女別の読み方の注記つき。名字から吉画数を逆算して子の名に使える漢字だけで名付け候補を自動生成、人格の性格文も表示します。名の字が子の名に使える漢字（常用漢字・人名用漢字）かどうかも表示します。入力した名前は外部に送信されません。無料・登録不要。">
 <meta property="og:title" content="姓名判断（画数）｜五格の吉凶を無料診断">
 <meta property="og:description" content="姓と名から天格・人格・地格・外格・総格を診断。名付け候補の一括比較つき。名前は外部送信なし。">
 <meta property="og:url" content="https://arigato-tools.com/util-seimei-handan">
@@ -152,18 +152,7 @@ table.cand-table tr.top-score td{background:var(--color-success-bg)}
 <div id="reverseArea"></div>
 <div id="genArea"></div>
 </div>
-<div class="card">
-<div class="section-title">改姓前後・二人の五格を並べて比べる</div>
-<p class="note">改姓の前後で比べるときは、Aに旧姓・Bに新姓を入れ、名は同じにしてください。二人の比較にも使えます。</p>
-<div class="name-grid">
-<div class="input-group"><label for="seiA">Aの姓（改姓前／1人目）</label><input id="seiA" type="text" placeholder="例：山田" autocomplete="off"></div>
-<div class="input-group"><label for="meiA">Aの名</label><input id="meiA" type="text" placeholder="例：花子" autocomplete="off"></div>
-<div class="input-group"><label for="seiB">Bの姓（改姓後／2人目）</label><input id="seiB" type="text" placeholder="例：佐藤" autocomplete="off"></div>
-<div class="input-group"><label for="meiB">Bの名</label><input id="meiB" type="text" placeholder="例：花子" autocomplete="off"></div>
-</div>
-<div class="btn-row"><button type="button" class="btn-calc" id="btnPair">並べて比べる</button><button type="button" class="btn-action" id="btnPairFill">上の姓・名をAに入れる</button></div>
-<div class="cand-wrap" id="pairResult"></div>
-</div>
+<p class="note">改姓前後・二人の五格を並べて比べたいときは、<a href="/util-kaisei-hikaku">改姓前後・二人の五格比較</a>を使ってください。</p>
 <section class="tool-desc">
 <h2>姓名判断（画数）の使い方と五格の意味</h2>
 <p>漢字・ひらがな・カタカナに対応しています。画数は、普段書く字形（新字体）の画数で数え、旧字体で数える熊崎式の結果も並べて表示します。霊数・「々」・漢数字の数え方はオプションで切り替えられます。画数を手で直すとその場で再計算します。</p>
@@ -189,8 +178,8 @@ table.cand-table tr.top-score td{background:var(--color-success-bg)}
 <p>結果の下のボタンで、共有用URL・結果テキスト・AIに貼るまとめをコピーできます。共有用URLは「#」の後ろに名前を載せる形で、#以降はサーバーへ送信されません。ただしURLを受け取った人には名前が見えるので、送る相手を選んでください。コピーはボタンを押したときだけ行い、名前を保存することはありません。</p>
 <h3>名字から吉画数を逆算・候補を自動生成</h3>
 <p>「名字から吉画数を逆算・名付け候補を作る」では、名字の画数から、名の1文字目が何画だと人格が吉数になるか、名の合計が何画だと地格・総格が吉数になるか、2文字名の2文字目が何画だと外格が吉数になるかを逆算して表示します。候補生成は、子の名に使える漢字（常用漢字・人名用漢字）の中から名付けによく使われる字だけを使い、人格・地格・外格・総格のすべてが大吉・吉になる組み合わせを総合点順に出します。読みは一例で、意味や響き、家族の名前との重なりは別に確かめてください。気に入った候補は「候補に追加」で比較表へ送れます。</p>
-<h3>人格の性格文と、改姓前後・二人の比較</h3>
-<p>人格のカードには、その画数の性格の傾向を短く表示します。性格の中心とされる人格の読み解きの目安です。「改姓前後・二人の五格を並べて比べる」では、旧姓と新姓、または二人の姓名の五格と総合点を表で並べられます。結婚で姓が変わる場合の参考や、きょうだいの名前のバランス確認に使えます。</p>
+<h3>人格の性格文</h3>
+<p>人格のカードには、その画数の性格の傾向を短く表示します。性格の中心とされる人格の読み解きの目安です。結婚で姓が変わる前後の比較や、二人の五格を並べて比べる用途は、別ツールの<a href="/util-kaisei-hikaku">改姓前後・二人の五格比較</a>に分けました。このページは名付けの診断と比較に絞っています。</p>
 <h3>子の名に使える漢字かどうか</h3>
 <p>診断結果の名の字ごとに、子の名に使える字かどうかを表示します。使える漢字は、常用漢字表の2,136字と、戸籍法施行規則第60条の別表第三に掲げる人名用漢字864字（2026年6月26日の改正で「勒」が追加された後の数）の合わせて3,000字です。ひらがな・カタカナも使えます。「使えない」と出た字は、どちらの表にもないため、出生届では原則として受理されません。例えば「齊」「櫻」は人名用漢字なので使えますが、「齋」「龜」は表にないので使えません。「要確認」は、表に載っている字形とパソコン・スマホで出やすい形が違う字（「侠」と表の「俠」、「頬」と表の「頰」など）です。届け出る字形は市区町村の窓口で確かめてください。なお、この判別は法令の表に入っているかどうかまでで、読み方（振り仮名として認められるか）や届出の受理そのものは市区町村が判断します。名字（氏）の字は対象外です。</p>
 <h3>よくある質問</h3>
@@ -639,22 +628,6 @@ function generateCandidates(){
     if(!lines.includes(v)){lines.push(v);ta.value=lines.slice(0,30).join('\n');}
     b.textContent='追加しました';};});
 }
-function pairCompare(){
-  syncCountOpts();
-  const err=document.getElementById('errorMsg');const out=document.getElementById('pairResult');
-  const A={sei:normalizeName(document.getElementById('seiA').value),mei:normalizeName(document.getElementById('meiA').value)};
-  const B={sei:normalizeName(document.getElementById('seiB').value),mei:normalizeName(document.getElementById('meiB').value)};
-  if(!A.sei||!A.mei||!B.sei||!B.mei){err.textContent='AとBの姓・名をすべて入れてください。';err.classList.add('show');return;}
-  const gA=calcGoku(charsOf(A.sei,A.mei));const gB=calcGoku(charsOf(B.sei,B.mei));
-  if(!gA||!gB){err.textContent='画数が分からない字があります。上の診断で画数を手で入れてから比べてください。';err.classList.add('show');return;}
-  err.classList.remove('show');
-  const cell=function(n){const j=judge(n);return '<td>'+j.n+'画<br><span class="badge '+badgeClass(j.label)+'">'+j.label+'</span></td>';};
-  let html='<table class="cand-table"><tr><th></th><th>A：'+esc(A.sei)+' '+esc(A.mei)+'</th><th>B：'+esc(B.sei)+' '+esc(B.mei)+'</th></tr>';
-  GOKU_INFO.forEach(function(info){html+='<tr><td><strong>'+info[1]+'</strong></td>'+cell(gA[info[0]])+cell(gB[info[0]])+'</tr>';});
-  html+='<tr><td><strong>総合点</strong></td><td><strong>'+totalScore(gA).total+'</strong>／100</td><td><strong>'+totalScore(gB).total+'</strong>／100</td></tr></table>';
-  html+='<p class="note">総合点は人格40・総格30・地格20・外格10の重みです。改姓前後の比較では、名が同じなら人格・外格・総格の変化が姓の画数の差によるものだと分かります。</p>';
-  out.innerHTML=html;
-}
 function diagnose(){
   syncCountOpts();
   const sei=normalizeName(document.getElementById('sei').value);
@@ -715,11 +688,6 @@ function renderCompare(){
 document.getElementById('btnDiagnose').onclick=diagnose;
 document.getElementById('btnReverse').onclick=reverseCalc;
 document.getElementById('btnGenerate').onclick=generateCandidates;
-document.getElementById('btnPair').onclick=pairCompare;
-document.getElementById('btnPairFill').onclick=function(){
-  document.getElementById('seiA').value=document.getElementById('sei').value;
-  document.getElementById('meiA').value=document.getElementById('mei').value;
-  document.getElementById('meiB').value=document.getElementById('mei').value;};
 document.getElementById('btnCompare').onclick=compare;
 document.getElementById('btnExample').onclick=function(){
   document.getElementById('sei').value='山田';document.getElementById('mei').value='花子';
@@ -741,8 +709,6 @@ function onResetExtra(){
   document.getElementById('summaryArea').innerHTML='';
   document.getElementById('kumazakiArea').innerHTML='';
   document.getElementById('reverseArea').innerHTML='';document.getElementById('genArea').innerHTML='';
-  document.getElementById('pairResult').innerHTML='';
-  ['seiA','meiA','seiB','meiB'].forEach(function(id){document.getElementById(id).value='';});
   document.getElementById('optReisu').value='all';document.getElementById('optDou').value='prev';
   document.getElementById('optKansuji').value='glyph';syncCountOpts();
   for(const k in overrides)delete overrides[k];}
