@@ -43,7 +43,7 @@
 .b-ten{--bc:var(--color-primary)}.b-jin{--bc:var(--color-success-text)}.b-chi{--bc:var(--color-warn-text)}.b-gai{--bc:var(--color-error-text)}.b-sou{--bc:var(--color-text-muted)}
 .diagram-note{font-size:var(--fs-s);color:var(--color-text-muted);text-align:center;margin-bottom:2px}
 .goku-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:2px;margin-bottom:2px}
-.goku{border:1px solid var(--color-border);border-radius:var(--radius-card);background:var(--color-card);padding:2px}
+.goku{border:1px solid var(--color-border);border-radius:var(--radius-card);background:var(--color-card);padding:2px;display:flex;flex-direction:column}
 .goku .gname{font-size:var(--fs-m);font-weight:700}
 .goku .gnum{font-size:var(--fs-xl);font-weight:700;line-height:1.2}
 .goku .gnum small{font-size:var(--fs-s);color:var(--color-text-muted)}
@@ -52,7 +52,9 @@
 .b-kichi{background:var(--color-primary-bg);color:var(--color-primary);border:1px solid var(--color-primary-border)}
 .b-hankichi{background:var(--color-warn-bg);color:var(--color-warn-text);border:1px solid var(--color-warn-border)}
 .b-kyo{background:var(--color-error-bg);color:var(--color-error-text);border:1px solid var(--color-error-border)}
-.goku .formula,.goku .meaning{font-size:var(--fs-s);color:var(--color-text-sub);line-height:1.7}
+.goku .formula{font-size:var(--fs-s);color:var(--color-text-sub);line-height:1.7}
+.goku .nature{font-size:var(--fs-m);color:var(--color-text);line-height:1.7;margin-top:2px}
+.goku .meaning{font-size:var(--fs-s);color:var(--color-text-muted);line-height:1.7;margin-top:auto;padding-top:2px;border-top:1px solid var(--color-border)}
 textarea.cand{width:100%;border:1px solid var(--color-border-input);border-radius:var(--radius-input);background:var(--color-input-bg);color:var(--color-text);font-family:'BIZ UDPGothic',sans-serif;padding:10px;min-height:96px;box-sizing:border-box}
 .cand-wrap{overflow-x:auto;margin-bottom:2px}
 table.cand-table{border-collapse:collapse;width:100%;font-size:var(--fs-s)}
@@ -99,7 +101,7 @@ table.cand-table td.cname{font-size:var(--fs-m);font-weight:700;text-align:left}
 </div>
 <section class="tool-desc">
 <h2>姓名判断（画数）の使い方と五格の意味</h2>
-<p>姓名判断は、名前の画数から5つの数（五格）を出して、それぞれの数の吉凶で運勢の傾向を読む占いです。姓と名を別々に入れて「画数で調べる」を押すと、1文字ずつの画数と五格が表示されます。例えば姓が2文字・名が2文字なら、天格は姓の合計、人格は姓の最後の字と名の最初の字の合計、地格は名の合計、総格は全部の合計、外格は総格から人格を引いた数です。子どもの名付けで候補が複数あるときは、下の候補欄に1行に1つずつ入れて一括で比べられます。入力した名前はこのページの中だけで計算し、外部のサーバーへ送信したり保存したりしません。</p>
+<p>姓名判断は、名前の画数から5つの数（五格）を出して、それぞれの数の吉凶で運勢の傾向を読む占いです。姓と名を別々に入れて「画数で調べる」を押すと、1文字ずつの画数と五格が表示され、各格のカードにはその画数の性質も出ます。例えば姓が2文字・名が2文字なら、天格は姓の合計、人格は姓の最後の字と名の最初の字の合計、地格は名の合計、総格は全部の合計、外格は総格から人格を引いた数です。子どもの名付けで候補が複数あるときは、下の候補欄に1行に1つずつ入れて一括で比べられます。入力した名前はこのページの中だけで計算し、外部のサーバーへ送信したり保存したりしません。</p>
 <h3>五格それぞれが表すもの</h3>
 <ul>
 <li><strong>天格</strong>：姓の画数の合計。家系から受け継ぐ運とされます。名字は自分では選べないため、吉凶はあまり重く見ないのが一般的です。</li>
@@ -146,6 +148,8 @@ const KICHI=new Set([7,8,17,18,25,29,35,37,48,52,57,61,63,65,67,68]);
 const HANKICHI=new Set([27,30,36,38,49,51,53,55,58,71,73,75,77,78]);
 // 数のキーワード（目安として付けた短い言葉）
 const NUM_WORD=['','始まり','分かれ','伸び','崩れ','調和','恵み','独立','意志','苦労','空虚','再生','弱さ','知恵','離散','人望','引き立て','突破','発展','障害','衰え','頭領','薄弱','日の出','財','英才','波乱','中折れ','遭難','知略','浮沈','統率','幸運','昇天','破れ','温和','波乱','権威','芸術','栄華','浮沈','実力','多難','散財','破壊','順風','困難','開花','顧問','変化','一成一敗','盛衰','先見','内憂','不遇','外見','不足','努力','浮沈','無力','動揺','名誉','衰退','繁栄','離散','長寿','不和','天恵','順調','不安定','空虚','堅実','後半吉','平和','無力','守成','離散','前半吉','半吉','不遇','空虚','還元'];
+// 画数ごとの性質（1〜81画。流派で解釈が違うため目安）
+const NUM_NATURE=['','物事を切り開く力と独立心が強く、自分の力で道を作っていく性質とされます。','迷いや対立が生じやすく、決断に時間がかかりやすい性質とされます。','明るく成長力があり、人に恵まれて才能を伸ばしやすい性質とされます。','苦労や不安定さが出やすく、慎重さと忍耐が求められる性質とされます。','バランス感覚に優れ、人との調和の中で力を発揮しやすい性質とされます。','人徳や援助に恵まれ、安定した豊かさを築きやすい性質とされます。','自分の信念を貫く強さがあり、単独で道を切り開きやすい性質とされます。','粘り強く努力を続け、目標を達成する力に恵まれやすい性質とされます。','才能はあっても苦労が多く、努力が実るまで時間がかかりやすい性質とされます。','始まりは良くても続きにくく、計画性が大切になる性質とされます。','困難を乗り越えて再び伸びていく、回復力と発展力のある性質とされます。','意志が揺れやすく、周囲に振り回されない工夫が大切な性質とされます。','頭の回転が速く、才能や人望を生かして成功しやすい性質とされます。','人との縁が離れやすく、孤独感や変化が多くなりやすい性質とされます。','人に好かれ、援助や幸運に恵まれて安定しやすい性質とされます。','目上の人や周囲の引き立てを受け、実力を伸ばしやすい性質とされます。','強い意志で困難を突破し、大きな成果をつかみやすい性質とされます。','努力と才能が実り、着実に発展していきやすい性質とされます。','才能があっても障害にぶつかりやすく、慎重な進み方が大切な性質とされます。','勢いが弱まりやすく、健康や継続力への配慮が大切な性質とされます。','リーダーシップがあり、人を率いて大きな仕事を成し遂げやすい性質とされます。','気力が続きにくく、環境や周囲の影響を受けやすい性質とされます。','明るい勢いがあり、若い頃から才能が開花しやすい性質とされます。','金運や人望に恵まれ、豊かさを築きやすい性質とされます。','独自の才能と感性があり、専門分野で力を発揮しやすい性質とされます。','波乱や変化が多く、感情のコントロールが大切な性質とされます。','途中でつまずきやすく、最後まで続ける工夫が大切な性質とされます。','苦労やトラブルに見舞われやすく、慎重さが求められる性質とされます。','知恵と判断力に優れ、計画的に成果を上げやすい性質とされます。','良い時と悪い時の差が出やすく、安定を意識するとよい性質とされます。','人をまとめ、組織や集団の中で力を発揮しやすい性質とされます。','思わぬ助けや好機に恵まれやすく、運の流れをつかんで発展しやすい性質とされます。','強い勢いで一気に伸びる反面、行き過ぎに注意が必要な性質とされます。','挫折や別れを経験しやすく、粘り強さが大切な性質とされます。','穏やかで人当たりが良く、平和な環境で力を発揮しやすい性質とされます。','波乱含みで、努力が実るまで紆余曲折が出やすい性質とされます。','信念と実行力があり、人から信頼されて地位を築きやすい性質とされます。','芸術的な感性はあるが、安定するまで時間がかかりやすい性質とされます。','人望と勢いに恵まれ、華やかに発展しやすい性質とされます。','浮き沈みが出やすく、堅実さが運を安定させる性質とされます。','実力と人望を備え、着実に成功へ進みやすい性質とされます。','苦労が多く、才能を生かす環境づくりが大切な性質とされます。','お金や力が散りやすく、計画的な使い方が大切な性質とされます。','変化や破れが多く、慎重さと柔軟さが求められる性質とされます。','物事が順調に進みやすく、周囲の協力も得やすい性質とされます。','困難にぶつかりやすく、忍耐と工夫が求められる性質とされます。','才能が開花し、人望や幸運に恵まれやすい性質とされます。','知恵や経験を生かし、人に頼られる立場になりやすい性質とされます。','変化が多く、良い時と悪い時が入れ替わりやすい性質とされます。','成功と失敗が交錯しやすく、安定を意識するとよい性質とされます。','盛衰の波が出やすく、調子の良い時の備えが大切な性質とされます。','先を見る目があり、将来を見据えた判断が得意な性質とされます。','外見より内面の悩みが多く、無理をため込まないことが大切な性質とされます。','努力が報われにくく、環境選びが大切になる性質とされます。','見た目や印象は良くても、内実を整えることが大切な性質とされます。','物足りなさを感じやすく、焦らず積み重ねることが大切な性質とされます。','努力を重ねることで、困難を乗り越えて実りやすい性質とされます。','浮き沈みの中で経験を積み、後半に安定しやすい性質とされます。','気力が弱まりやすく、休息と環境づくりが大切な性質とされます。','心が揺れやすく、落ち着いた判断を意識するとよい性質とされます。','名誉や人望に恵まれ、社会的に認められやすい性質とされます。','勢いが衰えやすく、無理のない進み方が大切な性質とされます。','繁栄と安定に恵まれ、家庭や仕事が実りやすい性質とされます。','離別や変化が多く、縁を大切にする工夫が求められる性質とされます。','長く安定した運に恵まれ、穏やかに発展しやすい性質とされます。','人との不和が生じやすく、協調を意識するとよい性質とされます。','思わぬ恵みや助けを受け、順調に進みやすい性質とされます。','物事が順調に進み、努力が実を結びやすい性質とされます。','不安定さが出やすく、基礎を固めることが大切な性質とされます。','空回りしやすく、目標を絞ることが大切な性質とされます。','堅実に進めば実りがあるが、勢いには欠けやすい性質とされます。','前半は苦労しても、後半に運が開けやすい性質とされます。','平和で安定した流れがあり、無理のない発展がしやすい性質とされます。','力が発揮されにくく、環境や支えが大切な性質とされます。','守りの姿勢で安定はするが、発展には工夫が要る性質とされます。','別れや離散が多く、縁の維持に工夫が求められる性質とされます。','前半は勢いがあるが、後半の失速に注意が必要な性質とされます。','良さと弱さが混ざり、進め方次第で結果が変わりやすい性質とされます。','不遇を感じやすく、焦らず時期を待つことが大切な性質とされます。','空虚さが出やすく、目標や支えを持つことが大切な性質とされます。','始まりに戻る数で、大きな発展と幸運に恵まれやすい性質とされます。'];
 const GOKU_INFO=[
  ['ten','天格','姓の合計','家系から受け継ぐ運。自分では変えられないので、吉凶はあまり重く見ません。'],
  ['jin','人格','姓の最後の字＋名の最初の字','性格の中心と働き盛りの運。五格で最も重視されます。'],
@@ -180,7 +184,7 @@ function charsOf(sei,mei){
 }
 function judge(n){let m=n;while(m>81)m-=80;
   const label=DAIKICHI.has(m)?'大吉':KICHI.has(m)?'吉':HANKICHI.has(m)?'半吉':'凶';
-  return {n:n,read:m,label:label,word:NUM_WORD[m]||''};}
+  return {n:n,read:m,label:label,word:NUM_WORD[m]||'',nature:NUM_NATURE[m]||''};}
 function badgeClass(label){return label==='大吉'?'b-daikichi':label==='吉'?'b-kichi':label==='半吉'?'b-hankichi':'b-kyo';}
 function calcGoku(chars){
   const sei=chars.filter(c=>c.part==='sei'),mei=chars.filter(c=>c.part==='mei');
@@ -258,7 +262,8 @@ function renderGoku(){
     return '<div class="goku"><div class="gname">'+info[1]+' <span class="badge '+badgeClass(j.label)+'">'+j.label+'</span></div>'+
       '<div class="gnum">'+j.n+'<small>画'+readNote+'</small></div>'+
       '<div class="formula">'+esc(formulaOf(info[0]))+'（'+info[2]+'）／「'+j.word+'」の数</div>'+
-      '<div class="meaning">'+info[3]+'</div></div>';}).join('');
+      '<div class="nature"><strong>'+j.read+'画の性質：</strong>'+j.nature+'</div>'+
+      '<div class="meaning">'+info[1]+'とは：'+info[3]+'</div></div>';}).join('');
 }
 function diagnose(){
   const sei=normalizeName(document.getElementById('sei').value);
