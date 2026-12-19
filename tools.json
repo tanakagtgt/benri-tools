@@ -437,5 +437,16 @@
   "desc": "年金・退職金・iDeCoの税金と相互作用を解説し、節税額・受取時税額・手取り・おすすめ掛金を計算。",
   "yomi": "いでこいくらやるぜいきんけいさん",
   "date": "2026-12-18"
+ },
+ {
+  "id": "util-seimei-handan",
+  "name": "姓名判断（画数）",
+  "url": "https://arigato-tools.com/util-seimei-handan",
+  "file": "util-seimei-handan.html",
+  "emoji": "🔮",
+  "category": "util",
+  "desc": "姓と名の画数から天格・人格・地格・外格・総格の吉凶を診断。漢字・かな対応、画数は手で修正可能。名付け候補の一括比較つき、名前は外部送信なし。",
+  "yomi": "せいめいはんだんかくすう",
+  "date": "2026-12-19"
  }
 ]
