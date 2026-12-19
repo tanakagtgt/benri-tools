@@ -28,12 +28,20 @@
 .note{font-size:var(--fs-s);color:var(--color-text-muted);line-height:1.7;margin-bottom:2px}
 .btn-row{display:flex;gap:2px;flex-wrap:wrap;margin-bottom:2px}
 .btn-row .btn-calc{flex:2}.btn-row .btn-action{flex:1}
-.chars{display:flex;gap:2px;flex-wrap:wrap;align-items:stretch;margin-bottom:2px}
-.char-chip{border:1px solid var(--color-border);border-radius:var(--radius-input);background:var(--color-input-bg);padding:2px;text-align:center;min-width:64px}
-.char-chip .ch{font-size:var(--fs-l);font-weight:700;line-height:1.3}
+.goku-diagram{display:grid;grid-template-columns:46px minmax(104px,1fr) 46px 46px 46px;gap:2px;margin-bottom:2px;align-items:stretch}
+.char-chip{grid-column:2;border:1px solid var(--color-border);border-radius:var(--radius-input);background:var(--color-input-bg);padding:2px;display:flex;align-items:center;justify-content:center;gap:2px}
+.char-chip .ch{font-size:var(--fs-l);font-weight:700;line-height:1.3;min-width:28px;text-align:center}
 .char-chip .part{font-size:var(--fs-s);color:var(--color-text-muted)}
-.char-chip input{width:52px;text-align:center;border:1px solid var(--color-border-input);border-radius:var(--radius-input);background:var(--color-card);color:var(--color-text);min-height:44px;padding:2px}
+.char-chip input{width:48px;text-align:center;border:1px solid var(--color-border-input);border-radius:var(--radius-input);background:var(--color-card);color:var(--color-text);min-height:44px;padding:2px}
 .char-chip.unknown{border-color:var(--color-error-border);background:var(--color-error-bg)}
+.bracket{display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;font-size:var(--fs-s);line-height:1.35;padding:2px 0;border:2px solid var(--bc,var(--color-border))}
+.bracket .bname{font-weight:700;color:var(--bc)}
+.bracket .bnum{font-weight:700}
+.bracket.left{grid-column:1;border-right:none;border-radius:8px 0 0 8px}
+.bracket.right{border-left:none;border-radius:0 8px 8px 0}
+.bracket.col-jin{grid-column:3}.bracket.col-gai{grid-column:4}.bracket.col-sou{grid-column:5}
+.b-ten{--bc:var(--color-primary)}.b-jin{--bc:var(--color-success-text)}.b-chi{--bc:var(--color-warn-text)}.b-gai{--bc:var(--color-error-text)}.b-sou{--bc:var(--color-text-muted)}
+.diagram-note{font-size:var(--fs-s);color:var(--color-text-muted);text-align:center;margin-bottom:2px}
 .goku-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:2px;margin-bottom:2px}
 .goku{border:1px solid var(--color-border);border-radius:var(--radius-card);background:var(--color-card);padding:2px}
 .goku .gname{font-size:var(--fs-m);font-weight:700}
@@ -75,7 +83,8 @@ table.cand-table td.cname{font-size:var(--fs-m);font-weight:700;text-align:left}
 <div id="resultArea" style="display:none">
 <div class="result-name" id="resultName"></div>
 <div class="section-title">1文字ずつの画数（タップして修正できます）</div>
-<div class="chars" id="charChips"></div>
+<div class="diagram-note">左の枠＝天格・地格、右の枠＝人格・外格・総格（枠がかかる文字の合計です）</div>
+<div class="goku-diagram" id="charChips"></div>
 <p class="note" id="unknownNote" style="display:none">赤い枠の字は画数辞書にないため、画数を手で入れてください。入れるまで五格は計算されません。</p>
 <div class="goku-grid" id="gokuGrid"></div>
 <p class="note">吉凶は、熊崎式で広く使われている1〜81画の区分（大吉・吉・半吉・凶）で判定しています。81画を超えた格は80を引いて読みます。姓・名が1文字のときは、霊数として1画を足して天格・地格・外格を出します（総格には足しません）。</p>
@@ -187,10 +196,30 @@ function calcGoku(chars){
     sou:sou,main:sou};
 }
 function esc(s){return s.replace(/[&<>"']/g,function(c){return {'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c];});}
+function addBracket(wrap,key,name,side,colClass,rowStart,rowEnd){
+  if(rowEnd<rowStart)return;
+  const d=document.createElement('div');
+  d.className='bracket '+side+' '+colClass+' b-'+key;
+  d.setAttribute('data-bracket',key);
+  d.style.gridRow=rowStart+' / '+(rowEnd+1);
+  d.innerHTML='<span class="bname">'+name+'</span><span class="bnum">？画</span><span class="blabel"></span>';
+  wrap.appendChild(d);
+}
 function renderChips(){
   const wrap=document.getElementById('charChips');wrap.innerHTML='';
+  const seiN=currentChars.filter(c=>c.part==='sei').length;
+  const total=currentChars.length;
+  wrap.style.gridTemplateRows='repeat('+total+',minmax(52px,auto))';
+  addBracket(wrap,'ten','天格','left','',1,seiN);
+  addBracket(wrap,'chi','地格','left','',seiN+1,total);
+  addBracket(wrap,'jin','人格','right','col-jin',seiN,seiN+1);
+  // 外格は人格以外の文字（姓の最後と名の最初を除く部分）。上下2つの枠で示す
+  if(seiN>1)addBracket(wrap,'gai','外格','right','col-gai',1,seiN-1);
+  if(total-seiN>1)addBracket(wrap,'gai','外格','right','col-gai',seiN+2,total);
+  if(seiN===1&&total-seiN===1)addBracket(wrap,'gai','外格','right','col-gai',1,total);
+  addBracket(wrap,'sou','総格','right','col-sou',1,total);
   currentChars.forEach(function(c,i){
-    const div=document.createElement('div');div.className='char-chip'+(c.strokes==null?' unknown':'');
+    const div=document.createElement('div');div.className='char-chip'+(c.strokes==null?' unknown':'');div.style.gridRow=(i+1)+' / '+(i+2);
     div.innerHTML='<div class="part">'+(c.part==='sei'?'姓':'名')+'</div><div class="ch">'+esc(c.ch)+'</div>';
     const input=document.createElement('input');input.type='number';input.min='1';input.max='99';
     input.value=c.strokes==null?'':c.strokes;input.setAttribute('aria-label',c.ch+'の画数');
@@ -203,16 +232,32 @@ function renderChips(){
     wrap.appendChild(div);});
   document.getElementById('unknownNote').style.display=currentChars.some(c=>c.strokes==null)?'block':'none';
 }
+function formulaOf(key){
+  const sei=currentChars.filter(c=>c.part==='sei'),mei=currentChars.filter(c=>c.part==='mei');
+  const f=a=>a.map(c=>c.ch+c.strokes).join('＋');
+  if(key==='ten')return f(sei)+(sei.length===1?'＋霊数1':'');
+  if(key==='jin')return f([sei[sei.length-1],mei[0]]);
+  if(key==='chi')return f(mei)+(mei.length===1?'＋霊数1':'');
+  if(key==='gai'){const parts=sei.slice(0,-1).concat(mei.slice(1));const rei=(sei.length===1?1:0)+(mei.length===1?1:0);
+    return (parts.length?f(parts):'')+(rei?(parts.length?'＋':'')+'霊数'+rei:'');}
+  return f(currentChars);
+}
 function renderGoku(){
   const grid=document.getElementById('gokuGrid');const g=calcGoku(currentChars);
   document.getElementById('unknownNote').style.display=currentChars.some(c=>c.strokes==null)?'block':'none';
+  document.querySelectorAll('[data-bracket]').forEach(function(el){
+    const key=el.getAttribute('data-bracket');
+    if(!g){el.querySelector('.bnum').textContent='？画';el.querySelector('.blabel').textContent='';return;}
+    const j=judge(g[key]);
+    el.querySelector('.bnum').textContent=j.n+'画';
+    el.querySelector('.blabel').textContent=j.label;});
   if(!g){grid.innerHTML='';return;}
   grid.innerHTML=GOKU_INFO.map(function(info){
     const j=judge(g[info[0]]);
     const readNote=j.read!==j.n?'（'+j.read+'画として判定）':'';
     return '<div class="goku"><div class="gname">'+info[1]+' <span class="badge '+badgeClass(j.label)+'">'+j.label+'</span></div>'+
       '<div class="gnum">'+j.n+'<small>画'+readNote+'</small></div>'+
-      '<div class="formula">'+info[2]+'／「'+j.word+'」の数</div>'+
+      '<div class="formula">'+esc(formulaOf(info[0]))+'（'+info[2]+'）／「'+j.word+'」の数</div>'+
       '<div class="meaning">'+info[3]+'</div></div>';}).join('');
 }
 function diagnose(){
