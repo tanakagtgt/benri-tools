@@ -41,7 +41,6 @@
 .bracket.right{border-left:none;border-radius:0 8px 8px 0}
 .bracket.col-jin{grid-column:3}.bracket.col-gai{grid-column:4}.bracket.col-sou{grid-column:5}
 .b-ten{--bc:var(--color-primary)}.b-jin{--bc:var(--color-success-text)}.b-chi{--bc:var(--color-warn-text)}.b-gai{--bc:var(--color-error-text)}.b-sou{--bc:var(--color-text-muted)}
-.diagram-note{font-size:var(--fs-s);color:var(--color-text-muted);text-align:center;margin-bottom:2px}
 .goku-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:2px;margin-bottom:2px}
 .goku{border:1px solid var(--color-border);border-radius:var(--radius-card);background:var(--color-card);padding:2px;display:flex;flex-direction:column}
 .goku .gname{font-size:var(--fs-m);font-weight:700}
@@ -84,8 +83,6 @@ table.cand-table td.cname{font-size:var(--fs-m);font-weight:700;text-align:left}
 <div class="error-msg" id="errorMsg"></div>
 <div id="resultArea" style="display:none">
 <div class="result-name" id="resultName"></div>
-<div class="section-title">1文字ずつの画数（タップして修正できます）</div>
-<div class="diagram-note">左の枠＝天格・地格、右の枠＝人格・外格・総格（枠がかかる文字の合計です）</div>
 <div class="goku-diagram" id="charChips"></div>
 <p class="note" id="unknownNote" style="display:none">赤い枠の字は画数辞書にないため、画数を手で入れてください。入れるまで五格は計算されません。</p>
 <div class="goku-grid" id="gokuGrid"></div>
