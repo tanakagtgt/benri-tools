@@ -83,7 +83,7 @@ table.cand-table tr.top-score td{background:var(--color-success-bg)}
 .count-options summary{font-size:var(--fs-s);font-weight:700;color:var(--color-text-sub);cursor:pointer;padding:2px 0}
 .count-options .count-settings{margin-top:2px;margin-bottom:0}
 .count-settings label{flex:1 1 150px;font-size:var(--fs-s);font-weight:700;color:var(--color-text-sub)}
-.count-settings select{width:100%;min-height:44px;border:1px solid var(--color-border-input);border-radius:var(--radius-input);background:var(--color-input-bg);color:var(--color-text);padding:2px;box-sizing:border-box}
+.count-settings select,.count-settings input{width:100%;min-height:44px;border:1px solid var(--color-border-input);border-radius:var(--radius-input);background:var(--color-input-bg);color:var(--color-text);padding:2px;box-sizing:border-box}
 .gender-note{font-size:var(--fs-s);color:var(--color-warn-text);line-height:1.7;margin-top:2px}
 .kuma-title{font-size:var(--fs-m);font-weight:700}
 .kuma-chars{font-size:var(--fs-m);line-height:1.7;margin-top:2px}
@@ -147,7 +147,10 @@ table.cand-table tr.top-score td{background:var(--color-success-bg)}
 <div class="count-settings">
 <label>候補の性別<select id="genGender"><option value="girl">女の子</option><option value="boy">男の子</option><option value="any">どちらでも</option></select></label>
 <label>名の字数<select id="genLen"><option value="2">2文字</option><option value="1">1文字</option></select></label>
+<label>1字目の画数（空欄＝指定なし）<input type="number" id="genStroke1" min="1" max="34" inputmode="numeric" placeholder="例：13"></label>
+<label>2字目の画数（空欄＝指定なし）<input type="number" id="genStroke2" min="1" max="34" inputmode="numeric" placeholder="例：8"></label>
 </div>
+<p class="note">画数を指定すると、その画数の組み合わせ（例：13画＋8画）で候補を作ります。指定した場合は吉数でない格があっても総合点順に出すので、五格を見て選んでください。空欄のままなら、4つの格すべてが吉数になる候補を探します。</p>
 <div class="btn-row"><button type="button" class="btn-calc" id="btnReverse">吉画数を逆算する</button><button type="button" class="btn-action" id="btnGenerate">候補を作る</button></div>
 <div id="reverseArea"></div>
 <div id="genArea"></div>
@@ -177,7 +180,7 @@ table.cand-table tr.top-score td{background:var(--color-success-bg)}
 <p>三才配置は、天格・人格・地格の下一桁を五行（1・2＝木、3・4＝火、5・6＝土、7・8＝金、9・0＝水）に当てはめ、隣り合う五行が相生（生かし合う）・比和（同じ）・相剋（ぶつかりやすい）のどれかを見る方法です。陰陽配列は、1文字ずつの画数が奇数なら陽、偶数なら陰として並びを見ます。どちらも流派で解釈が分かれるため、五格の吉凶と合わせて参考程度に見てください。</p>
 <p>結果の下のボタンで、共有用URL・結果テキスト・AIに貼るまとめをコピーできます。共有用URLは「#」の後ろに名前を載せる形で、#以降はサーバーへ送信されません。ただしURLを受け取った人には名前が見えるので、送る相手を選んでください。コピーはボタンを押したときだけ行い、名前を保存することはありません。</p>
 <h3>名字から吉画数を逆算・候補を自動生成</h3>
-<p>「名字から吉画数を逆算・名付け候補を作る」では、名字の画数から、名の1文字目が何画だと人格が吉数になるか、名の合計が何画だと地格・総格が吉数になるか、2文字名の2文字目が何画だと外格が吉数になるかを逆算して表示します。候補生成は、子の名に使える漢字（常用漢字・人名用漢字）の中から名付けによく使われる字だけを使い、人格・地格・外格・総格のすべてが大吉・吉になる組み合わせを総合点順に出します。読みは一例で、意味や響き、家族の名前との重なりは別に確かめてください。気に入った候補は「候補に追加」で比較表へ送れます。</p>
+<p>「名字から吉画数を逆算・名付け候補を作る」では、名字の画数から、名の1文字目が何画だと人格が吉数になるか、名の合計が何画だと地格・総格が吉数になるか、2文字名の2文字目が何画だと外格が吉数になるかを逆算して表示します。候補生成は、子の名に使える漢字（常用漢字・人名用漢字）の中から名付けによく使われる字だけを使い、人格・地格・外格・総格のすべてが大吉・吉になる組み合わせを総合点順に出します。1字目・2字目の画数を指定すれば（例：13画＋8画）、その画数の組み合わせで女の子・男の子の候補を作ることもできます。画数は自由に変えられます。読みは一例で、意味や響き、家族の名前との重なりは別に確かめてください。気に入った候補は「候補に追加」で比較表へ送れます。</p>
 <h3>人格の性格文</h3>
 <p>人格のカードには、その画数の性格の傾向を短く表示します。性格の中心とされる人格の読み解きの目安です。結婚で姓が変わる前後の比較や、二人の五格を並べて比べる用途は、別ツールの<a href="/util-kaisei-hikaku">改姓前後・二人の五格比較</a>に分けました。このページは名付けの診断と比較に絞っています。</p>
 <h3>子の名に使える漢字かどうか</h3>
@@ -540,8 +543,8 @@ function renderKumazaki(){
 }
 
 // 名字から吉画数を逆算・候補生成・二人の比較
-const NAME_POOL_GIRL=[['葵','あおい'],['凛','りん'],['結','ゆい'],['衣','い'],['花','はな'],['菜','な'],['咲','さき'],['美','み'],['心','ここ'],['春','はる'],['楓','かえで'],['栞','しおり'],['陽','ひ'],['乃','の'],['愛','あい'],['彩','あや'],['杏','あん'],['桃','もも'],['桜','さくら'],['莉','り'],['奈','な'],['緒','お'],['奏','かな'],['音','ね'],['詩','うた'],['希','き'],['望','み'],['光','み'],['星','せい'],['月','る'],['海','うみ'],['空','そら'],['雪','ゆき'],['凪','なぎ'],['澪','みお'],['雫','しずく'],['泉','いずみ'],['夏','なつ'],['秋','あき'],['冬','ふゆ'],['葉','は'],['実','み'],['芽','め'],['樹','じゅ'],['里','さと'],['千','ち'],['和','なごみ'],['寧','ねい'],['静','しずか'],['澄','すみ'],['涼','すず'],['渚','なぎさ'],['汐','しお'],['波','なみ'],['帆','ほ'],['舞','まい'],['羽','は'],['華','はな'],['麗','れい'],['恵','めぐみ'],['幸','さち'],['紬','つむぎ'],['織','おり'],['綾','あや'],['絢','あや'],['紗','さ'],['綸','りん'],['綺','き'],['緋','ひ'],['茜','あかね'],['菫','すみれ'],['蘭','らん'],['菊','きく'],['梅','うめ'],['椿','つばき'],['柚','ゆず'],['梨','なし'],['李','すもも'],['苺','いちご'],['蓮','れん'],['菖','しょう'],['蒲','がま'],['芦','あし'],['萩','はぎ'],['藤','ふじ'],['蔦','つた'],['苗','なえ'],['若','わか'],['青','あお'],['碧','あお'],['翠','みどり'],['緑','みどり'],['紫','むらさき'],['朱','あけ'],['紅','べに'],['白','しろ'],['銀','ぎん'],['金','きん'],['珠','たま'],['玉','たま'],['瑠','る'],['璃','り'],['瑛','えい'],['玲','れい'],['珊','さん'],['瑚','こ']];
-const NAME_POOL_BOY=[['翔','しょう'],['陽','はる'],['大','だい'],['悠','ゆう'],['颯','そう'],['蒼','そう'],['碧','へき'],['湊','みなと'],['陸','りく'],['空','そら'],['海','かい'],['樹','いつき'],['仁','じん'],['義','よし'],['智','とも'],['健','けん'],['康','やす'],['太','た'],['郎','ろう'],['一','かず'],['翼','つばさ'],['龍','りゅう'],['虎','とら'],['鷹','たか'],['隼','はやぶさ'],['駿','しゅん'],['凛','りん'],['朔','さく'],['暁','あきら'],['朝','あさ'],['旭','あさひ'],['晃','あきら'],['明','あきら'],['亮','りょう'],['涼','りょう'],['淳','じゅん'],['純','じゅん'],['誠','まこと'],['信','のぶ'],['守','まもる'],['護','まもる'],['拓','たく'],['啓','ひらく'],['悟','さとる'],['哲','てつ'],['慧','さと'],['賢','まさ'],['良','りょう'],['優','ゆう'],['秀','ひで'],['英','えい'],['雄','ゆう'],['武','たけし'],['勇','ゆう'],['剛','つよし'],['毅','つよし'],['篤','あつし'],['厚','あつし'],['寛','ひろし'],['広','ひろ'],['宏','ひろ'],['博','ひろ'],['裕','ゆう'],['幸','ゆき'],['福','ふく'],['寿','ことぶき'],['慶','けい'],['祥','しょう'],['瑞','ずい'],['吉','よし'],['善','よし'],['正','まさ'],['直','なお'],['真','ま'],['清','きよし'],['澄','すむ'],['潤','じゅん'],['滋','しげる'],['茂','しげる'],['繁','しげる'],['栄','さかえ'],['盛','もり'],['隆','たかし'],['高','たか'],['崇','たかし'],['岳','たけ'],['峰','みね'],['嶺','みね'],['岬','みさき'],['島','しま'],['港','みなと'],['浜','はま'],['渚','なぎさ'],['潮','しお'],['波','なみ'],['流','る'],['渉','わたる'],['渡','わたる'],['遙','はるか'],['遥','はるか'],['遠','とおる'],['進','すすむ'],['歩','あゆむ'],['飛','ひ'],['舞','まい'],['結','ゆ']];
+const NAME_POOL_GIRL=[['葵','あおい'],['凛','りん'],['結','ゆい'],['衣','い'],['花','はな'],['菜','な'],['咲','さき'],['美','み'],['心','ここ'],['春','はる'],['楓','かえで'],['栞','しおり'],['陽','ひ'],['乃','の'],['愛','あい'],['彩','あや'],['杏','あん'],['桃','もも'],['桜','さくら'],['莉','り'],['奈','な'],['緒','お'],['奏','かな'],['音','ね'],['詩','うた'],['希','き'],['望','み'],['光','み'],['星','せい'],['月','る'],['海','うみ'],['空','そら'],['雪','ゆき'],['凪','なぎ'],['澪','みお'],['雫','しずく'],['泉','いずみ'],['夏','なつ'],['秋','あき'],['冬','ふゆ'],['葉','は'],['実','み'],['芽','め'],['樹','じゅ'],['里','さと'],['千','ち'],['和','なごみ'],['寧','ねい'],['静','しずか'],['澄','すみ'],['涼','すず'],['渚','なぎさ'],['汐','しお'],['波','なみ'],['帆','ほ'],['舞','まい'],['羽','は'],['華','はな'],['麗','れい'],['恵','めぐみ'],['幸','さち'],['紬','つむぎ'],['織','おり'],['綾','あや'],['絢','あや'],['紗','さ'],['綸','りん'],['綺','き'],['緋','ひ'],['茜','あかね'],['菫','すみれ'],['蘭','らん'],['菊','きく'],['梅','うめ'],['椿','つばき'],['柚','ゆず'],['梨','なし'],['李','すもも'],['苺','いちご'],['蓮','れん'],['菖','しょう'],['蒲','がま'],['芦','あし'],['萩','はぎ'],['藤','ふじ'],['蔦','つた'],['苗','なえ'],['若','わか'],['青','あお'],['碧','あお'],['翠','みどり'],['緑','みどり'],['紫','むらさき'],['朱','あけ'],['紅','べに'],['白','しろ'],['銀','ぎん'],['金','きん'],['珠','たま'],['玉','たま'],['瑠','る'],['璃','り'],['瑛','えい'],['玲','れい'],['珊','さん'],['瑚','こ'],['遥','はるか'],['園','その'],['夢','ゆめ'],['鈴','すず'],['椿','つばき'],['佳','か'],['枝','え'],['知','ち'],['歩','あゆ'],['依','い'],['季','き'],['英','はな'],['朋','とも'],['雨','あめ'],['夜','よる'],['明','あかり'],['直','なお'],['京','きょう'],['周','あまね'],['雛','ひな']];
+const NAME_POOL_BOY=[['翔','しょう'],['陽','はる'],['大','だい'],['悠','ゆう'],['颯','そう'],['蒼','そう'],['碧','へき'],['湊','みなと'],['陸','りく'],['空','そら'],['海','かい'],['樹','いつき'],['仁','じん'],['義','よし'],['智','とも'],['健','けん'],['康','やす'],['太','た'],['郎','ろう'],['一','かず'],['翼','つばさ'],['龍','りゅう'],['虎','とら'],['鷹','たか'],['隼','はやぶさ'],['駿','しゅん'],['凛','りん'],['朔','さく'],['暁','あきら'],['朝','あさ'],['旭','あさひ'],['晃','あきら'],['明','あきら'],['亮','りょう'],['涼','りょう'],['淳','じゅん'],['純','じゅん'],['誠','まこと'],['信','のぶ'],['守','まもる'],['護','まもる'],['拓','たく'],['啓','ひらく'],['悟','さとる'],['哲','てつ'],['慧','さと'],['賢','まさ'],['良','りょう'],['優','ゆう'],['秀','ひで'],['英','えい'],['雄','ゆう'],['武','たけし'],['勇','ゆう'],['剛','つよし'],['毅','つよし'],['篤','あつし'],['厚','あつし'],['寛','ひろし'],['広','ひろ'],['宏','ひろ'],['博','ひろ'],['裕','ゆう'],['幸','ゆき'],['福','ふく'],['寿','ことぶき'],['慶','けい'],['祥','しょう'],['瑞','ずい'],['吉','よし'],['善','よし'],['正','まさ'],['直','なお'],['真','ま'],['清','きよし'],['澄','すむ'],['潤','じゅん'],['滋','しげる'],['茂','しげる'],['繁','しげる'],['栄','さかえ'],['盛','もり'],['隆','たかし'],['高','たか'],['崇','たかし'],['岳','たけ'],['峰','みね'],['嶺','みね'],['岬','みさき'],['島','しま'],['港','みなと'],['浜','はま'],['渚','なぎさ'],['潮','しお'],['波','なみ'],['流','る'],['渉','わたる'],['渡','わたる'],['遙','はるか'],['遥','はるか'],['遠','とおる'],['進','すすむ'],['歩','あゆむ'],['飛','ひ'],['舞','まい'],['結','ゆ'],['遥','はるか'],['園','その'],['夢','ゆめ'],['鈴','すず'],['佳','よし'],['枝','え'],['知','とも'],['歩','あゆむ'],['依','より'],['季','とき'],['英','ひで'],['朋','とも'],['雨','あめ'],['夜','よる'],['明','あきら'],['直','なお'],['京','きょう'],['周','あまね']];
 function seiStrokesOf(sei){
   const chars=charsOf(sei,'あ'); // 名は仮。姓部分だけ使う
   const seiChars=chars.filter(c=>c.part==='sei');
@@ -594,29 +597,38 @@ function generateCandidates(){
   err.classList.remove('show');
   const gender=document.getElementById('genGender').value;
   const len=parseInt(document.getElementById('genLen').value,10);
+  const strokeVal=function(id){const v=document.getElementById(id).value.trim();if(!v)return null;const n=parseInt(v,10);return (n>=1&&n<=34)?n:NaN;};
+  const want1=strokeVal('genStroke1');
+  const want2=len===2?strokeVal('genStroke2'):null;
+  if(Number.isNaN(want1)||Number.isNaN(want2)){err.textContent='画数は1〜34の数字で入れてください（空欄は指定なしです）。';err.classList.add('show');return;}
+  const strokeSpecified=want1!=null||want2!=null;
   let pool=gender==='girl'?NAME_POOL_GIRL:gender==='boy'?NAME_POOL_BOY:NAME_POOL_GIRL.concat(NAME_POOL_BOY);
-  const seen=new Set();pool=pool.filter(function(p){if(seen.has(p[0]))return false;seen.add(p[0]);return NAME_OK_KANJI.has(p[0])&&lookupStrokes(p[0],null,null)!=null;});
+  const seen=new Set();pool=pool.filter(function(p){if(seen.has(p[0]))return false;seen.add(p[0]);return NAME_OK_KANJI.has(p[0])&&lookupStrokes(p[0],null,null)!=null;})
+    .map(function(p){return [p[0],p[1],lookupStrokes(p[0],null,null)];});
   const results=[];
   const consider=function(mei,yomi){
     const chars=charsOf(sei,mei);const g=calcGoku(chars);if(!g)return;
-    if(![g.jin,g.chi,g.gai,g.sou].every(isGoodNum))return;
+    if(!strokeSpecified&&![g.jin,g.chi,g.gai,g.sou].every(isGoodNum))return;
     const daikichi=[g.jin,g.chi,g.gai,g.sou].filter(n=>judge(n).label==='大吉').length;
     results.push({mei:mei,yomi:yomi,g:g,score:totalScore(g).total,daikichi:daikichi});
   };
-  if(len===1){pool.forEach(function(p){consider(p[0],p[1]);});}
-  else{pool.forEach(function(a){pool.forEach(function(b){if(a[0]!==b[0])consider(a[0]+b[0],a[1]+b[1]);});});}
-  if(!results.length){area.innerHTML='<p class="note">この名字では、4つの格すべてが吉数になる候補が見つかりませんでした。'+(len===1?'1文字名は外格が名字だけで決まるため、名字によっては全て吉数にできません。':'')+'字数を変えるか、逆算の画数を見て手で候補を考えてみてください。</p>';return;}
+  if(len===1){pool.forEach(function(p){if(want1==null||p[2]===want1)consider(p[0],p[1]);});}
+  else{pool.forEach(function(a){if(want1!=null&&a[2]!==want1)return;
+    pool.forEach(function(b){if(a[0]!==b[0]&&(want2==null||b[2]===want2))consider(a[0]+b[0],a[1]+b[1]);});});}
+  if(!results.length){area.innerHTML='<p class="note">'+(strokeSpecified?'指定した画数（'+(want1!=null?want1+'画':'指定なし')+(len===2?'＋'+(want2!=null?want2+'画':'指定なし'):'')+'）に合う候補が見つかりませんでした。画数を変えるか、性別を「どちらでも」にしてみてください。':'この名字では、4つの格すべてが吉数になる候補が見つかりませんでした。'+(len===1?'1文字名は外格が名字だけで決まるため、名字によっては全て吉数にできません。':'')+'字数を変えるか、画数を指定するか、逆算の画数を見て手で候補を考えてみてください。')+'</p>';return;}
   results.sort(function(a,b){return b.score-a.score||b.daikichi-a.daikichi;});
-  const top=results.slice(0,Math.min(results.length,80));
-  // 同点の中で少し混ぜて、押すたびに違う候補も見られるようにする
-  for(let i=top.length-1;i>0;i--){if(top[i].score===top[i-1].score&&Math.random()<0.5){const t=top[i];top[i]=top[i-1];top[i-1]=t;}}
+  // 同点の候補は全体を混ぜて、押すたびに違う候補も見られるようにする
+  for(let i=0;i<results.length;){let j=i;while(j<results.length&&results[j].score===results[i].score&&results[j].daikichi===results[i].daikichi)j++;
+    for(let k=j-1;k>i;k--){const r=i+Math.floor(Math.random()*(k-i+1));const t=results[k];results[k]=results[r];results[r]=t;}i=j;}
+  const top=results;
   const picked=[];const firstCount={};
-  for(const r of top){const f=r.mei[0];if((firstCount[f]||0)>=3)continue;firstCount[f]=(firstCount[f]||0)+1;picked.push(r);if(picked.length>=20)break;}
+  for(const r of top){const f=r.mei[0];if((firstCount[f]||0)>=(strokeSpecified?6:3))continue;firstCount[f]=(firstCount[f]||0)+1;picked.push(r);if(picked.length>=20)break;}
   const cell=function(n){const j=judge(n);return j.n+'画'+j.label;};
-  area.innerHTML='<p class="note">「'+esc(sei)+'」に合う候補 '+results.length+'件の中から、総合点の高い順に'+picked.length+'件を表示しています（すべて子の名に使える漢字・人格／地格／外格／総格が大吉か吉）。読みは一例です。</p>'+
+  const comboText=strokeSpecified?'指定した画数（'+(want1!=null?want1+'画':'指定なし')+(len===2?'＋'+(want2!=null?want2+'画':'指定なし'):'')+'）の候補':'人格／地格／外格／総格が大吉か吉の候補';
+  area.innerHTML='<p class="note">「'+esc(sei)+'」に合う'+comboText+' '+results.length+'件の中から、総合点の高い順に'+picked.length+'件を表示しています（すべて子の名に使える漢字）。読みは一例です。</p>'+
     '<div class="gen-grid">'+picked.map(function(r){
       return '<div class="gen-item"><div class="gname2">'+esc(sei)+' '+esc(r.mei)+'</div><div class="gyomi">読みの一例：'+esc(r.yomi)+'</div>'+
-      '<div class="gscore">総合点 <strong>'+r.score+'</strong>／100<br>人格'+cell(r.g.jin)+'・地格'+cell(r.g.chi)+'<br>外格'+cell(r.g.gai)+'・総格'+cell(r.g.sou)+'</div>'+
+      '<div class="gscore">総合点 <strong>'+r.score+'</strong>／100<br>天格'+cell(r.g.ten)+'・人格'+cell(r.g.jin)+'<br>地格'+cell(r.g.chi)+'・外格'+cell(r.g.gai)+'<br>総格'+cell(r.g.sou)+'</div>'+
       '<div class="btn-row"><button type="button" class="mini-btn" data-gen-diag="'+esc(r.mei)+'">診断</button><button type="button" class="mini-btn" data-gen-add="'+esc(r.mei)+'">候補に追加</button></div></div>';
     }).join('')+'</div>';
   area.querySelectorAll('button[data-gen-diag]').forEach(function(b){b.onclick=function(){
@@ -688,6 +700,8 @@ function renderCompare(){
 document.getElementById('btnDiagnose').onclick=diagnose;
 document.getElementById('btnReverse').onclick=reverseCalc;
 document.getElementById('btnGenerate').onclick=generateCandidates;
+document.getElementById('genLen').addEventListener('change',function(){
+  document.getElementById('genStroke2').disabled=this.value==='1';});
 document.getElementById('btnCompare').onclick=compare;
 document.getElementById('btnExample').onclick=function(){
   document.getElementById('sei').value='山田';document.getElementById('mei').value='花子';
