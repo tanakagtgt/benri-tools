@@ -306,6 +306,19 @@
 .desc-area p, .desc-area li { font-size: var(--fs-s); line-height: 1.8; color: var(--color-text-sub); }
 .desc-area ul { padding-left: 18px; margin-bottom: 2px; }
 
+
+/* 仕事で次に使うツールへの導線 */
+.next-tools { margin-top: 2px; }
+.next-tools h2 { font-size: var(--fs-l); font-weight: 700; color: var(--color-text); margin: 2px 0; }
+.next-tools-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(180px, 1fr)); gap: 2px; }
+.next-tool-card {
+  display: block; background: var(--color-card); border: 1px solid var(--color-border);
+  border-radius: var(--radius-card); padding: 2px; text-decoration: none;
+}
+.next-tool-card:hover { border-color: var(--color-primary); background: var(--color-primary-bg); }
+.next-tool-name { display: block; font-size: var(--fs-m); font-weight: 700; color: var(--color-primary); margin-bottom: 2px; }
+.next-tool-desc { display: block; font-size: var(--fs-s); line-height: 1.6; color: var(--color-text-sub); }
+
 @media (max-width:440px) {
   .date-grid { grid-template-columns:1fr; gap:2px 0; }
   .arrow-center, .space-center { display:none; }
@@ -640,6 +653,26 @@ A. できます。「開始日から〇日後」または「終了日の〇日�
 </ul>
 <!-- DESC_END -->
   </div>
+
+
+  <!-- 仕事で次に使うツールへの導線 -->
+  <section class="next-tools" aria-labelledby="nextToolsTitle">
+    <h2 id="nextToolsTitle">仕事で次に使う</h2>
+    <div class="next-tools-grid">
+      <a class="next-tool-card" href="/util-pdf-merge">
+        <span class="next-tool-name">📝 PDF結合・ページ整理</span>
+        <span class="next-tool-desc">複数のPDFを1つに結合し、ページの並べ替え・削除・回転・抽出ができます。ファイルは外部送信なし。</span>
+      </a>
+      <a class="next-tool-card" href="/util-kouji-syasin">
+        <span class="next-tool-name">📷 工事写真帳ツール</span>
+        <span class="next-tool-desc">工事写真をA4縦の写真台帳に割り付けて、コメント付きでPDF・JPEG出力できます。写真は外部送信なし。</span>
+      </a>
+      <a class="next-tool-card" href="/util-task-manager">
+        <span class="next-tool-name">📝 タスク管理ツール</span>
+        <span class="next-tool-desc">重要度×緊急度の4象限で優先順位を整理できます。Googleカレンダーへ追加も可能です。</span>
+      </a>
+    </div>
+  </section>
 
   <!-- シェアエリア（共通・common.jsが自動注入） -->
   <div id="shareAreaSlot"></div>
