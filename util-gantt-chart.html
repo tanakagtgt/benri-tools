@@ -1,0 +1,302 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="UTF-8">
+<link rel="icon" type="image/png" sizes="32x32" href="/icons/util-gantt-chart-32.png">
+<link rel="icon" type="image/png" sizes="192x192" href="/icons/util-gantt-chart-192.png">
+<link rel="apple-touch-icon" href="/icons/util-gantt-chart-180.png">
+<script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-2195458991382480" crossorigin="anonymous"></script>
+<link rel="canonical" href="https://arigato-tools.com/util-gantt-chart">
+<!-- Google tag (gtag.js) -->
+<script async src="https://www.googletagmanager.com/gtag/js?id=G-NXJCSR0EX1"></script>
+<script>window.dataLayer=window.dataLayer||[];function gtag(){dataLayer.push(arguments);}gtag('js',new Date());gtag('config','G-NXJCSR0EX1');</script>
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>ガントチャート・工程表作成ツール｜工事・小さいチームの工程管理</title>
+<meta name="description" content="作業名・開始日・終了日・担当・状態を入れるだけで横棒の工程表（ガントチャート）が作れます。遅れると困る作業の印、マイルストーン、リスク・メモ・変更履歴欄つき。タスク管理ツールからタスクを取り込めます。画像保存と印刷（PDF保存）対応、登録不要・無料。">
+<meta property="og:title" content="ガントチャート・工程表作成ツール">
+<meta property="og:description" content="作業の期間を横棒で見える化。マイルストーン・リスク欄つき、タスク管理から取り込み可。">
+<meta property="og:url" content="https://arigato-tools.com/util-gantt-chart">
+<meta property="og:image" content="https://arigato-tools.com/images/ogp-default.png">
+<meta property="og:type" content="website">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=BIZ+UDPGothic:wght@400;700&display=swap" rel="stylesheet">
+<script src="https://cdnjs.cloudflare.com/ajax/libs/qrcodejs/1.0.0/qrcode.min.js"></script>
+<link rel="stylesheet" href="/common.css">
+<style>
+.note{font-size:var(--fs-s);color:var(--color-text-muted);line-height:1.7;margin-bottom:2px}
+.btn-row{display:flex;gap:2px;flex-wrap:wrap;margin-bottom:2px}
+.btn-row .btn-calc{flex:2}.btn-row .btn-action{flex:1}
+.mini-btn{border:1px solid var(--color-primary-border);background:var(--color-chip-bg);color:var(--color-primary);border-radius:var(--radius-input);font-size:var(--fs-s);font-weight:700;padding:6px 8px;cursor:pointer;min-height:36px}
+.msg{font-size:var(--fs-s);color:var(--color-success-text);min-height:1.4em;margin-bottom:2px;line-height:1.6}
+.chart-wrap{overflow-x:auto;border:1px solid var(--color-border);border-radius:var(--radius-card);background:var(--color-card);margin-bottom:2px}
+.chart{min-width:640px}
+.chart-head,.chart-row{display:grid;grid-template-columns:150px 1fr;border-bottom:1px solid var(--color-border)}
+.chart-head{font-size:var(--fs-s);color:var(--color-text-sub);background:var(--color-input-bg)}
+.chart-label{padding:2px;font-size:var(--fs-s);line-height:1.5;border-right:1px solid var(--color-border);word-break:break-all}
+.chart-label .owner{color:var(--color-text-muted)}
+.chart-track{position:relative;min-height:30px}
+.tick{position:absolute;top:0;bottom:0;border-left:1px solid var(--color-border);font-size:var(--fs-s);color:var(--color-text-muted);padding-left:2px;white-space:nowrap;overflow:hidden}
+.today-line{position:absolute;top:0;bottom:0;border-left:2px solid var(--color-error-text);z-index:3}
+.bar{position:absolute;top:5px;height:20px;border-radius:4px;background:var(--color-primary);color:#fff;font-size:var(--fs-s);line-height:20px;padding:0 4px;white-space:nowrap;overflow:hidden;z-index:2}
+.bar.st-進行中{background:#2e9e5b}.bar.st-完了{background:#8a94a6}.bar.st-遅れ{background:#d9534f}
+.bar.critical{outline:2px solid var(--color-error-text);outline-offset:1px}
+.ms-diamond{position:absolute;top:8px;width:14px;height:14px;background:#e8a100;transform:rotate(45deg);z-index:2}
+.ms-name{position:absolute;top:2px;font-size:var(--fs-s);white-space:nowrap;padding-left:18px}
+.edit-table{width:100%;border-collapse:collapse;font-size:var(--fs-s);margin-bottom:2px}
+.edit-table th,.edit-table td{border:1px solid var(--color-border);padding:2px;text-align:left;vertical-align:middle}
+.edit-table th{background:var(--color-input-bg);color:var(--color-text-sub)}
+.edit-table input[type=text],.edit-table input[type=date],.edit-table select{width:100%;box-sizing:border-box;border:1px solid var(--color-border-input);border-radius:var(--radius-input);background:var(--color-input-bg);color:var(--color-text);padding:2px;min-height:38px}
+.edit-wrap{overflow-x:auto;margin-bottom:2px}
+.notes-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:2px;margin-bottom:2px}
+.notes-grid label{font-size:var(--fs-s);font-weight:700;color:var(--color-text-sub);display:block;margin-bottom:2px}
+.notes-grid textarea{width:100%;box-sizing:border-box;border:1px solid var(--color-border-input);border-radius:var(--radius-input);background:var(--color-input-bg);color:var(--color-text);font-family:'BIZ UDPGothic',sans-serif;padding:6px;min-height:84px}
+.legend{font-size:var(--fs-s);color:var(--color-text-muted);line-height:1.7;margin-bottom:2px}
+.tool-desc{background:var(--color-card);border:1px solid var(--color-border);border-radius:var(--radius-card);padding:2px;margin-bottom:2px;font-size:var(--fs-s);line-height:1.8;color:var(--color-text-sub);box-shadow:0 1px 4px rgba(0,0,0,.06)}
+.tool-desc h2{font-size:var(--fs-m);color:var(--color-text);margin-bottom:2px}.tool-desc h3{font-size:var(--fs-s);color:var(--color-text);margin:2px 0}.tool-desc p{margin-bottom:2px}.tool-desc ul{padding-left:18px;margin-bottom:2px}
+@media print{.no-print,#topNavSlot,#shareAreaSlot,#resetBtnSlot,#bottomNavSlot,#adAreaSlot,#footerSlot,.tool-desc{display:none!important}.chart-wrap{overflow:visible}.chart{min-width:0}}
+</style>
+</head>
+<body>
+<div class="container">
+<div id="topNavSlot"></div>
+<header><h1>📊 ガントチャート・工程表</h1><p class="subtitle">※ 作業の期間を横棒で見える化する工程管理ツールです<br>※ <a href="/util-task-manager">タスク管理ツール</a>のタスクを取り込めます<br>※ 入力はこの端末に保存されます（Googleログイン時は端末間で同期）</p></header>
+<div class="card">
+<div class="section-title">工程表</div>
+<div class="input-group"><label for="projTitle">工事名・プロジェクト名</label><input id="projTitle" type="text" placeholder="例：倉庫改修工事" autocomplete="off"></div>
+<div class="btn-row no-print">
+<button type="button" class="btn-calc" id="btnAdd">＋ 作業を追加</button>
+<button type="button" class="btn-action" id="btnImport">タスク管理から取り込む</button>
+<button type="button" class="btn-action" id="btnSample">見本を入れる</button>
+</div>
+<div class="btn-row no-print">
+<button type="button" class="btn-action" id="btnPng">画像で保存（PNG）</button>
+<button type="button" class="btn-action" id="btnPrint">印刷・PDF保存</button>
+<button type="button" class="btn-action" id="btnClear">全部消す</button>
+</div>
+<p class="msg" id="msg" role="status"></p>
+<div class="chart-wrap"><div class="chart" id="chart"></div></div>
+<p class="legend">青＝未着手、緑＝進行中、灰＝完了、赤＝遅れ。赤い枠＋⚠＝遅れると困る作業。◆＝節目の日（マイルストーン）。赤い縦線＝今日。</p>
+<div class="section-title no-print">作業を編集</div>
+<div class="edit-wrap no-print"><table class="edit-table" id="editTable"></table></div>
+<div class="btn-row no-print"><button type="button" class="btn-action" id="btnAddMs">＋ 節目の日を追加</button></div>
+<div class="edit-wrap no-print"><table class="edit-table" id="msTable"></table></div>
+<div class="notes-grid">
+<div><label for="risks">リスク・危ない所</label><textarea id="risks" placeholder="例：材料の納期が遅れると後ろ全部ずれる"></textarea></div>
+<div><label for="memo">メモ・前提条件</label><textarea id="memo" placeholder="例：土日は作業なし。検査は平日のみ"></textarea></div>
+<div><label for="history">変更履歴</label><textarea id="history" placeholder="例：12/22 開始日を1週間後ろ倒し"></textarea></div>
+</div>
+</div>
+<div class="tool-desc">
+<h2>ガントチャート・工程表の使い方</h2>
+<p>工事や小さいチームの仕事は、作業同士の前後関係と「いつ終わるか」が見えないと遅れに気づくのが遅れます。このツールは、作業名・開始日・終了日・担当・状態を入れるだけで、期間を横棒で並べた工程表（ガントチャート）を表示します。登録は不要で、入力はブラウザに保存されます。Googleログインしている場合は、他の端末とも同期されます。</p>
+<h3>タスク管理ツールとの連動</h3>
+<p>「タスク管理から取り込む」を押すと、同じブラウザの<a href="/util-task-manager">タスク管理ツール</a>に保存されているタスクから、タスク名・開始日（タスクの追加日）・終了日（タスクの締切日）・状態（完了／未完了）だけを取り込んで工程表の行にします。担当や「遅れると困る」印は取り込み後にこのページで付けてください。取り込み済みのタスクは二重に入りません。日付が実態と違う場合は、編集表で直せます。タスク管理側のデータは変更しません。</p>
+<h3>遅れると困る作業と節目の日</h3>
+<p>その作業が遅れると全体が遅れるものには「遅れると困る」にチェックを付けると、横棒に赤い枠と⚠が付きます。検査日・引き渡し日のような節目の日はマイルストーンとして◆で置けます。下の欄には、リスク・メモ・変更履歴を残せます。工程表の下に危ない所を書いておくと、見る人が先にそこへ目が行きます。</p>
+<h3>画像・PDFで出す</h3>
+<p>「画像で保存（PNG）」で工程表を画像ファイルにできます。現場で共有したり、報告書に貼ったりするのに使えます。「印刷・PDF保存」はブラウザの印刷画面を開くので、送信先にPDF保存を選べばPDFになります。</p>
+<h3>よくある質問</h3>
+<ul>
+<li>作業の順番は？：編集表の並び順がそのまま工程表の順番です。開始日順に並べたい場合は日付を見て行を入れ替えてください。</li>
+<li>期間が長い場合は？：表示範囲に合わせて目盛りが日・週・月に自動で切り替わります。</li>
+<li>データはどこに保存される？：この端末のブラウザ内です。Googleログイン時は設定同期の仕組みでサーバーにも保存され、他の端末で開くと反映されます。同時に複数端末で編集すると、最後に保存した内容が全体を上書きします。</li>
+</ul>
+</div>
+<div id="shareAreaSlot"></div><div id="resetBtnSlot"></div><div id="bottomNavSlot"></div><div id="adAreaSlot"></div>
+</div>
+<div id="qrModalSlot"></div><div id="footerSlot"></div>
+<script src="/common.js"></script>
+<script>
+const CURRENT_TOOL_ID='util-gantt-chart';
+const STORAGE_KEY='gantt_chart_v1';
+const STATUSES=['未着手','進行中','完了','遅れ'];
+let data={title:'',tasks:[],milestones:[],risks:'',memo:'',history:''};
+function uid(){return 'g'+Date.now().toString(36)+Math.random().toString(36).slice(2,7);}
+function todayStr(){const d=new Date();return d.getFullYear()+'-'+String(d.getMonth()+1).padStart(2,'0')+'-'+String(d.getDate()).padStart(2,'0');}
+function parseDate(s){if(!s)return null;const p=s.split('-').map(Number);if(p.length!==3||p.some(isNaN))return null;return new Date(p[0],p[1]-1,p[2]);}
+function fmt(d){return d.getFullYear()+'-'+String(d.getMonth()+1).padStart(2,'0')+'-'+String(d.getDate()).padStart(2,'0');}
+function addDays(d,n){const x=new Date(d);x.setDate(x.getDate()+n);return x;}
+function esc(s){return String(s==null?'':s).replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;').replace(/"/g,'&quot;');}
+function save(){try{localStorage.setItem(STORAGE_KEY,JSON.stringify(data));}catch(e){}}
+function load(){try{const raw=localStorage.getItem(STORAGE_KEY);if(raw){const o=JSON.parse(raw);if(o&&Array.isArray(o.tasks))data=Object.assign(data,o);}}catch(e){}}
+function setMsg(t){document.getElementById('msg').textContent=t||'';}
+function range(){
+  let min=null,max=null;
+  const consider=d=>{if(!d)return;if(!min||d<min)min=d;if(!max||d>max)max=d;};
+  data.tasks.forEach(t=>{consider(parseDate(t.start));consider(parseDate(t.end));});
+  data.milestones.forEach(m=>consider(parseDate(m.date)));
+  if(!min){const t=parseDate(todayStr());min=t;max=addDays(t,13);}
+  min=addDays(min,-1);max=addDays(max,1);
+  if((max-min)/86400000<13)max=addDays(min,13);
+  return{min,max,days:Math.round((max-min)/86400000)+1};
+}
+function tickStep(days){return days<=31?1:days<=120?7:30;}
+function pct(d,r){return ((d-r.min)/86400000)/r.days*100;}
+function renderChart(){
+  const r=range(),step=tickStep(r.days);
+  let ticks='';
+  for(let i=0;i<r.days;i+=step){const d=addDays(r.min,i);const label=step===1?(d.getMonth()+1)+'/'+d.getDate():step===7?(d.getMonth()+1)+'/'+d.getDate():d.getFullYear()+'/'+(d.getMonth()+1);
+    ticks+='<div class="tick" style="left:'+(i/r.days*100)+'%;width:'+(step/r.days*100)+'%">'+label+'</div>';}
+  const today=parseDate(todayStr());
+  const todayLine=(today>=r.min&&today<=r.max)?'<div class="today-line" style="left:'+pct(today,r)+'%"></div>':'';
+  let html='<div class="chart-head"><div class="chart-label">作業</div><div class="chart-track">'+ticks+todayLine+'</div></div>';
+  if(data.milestones.length){
+    let ms='';
+    data.milestones.forEach(m=>{const d=parseDate(m.date);if(!d)return;const left=pct(d,r);
+      ms+='<div class="ms-diamond" style="left:calc('+left+'% - 7px)"></div><div class="ms-name" style="left:'+left+'%">'+esc(m.name)+' '+esc(m.date)+'</div>';});
+    html+='<div class="chart-row"><div class="chart-label">◆ 節目の日</div><div class="chart-track">'+ms+todayLine+'</div></div>';
+  }
+  if(!data.tasks.length){
+    html+='<div class="chart-row"><div class="chart-label">（まだ作業がありません）</div><div class="chart-track">'+todayLine+'</div></div>';
+  }
+  data.tasks.forEach(t=>{
+    const s=parseDate(t.start),e=parseDate(t.end);
+    let bar='';
+    if(s&&e){const left=pct(s,r);const width=Math.max(((e-s)/86400000+1)/r.days*100,1.5);
+      bar='<div class="bar st-'+esc(t.status)+(t.critical?' critical':'')+'" style="left:'+left+'%;width:'+width+'%">'+(t.critical?'⚠ ':'')+esc(t.name)+'</div>';}
+    html+='<div class="chart-row"><div class="chart-label">'+(t.critical?'⚠ ':'')+esc(t.name||'（無題）')+(t.owner?'<br><span class="owner">担当：'+esc(t.owner)+'</span>':'')+'<br><span class="owner">'+esc(t.start||'')+'〜'+esc(t.end||'')+'</span></div><div class="chart-track">'+bar+todayLine+'</div></div>';
+  });
+  document.getElementById('chart').innerHTML=html;
+}
+function renderEdit(){
+  let html='<tr><th style="min-width:140px">作業名</th><th>開始日</th><th>終了日</th><th style="min-width:90px">担当</th><th>状態</th><th>遅れると困る</th><th></th></tr>';
+  data.tasks.forEach((t,i)=>{
+    html+='<tr>'
+      +'<td><input type="text" data-f="name" data-i="'+i+'" value="'+esc(t.name)+'" placeholder="作業名"></td>'
+      +'<td><input type="date" data-f="start" data-i="'+i+'" value="'+esc(t.start)+'"></td>'
+      +'<td><input type="date" data-f="end" data-i="'+i+'" value="'+esc(t.end)+'"></td>'
+      +'<td><input type="text" data-f="owner" data-i="'+i+'" value="'+esc(t.owner)+'" placeholder="担当"></td>'
+      +'<td><select data-f="status" data-i="'+i+'">'+STATUSES.map(s=>'<option'+(s===t.status?' selected':'')+'>'+s+'</option>').join('')+'</select></td>'
+      +'<td style="text-align:center"><input type="checkbox" data-f="critical" data-i="'+i+'"'+(t.critical?' checked':'')+' style="width:22px;height:22px"></td>'
+      +'<td><button type="button" class="mini-btn" data-del="'+i+'">削除</button></td></tr>';
+  });
+  const tbl=document.getElementById('editTable');tbl.innerHTML=html;
+  tbl.querySelectorAll('input,select').forEach(el=>{el.addEventListener('change',()=>{
+    const i=+el.getAttribute('data-i'),f=el.getAttribute('data-f');
+    data.tasks[i][f]=(f==='critical')?el.checked:el.value;
+    if(data.tasks[i].start&&data.tasks[i].end&&data.tasks[i].end<data.tasks[i].start)data.tasks[i].end=data.tasks[i].start;
+    save();renderChart();if(f==='start')renderEdit();
+  });});
+  tbl.querySelectorAll('[data-del]').forEach(b=>{b.addEventListener('click',()=>{data.tasks.splice(+b.getAttribute('data-del'),1);save();renderAll();});});
+  let mh='<tr><th style="min-width:160px">節目の名前</th><th>日付</th><th></th></tr>';
+  data.milestones.forEach((m,i)=>{
+    mh+='<tr><td><input type="text" data-mf="name" data-i="'+i+'" value="'+esc(m.name)+'" placeholder="例：引き渡し"></td>'
+      +'<td><input type="date" data-mf="date" data-i="'+i+'" value="'+esc(m.date)+'"></td>'
+      +'<td><button type="button" class="mini-btn" data-mdel="'+i+'">削除</button></td></tr>';
+  });
+  const mt=document.getElementById('msTable');mt.innerHTML=mh;
+  mt.querySelectorAll('input').forEach(el=>{el.addEventListener('change',()=>{
+    data.milestones[+el.getAttribute('data-i')][el.getAttribute('data-mf')]=el.value;save();renderChart();
+  });});
+  mt.querySelectorAll('[data-mdel]').forEach(b=>{b.addEventListener('click',()=>{data.milestones.splice(+b.getAttribute('data-mdel'),1);save();renderAll();});});
+}
+function renderAll(){
+  document.getElementById('projTitle').value=data.title||'';
+  document.getElementById('risks').value=data.risks||'';
+  document.getElementById('memo').value=data.memo||'';
+  document.getElementById('history').value=data.history||'';
+  renderChart();renderEdit();
+}
+document.getElementById('projTitle').addEventListener('change',e=>{data.title=e.target.value;save();});
+['risks','memo','history'].forEach(id=>document.getElementById(id).addEventListener('change',e=>{data[id]=e.target.value;save();}));
+document.getElementById('btnAdd').addEventListener('click',()=>{
+  const t=todayStr();data.tasks.push({id:uid(),name:'',start:t,end:fmt(addDays(parseDate(t),6)),owner:'',status:'未着手',critical:false});
+  save();renderAll();setMsg('作業を追加しました。下の編集表で名前と日付を入れてください。');
+});
+document.getElementById('btnAddMs').addEventListener('click',()=>{
+  data.milestones.push({id:uid(),name:'',date:todayStr()});save();renderAll();
+});
+document.getElementById('btnSample').addEventListener('click',()=>{
+  const t=parseDate(todayStr());
+  const mk=(name,s,e,owner,status,critical)=>({id:uid(),name:name,start:fmt(addDays(t,s)),end:fmt(addDays(t,e)),owner:owner,status:status,critical:critical});
+  data.title=data.title||'倉庫改修工事（見本）';
+  data.tasks=data.tasks.concat([
+    mk('現地調査・採寸',0,2,'佐藤','完了',false),
+    mk('材料発注',1,4,'佐藤','進行中',true),
+    mk('足場設置',5,6,'鈴木','未着手',false),
+    mk('外壁補修',7,13,'鈴木','未着手',true),
+    mk('塗装',14,18,'高橋','未着手',false),
+    mk('検査・引き渡し準備',19,20,'佐藤','未着手',true)
+  ]);
+  data.milestones.push({id:uid(),name:'引き渡し',date:fmt(addDays(t,21))});
+  if(!data.risks)data.risks='材料の納期が遅れると外壁補修以降が全部ずれる';
+  save();renderAll();setMsg('見本を入れました。名前や日付を書き換えて使ってください。');
+});
+document.getElementById('btnImport').addEventListener('click',()=>{
+  let tasks=[];
+  try{const raw=localStorage.getItem('task_manager_tasks_v1');tasks=raw?JSON.parse(raw):[];}catch(e){tasks=[];}
+  if(!Array.isArray(tasks)||!tasks.length){setMsg('タスク管理のタスクが見つかりませんでした。先にタスク管理ツールを開いてタスクがあるか確認してください（同じブラウザで開く必要があります）。');return;}
+  const have=new Set(data.tasks.map(t=>t.sourceTaskId).filter(Boolean));
+  let added=0,skipped=0;
+  tasks.forEach(t=>{
+    if(!t||!t.title)return;
+    if(t.id&&have.has(t.id)){skipped++;return;}
+    const start=t.addedDate||todayStr();
+    let end=t.due||start; if(end<start)end=start;
+    data.tasks.push({id:uid(),name:t.title,start:start,end:end,owner:'',status:t.completed?'完了':'未着手',critical:false,sourceTaskId:t.id||null});
+    added++;
+  });
+  save();renderAll();
+  setMsg('タスク管理から'+added+'件を取り込みました'+(skipped?'（取り込み済み'+skipped+'件は飛ばしました）':'')+'。開始日はタスクの追加日、終了日は締切日です。違う場合は編集表で直してください。');
+});
+document.getElementById('btnClear').addEventListener('click',()=>{
+  if(!confirm('工程表を全部消しますか？'))return;
+  data={title:'',tasks:[],milestones:[],risks:'',memo:'',history:''};save();renderAll();setMsg('消しました。');
+});
+document.getElementById('btnPrint').addEventListener('click',()=>window.print());
+document.getElementById('btnPng').addEventListener('click',()=>{
+  const r=range(),labelW=220,rowH=34,headH=30,pad=16;
+  const W=1280,H=pad*2+40+headH+(data.milestones.length?rowH:0)+Math.max(data.tasks.length,1)*rowH+90;
+  const c=document.createElement('canvas');c.width=W;c.height=H;
+  const x=c.getContext('2d');
+  x.fillStyle='#ffffff';x.fillRect(0,0,W,H);
+  x.fillStyle='#222222';x.font='bold 24px sans-serif';
+  x.fillText(data.title||'工程表',pad,pad+24);
+  const chartX=pad+labelW,chartW=W-pad*2-labelW,top=pad+40;
+  const X=d=>chartX+((d-r.min)/86400000)/r.days*chartW;
+  x.font='13px sans-serif';
+  const step=tickStep(r.days);
+  for(let i=0;i<r.days;i+=step){const d=addDays(r.min,i);const px=X(d);
+    x.strokeStyle='#dde3ee';x.beginPath();x.moveTo(px,top);x.lineTo(px,H-90);x.stroke();
+    x.fillStyle='#666666';x.fillText(step===30?d.getFullYear()+'/'+(d.getMonth()+1):(d.getMonth()+1)+'/'+d.getDate(),px+2,top+16);}
+  let y=top+headH;
+  const rowLine=()=>{x.strokeStyle='#dde3ee';x.beginPath();x.moveTo(pad,y);x.lineTo(W-pad,y);x.stroke();};
+  if(data.milestones.length){
+    x.fillStyle='#222222';x.fillText('◆ 節目の日',pad,y+22);
+    data.milestones.forEach(m=>{const d=parseDate(m.date);if(!d)return;const px=X(d);
+      x.fillStyle='#e8a100';x.save();x.translate(px,y+17);x.rotate(Math.PI/4);x.fillRect(-7,-7,14,14);x.restore();
+      x.fillStyle='#222222';x.fillText(m.name+' '+m.date,px+12,y+22);});
+    y+=rowH;rowLine();
+  }
+  const colors={'未着手':'#1a56db','進行中':'#2e9e5b','完了':'#8a94a6','遅れ':'#d9534f'};
+  data.tasks.forEach(t=>{
+    x.fillStyle='#222222';
+    x.fillText((t.critical?'⚠ ':'')+(t.name||'（無題）')+(t.owner?'（'+t.owner+'）':''),pad,y+22);
+    const s=parseDate(t.start),e=parseDate(t.end);
+    if(s&&e){const bx=X(s),bw=Math.max(X(addDays(e,1))-bx,8);
+      x.fillStyle=colors[t.status]||'#1a56db';
+      x.beginPath();x.roundRect(bx,y+6,bw,20,4);x.fill();
+      if(t.critical){x.strokeStyle='#b91c1c';x.lineWidth=2;x.beginPath();x.roundRect(bx-2,y+4,bw+4,24,5);x.stroke();x.lineWidth=1;}
+      x.fillStyle='#ffffff';x.fillText(t.name||'',bx+5,y+21);}
+    y+=rowH;rowLine();
+  });
+  const today=parseDate(todayStr());
+  if(today>=r.min&&today<=r.max){x.strokeStyle='#b91c1c';x.lineWidth=2;x.beginPath();x.moveTo(X(today),top);x.lineTo(X(today),y);x.stroke();x.lineWidth=1;}
+  x.fillStyle='#555555';let ny=y+24;
+  [['リスク',data.risks],['メモ',data.memo],['変更履歴',data.history]].forEach(pair=>{
+    if(pair[1]){x.fillText(pair[0]+'：'+String(pair[1]).split('\n')[0],pad,ny);ny+=20;}
+  });
+  const a=document.createElement('a');
+  a.download='gantt-chart.png';a.href=c.toDataURL('image/png');a.click();
+  setMsg('画像を保存しました。');
+});
+function calculateInputs(){return{title:data.title,tasks:data.tasks.length};}
+function calculateResult(){return{tasks:data.tasks.length};}
+function buildShareText(){return '📊 ガントチャート・工程表\\n作業の期間を横棒で見える化できる無料の工程管理ツールです。タスク管理ツールから取り込みもできます。';}
+function buildShareUrl(){return 'https://arigato-tools.com/util-gantt-chart';}
+function onResetExtra(){}
+load();renderAll();
+</script>
+</body>
+</html>
