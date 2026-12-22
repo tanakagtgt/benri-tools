@@ -11,10 +11,10 @@
 <script async src="https://www.googletagmanager.com/gtag/js?id=G-NXJCSR0EX1"></script>
 <script>window.dataLayer=window.dataLayer||[];function gtag(){dataLayer.push(arguments);}gtag('js',new Date());gtag('config','G-NXJCSR0EX1');</script>
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>ローグライクダンジョン｜ターン制ダンジョン探索ゲーム（ブラウザで無料）</title>
-<meta name="description" content="入るたびに形が変わるダンジョンを探索するターン制ローグライクゲーム。敵と戦ってレベルアップし、アイテムを拾って階段から下の階へ。倒れたら最初から。スマホ・パソコンのブラウザで無料・登録不要。">
+<title>ローグライクダンジョン｜一筆書きで進むパズルローグライク（ブラウザで無料）</title>
+<meta name="description" content="指やマウスで道を一筆書きのようになぞって進むパズルローグライクゲーム。なぞった道の先で敵を攻撃し、アイテムを集めて強化しながら階段から下の階へ。倒れたら最初から。スマホ・パソコンのブラウザで無料・登録不要。">
 <meta property="og:title" content="ローグライクダンジョン｜ターン制ダンジョン探索ゲーム">
-<meta property="og:description" content="ランダムな部屋と通路、敵、アイテム、階段。倒れたら最初からのダンジョン探索ゲーム。ブラウザで無料・登録不要。">
+<meta property="og:description" content="道をなぞって一筆書きで進むダンジョン探索ゲーム。敵を倒して強化し、アイテムを集めて下の階へ。ブラウザで無料・登録不要。">
 <meta property="og:url" content="https://arigato-tools.com/util-roguelike-dungeon">
 <meta property="og:image" content="https://arigato-tools.com/images/ogp-default.png">
 <meta property="og:type" content="website">
@@ -29,7 +29,7 @@
 .hpbar{height:12px;background:#3a3a3a;border-radius:6px;overflow:hidden;margin-bottom:2px}
 .hpbar i{display:block;height:100%;background:#43a047;transition:width .15s}
 .board-wrap{max-width:640px;margin:0 auto}
-.board{display:grid;grid-template-columns:repeat(26,1fr);background:#14141c;border:2px solid #33334a;border-radius:8px;overflow:hidden;touch-action:manipulation;user-select:none;-webkit-user-select:none}
+.board{display:grid;grid-template-columns:repeat(26,1fr);background:#14141c;border:2px solid #33334a;border-radius:8px;overflow:hidden;touch-action:none;user-select:none;-webkit-user-select:none;cursor:pointer}
 .cell{aspect-ratio:1;display:flex;align-items:center;justify-content:center;font-size:clamp(9px,3.4vw,20px);line-height:1;color:#cfd2dc}
 .cell.wall{color:#4a4a63;background:#1d1d2b}
 .cell.floor{color:#55556e}
@@ -39,6 +39,8 @@
 .cell.enemy{color:#ef9a9a}
 .cell.item{color:#a5d6a7}
 .cell.stairs{color:#90caf9;font-weight:700}
+.cell.path{background:#f9a825;color:#212121;font-weight:700;box-shadow:inset 0 0 0 2px #ffe082}
+.cell.path-start{background:#ffd54f;color:#212121;font-weight:700}
 .log{background:var(--color-input-bg);border:1px solid var(--color-border);border-radius:8px;padding:2px;font-size:var(--fs-s);line-height:1.7;min-height:76px;margin-top:2px}
 .ctrl{display:flex;gap:2px;flex-wrap:wrap;margin-top:2px}.ctrl button{flex:1;min-height:48px}
 .pad{display:grid;grid-template-columns:repeat(3,64px);gap:2px;justify-content:center;margin-top:2px}
@@ -50,39 +52,31 @@
 <body>
 <div class="container">
 <div id="topNavSlot"></div>
-<header><h1>🏰 ローグライクダンジョン</h1><p class="subtitle">※ 入るたびに形が変わるダンジョン探索ゲーム<br>※ ターン制／倒れたら最初から／スマホ・パソコン対応</p></header>
+<header><h1>🏰 ローグライクダンジョン</h1><p class="subtitle">※ 道をなぞって一筆書きで進むパズルローグライク<br>※ なぞった道の先で攻撃／倒れたら最初から／タップ操作対応</p></header>
 <div class="card">
 <div class="hud" id="hud"></div>
 <div class="hpbar"><i id="hpFill"></i></div>
 <div class="status-msg" id="statusMsg"></div>
 <div class="board-wrap"><div class="board" id="board"></div></div>
 <div class="log" id="log"></div>
-<div class="pad" id="pad">
-<button type="button" class="btn-action" data-dx="-1" data-dy="-1" aria-label="左上へ">↖</button>
-<button type="button" class="btn-action" data-dx="0" data-dy="-1" aria-label="上へ">↑</button>
-<button type="button" class="btn-action" data-dx="1" data-dy="-1" aria-label="右上へ">↗</button>
-<button type="button" class="btn-action" data-dx="-1" data-dy="0" aria-label="左へ">←</button>
-<button type="button" class="btn-action" id="btnWait" aria-label="その場で待つ">・</button>
-<button type="button" class="btn-action" data-dx="1" data-dy="0" aria-label="右へ">→</button>
-<button type="button" class="btn-action" data-dx="-1" data-dy="1" aria-label="左下へ">↙</button>
-<button type="button" class="btn-action" data-dx="0" data-dy="1" aria-label="下へ">↓</button>
-<button type="button" class="btn-action" data-dx="1" data-dy="1" aria-label="右下へ">↘</button>
-</div>
+<p class="status-msg">👆 自分のマスから、進みたい道を指やマウスでなぞって離すと、その道順に進みます。同じマスは二度通れません。</p>
 <div class="ctrl">
 <button type="button" class="btn-calc" id="btnPotion">🧪 回復薬を使う</button>
 <button type="button" class="btn-calc" id="btnDown">🪜 階段を降りる</button>
+<button type="button" class="btn-action" id="btnWait">・ その場で待つ</button>
 <button type="button" class="btn-action" id="btnRestart">🔄 最初から</button>
 </div>
 <div class="error-msg" id="errorMsg"></div>
 </div>
 <section class="tool-desc">
 <h2>ローグライクダンジョンの遊び方</h2>
-<p>ローグライクダンジョンは、入るたびに部屋と通路の形が変わるダンジョンを探索する、ターン制のゲームです。あなたが1歩動くと、敵も1歩動きます。敵のいるマスへ進もうとすると攻撃になり、敵を倒すと経験値が入り、レベルアップで体力と攻撃力が上がります。階段（&gt;）を見つけて下の階へ降りるほど敵は強くなります。体力が0になると倒れて最初からやり直しです。ブラウザで無料で遊べて、アプリのインストールも登録も不要です。</p>
+<p>ローグライクダンジョンは、入るたびに部屋と通路の形が変わるダンジョンを、一筆書きのようになぞって進むパズルローグライクゲームです。自分のマスから進みたい道を指やマウスでなぞって離すと、なぞった順に移動します。敵のいるマスを通るように なぞると攻撃になり、長い道をなぞってから当てるほど攻撃が強くなります。敵を倒すと経験値が入り、レベルアップで体力と攻撃力が上がります。アイテムを集めて強化しながら階段（&gt;）を見つけて下の階へ降りるほど敵は強くなります。体力が0になると倒れて最初からやり直しです。ブラウザで無料で遊べて、アプリのインストールも登録も不要です。</p>
 <h3>操作</h3>
 <ul>
-<li><strong>スマホ</strong>：画面下の矢印ボタンで8方向に移動。真ん中の「・」はその場で1ターン待つボタンです。</li>
-<li><strong>パソコン</strong>：矢印キーまたはWASDで上下左右、Q・E・Z・Cで斜め移動、「.」キーで待機、Hキーで回復薬、Enterキーで階段を降ります。</li>
-<li>敵にぶつかるように進むと攻撃できます。敵も同じように、あなたの隣に来ると攻撃してきます。</li>
+<li><strong>スマホ・パソコン共通</strong>：自分のマス（@）から、進みたい道をタップ／ドラッグでなぞって離します。なぞったマスが黄色く光り、離すとその順に進みます。1マスだけタップしても移動できます。</li>
+<li><strong>一筆書きのルール</strong>：1回のなぞりでは同じマスを二度通れません。壁や、まだ見えていない暗い場所はなぞれません。なぞり直したいときは、最後のマスへ戻ると1マス分消えます。</li>
+<li><strong>攻撃</strong>：敵のマスを通るようになぞると攻撃します。なぞった道が長いほど攻撃が強くなりますが、1歩ごとに敵も動くので、長く なぞりすぎると囲まれる危険もあります。敵を倒しきれなかった場合はそこで止まります。</li>
+<li>「その場で待つ」は1ターン待機、Hキーで回復薬、Enterキーで階段を降ります。矢印キーやWASDでの1歩移動も使えます。</li>
 </ul>
 <h3>アイテム</h3>
 <ul>
@@ -91,10 +85,11 @@
 <li><strong>💰 金貨</strong>：拾うと所持金が増えます。深く潜るほどたくさん見つかります。</li>
 </ul>
 <h3>敵と階層</h3>
-<p>ねずみやコウモリのような弱い敵から始まり、深い階ではゴブリン、オーク、トロルのような強い敵が出てきます。敵はあなたを見つけると追いかけてきますが、部屋を出て通路で曲がればまけることもあります。1対1で戦える通路に誘い込む、体力が減ったら回復薬を使う、強い敵からは逃げて階段を急ぐ、といった判断が生き残るコツです。最高到達階はこの端末のブラウザに保存されます。</p>
+<p>ねずみやコウモリのような弱い敵から始まり、深い階ではゴブリン、オーク、トロルのような強い敵が出てきます。敵はあなたを見つけると追いかけてきます。アイテムを拾いながら敵の横をなぞって攻撃する、長い道で一気に倒す、体力が減ったら回復薬を使う、強い敵からは逃げて階段を急ぐ、といった道の描き方が生き残るコツです。最高到達階はこの端末のブラウザに保存されます。</p>
 <h3>よくある質問</h3>
 <p><strong>Q. セーブはできますか？</strong><br>途中の状態は保存されません。倒れたら最初から、というのがこのジャンルのルールです。最高到達階だけが記録として残ります。</p>
-<p><strong>Q. 階段が見つかりません。</strong><br>まだ見ていない場所は暗く表示されます。部屋と通路を一通り歩けば、どこかに階段（&gt;）があります。階段の上に立って「階段を降りる」を押してください。</p>
+<p><strong>Q. 階段が見つかりません。</strong><br>まだ見ていない場所は暗く表示され、なぞることもできません。見えている範囲まで進むと先が見えるようになります。階段（&gt;）の上に立って「階段を降りる」を押してください。</p>
+<p><strong>Q. なぞった道を消したいです。</strong><br>離す前に、最後に なぞったマスへ指を戻すと1マス分消えます。そのまま自分のマスまで戻せば全部消えます。</p>
 <p><strong>Q. 敵が強すぎます。</strong><br>下の階へ急ぎすぎず、その階の敵を倒してレベルを上げ、剣や盾を拾ってから降りると安定します。</p>
 </section>
 <div id="qrModalSlot"></div><div id="footerSlot"></div>
@@ -113,6 +108,7 @@ const ENEMY_TYPES=[
  {name:'トロル',ch:'🧌',hp:42,atk:11,def:3,xp:30,min:8}
 ];
 let map,rooms,player,enemies,items,stairs,floor,turns,logs,gameOver,explored,visible;
+let tracePath=[],tracing=false,executing=false,lastCell=null;const MAX_TRACE=24;
 const rnd=(a,b)=>a+Math.floor(Math.random()*(b-a+1));
 const key=(x,y)=>x+','+y;
 function log(msg){logs.push(msg);if(logs.length>4)logs.shift();}
@@ -176,8 +172,8 @@ function gainXp(xp){
   player.maxhp+=6;player.hp=Math.min(player.maxhp,player.hp+10);player.atk+=1;
   log('レベル'+player.level+'になった！ 体力が少し回復した。');}
 }
-function playerAttack(e){
- const d=damage(player.atk,e.def);e.hp-=d;
+function playerAttack(e,bonus){
+ const d=damage(player.atk+(bonus||0),e.def);e.hp-=d;
  log(e.name+'に'+d+'のダメージ！');
  if(e.hp<=0){enemies=enemies.filter(o=>o!==e);log(e.name+'を倒した！ 経験値'+e.xp);gainXp(e.xp);}
 }
@@ -237,7 +233,7 @@ function die(){
  log('倒れてしまった… 到達 '+floor+'階／レベル'+player.level+'／金貨'+player.gold+'枚');
 }
 function act(dx,dy){
- if(gameOver)return;
+ if(gameOver||executing)return;
  const nx=player.x+dx,ny=player.y+dy;
  if(dx||dy){
   const e=enemyAt(nx,ny);
@@ -252,14 +248,14 @@ function act(dx,dy){
  render();
 }
 function descend(){
- if(gameOver)return;
+ if(gameOver||executing)return;
  if(!(player.x===stairs.x&&player.y===stairs.y)){log('階段（>）の上に立ってから降りてください。');render();return;}
  floor++;turns++;
  log(floor+'階に降りた。敵が強くなっている…');
  genFloor();render();
 }
 function usePotion(){
- if(gameOver)return;
+ if(gameOver||executing)return;
  if(player.potions<=0){log('回復薬を持っていない。');render();return;}
  if(player.hp>=player.maxhp){log('体力は満タンだ。');render();return;}
  player.potions--;const heal=Math.min(player.maxhp-player.hp,18+player.level*2);player.hp+=heal;
@@ -267,10 +263,10 @@ function usePotion(){
  turns++;enemyTurn();computeVisible();render();
 }
 function init(){
- floor=1;turns=0;logs=[];gameOver=false;
+ floor=1;turns=0;logs=[];gameOver=false;tracePath=[];tracing=false;executing=false;
  player={x:0,y:0,hp:30,maxhp:30,atk:5,def:1,level:1,xp:0,next:10,potions:1,gold:0};
  genFloor();
- log('ダンジョンに入った。階段（>）を探して下へ進もう。');
+ log('ダンジョンに入った。道をなぞって進み、階段（>）を探そう。');
  render();
 }
 function render(){
@@ -282,10 +278,11 @@ function render(){
   '<span>経験値 '+player.xp+'/'+player.next+'</span><span>最高 '+best+'階</span>';
  document.getElementById('hpFill').style.width=Math.max(0,player.hp/player.maxhp*100)+'%';
  document.getElementById('statusMsg').textContent=gameOver?'ゲームオーバー。「最初から」で再挑戦できます。':
-  (player.x===stairs.x&&player.y===stairs.y?'階段の上です。「階段を降りる」で次の階へ。':'敵にぶつかると攻撃。階段（>）を探そう。');
+  tracePath.length?('なぞり中：'+tracePath.length+'マス。離すと進みます。長いほど攻撃が強くなります。'):
+  (player.x===stairs.x&&player.y===stairs.y?'階段の上です。「階段を降りる」で次の階へ。':'自分のマスから道をなぞって進もう。敵のマスを通ると攻撃。');
  const board=document.getElementById('board');board.innerHTML='';
  for(let y=0;y<H;y++)for(let x=0;x<W;x++){
-  const c=document.createElement('div');c.className='cell';
+  const c=document.createElement('div');c.className='cell';c.dataset.x=x;c.dataset.y=y;
   const k=key(x,y),vis=visible.has(k),seen=explored.has(k);
   if(!seen){c.classList.add('unseen');c.textContent='·';board.appendChild(c);continue;}
   if(!vis)c.classList.add('dim');
@@ -299,12 +296,81 @@ function render(){
   else{c.classList.add('floor');c.textContent='·';}
   board.appendChild(c);
  }
+ for(const p of tracePath){const el=board.children[p.y*W+p.x];if(el)el.classList.add('path');}
  document.getElementById('log').innerHTML=logs.map(l=>l.replace(/</g,'&lt;')).join('<br>');
  document.getElementById('btnPotion').textContent='🧪 回復薬を使う（'+player.potions+'）';
 }
-document.querySelectorAll('#pad button[data-dx]').forEach(b=>{
- b.addEventListener('click',()=>act(parseInt(b.dataset.dx,10),parseInt(b.dataset.dy,10)));
+const boardEl=document.getElementById('board');
+function cellFromEvent(ev){
+ const r=boardEl.getBoundingClientRect();
+ const x=Math.floor((ev.clientX-r.left)/r.width*W),y=Math.floor((ev.clientY-r.top)/r.height*H);
+ return (x>=0&&y>=0&&x<W&&y<H)?{x,y}:null;
+}
+function traceAdd(c){
+ if(!c||gameOver||executing)return;
+ const last=tracePath.length?tracePath[tracePath.length-1]:player;
+ if(c.x===last.x&&c.y===last.y)return;
+ // undo: back to previous cell (or player) pops one
+ const prev=tracePath.length>1?tracePath[tracePath.length-2]:player;
+ if(tracePath.length&&c.x===prev.x&&c.y===prev.y){tracePath.pop();render();return;}
+ if(Math.max(Math.abs(c.x-last.x),Math.abs(c.y-last.y))!==1)return;
+ if(tracePath.some(p=>p.x===c.x&&p.y===c.y))return;
+ if(c.x===player.x&&c.y===player.y)return;
+ if(!map[c.y]||map[c.y][c.x]!=='.')return;
+ if(!explored.has(key(c.x,c.y)))return;
+ if(tracePath.length>=MAX_TRACE)return;
+ tracePath.push(c);render();
+}
+boardEl.addEventListener('pointerdown',ev=>{
+ if(gameOver||executing)return;
+ const c=cellFromEvent(ev);if(!c)return;
+ if(Math.max(Math.abs(c.x-player.x),Math.abs(c.y-player.y))>1)return;
+ ev.preventDefault();tracing=true;tracePath=[];lastCell=c;
+ try{boardEl.setPointerCapture(ev.pointerId);}catch(e){}
+ traceAdd(c);render();
 });
+boardEl.addEventListener('pointermove',ev=>{
+ if(!tracing)return;ev.preventDefault();
+ const c=cellFromEvent(ev);if(!c)return;
+ if(lastCell){
+  let {x,y}=lastCell;let guard=0;
+  while((x!==c.x||y!==c.y)&&guard++<40){
+   x+=Math.sign(c.x-x);y+=Math.sign(c.y-y);
+   traceAdd({x,y});
+  }
+ }else traceAdd(c);
+ lastCell=c;
+});
+function endTrace(){
+ if(!tracing)return;tracing=false;
+ const path=tracePath;tracePath=[];
+ if(path.length)executePath(path);else render();
+}
+boardEl.addEventListener('pointerup',endTrace);
+boardEl.addEventListener('pointercancel',()=>{tracing=false;tracePath=[];render();});
+async function executePath(path){
+ executing=true;
+ for(let i=0;i<path.length;i++){
+  if(gameOver)break;
+  const c=path[i];
+  if(Math.max(Math.abs(c.x-player.x),Math.abs(c.y-player.y))!==1)break;
+  const e=enemyAt(c.x,c.y);
+  if(e){
+   const bonus=Math.floor(i/3);
+   if(bonus>0)log('長い道の勢いで攻撃力+'+bonus+'！');
+   playerAttack(e,bonus);
+   const killed=!enemyAt(c.x,c.y);
+   if(killed){player.x=c.x;player.y=c.y;pickup();}
+   turns++;computeVisible();enemyTurn();computeVisible();render();
+   if(!killed)break; // survived: stop here
+  }else if(map[c.y]&&map[c.y][c.x]==='.'){
+   player.x=c.x;player.y=c.y;pickup();
+   turns++;computeVisible();enemyTurn();computeVisible();render();
+  }else break;
+  await new Promise(r=>setTimeout(r,90));
+ }
+ executing=false;render();
+}
 document.getElementById('btnWait').onclick=()=>act(0,0);
 document.getElementById('btnPotion').onclick=usePotion;
 document.getElementById('btnDown').onclick=descend;
