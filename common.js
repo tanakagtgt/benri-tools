@@ -836,7 +836,7 @@ function closeQrOnOverlay(e) {
      ページ表示時はサーバーの内容を読み込んで反映する（サーバー優先）
    ===================================================== */
 const SYNC_API_BASE = 'https://sns.arigato-tools.com';
-const SYNC_KEYS = ['arigato_theme', 'arigato_header', 'arigato_desc', 'arigato_favorites', 'arigato_recent', 'arigato_sort', 'task_manager_tasks_v1', 'task_manager_list_sort_v1', 'task_manager_settings_v1'];
+const SYNC_KEYS = ['arigato_theme', 'arigato_header', 'arigato_desc', 'arigato_favorites', 'arigato_recent', 'arigato_sort', 'task_manager_tasks_v1', 'task_manager_list_sort_v1', 'task_manager_settings_v1', 'gantt_chart_v1'];
 let arigatoSyncUser = null;
 const __syncOrigSetItem = Storage.prototype.setItem;
 const __syncOrigRemoveItem = Storage.prototype.removeItem;
