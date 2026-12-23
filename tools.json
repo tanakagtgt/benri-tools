@@ -494,6 +494,17 @@
     "date": "2026-12-23"
   },
   {
+    "id": "util-animal-quiz",
+    "name": "どうぶつのこえあて",
+    "url": "https://arigato-tools.com/util-animal-quiz",
+    "file": "util-animal-quiz.html",
+    "emoji": "🎧",
+    "category": "kodomo",
+    "desc": "本物の鳴き声を聞いて、4つの選択肢から動物を当てる子供向けクイズ。いぬ・ねこ・うし・らいおん・とら・いるかなど全20種、名前は全部ひらがなで正解するとテッテレーとお祝いします。",
+    "yomi": "どうぶつのこえあて",
+    "date": "2026-12-23"
+  },
+  {
     "id": "util-kazoeru",
     "name": "すうじをかぞえる",
     "url": "https://arigato-tools.com/util-kazoeru",
