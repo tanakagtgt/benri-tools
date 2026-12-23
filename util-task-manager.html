@@ -2480,9 +2480,13 @@ function reorderZone(zoneEl) {
 /* =====================================================
    【モーダル】タスク追加／編集
    ===================================================== */
+let modalReturnScrollY = null; // ★モーダルを開く前のスクロール位置（閉じた時に戻す）
 function openModal(id) {
   editingTaskId = id || null;
   const overlay = document.getElementById('modalOverlay');
+  // ★モーダルのHTMLはページ下部にあるため、入力欄へのフォーカスで裏のページが下へ引っ張られることがある。
+  //   開く前の位置を覚えておき、閉じた時にそこへ戻す
+  if (!overlay.classList.contains('show')) modalReturnScrollY = window.scrollY;
   const titleEl = document.getElementById('modalTitle');
   const deleteBtn = document.getElementById('btnDelete');
 
@@ -2517,7 +2521,9 @@ function openModal(id) {
 
   renderTagButtons(); // ★タグのボタン（選択状態込み）を作り直す
   overlay.classList.add('show');
-  document.getElementById('fieldTitle').focus();
+  // ★preventScrollで、フォーカスによるページのスクロールを防ぐ（対応していない環境向けにtryで囲む）
+  try { document.getElementById('fieldTitle').focus({ preventScroll: true }); }
+  catch (e) { document.getElementById('fieldTitle').focus(); }
 }
 
 // =====================================================
@@ -2545,6 +2551,13 @@ function handleZoneBlankClick(e, zoneType, quadrant) {
 function closeModal() {
   document.getElementById('modalOverlay').classList.remove('show');
   editingTaskId = null;
+  // ★開く前の位置へ戻す（削除・保存後の再描画でもずれないよう、次の描画後にもう一度戻す）
+  if (modalReturnScrollY !== null) {
+    const y = modalReturnScrollY;
+    modalReturnScrollY = null;
+    window.scrollTo(0, y);
+    requestAnimationFrame(() => window.scrollTo(0, y));
+  }
 }
 
 function closeModalOnOverlay(e) {
@@ -2660,10 +2673,14 @@ function initKeyboardShortcuts() {
 function deleteCurrentTask() {
   if (!editingTaskId) return;
   if (!confirm('このタスクを削除しますか？')) return;
+  const y = (modalReturnScrollY !== null) ? modalReturnScrollY : window.scrollY;
   deleteTask(editingTaskId);
   closeModal();
   renderFilterTabs();
   renderAll();
+  // ★削除後の再描画で位置がずれても、元の位置付近に留まる
+  window.scrollTo(0, y);
+  requestAnimationFrame(() => window.scrollTo(0, y));
 }
 
 /* =====================================================
