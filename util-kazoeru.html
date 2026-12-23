@@ -1,0 +1,212 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="UTF-8">
+<link rel="icon" type="image/png" sizes="32x32" href="/icons/util-kazoeru-32.png">
+<link rel="icon" type="image/png" sizes="192x192" href="/icons/util-kazoeru-192.png">
+<link rel="apple-touch-icon" href="/icons/util-kazoeru-180.png">
+<script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-2195458991382480" crossorigin="anonymous"></script>
+<link rel="canonical" href="https://arigato-tools.com/util-kazoeru">
+<!-- Google tag (gtag.js) -->
+<script async src="https://www.googletagmanager.com/gtag/js?id=G-NXJCSR0EX1"></script>
+<script>window.dataLayer=window.dataLayer||[];function gtag(){dataLayer.push(arguments);}gtag('js',new Date());gtag('config','G-NXJCSR0EX1');</script>
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>すうじをかぞえる｜子供向け数かぞえゲーム 1から10・20までタップで練習（無料）</title>
+<meta name="description" content="りんごやほしをタップして、1から10まで、1から20まで数を数える練習ができる子供向け無料ゲームです。タップするたびに大きな数字と読み方（いち・に・さん）が表示され、全部数えると「できた！」とお祝いします。5まで・10まで・20までの切り替え、絵の種類の変更、音声読み上げつき。登録不要、スマホ・パソコンのブラウザで遊べます。">
+<meta property="og:title" content="すうじをかぞえる｜タップで1から20まで">
+<meta property="og:description" content="りんごやほしをタップして数を数える、子供向けの無料ゲーム。5まで・10まで・20まで切り替えできます。">
+<meta property="og:url" content="https://arigato-tools.com/util-kazoeru">
+<meta property="og:image" content="https://arigato-tools.com/images/ogp-default.png">
+<meta property="og:type" content="website">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=BIZ+UDPGothic:wght@400;700&display=swap" rel="stylesheet">
+<script src="https://cdnjs.cloudflare.com/ajax/libs/qrcodejs/1.0.0/qrcode.min.js"></script>
+<link rel="stylesheet" href="/common.css">
+<style>
+html,body{overflow-x:hidden;max-width:100%}
+.mode-row,.range-row,.emoji-row{display:flex;gap:2px;flex-wrap:wrap;margin-bottom:2px}
+.mode-row button,.range-row button{flex:1;min-width:100px;min-height:52px;font-size:var(--fs-m);font-weight:700}
+.emoji-row button{flex:1;min-width:52px;min-height:52px;font-size:28px;line-height:1.2}
+.mode-row button[aria-pressed="true"],.range-row button[aria-pressed="true"],.emoji-row button[aria-pressed="true"]{background:#1a56db;color:#fff;border-color:#1a56db}
+.big-count{text-align:center;margin-bottom:2px}
+.big-count .num{font-size:84px;font-weight:700;line-height:1.1;color:#1a56db}
+.big-count .yomi{font-size:var(--fs-l);font-weight:700;line-height:1.3;min-height:30px}
+.message{text-align:center;font-size:var(--fs-l);font-weight:700;min-height:34px;margin-bottom:2px;line-height:1.4}
+.progress{height:16px;border:2px solid var(--color-border);border-radius:8px;overflow:hidden;margin-bottom:2px;background:var(--color-card)}
+.progress-bar{height:100%;width:0;background:#f57c00;transition:width .25s}
+.item-grid{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:2px;width:100%;max-width:100%}
+.item-btn{position:relative;aspect-ratio:1;min-height:64px;padding:2px;border:2px solid var(--color-border);border-radius:14px;background:var(--color-card);color:var(--color-text);cursor:pointer;touch-action:manipulation;-webkit-tap-highlight-color:transparent;font-size:44px;line-height:1.15}
+.item-btn:active{transform:scale(.96)}
+.item-btn.counted{border-color:#f57c00;background:#fff3e0}
+.item-btn .badge{position:absolute;top:2px;right:2px;min-width:28px;height:28px;padding:0 4px;border-radius:14px;background:#1a56db;color:#fff;font-size:var(--fs-m);font-weight:700;line-height:28px;display:none}
+.item-btn.counted .badge{display:block}
+.item-btn.pop{animation:pop .3s}
+@keyframes pop{0%{transform:scale(1)}50%{transform:scale(1.18)}100%{transform:scale(1)}}
+.add-area{display:none}
+.add-area.show{display:block}
+.tap-add{width:100%;min-height:120px;font-size:var(--fs-l);font-weight:700}
+.ctrl{display:flex;gap:2px;flex-wrap:wrap;margin-top:2px}
+.ctrl button{flex:1;min-width:120px;min-height:52px;font-size:var(--fs-m);font-weight:700}
+.celebrate{text-align:center;font-size:44px;line-height:1.3;min-height:58px}
+.tool-desc{background:var(--color-card);border:1px solid var(--color-border);border-radius:var(--radius-card);padding:2px 2px;margin-bottom:2px;font-size:var(--fs-s);line-height:1.8;color:var(--color-text-sub);box-shadow:0 1px 4px rgba(0,0,0,.06)}
+.tool-desc h2{font-size:var(--fs-m);color:var(--color-text);margin-bottom:2px}
+.tool-desc h3{font-size:var(--fs-s);color:var(--color-text);margin:2px 0 2px}
+.tool-desc p{margin-bottom:2px}
+.tool-desc ul{padding-left:18px}
+.tool-desc li{margin-bottom:2px;overflow-wrap:anywhere}
+@media (max-width:420px){.item-btn{font-size:36px;min-height:56px}.big-count .num{font-size:72px}}
+</style>
+</head>
+<body>
+<div class="container">
+<div id="topNavSlot"></div>
+<header><h1>🔢 すうじをかぞえる</h1><p class="subtitle">※ えを タップして かぞえてみよう<br>※ 5まで・10まで・20まで えらべます</p></header>
+<div class="card">
+<div class="mode-row" role="group" aria-label="あそびかた">
+<button type="button" id="modeCount" aria-pressed="true">じゅんばんに かぞえる</button>
+<button type="button" id="modeAdd" aria-pressed="false">タップで ふやす</button>
+</div>
+<div class="range-row" role="group" aria-label="かずの おおきさ">
+<button type="button" data-max="5" aria-pressed="false">5まで</button>
+<button type="button" data-max="10" aria-pressed="true">10まで</button>
+<button type="button" data-max="20" aria-pressed="false">20まで</button>
+</div>
+<div class="emoji-row" role="group" aria-label="えの しゅるい">
+<button type="button" data-emoji="🍎" data-name="りんご" aria-pressed="true" aria-label="りんご">🍎</button>
+<button type="button" data-emoji="⭐" data-name="ほし" aria-pressed="false" aria-label="ほし">⭐</button>
+<button type="button" data-emoji="🍓" data-name="いちご" aria-pressed="false" aria-label="いちご">🍓</button>
+<button type="button" data-emoji="🐟" data-name="さかな" aria-pressed="false" aria-label="さかな">🐟</button>
+<button type="button" data-emoji="🚗" data-name="くるま" aria-pressed="false" aria-label="くるま">🚗</button>
+<button type="button" data-emoji="🌸" data-name="はな" aria-pressed="false" aria-label="はな">🌸</button>
+</div>
+<div class="message" id="message" aria-live="polite">えを タップして かぞえてみよう</div>
+<div class="big-count"><div class="num" id="bigNum">0</div><div class="yomi" id="bigYomi">ゼロ</div></div>
+<div class="progress" aria-hidden="true"><div class="progress-bar" id="progressBar"></div></div>
+<div class="item-grid" id="itemGrid"></div>
+<div class="add-area" id="addArea">
+<button type="button" class="btn-action tap-add" id="btnAdd">ここを タップ！<br>1つ ふえるよ</button>
+</div>
+<div class="celebrate" id="celebrate" aria-hidden="true"></div>
+<div class="ctrl">
+<button type="button" class="btn-action" id="btnNew">🔄 あたらしい もんだい</button>
+<button type="button" class="btn-action" id="btnVoice" aria-pressed="false">🔇 こえ：なし</button>
+</div>
+<div class="error-msg" id="errorMsg"></div>
+</div>
+<section class="tool-desc">
+<h2>すうじをかぞえるの使い方</h2>
+<p>すうじをかぞえるは、りんご・ほし・いちご・さかな・くるま・はなの絵をタップしながら、数を数える練習ができる子供向けの無料ゲームです。絵を1つタップするたびに、画面の真ん中に大きな数字と読み方（いち、に、さん…）が表示され、タップした絵には何番目かが分かる数字の札が付きます。全部数え終わると「できた！」と星や花でお祝いするので、数え終わりが子供にもはっきり分かります。アプリのインストールも登録も不要で、スマホでもパソコンでもブラウザだけで遊べます。ボタンも絵も大きく作ってあるので、小さな子供の指でも押しやすくなっています。</p>
+<h3>あそび方</h3>
+<ul>
+<li><strong>じゅんばんに かぞえる</strong>：並んだ絵を1つずつタップして数えます。どの絵から数えても大丈夫です。数えた絵はオレンジ色になり、数字の札が付くので、同じ絵を2回数える心配がありません。全部タップできたら完了です。</li>
+<li><strong>タップで ふやす</strong>：大きなボタンをタップするたびに絵が1つ増え、数字も1つずつ増えます。目標の数まで増やせたら完了です。「1つ増えると数が1つ増える」という感覚をつかむ練習に向いています。</li>
+<li><strong>あたらしい もんだい</strong>：絵の数が変わる新しい問題になります。数える絵の種類も上のボタンで変えられます。</li>
+</ul>
+<h3>5まで・10まで・20までの選び方</h3>
+<p>初めて数を数える子供には、まず「5まで」がおすすめです。数が少ないので最後まで数え切りやすく、できた喜びを味わえます。5までが安定して数えられるようになったら「10まで」に進み、10のまとまりを意識できるようにします。「20まで」は、11から20までの読み方（じゅういち、じゅうに…）や、10を超えても数え続けられる力の練習です。問題の絵の数は、選んだ範囲の中で毎回変わるので、答えを覚えてしまうことがありません。無理に先へ進めるより、同じ範囲を何度も繰り返して、指で押さえながら声に出して数えるのが上達の近道です。</p>
+<h3>こえ（読み上げ）について</h3>
+<p>「こえ：あり」にすると、タップするたびに数字の読み方を音声で読み上げます。耳で聞きながら数えたいときや、大人が横につけないときに便利です。音が出ないときは、端末の音量とマナーモード（消音スイッチ）を確認してください。iPhoneでは側面の消音スイッチが入っていると、ブラウザの音声が鳴らないことがあります。読み上げの声は端末やブラウザによって変わります。</p>
+<h3>よくある質問</h3>
+<p><strong>Q. 何歳くらいから使えますか？</strong><br>数字に興味を持ち始めた頃から使えます。最初は大人が一緒に声に出して数え、慣れてきたら子供だけで数えられるように、5までから少しずつ範囲を広げるのがおすすめです。</p>
+<p><strong>Q. 同じ絵を2回タップしたらどうなりますか？</strong><br>数えた絵はもう一度タップしても数が増えません。数字の札が付いた絵は数え終わった印です。</p>
+<p><strong>Q. 記録は保存されますか？</strong><br>選んだ範囲や絵の種類、こえの設定だけをこの端末のブラウザに保存します。名前や成績などの個人情報は保存も送信もされません。</p>
+</section>
+<div id="qrModalSlot"></div><div id="footerSlot"></div>
+</div>
+<script src="/common.js"></script>
+<script>
+const CURRENT_TOOL_ID='util-kazoeru';
+const YOMI=['ゼロ','いち','に','さん','よん','ご','ろく','なな','はち','きゅう','じゅう','じゅういち','じゅうに','じゅうさん','じゅうよん','じゅうご','じゅうろく','じゅうなな','じゅうはち','じゅうきゅう','にじゅう'];
+let mode='count',maxNum=10,emoji='🍎',emojiName='りんご',voice=false;
+let total=0,counted=0;
+const grid=document.getElementById('itemGrid'),bigNum=document.getElementById('bigNum'),bigYomi=document.getElementById('bigYomi');
+const message=document.getElementById('message'),celebrate=document.getElementById('celebrate'),progressBar=document.getElementById('progressBar');
+const addArea=document.getElementById('addArea');
+try{
+ const s=JSON.parse(localStorage.getItem('util_kazoeru_settings')||'{}');
+ if(s.mode==='add'||s.mode==='count')mode=s.mode;
+ if([5,10,20].includes(s.maxNum))maxNum=s.maxNum;
+ if(typeof s.emoji==='string'&&s.emoji)emoji=s.emoji;
+ if(typeof s.emojiName==='string'&&s.emojiName)emojiName=s.emojiName;
+ voice=!!s.voice;
+}catch(e){}
+function saveSettings(){try{localStorage.setItem('util_kazoeru_settings',JSON.stringify({mode:mode,maxNum:maxNum,emoji:emoji,emojiName:emojiName,voice:voice}));}catch(e){}}
+function speak(text){
+ if(!voice||!('speechSynthesis' in window))return;
+ try{speechSynthesis.cancel();const u=new SpeechSynthesisUtterance(text);u.lang='ja-JP';u.rate=0.9;speechSynthesis.speak(u);}catch(e){}
+}
+function setCount(n){
+ bigNum.textContent=n;bigYomi.textContent=YOMI[n]||'';
+ progressBar.style.width=(total?Math.round(n/total*100):0)+'%';
+}
+function finish(){
+ message.textContent='🎉 できた！ ぜんぶで '+total+'こ だね！';
+ celebrate.textContent='⭐🌸⭐🌸⭐';
+ speak('できた。ぜんぶで'+YOMI[total]+'こだね');
+}
+function makeItem(){
+ const b=document.createElement('button');
+ b.type='button';b.className='item-btn';b.setAttribute('aria-label',emojiName);
+ b.innerHTML='<span aria-hidden="true">'+emoji+'</span><span class="badge"></span>';
+ return b;
+}
+function newProblem(){
+ counted=0;celebrate.textContent='';grid.innerHTML='';
+ if(mode==='count'){
+  const min=maxNum===5?2:3;
+  total=min+Math.floor(Math.random()*(maxNum-min+1));
+  for(let i=0;i<total;i++){
+   const b=makeItem();
+   b.addEventListener('click',()=>{
+    if(b.classList.contains('counted'))return;
+    counted++;b.classList.add('counted','pop');
+    b.querySelector('.badge').textContent=counted;
+    setCount(counted);speak(YOMI[counted]);
+    if(counted>=total)finish();
+    else message.textContent='いいね！ つぎは？';
+   });
+   grid.appendChild(b);
+  }
+  addArea.classList.remove('show');
+  message.textContent=emojiName+'は いくつ あるかな？ タップして かぞえてみよう';
+ }else{
+  total=maxNum;
+  addArea.classList.add('show');
+  message.textContent='タップして '+emojiName+'を '+maxNum+'こに しよう';
+ }
+ setCount(0);
+}
+document.getElementById('btnAdd').addEventListener('click',()=>{
+ if(counted>=total)return;
+ counted++;
+ const b=makeItem();b.classList.add('counted','pop');
+ b.querySelector('.badge').textContent=counted;
+ grid.appendChild(b);
+ setCount(counted);speak(YOMI[counted]);
+ if(counted>=total)finish();
+ else message.textContent='いいね！ あと '+(total-counted)+'こ';
+});
+function refreshButtons(){
+ document.getElementById('modeCount').setAttribute('aria-pressed',mode==='count');
+ document.getElementById('modeAdd').setAttribute('aria-pressed',mode==='add');
+ document.querySelectorAll('.range-row button').forEach(b=>b.setAttribute('aria-pressed',Number(b.dataset.max)===maxNum));
+ document.querySelectorAll('.emoji-row button').forEach(b=>b.setAttribute('aria-pressed',b.dataset.emoji===emoji));
+ const v=document.getElementById('btnVoice');
+ v.setAttribute('aria-pressed',voice);
+ v.textContent=voice?'🔊 こえ：あり':'🔇 こえ：なし';
+}
+document.getElementById('modeCount').addEventListener('click',()=>{mode='count';saveSettings();refreshButtons();newProblem();});
+document.getElementById('modeAdd').addEventListener('click',()=>{mode='add';saveSettings();refreshButtons();newProblem();});
+document.querySelectorAll('.range-row button').forEach(b=>b.addEventListener('click',()=>{maxNum=Number(b.dataset.max);saveSettings();refreshButtons();newProblem();}));
+document.querySelectorAll('.emoji-row button').forEach(b=>b.addEventListener('click',()=>{emoji=b.dataset.emoji;emojiName=b.dataset.name;saveSettings();refreshButtons();newProblem();}));
+document.getElementById('btnNew').addEventListener('click',newProblem);
+document.getElementById('btnVoice').addEventListener('click',()=>{voice=!voice;saveSettings();refreshButtons();if(voice)speak('こえを だすよ');});
+refreshButtons();newProblem();
+function calculateInputs(){return null;}function calculateResult(){return null;}function displayResult(){}
+function buildShareText(){return 'りんごやほしをタップして1から20まで数を数える、子供向け無料ゲーム「すうじをかぞえる」';}
+function buildShareUrl(){return 'https://arigato-tools.com/util-kazoeru';}
+function onResetExtra(){newProblem();}
+</script>
+</body>
+</html>
