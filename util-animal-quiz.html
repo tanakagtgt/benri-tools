@@ -1,0 +1,240 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="UTF-8">
+<link rel="icon" type="image/png" sizes="32x32" href="/icons/util-animal-quiz-32.png">
+<link rel="icon" type="image/png" sizes="192x192" href="/icons/util-animal-quiz-192.png">
+<link rel="apple-touch-icon" href="/icons/util-animal-quiz-180.png">
+<script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-2195458991382480" crossorigin="anonymous"></script>
+<link rel="canonical" href="https://arigato-tools.com/util-animal-quiz">
+<!-- Google tag (gtag.js) -->
+<script async src="https://www.googletagmanager.com/gtag/js?id=G-NXJCSR0EX1"></script>
+<script>window.dataLayer=window.dataLayer||[];function gtag(){dataLayer.push(arguments);}gtag('js',new Date());gtag('config','G-NXJCSR0EX1');</script>
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>どうぶつのこえあて｜鳴き声を聞いて当てる子供向けクイズ 全20種（無料）</title>
+<meta name="description" content="いぬ・ねこ・うし・うま・らいおん・とら・いるか・くじらなど全20種の本物の鳴き声を聞いて、4つの選択肢から動物を当てる子供向け無料クイズです。動物の名前は全部ひらがな、正解するとテッテレーとお祝いします。登録不要でスマホ・パソコンのブラウザで遊べます。">
+<meta property="og:title" content="どうぶつのこえあて｜鳴き声クイズ全20種">
+<meta property="og:description" content="本物の鳴き声を聞いて、4つの中から動物を当てよう。正解するとテッテレーとお祝いします。">
+<meta property="og:url" content="https://arigato-tools.com/util-animal-quiz">
+<meta property="og:image" content="https://arigato-tools.com/images/ogp-default.png">
+<meta property="og:type" content="website">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=BIZ+UDPGothic:wght@400;700&display=swap" rel="stylesheet">
+<script src="https://cdnjs.cloudflare.com/ajax/libs/qrcodejs/1.0.0/qrcode.min.js"></script>
+<link rel="stylesheet" href="/common.css">
+<style>
+html,body{overflow-x:hidden;max-width:100%}
+.kodomo-play,.kodomo-play *{-webkit-user-select:none;user-select:none;-webkit-touch-callout:none;-webkit-tap-highlight-color:transparent;touch-action:none}
+.kodomo-play{overscroll-behavior:contain}
+.quiz-message{text-align:center;font-size:var(--fs-l);font-weight:700;line-height:1.4;min-height:34px;margin-bottom:2px}
+.quiz-celebrate{text-align:center;font-size:var(--fs-xl);line-height:1.2;min-height:44px;margin-bottom:2px}
+.quiz-score{text-align:center;font-size:var(--fs-m);font-weight:700;margin-bottom:2px}
+.listen-btn{display:block;width:100%;min-height:84px;font-size:var(--fs-l);font-weight:700;margin-bottom:2px}
+.choice-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:2px;width:100%;max-width:100%}
+.choice-btn{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:2px;min-height:132px;padding:2px;border:2px solid var(--color-border);border-radius:12px;background:var(--color-card);color:var(--color-text);cursor:pointer}
+.choice-btn:active{transform:scale(.98)}
+.choice-btn.correct{border-color:#2e7d32;background:#e8f5e9;box-shadow:0 0 0 2px #2e7d32 inset}
+.choice-btn.wrong{border-color:#c62828;background:#ffebee;opacity:.55}
+.choice-btn:disabled{cursor:default}
+.animal-emoji{font-size:52px;line-height:1.15}
+.animal-name{font-size:var(--fs-l);font-weight:700;line-height:1.3}
+.ctrl{display:flex;gap:2px;flex-wrap:wrap;margin-top:2px}
+.ctrl button{flex:1;min-width:140px;min-height:56px;font-size:var(--fs-m);font-weight:700}
+#btnNext{display:none}
+#btnNext.show{display:block}
+.tool-desc{background:var(--color-card);border:1px solid var(--color-border);border-radius:var(--radius-card);padding:2px 2px;margin-bottom:2px;font-size:var(--fs-s);line-height:1.8;color:var(--color-text-sub);box-shadow:0 1px 4px rgba(0,0,0,.06)}
+.tool-desc h2{font-size:var(--fs-m);color:var(--color-text);margin-bottom:2px}
+.tool-desc h3{font-size:var(--fs-s);color:var(--color-text);margin:2px 0 2px}
+.tool-desc p{margin-bottom:2px}
+.tool-desc ul{padding-left:18px}
+.tool-desc li{margin-bottom:2px;overflow-wrap:anywhere}
+</style>
+</head>
+<body>
+<div class="container">
+<div id="topNavSlot"></div>
+<header><h1>🎧 どうぶつのこえあて</h1><p class="subtitle">※ こえをきいて、どのどうぶつか あててみよう<br>※ いぬ・ねこ・うし・うま・らいおん・とら・いるか・くじらなど全20種</p></header>
+<div class="card kodomo-play" id="playArea">
+<div class="quiz-message" id="quizMessage" aria-live="polite">「こえをきく」を おしてね</div>
+<div class="quiz-celebrate" id="quizCelebrate" aria-hidden="true"></div>
+<button type="button" class="btn-action listen-btn" id="btnListen">🔊 こえをきく</button>
+<div class="choice-grid" id="choiceGrid"></div>
+<div class="ctrl">
+<button type="button" class="btn-action" id="btnNext">➡️ つぎのもんだい</button>
+</div>
+<div class="quiz-score" id="quizScore">せいかい 0かい</div>
+<p class="status-msg">🔊 音が出ないときは、端末の音量とマナーモード（消音スイッチ）を確認してください。通信が不安定なときは、少し待ってからもう一度「こえをきく」を押してください。</p>
+<div class="error-msg" id="errorMsg"></div>
+</div>
+<section class="tool-desc">
+<h2>どうぶつのこえあての遊び方</h2>
+<p>どうぶつのこえあては、いぬ・ねこ・うし・うま・ひつじ・ぶた・にわとり・ひよこ・あひる・かえる・ぞう・らいおん・とら・さる・いるか・くじら・すずめ・はと・やぎ・おおかみの全20種の本物の鳴き声を聞いて、4つの選択肢の中から動物を当てる、子供向けの無料クイズです。動物の名前は全部ひらがなで、絵文字つきの大きなボタンから選べるので、小さな子供でもタップしやすく、動物の名前と鳴き声を一緒に覚えるのに向いています。音は合成音ではなく、実際に録音された本物の鳴き声で、<a href="/util-animal-sounds">動物の鳴き声</a>と同じ種類・同じ音源を使っています。アプリのインストールも登録も不要で、スマホでもパソコンでもブラウザだけで遊べます。遊ぶ画面では長押ししても文字選択やメニューが出ず、スライドやドラッグでも画面が動きません。</p>
+<h3>遊び方</h3>
+<ul>
+<li><strong>こえをきく</strong>：大きな「こえをきく」ボタンを押すと、問題の動物の鳴き声が鳴ります。何回でも聞き直せます。</li>
+<li><strong>えらぶ</strong>：下に並んだ4つの動物の中から、正しいと思うものをタップします。ボタンを押すと短い音が鳴ります。</li>
+<li><strong>せいかい</strong>：当たるとボタンが緑色になり、「テッテレー」という明るい音とお祝い表示が出ます。「つぎのもんだい」で次の問題に進みます。</li>
+<li><strong>ちがうとき</strong>：間違えたボタンは薄くなって選べなくなります。もう一度「こえをきく」で鳴き声を聞き直して、残りの選択肢から選び直してください。</li>
+<li><strong>せいかい回数</strong>：正解するたびに下の「せいかい ○かい」が増えます。問題は終わりなく出続けるので、好きなところでやめられます。</li>
+</ul>
+<h3>収録している動物</h3>
+<p>いぬ、ねこ、うし、うま（めすのうまの声です）、ひつじ、ぶた、にわとり、ひよこ、あひる、かえる（あまがえるの声です）、ぞう、らいおん（おすのらいおんのうなり声です）、とら、さる（にほんざるのクーコールです）、いるか、くじら（ざとうくじらの声です）、すずめ、はと、やぎ、おおかみの20種です。選択肢は毎回ランダムに4種が並び、同じ動物が続けて問題になることはありません。らいおんととら、ひつじとやぎのように似た声同士が並ぶこともあるので、大人も意外と迷うかもしれません。声を聞くだけでなく、絵と名前を見て覚える練習にもなります。</p>
+<h3>音が出ないときは</h3>
+<p>まず端末の音量が下がっていないか、マナーモードや消音スイッチが入っていないかを確認してください。iPhoneでは側面の消音スイッチが入っていると、ブラウザの音も鳴らないことがあります。音源ファイルは「こえをきく」を押したときに読み込むので、通信が不安定な場所では鳴り始めるまで少し時間がかかったり、読み込みに失敗したりすることがあります。その場合は少し待ってからもう一度押してください。再生できないときは画面に案内が表示されます。</p>
+<h3>音源の出典とライセンス</h3>
+<p>音源は<a href="/util-animal-sounds">動物の鳴き声</a>と同じフリー素材の録音（Wikimedia Commons、BigSoundBank、Freesound、iNaturalist、学術論文の補足音声など）で、商用利用や再配布が認められたライセンス（パブリックドメイン、CC0、CC BY、CC BY-SA）のものだけを使っています。再生しやすい長さに切り取り（一部は鳴き声を数回つないでいます）、音量をそろえ、MP3形式に変換しています。CC BY-SA の音源を加工したものは、元のライセンスと同じ条件で利用できます。各音源の作者とライセンスは次のとおりです。</p>
+<ul>
+<li>🐶 いぬ：<a href="https://commons.wikimedia.org/wiki/File:Barking_of_a_dog.ogg" rel="noopener" target="_blank">Barking of a dog.ogg</a>（Amada44／<a href="https://creativecommons.org/licenses/by-sa/3.0" rel="license noopener" target="_blank">CC BY-SA 3.0</a>）</li>
+<li>🐱 ねこ：<a href="https://commons.wikimedia.org/wiki/File:Meow_of_a_pleading_cat.oga" rel="noopener" target="_blank">Meow of a pleading cat.oga</a>（Heismark／Public domain）</li>
+<li>🐮 うし：<a href="https://commons.wikimedia.org/wiki/File:Single_Cow_Moo.ogg" rel="noopener" target="_blank">Single Cow Moo.ogg</a>（MichaeltheFox8621／<a href="https://creativecommons.org/licenses/by-sa/4.0" rel="license noopener" target="_blank">CC BY-SA 4.0</a>）</li>
+<li>🐴 うま：<a href="https://freesound.org/people/UEPCOMANAM2011/sounds/394832/" rel="noopener" target="_blank">cavall 3.mp3（Freesound）</a>（UEPCOMANAM2011／<a href="http://creativecommons.org/publicdomain/zero/1.0/deed.en" rel="license noopener" target="_blank">CC0</a>）めすのうまのいななきです。</li>
+<li>🐑 ひつじ：<a href="https://commons.wikimedia.org/wiki/File:Sheep_bleating.ogg" rel="noopener" target="_blank">Sheep bleating.ogg</a>（earthcalling／Public domain）</li>
+<li>🐷 ぶた：<a href="https://commons.wikimedia.org/wiki/File:Pig_grunt_-_Erdie.ogg" rel="noopener" target="_blank">Pig grunt - Erdie.ogg</a>（erdie／<a href="https://creativecommons.org/licenses/by/3.0" rel="license noopener" target="_blank">CC BY 3.0</a>）</li>
+<li>🐓 にわとり：<a href="https://commons.wikimedia.org/wiki/File:Medium_rooster_crowing.ogg" rel="noopener" target="_blank">Medium rooster crowing.ogg</a>（alys／Public domain）</li>
+<li>🐤 ひよこ：<a href="https://bigsoundbank.com/chick-that-chirp-s672.html" rel="noopener" target="_blank">Chick that chirp（BigSoundBank）</a>（Joseph SARDIN／<a href="http://creativecommons.org/publicdomain/zero/1.0/deed.en" rel="license noopener" target="_blank">CC0</a>）</li>
+<li>🦆 あひる：<a href="https://commons.wikimedia.org/wiki/File:Ducks_snatching.ogg" rel="noopener" target="_blank">Ducks snatching.ogg</a>（Bert76／<a href="http://creativecommons.org/publicdomain/zero/1.0/deed.en" rel="license noopener" target="_blank">CC0</a>）</li>
+<li>🐸 かえる：<a href="https://www.inaturalist.org/observations/170678052" rel="noopener" target="_blank">Dryophytes japonicus（あまがえる）の鳴き声（iNaturalist）</a>（andrewbazdyrev／<a href="https://creativecommons.org/licenses/by/4.0" rel="license noopener" target="_blank">CC BY 4.0</a>）</li>
+<li>🐘 ぞう：<a href="https://commons.wikimedia.org/wiki/File:Elephant_voice_-_trumpeting.ogg" rel="noopener" target="_blank">Elephant voice - trumpeting.ogg</a>（தகவலுழவன்／<a href="http://creativecommons.org/publicdomain/zero/1.0/deed.en" rel="license noopener" target="_blank">CC0</a>）</li>
+<li>🦁 らいおん：<a href="https://commons.wikimedia.org/wiki/File:Lion_raring-sound1TamilNadu178.ogg" rel="noopener" target="_blank">Lion raring-sound1TamilNadu178.ogg</a>（த*உழவன்／Public domain）動物園のおすのらいおんのうなり声です。</li>
+<li>🐯 とら：<a href="https://commons.wikimedia.org/wiki/File:439280_schots_angry-tiger.wav" rel="noopener" target="_blank">439280 schots angry-tiger.wav</a>（schots／<a href="http://creativecommons.org/publicdomain/zero/1.0/deed.en" rel="license noopener" target="_blank">CC0</a>）</li>
+<li>🐵 さる：<a href="https://pmc.ncbi.nlm.nih.gov/articles/PMC4994087/" rel="noopener" target="_blank">にほんざる（Macaca fuscata）のクーコール（Scientific Reports 補足音声）</a>（Furuyama T, Kobayasi KI, Riquimaroux H／<a href="https://creativecommons.org/licenses/by/4.0" rel="license noopener" target="_blank">CC BY 4.0</a>）</li>
+<li>🐬 いるか：<a href="https://commons.wikimedia.org/wiki/File:161691_felixblume_dolphin-screaming-underwater-in-caribbean-sea-mexico.wav" rel="noopener" target="_blank">161691 felixblume dolphin-screaming-underwater.wav</a>（Felix Blume／<a href="http://creativecommons.org/publicdomain/zero/1.0/deed.en" rel="license noopener" target="_blank">CC0</a>）</li>
+<li>🐋 くじら：<a href="https://commons.wikimedia.org/wiki/File:Humpbackwhale2.ogg" rel="noopener" target="_blank">Humpbackwhale2.ogg</a>（Spyrogumas／<a href="http://creativecommons.org/publicdomain/zero/1.0/deed.en" rel="license noopener" target="_blank">CC0</a>）</li>
+<li>🐦 すずめ：<a href="https://commons.wikimedia.org/wiki/File:Passer_montanus.ogg" rel="noopener" target="_blank">Passer montanus.ogg</a>（Vladimir Yu. Arkhipov, Arkhivov／<a href="https://creativecommons.org/licenses/by-sa/3.0" rel="license noopener" target="_blank">CC BY-SA 3.0</a>）</li>
+<li>🕊️ はと：<a href="https://commons.wikimedia.org/wiki/File:Dove_cooing.ogg" rel="noopener" target="_blank">Dove cooing.ogg</a>（mary905／Public domain）</li>
+<li>🐐 やぎ：<a href="https://commons.wikimedia.org/wiki/File:Herd_of_goats_bleating.ogg" rel="noopener" target="_blank">Herd of goats bleating.ogg</a>（stephan／Public domain）</li>
+<li>🐺 おおかみ：<a href="https://commons.wikimedia.org/wiki/File:Wolf_howls.ogg" rel="noopener" target="_blank">Wolf howls.ogg</a>（作者不明／Public domain）</li>
+</ul>
+<h3>よくある質問</h3>
+<p><strong>Q. 子供に使わせても大丈夫ですか？</strong><br>ボタンが大きく、名前もひらがなで読みやすい作りです。ただしらいおんやおおかみなど大きな声の動物もいるので、最初は音量を下げてから試すのがおすすめです。</p>
+<p><strong>Q. 声を聞かずに答えられますか？</strong><br>選択肢は最初から見えているので、絵と名前だけでも選べます。鳴き声を聞いてから選ぶと、音と動物を結び付けて覚えられます。</p>
+<p><strong>Q. 動物の声だけを聞きたいときは？</strong><br><a href="/util-animal-sounds">動物の鳴き声</a>で、20種の動物のボタンをタップして好きな声を再生できます。</p>
+</section>
+<div id="qrModalSlot"></div><div id="footerSlot"></div>
+</div>
+<script src="/common.js"></script>
+<script>
+const CURRENT_TOOL_ID='util-animal-quiz';
+const ANIMALS=[{"slug": "dog", "name": "いぬ", "emoji": "🐶", "cry": "ワンワン"}, {"slug": "cat", "name": "ねこ", "emoji": "🐱", "cry": "ニャー"}, {"slug": "cow", "name": "うし", "emoji": "🐮", "cry": "モーモー"}, {"slug": "mare2", "name": "うま", "emoji": "🐴", "cry": "ヒヒーン"}, {"slug": "sheep", "name": "ひつじ", "emoji": "🐑", "cry": "メーメー"}, {"slug": "pig", "name": "ぶた", "emoji": "🐷", "cry": "ブーブー"}, {"slug": "rooster", "name": "にわとり", "emoji": "🐓", "cry": "コケコッコー"}, {"slug": "chick", "name": "ひよこ", "emoji": "🐤", "cry": "ピヨピヨ"}, {"slug": "duck", "name": "あひる", "emoji": "🦆", "cry": "ガーガー"}, {"slug": "amagaeru", "name": "かえる", "emoji": "🐸", "cry": "ケロケロ"}, {"slug": "elephant", "name": "ぞう", "emoji": "🐘", "cry": "パオーン"}, {"slug": "lion-male", "name": "らいおん", "emoji": "🦁", "cry": "ガオー"}, {"slug": "tiger", "name": "とら", "emoji": "🐯", "cry": "ガオー"}, {"slug": "nihonzaru", "name": "さる", "emoji": "🐵", "cry": "クークー"}, {"slug": "dolphin", "name": "いるか", "emoji": "🐬", "cry": "キュイキュイ"}, {"slug": "whale", "name": "くじら", "emoji": "🐋", "cry": "くじらのうた"}, {"slug": "suzume", "name": "すずめ", "emoji": "🐦", "cry": "チュンチュン"}, {"slug": "hato", "name": "はと", "emoji": "🕊️", "cry": "クルックー"}, {"slug": "goat", "name": "やぎ", "emoji": "🐐", "cry": "メー"}, {"slug": "wolf", "name": "おおかみ", "emoji": "🐺", "cry": "アオーン"}];
+const playArea=document.getElementById('playArea');
+['contextmenu','dragstart','selectstart'].forEach(ev=>playArea.addEventListener(ev,e=>e.preventDefault()));
+playArea.addEventListener('touchmove',e=>e.preventDefault(),{passive:false});
+const message=document.getElementById('quizMessage');
+const celebrate=document.getElementById('quizCelebrate');
+const choiceGrid=document.getElementById('choiceGrid');
+const btnListen=document.getElementById('btnListen');
+const btnNext=document.getElementById('btnNext');
+const scoreEl=document.getElementById('quizScore');
+const errorMsg=document.getElementById('errorMsg');
+let answer=null,lastSlug=null,score=0,solved=false,currentAudio=null;
+let audioCtx=null;
+function ensureAudio(){
+ try{
+  if(!audioCtx)audioCtx=new (window.AudioContext||window.webkitAudioContext)();
+  if(audioCtx.state==='suspended')audioCtx.resume();
+  return audioCtx;
+ }catch(e){return null;}
+}
+function tone(freq,start,dur,vol,type){
+ const ctx=ensureAudio();if(!ctx)return;
+ const t=ctx.currentTime+start;
+ const o=ctx.createOscillator(),g=ctx.createGain();
+ o.type=type||'sine';o.frequency.setValueAtTime(freq,t);
+ g.gain.setValueAtTime(0.0001,t);
+ g.gain.exponentialRampToValueAtTime(vol,t+0.015);
+ g.gain.exponentialRampToValueAtTime(0.0001,t+dur);
+ o.connect(g);g.connect(ctx.destination);
+ o.start(t);o.stop(t+dur+0.05);
+}
+function clickSound(){tone(660,0,0.09,0.045,'sine');}
+function wrongSound(){tone(220,0,0.18,0.06,'sine');}
+function fanfareSound(){
+ tone(523.25,0,0.16,0.11,'triangle');
+ tone(659.25,0.16,0.16,0.11,'triangle');
+ tone(783.99,0.32,0.55,0.13,'triangle');
+ tone(1046.5,0.32,0.55,0.05,'sine');
+}
+function shuffle(arr){
+ const a=arr.slice();
+ for(let i=a.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));const t=a[i];a[i]=a[j];a[j]=t;}
+ return a;
+}
+function stopAudio(){
+ if(currentAudio){currentAudio.pause();currentAudio.currentTime=0;currentAudio=null;}
+}
+function playCry(){
+ if(!answer)return;
+ stopAudio();
+ errorMsg.textContent='';errorMsg.classList.remove('show');
+ const audio=new Audio('/sounds/animal/'+answer.slug+'.mp3');
+ audio.preload='auto';
+ currentAudio=audio;
+ audio.addEventListener('error',()=>{
+  if(currentAudio!==audio)return;
+  currentAudio=null;
+  errorMsg.textContent='音源を読み込めませんでした。通信状態と音量・マナーモードを確認して、もう一度「こえをきく」を押してください。';
+  errorMsg.classList.add('show');
+ });
+ const p=audio.play();
+ if(p&&p.catch)p.catch(()=>{
+  if(currentAudio!==audio)return;
+  currentAudio=null;
+  errorMsg.textContent='再生できませんでした。端末の音量とマナーモード（消音スイッチ）を確認して、もう一度「こえをきく」を押してください。';
+  errorMsg.classList.add('show');
+ });
+}
+function newQuestion(){
+ stopAudio();
+ solved=false;
+ celebrate.textContent='';
+ btnNext.classList.remove('show');
+ btnListen.textContent='🔊 こえをきく';
+ errorMsg.textContent='';errorMsg.classList.remove('show');
+ const pool=ANIMALS.filter(a=>a.slug!==lastSlug);
+ answer=pool[Math.floor(Math.random()*pool.length)];
+ lastSlug=answer.slug;
+ const others=shuffle(ANIMALS.filter(a=>a.slug!==answer.slug)).slice(0,3);
+ const choices=shuffle([answer].concat(others));
+ choiceGrid.innerHTML='';
+ choices.forEach(a=>{
+  const b=document.createElement('button');
+  b.type='button';b.className='choice-btn';b.dataset.slug=a.slug;
+  b.setAttribute('aria-label',a.name);
+  b.innerHTML='<span class="animal-emoji" aria-hidden="true">'+a.emoji+'</span><span class="animal-name">'+a.name+'</span>';
+  b.addEventListener('click',()=>choose(b,a));
+  choiceGrid.appendChild(b);
+ });
+ message.textContent='どのどうぶつの こえかな？';
+}
+function choose(btn,a){
+ if(solved||btn.disabled)return;
+ if(a.slug===answer.slug){
+  solved=true;
+  stopAudio();
+  btn.classList.add('correct');
+  choiceGrid.querySelectorAll('.choice-btn').forEach(b=>b.disabled=true);
+  score++;
+  scoreEl.textContent='せいかい '+score+'かい';
+  message.textContent='🎉 せいかい！ '+answer.name+'「'+answer.cry+'」だね！';
+  celebrate.textContent='⭐🌸⭐🌸⭐';
+  fanfareSound();
+  btnNext.classList.add('show');
+ }else{
+  btn.classList.add('wrong');
+  btn.disabled=true;
+  wrongSound();
+  message.textContent='ちがうよ。もういちど きいてみよう';
+  btnListen.textContent='🔊 もういちどきく';
+ }
+}
+btnListen.addEventListener('click',()=>{playCry();});
+btnNext.addEventListener('click',()=>{clickSound();newQuestion();});
+newQuestion();
+function calculateInputs(){return null;}function calculateResult(){return null;}function displayResult(){}
+function buildShareText(){return '本物の鳴き声を聞いて動物を当てる、子供向け無料クイズ（全20種）';}
+function buildShareUrl(){return 'https://arigato-tools.com/util-animal-quiz';}
+function onResetExtra(){stopAudio();score=0;scoreEl.textContent='せいかい 0かい';lastSlug=null;newQuestion();}
+</script>
+</body>
+</html>
