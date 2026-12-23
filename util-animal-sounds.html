@@ -1,0 +1,163 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="UTF-8">
+<link rel="icon" type="image/png" sizes="32x32" href="/icons/util-animal-sounds-32.png">
+<link rel="icon" type="image/png" sizes="192x192" href="/icons/util-animal-sounds-192.png">
+<link rel="apple-touch-icon" href="/icons/util-animal-sounds-180.png">
+<script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-2195458991382480" crossorigin="anonymous"></script>
+<link rel="canonical" href="https://arigato-tools.com/util-animal-sounds">
+<!-- Google tag (gtag.js) -->
+<script async src="https://www.googletagmanager.com/gtag/js?id=G-NXJCSR0EX1"></script>
+<script>window.dataLayer=window.dataLayer||[];function gtag(){dataLayer.push(arguments);}gtag('js',new Date());gtag('config','G-NXJCSR0EX1');</script>
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>動物の鳴き声｜犬・猫・牛・ライオンなど14種をタップで再生（無料）</title>
+<meta name="description" content="犬・猫・牛・馬・鳥・ライオン・象・猿・蛙・鶏など14種の動物の鳴き声を、大きなボタンをタップするだけで再生できます。本物の録音を使ったフリー素材で、スマホ・パソコンのブラウザで無料・登録不要。子供の動物あてクイズや読み聞かせにも。">
+<meta property="og:title" content="動物の鳴き声｜タップで鳴る14種">
+<meta property="og:description" content="犬・猫・牛・ライオンなど14種の本物の鳴き声をタップで再生。ブラウザで無料・登録不要。">
+<meta property="og:url" content="https://arigato-tools.com/util-animal-sounds">
+<meta property="og:image" content="https://arigato-tools.com/images/ogp-default.png">
+<meta property="og:type" content="website">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=BIZ+UDPGothic:wght@400;700&display=swap" rel="stylesheet">
+<script src="https://cdnjs.cloudflare.com/ajax/libs/qrcodejs/1.0.0/qrcode.min.js"></script>
+<link rel="stylesheet" href="/common.css">
+<style>
+html,body{overflow-x:hidden;max-width:100%}
+.now-playing{text-align:center;font-size:var(--fs-l);font-weight:700;min-height:34px;margin-bottom:2px}
+.now-playing .cry-big{font-size:var(--fs-xl);line-height:1.2}
+.animal-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(140px,1fr));gap:2px;width:100%;max-width:100%}
+.animal-btn{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:2px;min-height:118px;padding:2px;border:2px solid var(--color-border);border-radius:12px;background:var(--color-card);color:var(--color-text);cursor:pointer;touch-action:manipulation;-webkit-tap-highlight-color:transparent}
+.animal-btn:active{transform:scale(.98)}
+.animal-btn.playing{border-color:#f57c00;background:#fff3e0;box-shadow:0 0 0 2px #f57c00 inset}
+.animal-emoji{font-size:44px;line-height:1.15}
+.animal-name{font-size:var(--fs-m);font-weight:700;line-height:1.3}
+.animal-cry{font-size:var(--fs-s);color:var(--color-text-sub);line-height:1.3}
+.ctrl{display:flex;gap:2px;flex-wrap:wrap;margin-top:2px}
+.ctrl button{flex:1;min-width:140px;min-height:48px}
+.tool-desc{background:var(--color-card);border:1px solid var(--color-border);border-radius:var(--radius-card);padding:2px 2px;margin-bottom:2px;font-size:var(--fs-s);line-height:1.8;color:var(--color-text-sub);box-shadow:0 1px 4px rgba(0,0,0,.06)}
+.tool-desc h2{font-size:var(--fs-m);color:var(--color-text);margin-bottom:2px}
+.tool-desc h3{font-size:var(--fs-s);color:var(--color-text);margin:2px 0 2px}
+.tool-desc p{margin-bottom:2px}
+.tool-desc ul{padding-left:18px}
+.tool-desc li{margin-bottom:2px;overflow-wrap:anywhere}
+</style>
+</head>
+<body>
+<div class="container">
+<div id="topNavSlot"></div>
+<header><h1>🐾 動物の鳴き声</h1><p class="subtitle">※ 動物のボタンをタップすると、本物の鳴き声が鳴ります<br>※ 犬・猫・牛・馬・ライオンなど全14種</p></header>
+<div class="card">
+<div class="now-playing" id="nowPlaying" aria-live="polite">動物を選んでね</div>
+<div class="animal-grid" id="animalGrid">
+<button type="button" class="animal-btn" data-slug="dog" data-name="犬" data-cry="ワンワン" aria-label="犬の鳴き声を再生"><span class="animal-emoji" aria-hidden="true">🐶</span><span class="animal-name">犬</span><span class="animal-cry">ワンワン</span></button>
+<button type="button" class="animal-btn" data-slug="cat" data-name="猫" data-cry="ニャー" aria-label="猫の鳴き声を再生"><span class="animal-emoji" aria-hidden="true">🐱</span><span class="animal-name">猫</span><span class="animal-cry">ニャー</span></button>
+<button type="button" class="animal-btn" data-slug="cow" data-name="牛" data-cry="モーモー" aria-label="牛の鳴き声を再生"><span class="animal-emoji" aria-hidden="true">🐮</span><span class="animal-name">牛</span><span class="animal-cry">モーモー</span></button>
+<button type="button" class="animal-btn" data-slug="horse" data-name="馬" data-cry="ヒヒーン" aria-label="馬の鳴き声を再生"><span class="animal-emoji" aria-hidden="true">🐴</span><span class="animal-name">馬</span><span class="animal-cry">ヒヒーン</span></button>
+<button type="button" class="animal-btn" data-slug="bird" data-name="鳥" data-cry="チュンチュン" aria-label="鳥の鳴き声を再生"><span class="animal-emoji" aria-hidden="true">🐦</span><span class="animal-name">鳥</span><span class="animal-cry">チュンチュン</span></button>
+<button type="button" class="animal-btn" data-slug="lion" data-name="ライオン" data-cry="ガオー" aria-label="ライオンの鳴き声を再生"><span class="animal-emoji" aria-hidden="true">🦁</span><span class="animal-name">ライオン</span><span class="animal-cry">ガオー</span></button>
+<button type="button" class="animal-btn" data-slug="elephant" data-name="象" data-cry="パオーン" aria-label="象の鳴き声を再生"><span class="animal-emoji" aria-hidden="true">🐘</span><span class="animal-name">象</span><span class="animal-cry">パオーン</span></button>
+<button type="button" class="animal-btn" data-slug="monkey" data-name="猿" data-cry="ウホウホ" aria-label="猿の鳴き声を再生"><span class="animal-emoji" aria-hidden="true">🐵</span><span class="animal-name">猿</span><span class="animal-cry">ウホウホ</span></button>
+<button type="button" class="animal-btn" data-slug="frog" data-name="蛙" data-cry="ケロケロ" aria-label="蛙の鳴き声を再生"><span class="animal-emoji" aria-hidden="true">🐸</span><span class="animal-name">蛙</span><span class="animal-cry">ケロケロ</span></button>
+<button type="button" class="animal-btn" data-slug="rooster" data-name="鶏" data-cry="コケコッコー" aria-label="鶏の鳴き声を再生"><span class="animal-emoji" aria-hidden="true">🐓</span><span class="animal-name">鶏</span><span class="animal-cry">コケコッコー</span></button>
+<button type="button" class="animal-btn" data-slug="sheep" data-name="羊" data-cry="メーメー" aria-label="羊の鳴き声を再生"><span class="animal-emoji" aria-hidden="true">🐑</span><span class="animal-name">羊</span><span class="animal-cry">メーメー</span></button>
+<button type="button" class="animal-btn" data-slug="duck" data-name="アヒル" data-cry="ガーガー" aria-label="アヒルの鳴き声を再生"><span class="animal-emoji" aria-hidden="true">🦆</span><span class="animal-name">アヒル</span><span class="animal-cry">ガーガー</span></button>
+<button type="button" class="animal-btn" data-slug="goat" data-name="ヤギ" data-cry="メー" aria-label="ヤギの鳴き声を再生"><span class="animal-emoji" aria-hidden="true">🐐</span><span class="animal-name">ヤギ</span><span class="animal-cry">メー</span></button>
+<button type="button" class="animal-btn" data-slug="wolf" data-name="オオカミ" data-cry="アオーン" aria-label="オオカミの鳴き声を再生"><span class="animal-emoji" aria-hidden="true">🐺</span><span class="animal-name">オオカミ</span><span class="animal-cry">アオーン</span></button>
+</div>
+<div class="ctrl">
+<button type="button" class="btn-action" id="btnRandom">🎲 おまかせ再生</button>
+<button type="button" class="btn-action" id="btnStop">⏹ 止める</button>
+</div>
+<p class="status-msg">🔊 音が出ないときは、端末の音量とマナーモード（消音スイッチ）を確認してください。通信が不安定なときは、少し待ってからもう一度タップしてください。</p>
+<div class="error-msg" id="errorMsg"></div>
+</div>
+<section class="tool-desc">
+<h2>動物の鳴き声の使い方</h2>
+<p>動物の鳴き声は、犬・猫・牛・馬・鳥・ライオン・象・猿・蛙・鶏・羊・アヒル・ヤギ・オオカミの全14種の鳴き声を、大きなボタンをタップするだけで再生できる無料ツールです。音は合成音ではなく、実際に録音された本物の鳴き声を使っています。アプリのインストールも登録も不要で、スマホでもパソコンでもブラウザだけで使えます。ボタンには動物の絵文字と名前、「ワンワン」「ニャー」のような鳴き声の言葉も書いてあるので、小さな子供でも押しやすく、動物の名前と鳴き声を一緒に覚えるのに向いています。</p>
+<h3>遊び方・使い方</h3>
+<ul>
+<li><strong>鳴らす</strong>：動物のボタンをタップすると、その動物の鳴き声が1回鳴ります。再生中のボタンはオレンジ色に光り、画面の上に鳴き声の言葉が大きく表示されます。</li>
+<li><strong>切り替える</strong>：鳴っている途中で別の動物をタップすると、前の音は止まって新しい動物の鳴き声に切り替わります。</li>
+<li><strong>おまかせ再生</strong>：「おまかせ再生」を押すと、14種の中からランダムに1匹選んで鳴らします。画面を見せずに音だけ聞かせて「どの動物でしょう？」と当てるクイズに使えます。</li>
+<li><strong>止める</strong>：「止める」を押すと再生中の音がすぐ止まります。</li>
+</ul>
+<h3>収録している動物と鳴き声</h3>
+<p>犬（ワンワン）、猫（ニャー）、牛（モーモー）、馬（ヒヒーン）、鳥（チュンチュン）、ライオン（ガオー）、象（パオーン）、猿（ウホウホ、ホエザルの声です）、蛙（ケロケロ）、鶏（コケコッコー）、羊（メーメー）、アヒル（ガーガー）、ヤギ（メー）、オオカミ（アオーン）の14種です。鳴き声の言葉は日本でよく使われる書き方で、実際の録音は動物本来の声なので、言葉のイメージと少し違う聞こえ方をすることもあります。その違いも含めて、本物の声を楽しんでください。</p>
+<h3>音が出ないときは</h3>
+<p>まず端末の音量が下がっていないか、マナーモードや消音スイッチが入っていないかを確認してください。iPhoneでは側面の消音スイッチが入っていると、ブラウザの音も鳴らないことがあります。音源ファイルはタップしたときに読み込むので、通信が不安定な場所では鳴り始めるまで少し時間がかかったり、読み込みに失敗したりすることがあります。その場合は少し待ってからもう一度タップしてください。再生できないときは画面に案内が表示されます。</p>
+<h3>音源の出典とライセンス</h3>
+<p>音源はすべてフリー素材の共有サイト Wikimedia Commons に公開されている録音で、商用利用や再配布が認められたライセンス（パブリックドメイン、CC0、CC BY、CC BY-SA）のものだけを使っています。再生しやすい長さに切り取り、音量をそろえ、MP3形式に変換しています。CC BY-SA の音源を加工したものは、元のライセンスと同じ条件で利用できます。各音源の作者とライセンスは次のとおりです。</p>
+<ul>
+<li>🐶 犬：<a href="https://commons.wikimedia.org/wiki/File:Barking_of_a_dog.ogg" rel="noopener" target="_blank">Barking of a dog.ogg</a>（Amada44／<a href="https://creativecommons.org/licenses/by-sa/3.0" rel="license noopener" target="_blank">CC BY-SA 3.0</a>）</li>
+<li>🐱 猫：<a href="https://commons.wikimedia.org/wiki/File:Meow_of_a_pleading_cat.oga" rel="noopener" target="_blank">Meow of a pleading cat.oga</a>（Heismark／Public domain）</li>
+<li>🐮 牛：<a href="https://commons.wikimedia.org/wiki/File:Single_Cow_Moo.ogg" rel="noopener" target="_blank">Single Cow Moo.ogg</a>（MichaeltheFox8621／<a href="https://creativecommons.org/licenses/by-sa/4.0" rel="license noopener" target="_blank">CC BY-SA 4.0</a>）</li>
+<li>🐴 馬：<a href="https://commons.wikimedia.org/wiki/File:Wiehern.ogg" rel="noopener" target="_blank">Wiehern.ogg</a>（Hü.／Public domain）</li>
+<li>🐦 鳥：<a href="https://commons.wikimedia.org/wiki/File:Birds_chirping_in_a_garden.ogg" rel="noopener" target="_blank">Birds chirping in a garden.ogg</a>（Akum20／<a href="http://creativecommons.org/publicdomain/zero/1.0/deed.en" rel="license noopener" target="_blank">CC0</a>）</li>
+<li>🦁 ライオン：<a href="https://commons.wikimedia.org/wiki/File:Lion_raring-sound1TamilNadu178.ogg" rel="noopener" target="_blank">Lion raring-sound1TamilNadu178.ogg</a>（த*உழவன்／Public domain）</li>
+<li>🐘 象：<a href="https://commons.wikimedia.org/wiki/File:Elephant_voice_-_trumpeting.ogg" rel="noopener" target="_blank">Elephant voice - trumpeting.ogg</a>（தகவலுழவன்／<a href="http://creativecommons.org/publicdomain/zero/1.0/deed.en" rel="license noopener" target="_blank">CC0</a>）</li>
+<li>🐵 猿：<a href="https://commons.wikimedia.org/wiki/File:Howler_monkey.ogg" rel="noopener" target="_blank">Howler monkey.ogg</a>（David O&#x27;Hara／<a href="https://creativecommons.org/licenses/by/3.0" rel="license noopener" target="_blank">CC BY 3.0</a>）</li>
+<li>🐸 蛙：<a href="https://commons.wikimedia.org/wiki/File:Grasfrosch_Paarungsrufe.OGG" rel="noopener" target="_blank">Grasfrosch Paarungsrufe.OGG</a>（Rabe19 (Diskussion)／Public domain）</li>
+<li>🐓 鶏：<a href="https://commons.wikimedia.org/wiki/File:Medium_rooster_crowing.ogg" rel="noopener" target="_blank">Medium rooster crowing.ogg</a>（alys／Public domain）</li>
+<li>🐑 羊：<a href="https://commons.wikimedia.org/wiki/File:Sheep_bleating.ogg" rel="noopener" target="_blank">Sheep bleating.ogg</a>（earthcalling／Public domain）</li>
+<li>🦆 アヒル：<a href="https://commons.wikimedia.org/wiki/File:Ducks_snatching.ogg" rel="noopener" target="_blank">Ducks snatching.ogg</a>（Bert76／<a href="http://creativecommons.org/publicdomain/zero/1.0/deed.en" rel="license noopener" target="_blank">CC0</a>）</li>
+<li>🐐 ヤギ：<a href="https://commons.wikimedia.org/wiki/File:Herd_of_goats_bleating.ogg" rel="noopener" target="_blank">Herd of goats bleating.ogg</a>（stephan／Public domain）</li>
+<li>🐺 オオカミ：<a href="https://commons.wikimedia.org/wiki/File:Wolf_howls.ogg" rel="noopener" target="_blank">Wolf howls.ogg</a>（作者不明／Public domain）</li>
+</ul>
+<h3>よくある質問</h3>
+<p><strong>Q. 子供に使わせても大丈夫ですか？</strong><br>ボタンが大きく、文字も読みやすい作りです。ただしライオンやオオカミなど大きな声の動物もいるので、最初は音量を下げてから試すのがおすすめです。</p>
+<p><strong>Q. 音源をダウンロードしたり、動画に使ったりできますか？</strong><br>各音源は上の出典リンク先で、元のライセンス条件を確認して利用してください。CC BY や CC BY-SA のものは作者名の表示が必要です。</p>
+<p><strong>Q. 動物の種類は増えますか？</strong><br>ライセンスを確認できた録音が見つかれば、少しずつ増やす予定です。</p>
+</section>
+<div id="qrModalSlot"></div><div id="footerSlot"></div>
+</div>
+<script src="/common.js"></script>
+<script>
+const CURRENT_TOOL_ID='util-animal-sounds';
+let currentAudio=null,currentBtn=null;
+const nowPlaying=document.getElementById('nowPlaying');
+const errorMsg=document.getElementById('errorMsg');
+function stopCurrent(){
+ if(currentAudio){currentAudio.pause();currentAudio.currentTime=0;currentAudio=null;}
+ if(currentBtn){currentBtn.classList.remove('playing');currentBtn=null;}
+}
+function playAnimal(btn){
+ const slug=btn.dataset.slug,name=btn.dataset.name,cry=btn.dataset.cry;
+ stopCurrent();
+ errorMsg.textContent='';errorMsg.classList.remove('show');
+ const audio=new Audio('/sounds/animal/'+slug+'.mp3');
+ audio.preload='auto';
+ currentAudio=audio;currentBtn=btn;
+ btn.classList.add('playing');
+ nowPlaying.innerHTML=name+'「<span class="cry-big">'+cry+'</span>」';
+ audio.addEventListener('ended',()=>{if(currentAudio===audio){stopCurrent();nowPlaying.textContent='動物を選んでね';}});
+ audio.addEventListener('error',()=>{
+  if(currentAudio!==audio)return;
+  stopCurrent();
+  nowPlaying.textContent='動物を選んでね';
+  errorMsg.textContent='音源を読み込めませんでした。通信状態と音量・マナーモードを確認して、もう一度タップしてください。';
+  errorMsg.classList.add('show');
+ });
+ const p=audio.play();
+ if(p&&p.catch)p.catch(()=>{
+  if(currentAudio!==audio)return;
+  stopCurrent();
+  nowPlaying.textContent='動物を選んでね';
+  errorMsg.textContent='再生できませんでした。端末の音量とマナーモード（消音スイッチ）を確認して、もう一度タップしてください。';
+  errorMsg.classList.add('show');
+ });
+}
+document.querySelectorAll('.animal-btn').forEach(btn=>btn.addEventListener('click',()=>playAnimal(btn)));
+document.getElementById('btnStop').addEventListener('click',()=>{stopCurrent();nowPlaying.textContent='動物を選んでね';});
+document.getElementById('btnRandom').addEventListener('click',()=>{
+ const btns=[...document.querySelectorAll('.animal-btn')];
+ playAnimal(btns[Math.floor(Math.random()*btns.length)]);
+});
+function calculateInputs(){return null;}function calculateResult(){return null;}function displayResult(){}
+function buildShareText(){return '犬・猫・牛・ライオンなど14種の動物の鳴き声をタップで再生できる無料ツール';}
+function buildShareUrl(){return 'https://arigato-tools.com/util-animal-sounds';}
+function onResetExtra(){stopCurrent();nowPlaying.textContent='動物を選んでね';}
+</script>
+</body>
+</html>
