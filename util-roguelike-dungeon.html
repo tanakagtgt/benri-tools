@@ -25,25 +25,46 @@
 <link rel="stylesheet" href="/common.css">
 <style>
 html,body{overflow-x:hidden;max-width:100%}
+.card{background:linear-gradient(180deg,#341a63,#241047);color:#fff;border-color:#5b3a9e}
+.card .status-msg{color:#ffe0b2}
+.topbar{display:flex;gap:2px;align-items:center;margin-bottom:2px}
+.topbar button{min-height:48px;background:#f57c00;color:#fff;border:0;border-radius:8px;font-weight:700;padding:2px 10px;cursor:pointer}
+.topbar .floor-lab{flex:1;text-align:center;font-size:var(--fs-l);font-weight:700;color:#ffd54f}
+.charbox{background:rgba(255,255,255,.08);border:1px solid #7e57c2;border-radius:8px;padding:2px;margin-bottom:2px}
+.charbox h3{font-size:var(--fs-m);margin-bottom:2px;color:#ffd54f}
+.char-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:2px}
+.char-btn{min-height:64px;background:#4527a0;color:#fff;border:2px solid transparent;border-radius:8px;padding:2px;cursor:pointer;font-size:var(--fs-s);line-height:1.4}
+.char-btn.sel{border-color:#ffd54f;background:#6a1b9a}
+.char-btn.locked{opacity:.75}
+.relic-row{display:flex;gap:2px;flex-wrap:wrap;margin-bottom:2px;font-size:var(--fs-s)}
+.relic-row span{background:#4527a0;border:1px solid #7e57c2;border-radius:999px;padding:2px 8px}
 .hud{display:flex;gap:2px;flex-wrap:wrap;margin-bottom:2px}
-.hud span{flex:1;min-width:82px;background:var(--color-input-bg);border:1px solid var(--color-border);border-radius:8px;padding:2px;font-size:var(--fs-s);font-weight:700;text-align:center;white-space:nowrap}
-.hpbar{height:12px;background:#3a3a3a;border-radius:6px;overflow:hidden;margin-bottom:2px}
-.hpbar i{display:block;height:100%;background:#43a047;transition:width .15s}
+.hud span{flex:1;min-width:82px;background:rgba(255,255,255,.1);border:1px solid #7e57c2;color:#fff;border-radius:8px;padding:2px;font-size:var(--fs-s);font-weight:700;text-align:center;white-space:nowrap}
+.hpbar{height:14px;background:#1a0b33;border:1px solid #7e57c2;border-radius:6px;overflow:hidden;margin-bottom:2px}
+.hpbar i{display:block;height:100%;background:linear-gradient(90deg,#ef5350,#ffca28);transition:width .15s}
 .board-wrap{width:100%;max-width:min(520px,100%);margin:0 auto;overflow:hidden}
-.board{display:grid;width:100%;max-width:100%;grid-template-columns:repeat(5,minmax(0,1fr));gap:2px;background:#14141c;border:2px solid #33334a;border-radius:8px;padding:2px;user-select:none;-webkit-user-select:none}
-.cell{aspect-ratio:1;min-width:0;min-height:0;overflow:hidden;display:flex;flex-direction:column;align-items:center;justify-content:center;border-radius:8px;background:#23233a;color:#cfd2dc;cursor:default;touch-action:manipulation;position:relative}
+.board{display:grid;width:100%;max-width:100%;grid-template-columns:repeat(5,minmax(0,1fr));gap:2px;background:#1d0b3d;border:2px solid #7e57c2;border-radius:8px;padding:2px;user-select:none;-webkit-user-select:none}
+.cell{aspect-ratio:1;min-width:0;min-height:0;overflow:hidden;display:flex;flex-direction:column;align-items:center;justify-content:center;border-radius:8px;background:linear-gradient(180deg,#ffb74d,#f57c00);color:#3e2723;cursor:default;touch-action:manipulation;position:relative}
 .cell .ico{font-size:var(--fs-xl);line-height:1.1;max-width:100%}
 .cell .lab{font-size:var(--fs-s);font-weight:700;line-height:1.2;max-width:100%;text-align:center;overflow-wrap:anywhere}
-.cell.missing{background:#0c0c12;color:#33334a}
-.cell.hole{background:#050508;color:#222233;box-shadow:inset 0 0 12px #000}
-.cell.player{background:#f9a825;color:#212121}
-.cell.enemy{background:#4a2323}
-.cell.stairs{background:#1b3a5c;color:#90caf9}
-.cell.movable{cursor:pointer;box-shadow:inset 0 0 0 3px #ffd54f}
-.cell.attackable{cursor:pointer;box-shadow:inset 0 0 0 3px #ef5350}
-.log{background:var(--color-input-bg);border:1px solid var(--color-border);border-radius:8px;padding:2px;font-size:var(--fs-s);line-height:1.7;min-height:76px;margin-top:2px}
+.cell.missing{background:#1d0b3d;color:#4527a0}
+.cell.hole{background:#12062b;color:#4527a0;box-shadow:inset 0 0 12px #000}
+.cell.player{background:linear-gradient(180deg,#fff59d,#ffd54f);color:#212121;box-shadow:inset 0 0 0 3px #fff}
+.cell.enemy{background:linear-gradient(180deg,#ff8a65,#e64a19);color:#fff}
+.cell.stairs{background:linear-gradient(180deg,#4fc3f7,#0277bd);color:#fff}
+.cell.movable{cursor:pointer;box-shadow:inset 0 0 0 4px #fff}
+.cell.attackable{cursor:pointer;box-shadow:inset 0 0 0 4px #d50000}
+.cell .corner{position:absolute;top:2px;font-size:var(--fs-s);font-weight:700;line-height:1;text-shadow:0 1px 2px rgba(0,0,0,.5)}
+.cell .corner.hp{left:4px}.cell .corner.atk{right:4px}
+.cell .diamond{position:absolute;bottom:2px;right:4px;color:#ffeb3b;font-size:var(--fs-m);line-height:1;text-shadow:0 1px 2px rgba(0,0,0,.6)}
+.log{background:rgba(0,0,0,.35);border:1px solid #7e57c2;color:#ffe0b2;border-radius:8px;padding:2px;font-size:var(--fs-s);line-height:1.7;min-height:76px;margin-top:2px}
 .ctrl{display:flex;gap:2px;flex-wrap:wrap;margin-top:2px}.ctrl button{flex:1;min-width:0;min-height:48px}
-.shop{background:var(--color-input-bg);border:1px solid var(--color-border);border-radius:8px;padding:2px;margin-top:2px}
+.shop{background:rgba(0,0,0,.3);border:1px solid #7e57c2;color:#fff;
+.shop-cat{border:1px solid #7e57c2;border-radius:8px;padding:2px;margin-bottom:2px}
+.shop-cat h4{font-size:var(--fs-m);color:#ffd54f;margin-bottom:2px}
+.shop-item label{display:flex;gap:2px;align-items:center;flex:1;min-width:0;cursor:pointer}
+.shop-item input{width:22px;height:22px;flex:none}
+.shop-total{font-size:var(--fs-m);font-weight:700;color:#ffd54f;text-align:right;margin:2px 0}border-radius:8px;padding:2px;margin-top:2px}
 .shop h3{font-size:var(--fs-l);margin-bottom:2px}
 .shop-item{display:flex;gap:2px;align-items:center;margin-bottom:2px;font-size:var(--fs-m)}
 .shop-item span{flex:1;min-width:0;overflow-wrap:anywhere}.shop-item button{min-height:48px;min-width:110px}
@@ -56,6 +77,8 @@ html,body{overflow-x:hidden;max-width:100%}
 <div id="topNavSlot"></div>
 <header><h1>🏰 ローグライクダンジョン</h1><p class="subtitle">※ 5×5のマスを1つずつタップして進む一筆書きパズル<br>※ 通ったマスは穴になる／階段は最後に踏む／倒れたら最初から</p></header>
 <div class="card">
+<div class="topbar"><button type="button" id="btnMenu">MENU</button><div class="floor-lab" id="floorLab">1階</div><button type="button" id="btnRefreshTop">🔄 作り直し</button></div>
+<div class="charbox" id="charBox"></div>
 <div class="ctrl" id="diffCtrl">
 <button type="button" class="btn-action" data-diff="10">チュートリアル 10階</button>
 <button type="button" class="btn-action" data-diff="30">かんたん 30階</button>
@@ -63,11 +86,12 @@ html,body{overflow-x:hidden;max-width:100%}
 </div>
 <div class="hud" id="hud"></div>
 <div class="hpbar"><i id="hpFill"></i></div>
+<div class="relic-row" id="relicRow"></div>
 <div class="status-msg" id="statusMsg"></div>
 <div class="board-wrap"><div class="board" id="board"></div></div>
 <div class="shop" id="shop" style="display:none"></div>
 <div class="log" id="log"></div>
-<p class="status-msg">👆 光っている隣のマスをタップすると1マス進みます。離れたマスは穴になって二度と通れません。赤く光る敵をタップすると攻撃します。</p>
+<p class="status-msg">👆 白枠の隣のマスをタップすると1マス進みます。離れたマスは穴になって二度と通れません。赤枠の敵をタップすると攻撃します。</p>
 <div class="ctrl">
 <button type="button" class="btn-action" id="btnRefresh">🔄 盤面を作り直す</button>
 <button type="button" class="btn-action" id="btnRestart">↩ 最初から</button>
@@ -79,7 +103,7 @@ html,body{overflow-x:hidden;max-width:100%}
 <p>ローグライクダンジョンは、5×5のマス目を1マスずつタップして進む一筆書きパズルローグライクです。盤面は最初から全部見えていて、各マスにはハート、剣、盾、コイン、階段、敵のどれかが置かれています。上下左右の隣のマスをタップすると1マス進み、離れたマスは穴になって二度と通れません。つまり一筆書きとは、通ったマスを再利用できない一本道を、1手ずつ作っていくことです。階段までの道を残しながら、できるだけ多くの強化マスを回収する経路設計が攻略の中心になります。階段マスに入るとすぐ次の階へ進むので、階段は最後に踏むのが基本です。ブラウザで無料で遊べて、アプリのインストールも登録も不要です。</p>
 <h3>操作とルール</h3>
 <ul>
-<li><strong>移動</strong>：黄色く光る上下左右の隣のマスをタップすると1マス進みます。斜めには進めません。離れたマスは穴になり、二度と通れません。</li>
+<li><strong>移動</strong>：白枠で示される上下左右の隣のマスをタップすると1マス進みます。斜めには進めません。離れたマスは穴になり、二度と通れません。</li>
 <li><strong>攻撃</strong>：敵のマスはそのままでは通れません。赤く光る敵をタップすると、その場から攻撃します。敵は移動しませんが、倒しても倒しきれなくても反撃してきて、敵の攻撃力ぶん体力が減ります。</li>
 <li><strong>盾</strong>：盾を持っていると、反撃ダメージを1回だけ0にして盾を1つ消費します。盾マスを通ると補充されます。敵を殴る前に盾を拾う順序が大切です。</li>
 <li><strong>ドロップ</strong>：敵を倒すと、そのマスにコインや剣、ハート、隠れていた階段などが残ります。改めてタップして入ると拾えます。</li>
@@ -92,8 +116,11 @@ html,body{overflow-x:hidden;max-width:100%}
 <li><strong>🪜 階段</strong>：入ると次の階へ進みます。敵の下に隠れていることもあります。</li>
 <li><strong>敵</strong>：体力と攻撃力が数字で表示されます。深い階ほど強くなります。欠けたマスがある階では、盤面の形自体が変わります。</li>
 </ul>
+<h3>特殊な敵とキャラクター解放</h3>
+<p>黄色い◆が付いた敵は特殊な敵です。タップ（攻撃できない位置では詳細表示）や長押しで能力を確認できます。倒すと体力が回復する敵、体力が多く硬い敵、反撃が強い敵、盾を壊してダメージを通す敵がいます。その分、ドロップは少し良くなります。</p>
+<p>キャラクターは持ち越しコインで解放できます。解放したキャラクターは最初から持つレリック効果が違い、盾を持って始める、コインが増えやすい、攻撃が高い、ハートの効果が高いなど、進め方が変わります。キャラクターを選ぶと次の冒険から反映されます（1階ではその場で切り替わります）。</p>
 <h3>ショップと武器・レリック</h3>
-<p>ショップは5階のあと、次は15階、25階というように10階ごとに開きます。ポーションは20コインで最大体力の50%回復です。武器は攻撃ボーナスと使用回数があり、使い切ると壊れてボーナスが消えます。槍や弓のように攻撃できる範囲が広い武器もあります。レリックは持っているだけで効くお守りで、買う前に効果が表示されます。5階ごとのテーマ階は盾が多い代わりに敵が硬く、階段が敵の下に隠れていることもあります。難易度はチュートリアル10階、かんたん30階、ふつう50階から選べます。体力が0になると倒れて最初からです。最高到達階と持ち越しコインはこの端末のブラウザに保存されます。</p>
+<p>ショップは5階のあと、次は15階、25階というように10階ごとに開きます。ポーションは20コインで最大体力の50%回復です。武器は攻撃ボーナスと使用回数があり、使い切ると壊れてボーナスが消えます。槍や弓のように攻撃できる範囲が広い武器もあります。レリックは持っているだけで効くお守りで、買う前に効果が表示されます。ショップでは回復・武器・レリックの枠ごとに商品を選び、まとめて買えます。5階ごとのテーマ階は盾が多い代わりに敵が硬く、階段が敵の下に隠れていることもあります。難易度はチュートリアル10階、かんたん30階、ふつう50階から選べます。体力が0になると倒れて最初からです。最高到達階と持ち越しコインはこの端末のブラウザに保存されます。</p>
 <h3>よくある質問</h3>
 <p><strong>Q. 階段が見当たりません。</strong><br>敵の下に隠れていることがあります。敵を倒すと階段が現れる場合があるので、怪しい敵を倒してみてください。</p>
 <p><strong>Q. 全部のマスを回収できません。</strong><br>盤面の形によっては全マス回収が不可能な階もあります。どの領域を捨てるか選ぶのもこのゲームの駆け引きです。</p>
@@ -103,7 +130,24 @@ html,body{overflow-x:hidden;max-width:100%}
 </div>
 <script src="/common.js"></script>
 <script>
-const CURRENT_TOOL_ID='util-roguelike-dungeon';const STORAGE_KEY='util_roguelike_best';const COIN_KEY='util_roguelike_coins';
+const CURRENT_TOOL_ID='util-roguelike-dungeon';const STORAGE_KEY='util_roguelike_best';const COIN_KEY='util_roguelike_coins';const CHAR_KEY='util_roguelike_char';const UNLOCK_KEY='util_roguelike_unlocked';
+const CHARACTERS=[
+ {id:'traveler',face:'🧙',name:'旅人',cost:0,desc:'初期レリックなし。標準。',apply(){}},
+ {id:'guardian',face:'🛡',name:'守護者',cost:100,desc:'盾を1つ持って開始。',apply(){player.shield=1;player.relicNames.push('🛡 初期の盾');}},
+ {id:'merchant',face:'🪙',name:'商人',cost:150,desc:'商人のレリック＋開始コイン+30。',apply(){player.relics.coin++;player.coins+=30;player.relicNames.push('🪙 商人');}},
+ {id:'swordsman',face:'⚔',name:'剣士',cost:200,desc:'攻撃+3で開始。',apply(){player.atk+=3;player.relicNames.push('⚔ 剣士の心得');}},
+ {id:'healer',face:'💗',name:'癒し手',cost:250,desc:'回復のレリック＋最大体力+6。',apply(){player.relics.heart++;player.maxhp+=6;player.hp+=6;player.relicNames.push('💗 回復');}},
+ {id:'ironwall',face:'🧱',name:'鉄壁',cost:350,desc:'鉄壁のレリック（反撃-2）。',apply(){player.relics.guard++;player.relicNames.push('🛡 鉄壁');}}
+];
+const SPECIALS={
+ heal:{name:'回復する敵',desc:'倒すと体力が回復します。'},
+ tough:{name:'硬い敵',desc:'体力が多く、倒すのに手数がかかります。ドロップは良めです。'},
+ fierce:{name:'反撃が強い敵',desc:'反撃ダメージが大きい敵です。盾があると安心です。'},
+ shieldBreak:{name:'盾を壊す敵',desc:'盾を持っていても、盾を消費したうえでダメージが通ります。'}
+};
+function wallet(){return parseInt(localStorage.getItem(COIN_KEY)||'0',10)||0;}
+function unlockedChars(){try{return JSON.parse(localStorage.getItem(UNLOCK_KEY)||'["traveler"]');}catch(e){return ['traveler'];}}
+function selectedChar(){const id=localStorage.getItem(CHAR_KEY)||'traveler';return CHARACTERS.find(c=>c.id===id&&unlockedChars().includes(id))||CHARACTERS[0];}
 const N=5;
 const ENEMY_FACES=['👺','👹','💀','🦇','🐀','🟢','🧌','👾'];
 let cells,player,floor,totalFloors,logs,gameOver,cleared,inShop,shopItems,killsThisFloor;
@@ -178,7 +222,15 @@ function makeEnemy(theme){
  const hp=Math.max(3,Math.round(atkNow*factor));
  const atk=Math.max(1,baseCounter()+rnd(0,theme?2:1)-(theme?0:rnd(0,1)));
  const drops=[{type:'coin',v:rnd(6,10)},{type:'sword',v:rnd(2,3)},{type:'heart',v:rnd(5,8)},{type:'shield'}];
- return {type:'enemy',face:ENEMY_FACES[rnd(0,ENEMY_FACES.length-1)],hp,maxhp:hp,atk,drop:drops[rnd(0,drops.length-1)]};
+ const enemy={type:'enemy',face:ENEMY_FACES[rnd(0,ENEMY_FACES.length-1)],hp,maxhp:hp,atk,drop:drops[rnd(0,drops.length-1)]};
+ if(floor>=3&&Math.random()<(theme?0.28:0.18)){
+  const keys=Object.keys(SPECIALS);enemy.special=keys[rnd(0,keys.length-1)];
+  if(enemy.special==='tough'){enemy.hp=enemy.maxhp=Math.round(hp*1.7);enemy.drop={type:'sword',v:3};}
+  if(enemy.special==='fierce'){enemy.atk=atk+Math.max(2,Math.round(counterCap()*0.35));enemy.drop={type:'coin',v:10};}
+  if(enemy.special==='heal'){enemy.drop={type:'heart',v:8};}
+  if(enemy.special==='shieldBreak'){enemy.drop={type:'shield'};}
+ }
+ return enemy;
 }
 function adjacent(x,y){return Math.abs(x-player.x)+Math.abs(y-player.y)===1;}
 function attackable(x,y){
@@ -214,6 +266,7 @@ function isStuck(){
 function tapCell(x,y){
  if(gameOver||cleared||inShop)return;
  const c=cells[idx(x,y)];
+ if(c.type==='enemy'&&c.special&&!attackable(x,y)){log('◆ '+SPECIALS[c.special].name+'：'+SPECIALS[c.special].desc+'（体力'+c.hp+'・攻撃'+c.atk+'）');render();return;}
  if(attackable(x,y)){attack(x,y);return;}
  if(!movable(x,y))return;
  cells[idx(player.x,player.y)]={type:'hole'};
@@ -249,7 +302,8 @@ function attack(x,y){
   if(player.weapon.uses<=0){log(player.weapon.name+'が壊れた！');player.weapon={name:'素手',bonus:0,range:1,uses:Infinity};}
  }
  // counterattack happens whether the enemy survives or dies
- if(player.shield>0){player.shield--;log('🛡 盾が反撃を防いだ！（盾 残り'+player.shield+'）');}
+ if(c.special==='shieldBreak'&&player.shield>0){player.shield--;const dmg=Math.max(1,c.atk-2*player.relics.guard);player.hp-=dmg;log('◆ 盾を壊された！ 反撃'+dmg+'のダメージを受けた。（盾 残り'+player.shield+'）');}
+ else if(player.shield>0){player.shield--;log('🛡 盾が反撃を防いだ！（盾 残り'+player.shield+'）');}
  else{const dmg=Math.max(1,c.atk-2*player.relics.guard);player.hp-=dmg;log('敵の反撃！ '+dmg+'のダメージを受けた。');}
  if(c.hp<=0){
   killsThisFloor++;
@@ -261,6 +315,7 @@ function attack(x,y){
   if(drop.type==='coin')drop.v=Math.min(10,drop.v);
   if(drop.type==='sword')drop.v=Math.min(3,drop.v);
   if(drop.type==='heart')drop.v=Math.min(8,drop.v);
+  if(c.special==='heal'&&player.hp>0){const v=Math.min(player.maxhp-player.hp,Math.max(5,Math.ceil(player.maxhp*0.12)));player.hp+=v;log('◆ 倒した敵の力で体力が'+v+'回復した。');}
   cells[idx(x,y)]=drop;
   log(drop.type==='stairs'?'敵を倒した！ 隠れていた階段が現れた！':'敵を倒した！ ドロップが残った。');
  }
@@ -303,12 +358,25 @@ function openShop(){
   ...pick(weapons,2),
   ...pick(relicPool,2)
  ];
- log('ショップが開いた。武器とレリックは効果を見て選ぼう。');
+ shopItems.forEach((it,i)=>{it.cat=i===0?'🧪 回復':i<=2?'⚔ 武器':'✨ レリック';it.selected=false;});
+ log('ショップが開いた。商品を選んでまとめて買おう。');
 }
 function buyItem(i){
  const it=shopItems[i];if(!it||it.sold)return;
  if(player.coins<it.price){log('コインが足りない。');render();return;}
- player.coins-=it.price;it.sold=true;it.buy();render();
+ player.coins-=it.price;it.sold=true;it.buy();
+ if(it.cat&&it.cat.includes('レリック'))player.relicNames.push(it.name);
+ render();
+}
+function buySelected(){
+ const sel=shopItems.filter(it=>it.selected&&!it.sold);
+ if(!sel.length){log('買う商品を選んでください。');render();return;}
+ const total=sel.reduce((a,it)=>a+it.price,0);
+ if(player.coins<total){log('コインが足りない。（合計'+total+'枚）');render();return;}
+ player.coins-=total;
+ sel.forEach(it=>{it.sold=true;it.selected=false;it.buy();if(it.cat&&it.cat.includes('レリック'))player.relicNames.push(it.name);});
+ log('まとめて'+sel.length+'点買った。（'+total+'コイン）');
+ render();
 }
 function closeShop(){inShop=false;shopItems=[];genFloor();render();}
 function refresh(){
@@ -331,17 +399,43 @@ function clear(){
 function init(total){
  totalFloors=total||totalFloors||10;
  floor=1;logs=[];gameOver=false;cleared=false;inShop=false;shopItems=[];killsThisFloor=0;
- player={x:0,y:0,hp:24,maxhp:24,atk:6,coins:50,shield:0,shieldMax:1,
+ player={x:0,y:0,hp:24,maxhp:24,atk:6,coins:50,shield:0,shieldMax:1,relicNames:[],
   weapon:{name:'素手',bonus:0,range:1,uses:Infinity},relics:{heart:0,coin:0,shieldAtk:0,guard:0,refresh:0}};
+ const ch=selectedChar();player.char=ch;ch.apply();
  genFloor();
- log('ダンジョンに入った。全'+totalFloors+'階。光るマスをタップして進もう。');
+ log(ch.face+' '+ch.name+'でダンジョンに入った。全'+totalFloors+'階。白枠のマスをタップして進もう。');
  render();
 }
 const CELL_VIEW={
  heart:['❤',''],sword:['⚔',''],shield:['🛡','盾'],coin:['🪙',''],stairs:['🪜','階段'],
  empty:['·',''],hole:['🕳',''],missing:['','']
 };
+function renderChars(){
+ const box=document.getElementById('charBox');if(!box)return;
+ const un=unlockedChars(),sel=selectedChar();
+ box.innerHTML='<h3>キャラクター（持ち越しコイン '+wallet()+'枚）</h3><div class="char-grid">'+
+  CHARACTERS.map(c=>{
+   const open=un.includes(c.id);
+   return '<button type="button" class="char-btn'+(sel.id===c.id?' sel':'')+(open?'':' locked')+'" data-char="'+c.id+'">'+c.face+' '+c.name+'<br>'+c.desc+'<br><strong>'+(open?(sel.id===c.id?'選択中':'選択する'):c.cost+'コインで解放')+'</strong></button>';
+  }).join('')+'</div>';
+ box.querySelectorAll('[data-char]').forEach(b=>b.addEventListener('click',()=>{
+  const c=CHARACTERS.find(v=>v.id===b.dataset.char);const un2=unlockedChars();
+  if(!un2.includes(c.id)){
+   if(wallet()<c.cost){log('持ち越しコインが足りない。（必要'+c.cost+'枚）');render();return;}
+   localStorage.setItem(COIN_KEY,String(wallet()-c.cost));
+   un2.push(c.id);localStorage.setItem(UNLOCK_KEY,JSON.stringify(un2));
+   log(c.face+' '+c.name+'を解放した！');
+  }
+  localStorage.setItem(CHAR_KEY,c.id);
+  if(floor===1&&!gameOver&&!cleared){init(totalFloors);log(c.face+' '+c.name+'に切り替えた。');render();}
+  else{log(c.face+' '+c.name+'を選んだ。次の冒険から反映されます。');render();}
+ }));
+}
 function render(){
+ renderChars();
+ document.getElementById('floorLab').textContent=floor+' / '+totalFloors+'階';
+ document.getElementById('relicRow').innerHTML='<span>'+player.char.face+' '+player.char.name+'</span>'+
+  (player.relicNames.length?player.relicNames.map(n=>'<span>'+n+'</span>').join(''):'<span>レリックなし</span>');
  const best=localStorage.getItem(STORAGE_KEY)||'—';
  document.getElementById('hud').innerHTML=
   '<span>🏰 '+floor+'/'+totalFloors+'階</span><span>❤ '+player.hp+'/'+player.maxhp+'</span>'+
@@ -354,17 +448,18 @@ function render(){
   gameOver?'ゲームオーバー。「最初から」で再挑戦できます。':
   inShop?'ショップです。買ったら「次の階へ」を押してください。':
   isStuck()?'詰んでいます。「盤面を作り直す」を使ってください。':
-  '光るマスをタップして進もう。階段は最後に踏むのが基本。';
+  '白枠のマスをタップして進もう。階段は最後に踏むのが基本。';
  const board=document.getElementById('board');board.innerHTML='';
  board.style.display=inShop?'none':'grid';
  for(let y=0;y<N;y++)for(let x=0;x<N;x++){
   const c=cells[idx(x,y)];
   const el=document.createElement('div');el.className='cell';el.dataset.x=x;el.dataset.y=y;
   if(x===player.x&&y===player.y&&!inShop){
-   el.classList.add('player');el.innerHTML='<div class="ico">🧙</div><div class="lab">自分</div>';
+   el.classList.add('player');el.innerHTML='<div class="ico">'+player.char.face+'</div><div class="lab">自分</div>';
   }else if(c.type==='enemy'){
    el.classList.add('enemy');
-   el.innerHTML='<div class="ico">'+c.face+'</div><div class="lab">体力'+c.hp+' 攻'+c.atk+'</div>';
+   el.innerHTML='<div class="corner hp">❤'+c.hp+'</div><div class="corner atk">⚔'+c.atk+'</div><div class="ico">'+c.face+'</div><div class="lab">'+(c.special?SPECIALS[c.special].name:'敵')+'</div>'+(c.special?'<div class="diamond">◆</div>':'');
+   if(c.special)el.title=SPECIALS[c.special].name+'：'+SPECIALS[c.special].desc;
    if(attackable(x,y))el.classList.add('attackable');
   }else{
    const v=CELL_VIEW[c.type]||['·',''];
@@ -374,15 +469,24 @@ function render(){
    if(movable(x,y))el.classList.add('movable');
   }
   el.addEventListener('click',()=>tapCell(x,y));
+  let pressTimer=null;
+  el.addEventListener('pointerdown',()=>{const cc=cells[idx(x,y)];if(cc.type==='enemy'&&cc.special){pressTimer=setTimeout(()=>{log('◆ '+SPECIALS[cc.special].name+'：'+SPECIALS[cc.special].desc);render();},500);}});
+  ['pointerup','pointerleave','pointercancel'].forEach(ev=>el.addEventListener(ev,()=>{if(pressTimer)clearTimeout(pressTimer);}));
   board.appendChild(el);
  }
  const shop=document.getElementById('shop');
  if(inShop){
   shop.style.display='block';
+  const cats=[...new Set(shopItems.map(it=>it.cat))];
+  const selTotal=shopItems.filter(it=>it.selected&&!it.sold).reduce((a,it)=>a+it.price,0);
   shop.innerHTML='<h3>🛒 ショップ（所持コイン '+player.coins+'枚）</h3>'+
-   shopItems.map((it,i)=>'<div class="shop-item"><span><strong>'+it.name+'</strong><br>'+(it.desc||'')+'</span><button type="button" class="btn-calc" data-buy="'+i+'"'+(it.sold?' disabled':'')+'>'+(it.sold?'売り切れ':it.price+'コイン')+'</button></div>').join('')+
-   '<div class="ctrl"><button type="button" class="btn-action" id="btnNext">次の階へ（'+floor+'階）</button></div>';
-  shop.querySelectorAll('[data-buy]').forEach(b=>b.addEventListener('click',()=>buyItem(parseInt(b.dataset.buy,10))));
+   cats.map(cat=>'<div class="shop-cat"><h4>'+cat+'</h4>'+
+    shopItems.map((it,i)=>it.cat!==cat?'':'<div class="shop-item"><label><input type="checkbox" data-sel="'+i+'"'+(it.selected?' checked':'')+(it.sold?' disabled':'')+'><span><strong>'+it.name+'</strong>（'+it.price+'コイン）<br>'+(it.desc||'')+'</span></label>'+(it.sold?'<span>売り切れ</span>':'')+'</div>').join('')+
+    '</div>').join('')+
+   '<div class="shop-total">選択合計 '+selTotal+'コイン</div>'+
+   '<div class="ctrl"><button type="button" class="btn-action" id="btnBuySel">選んだ商品をまとめて買う</button><button type="button" class="btn-action" id="btnNext">次の階へ（'+floor+'階）</button></div>';
+  shop.querySelectorAll('[data-sel]').forEach(cb=>cb.addEventListener('change',()=>{shopItems[parseInt(cb.dataset.sel,10)].selected=cb.checked;render();}));
+  document.getElementById('btnBuySel').addEventListener('click',buySelected);
   document.getElementById('btnNext').addEventListener('click',closeShop);
  }else{shop.style.display='none';shop.innerHTML='';}
  document.getElementById('log').innerHTML=logs.map(l=>l.replace(/</g,'&lt;')).join('<br>');
@@ -390,6 +494,8 @@ function render(){
 }
 document.querySelectorAll('#diffCtrl button').forEach(b=>b.addEventListener('click',()=>init(parseInt(b.dataset.diff,10))));
 document.getElementById('btnRefresh').addEventListener('click',refresh);
+document.getElementById('btnRefreshTop').addEventListener('click',refresh);
+document.getElementById('btnMenu').addEventListener('click',()=>{document.getElementById('charBox').scrollIntoView({behavior:'smooth',block:'center'});log('MENU：キャラクターと難易度を選べます。');render();});
 document.getElementById('btnRestart').addEventListener('click',()=>init());
 document.addEventListener('keydown',ev=>{
  const dirs={arrowup:[0,-1],w:[0,-1],arrowdown:[0,1],s:[0,1],arrowleft:[-1,0],a:[-1,0],arrowright:[1,0],d:[1,0]};
