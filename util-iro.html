@@ -1,0 +1,175 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="UTF-8">
+<link rel="icon" type="image/png" sizes="32x32" href="/icons/util-iro-32.png">
+<link rel="icon" type="image/png" sizes="192x192" href="/icons/util-iro-192.png">
+<link rel="apple-touch-icon" href="/icons/util-iro-180.png">
+<script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-2195458991382480" crossorigin="anonymous"></script>
+<link rel="canonical" href="https://arigato-tools.com/util-iro">
+<script async src="https://www.googletagmanager.com/gtag/js?id=G-NXJCSR0EX1"></script>
+<script>window.dataLayer=window.dataLayer||[];function gtag(){dataLayer.push(arguments);}gtag('js',new Date());gtag('config','G-NXJCSR0EX1');</script>
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>いろのなまえタップ｜子供向け 色の名前をタップで聞ける無料ゲーム</title>
+<meta name="description" content="あか・あお・きいろ・みどり・ぴんくなど13色の大きなボタンをタップすると、色の名前がひらがなで大きく表示され、音声で読み上げます。読み上げの声は端末やブラウザに入っている日本語の音声から選べます。子供向け無料ゲーム、登録不要、スマホ・パソコンのブラウザで遊べます。">
+<meta property="og:title" content="いろのなまえタップ｜色をタップして名前を聞こう">
+<meta property="og:description" content="大きな色ボタンをタップすると、色の名前をひらがなで表示して読み上げます。声の種類も選べます。">
+<meta property="og:url" content="https://arigato-tools.com/util-iro">
+<meta property="og:image" content="https://arigato-tools.com/images/ogp-default.png">
+<meta property="og:type" content="website">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=BIZ+UDPGothic:wght@400;700&display=swap" rel="stylesheet">
+<script src="https://cdnjs.cloudflare.com/ajax/libs/qrcodejs/1.0.0/qrcode.min.js"></script>
+<link rel="stylesheet" href="/common.css">
+<style>
+html,body{overflow-x:hidden;max-width:100%}
+.kodomo-play,.kodomo-play *{-webkit-user-select:none;user-select:none;-webkit-touch-callout:none;-webkit-tap-highlight-color:transparent;touch-action:none}
+.kodomo-play{overscroll-behavior:contain}
+.big-color{border:2px solid var(--color-border);border-radius:14px;text-align:center;padding:2px;margin-bottom:2px;min-height:132px;display:flex;flex-direction:column;align-items:center;justify-content:center;background:#fff;color:#222;transition:background .2s,color .2s}
+.big-color .emoji{font-size:44px;line-height:1.2}
+.big-color .name{font-size:64px;font-weight:700;line-height:1.15}
+.big-color .example{font-size:var(--fs-l);font-weight:700;line-height:1.3;min-height:28px}
+.color-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:2px;width:100%;max-width:100%}
+.color-btn{min-height:76px;padding:2px;border:2px solid rgba(0,0,0,.25);border-radius:14px;cursor:pointer;font-size:var(--fs-l);font-weight:700;line-height:1.2}
+.color-btn:active{transform:scale(.96)}
+.color-btn.selected{outline:4px solid #222;outline-offset:-4px}
+.color-btn .c-emoji{display:block;font-size:28px;line-height:1.2}
+.ctrl{display:flex;gap:2px;flex-wrap:wrap;margin-top:2px}
+.ctrl button{flex:1;min-width:120px;min-height:52px;font-size:var(--fs-m);font-weight:700}
+.voice-row{margin-top:2px}
+.voice-row label{display:block;font-size:var(--fs-s);font-weight:700;margin-bottom:2px}
+.voice-row select{width:100%;min-height:52px;font-size:16px;padding:2px;touch-action:auto;-webkit-user-select:auto;user-select:auto}
+.voice-note{font-size:var(--fs-s);line-height:1.6;margin-top:2px;color:var(--color-text-sub)}
+.tool-desc{background:var(--color-card);border:1px solid var(--color-border);border-radius:var(--radius-card);padding:2px 2px;margin-bottom:2px;font-size:var(--fs-s);line-height:1.8;color:var(--color-text-sub);box-shadow:0 1px 4px rgba(0,0,0,.06)}
+.tool-desc h2{font-size:var(--fs-m);color:var(--color-text);margin-bottom:2px}
+.tool-desc h3{font-size:var(--fs-s);color:var(--color-text);margin:2px 0 2px}
+.tool-desc p{margin-bottom:2px}
+.tool-desc ul{padding-left:18px}
+.tool-desc li{margin-bottom:2px;overflow-wrap:anywhere}
+@media (max-width:420px){.big-color .name{font-size:52px}.color-btn{min-height:68px}}
+</style>
+</head>
+<body>
+<div class="container">
+<div id="topNavSlot"></div>
+<header><h1>🎨 いろのなまえタップ</h1><p class="subtitle">※ いろを タップして なまえを きこう</p></header>
+<div class="card">
+<div class="kodomo-play" id="playArea">
+<div class="big-color" id="bigColor" aria-live="polite">
+<div class="emoji" id="bigEmoji">🎨</div>
+<div class="name" id="bigName">いろ</div>
+<div class="example" id="bigExample">すきな いろを おしてね</div>
+</div>
+<div class="color-grid" id="colorGrid" role="group" aria-label="いろの ボタン"></div>
+</div>
+<div class="ctrl">
+<button type="button" class="btn-action" id="btnVoice" aria-pressed="true">🔊 こえ：あり</button>
+<button type="button" class="btn-action" id="btnAgain">🔁 もういちど きく</button>
+</div>
+<div class="voice-row">
+<label for="voiceSelect">こえの しゅるい（よみあげる こえ）</label>
+<select id="voiceSelect"></select>
+<div class="voice-note" id="voiceNote">こえを さがしています…</div>
+</div>
+<div class="error-msg" id="errorMsg"></div>
+</div>
+<section class="tool-desc">
+<h2>いろのなまえタップの使い方</h2>
+<p>いろのなまえタップは、あか・あお・きいろ・みどり・おれんじ・ぴんく・むらさき・ちゃいろ・しろ・くろ・はいいろ・みずいろ・きみどりの13色の大きなボタンをタップすると、その色が大きく表示され、色の名前がひらがなで出て、音声で読み上げられる子供向けの無料ゲームです。りんご、そら、ばなな、はっぱなど、その色の身近なものの例も一緒に表示するので、「あかは りんごの いろだね」と話しながら色の名前を覚えられます。アプリのインストールも登録も不要で、スマホでもパソコンでもブラウザだけで遊べます。ボタンは大きく作ってあるので、小さな子供の指でも押しやすくなっています。遊ぶ画面では長押ししても文字選択やメニューが出ず、スライドしても画面が動きません。</p>
+<h3>あそび方</h3>
+<ul>
+<li><strong>いろを タップ</strong>：色のボタンを押すと、短い音が鳴って色の名前を読み上げます。上の大きな表示もその色に変わります。</li>
+<li><strong>もういちど きく</strong>：最後に押した色の名前を、もう一度読み上げます。聞き取りにくかったときに使えます。</li>
+<li><strong>こえ：なし</strong>：読み上げを止めたいときは「こえ：あり」を押して「こえ：なし」に切り替えます。タップの短い音はそのまま鳴ります。</li>
+</ul>
+<h3>声の種類の選び方</h3>
+<p>下の「こえの しゅるい」で、読み上げる声を選べます。選べるのは、お使いのスマホやパソコン、ブラウザに入っている日本語の読み上げ音声です。端末によって入っている声の数や名前が違い、女性の声・男性の声など複数から選べることもあれば、1つだけのこともあります。声を選ぶと、その声で「こんにちは」と試し読みします。選んだ声はこの端末のブラウザに保存され、次に開いたときも同じ声になります。日本語の音声が見つからない端末では、その旨を表示し、読み上げなしで色の名前の表示だけでも遊べます。音が出ないときは、端末の音量とマナーモード（消音スイッチ）を確認してください。iPhoneでは側面の消音スイッチが入っていると、ブラウザの音声が鳴らないことがあります。</p>
+<h3>よくある質問</h3>
+<p><strong>Q. 何歳くらいから使えますか？</strong><br>色に興味を持ち始めた頃から使えます。最初は大人が「あか、どれかな？」と声をかけて一緒に探し、慣れてきたら子供が自分で押して名前を聞く使い方がおすすめです。</p>
+<p><strong>Q. 声の種類が1つしか出てきません。</strong><br>選べる声は端末やブラウザに入っている日本語音声の数で決まります。別のブラウザで開くと違う声が出てくることもあります。</p>
+<p><strong>Q. 記録は保存されますか？</strong><br>選んだ声と、こえのあり・なしの設定だけをこの端末のブラウザに保存します。名前などの個人情報は保存も送信もされません。</p>
+</section>
+<div id="qrModalSlot"></div><div id="footerSlot"></div>
+</div>
+<script src="/common.js"></script>
+<script>
+const CURRENT_TOOL_ID='util-iro';
+const COLORS=[
+{name:'あか',bg:'#e53935',fg:'#ffffff',emoji:'🍎',example:'りんごの いろ'},
+{name:'あお',bg:'#1e88e5',fg:'#ffffff',emoji:'🌊',example:'うみの いろ'},
+{name:'きいろ',bg:'#fdd835',fg:'#222222',emoji:'🍌',example:'ばななの いろ'},
+{name:'みどり',bg:'#43a047',fg:'#ffffff',emoji:'🍃',example:'はっぱの いろ'},
+{name:'おれんじ',bg:'#fb8c00',fg:'#ffffff',emoji:'🍊',example:'みかんの いろ'},
+{name:'ぴんく',bg:'#ec407a',fg:'#ffffff',emoji:'🌸',example:'さくらの いろ'},
+{name:'むらさき',bg:'#8e24aa',fg:'#ffffff',emoji:'🍇',example:'ぶどうの いろ'},
+{name:'ちゃいろ',bg:'#6d4c41',fg:'#ffffff',emoji:'🍫',example:'ちょこれーとの いろ'},
+{name:'しろ',bg:'#ffffff',fg:'#222222',emoji:'☁️',example:'くもの いろ'},
+{name:'くろ',bg:'#212121',fg:'#ffffff',emoji:'🌙',example:'よるの いろ'},
+{name:'はいいろ',bg:'#9e9e9e',fg:'#222222',emoji:'🐘',example:'ぞうの いろ'},
+{name:'みずいろ',bg:'#4fc3f7',fg:'#222222',emoji:'💧',example:'みずの いろ'},
+{name:'きみどり',bg:'#9ccc65',fg:'#222222',emoji:'🍏',example:'あおい りんごの いろ'}
+];
+let voiceOn=true,savedVoiceURI='',lastColor=null,jaVoices=[];
+try{const s=JSON.parse(localStorage.getItem('util_iro_settings')||'{}');voiceOn=s.voiceOn!==false;if(typeof s.voiceURI==='string')savedVoiceURI=s.voiceURI;}catch(e){}
+function saveSettings(){try{localStorage.setItem('util_iro_settings',JSON.stringify({voiceOn:voiceOn,voiceURI:savedVoiceURI}));}catch(e){}}
+const grid=document.getElementById('colorGrid'),bigColor=document.getElementById('bigColor');
+const bigEmoji=document.getElementById('bigEmoji'),bigName=document.getElementById('bigName'),bigExample=document.getElementById('bigExample');
+const voiceSelect=document.getElementById('voiceSelect'),voiceNote=document.getElementById('voiceNote');
+let audioCtx=null;
+function ensureAudio(){try{if(!audioCtx)audioCtx=new (window.AudioContext||window.webkitAudioContext)();if(audioCtx.state==='suspended')audioCtx.resume();return audioCtx;}catch(e){return null;}}
+function tapSound(){const ctx=ensureAudio();if(!ctx)return;const t=ctx.currentTime;const o=ctx.createOscillator(),g=ctx.createGain();o.type='sine';o.frequency.setValueAtTime(880,t);g.gain.setValueAtTime(0.0001,t);g.gain.exponentialRampToValueAtTime(0.06,t+0.015);g.gain.exponentialRampToValueAtTime(0.0001,t+0.14);o.connect(g);g.connect(ctx.destination);o.start(t);o.stop(t+0.2);}
+function currentVoice(){return jaVoices.find(v=>v.voiceURI===voiceSelect.value)||jaVoices[0]||null;}
+function speak(text){
+ if(!voiceOn)return;
+ if(!('speechSynthesis' in window)){voiceNote.textContent='この ぶらうざでは こえが つかえません。いろの なまえは がめんで みてね。';return;}
+ try{speechSynthesis.cancel();const u=new SpeechSynthesisUtterance(text);u.lang='ja-JP';u.rate=0.85;const v=currentVoice();if(v)u.voice=v;speechSynthesis.speak(u);}catch(e){}
+}
+function loadVoices(){
+ if(!('speechSynthesis' in window)){
+  voiceSelect.innerHTML='<option value="">えらべる こえが ありません</option>';voiceSelect.disabled=true;
+  voiceNote.textContent='この ぶらうざでは こえが つかえません。いろの なまえは がめんで みてね。';return;
+ }
+ const all=speechSynthesis.getVoices()||[];
+ jaVoices=all.filter(v=>(v.lang||'').toLowerCase().startsWith('ja'));
+ voiceSelect.innerHTML='';
+ if(!jaVoices.length){
+  voiceSelect.innerHTML='<option value="">にほんごの こえが みつかりません</option>';voiceSelect.disabled=true;
+  voiceNote.textContent='この たんまつでは にほんごの こえが みつかりませんでした。いろの なまえは がめんで みてね。べつの ぶらうざで ひらくと こえが でることもあります。';return;
+ }
+ voiceSelect.disabled=false;
+ jaVoices.forEach(v=>{const o=document.createElement('option');o.value=v.voiceURI;o.textContent=v.name+'（'+v.lang+'）';voiceSelect.appendChild(o);});
+ if(savedVoiceURI&&jaVoices.some(v=>v.voiceURI===savedVoiceURI))voiceSelect.value=savedVoiceURI;
+ voiceNote.textContent='こえは '+jaVoices.length+'しゅるい えらべます。えらぶと ためしに よみます。';
+}
+voiceSelect.addEventListener('change',()=>{savedVoiceURI=voiceSelect.value;saveSettings();const wasOn=voiceOn;voiceOn=true;speak('こんにちは');voiceOn=wasOn;});
+if('speechSynthesis' in window){loadVoices();speechSynthesis.onvoiceschanged=loadVoices;setTimeout(loadVoices,500);}
+COLORS.forEach(c=>{
+ const b=document.createElement('button');b.type='button';b.className='color-btn';
+ b.style.background=c.bg;b.style.color=c.fg;b.setAttribute('aria-label',c.name);
+ b.innerHTML='<span class="c-emoji" aria-hidden="true">'+c.emoji+'</span>'+c.name;
+ b.addEventListener('click',()=>{
+  tapSound();lastColor=c;
+  grid.querySelectorAll('.color-btn').forEach(x=>x.classList.remove('selected'));
+  b.classList.add('selected');
+  bigColor.style.background=c.bg;bigColor.style.color=c.fg;
+  bigEmoji.textContent=c.emoji;bigName.textContent=c.name;bigExample.textContent=c.example;
+  speak(c.name);
+ });
+ grid.appendChild(b);
+});
+const btnVoice=document.getElementById('btnVoice');
+function refreshVoiceBtn(){btnVoice.setAttribute('aria-pressed',voiceOn);btnVoice.textContent=voiceOn?'🔊 こえ：あり':'🔇 こえ：なし';}
+btnVoice.addEventListener('click',()=>{tapSound();voiceOn=!voiceOn;saveSettings();refreshVoiceBtn();if(voiceOn)speak('こえを だすよ');else if('speechSynthesis' in window)speechSynthesis.cancel();});
+document.getElementById('btnAgain').addEventListener('click',()=>{tapSound();if(lastColor)speak(lastColor.name);else speak('いろを おしてね');});
+refreshVoiceBtn();
+const playArea=document.getElementById('playArea');
+['contextmenu','dragstart','selectstart'].forEach(ev=>playArea.addEventListener(ev,e=>e.preventDefault()));
+playArea.addEventListener('touchmove',e=>e.preventDefault(),{passive:false});
+function calculateInputs(){return null;}function calculateResult(){return null;}function displayResult(){}
+function buildShareText(){return '大きな色ボタンをタップすると色の名前をひらがなで表示して読み上げる、子供向け無料ゲーム「いろのなまえタップ」';}
+function buildShareUrl(){return 'https://arigato-tools.com/util-iro';}
+function onResetExtra(){}
+</script>
+</body>
+</html>
