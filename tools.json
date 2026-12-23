@@ -71,7 +71,7 @@
   },
   {
     "id": "nisa",
-    "name": "積立NISAシミュレーター",
+    "name": "積立NISAシミュレーター（FIRE判定）",
     "url": "https://arigato-tools.com/nisa",
     "file": "nisa.html",
     "emoji": "📈",
@@ -91,23 +91,23 @@
   },
   {
     "id": "image-editor",
-    "name": "画像編集ツール",
+    "name": "無料画像編集ツール",
     "url": "https://arigato-tools.com/image-editor",
     "file": "image-editor.html",
     "emoji": "🖌️",
     "category": "util",
     "desc": "画像のリサイズ・トリミング・回転などをブラウザ上で簡単編集。登録不要・サーバー送信なし。完全無料。",
-    "yomi": "がぞうへんしゅうつーる"
+    "yomi": "むりょうがぞうへんしゅうつーる"
   },
   {
     "id": "unit-price-compare",
-    "name": "単価比較ツール",
+    "name": "コスパ比較ツール",
     "url": "https://arigato-tools.com/unit-price-compare",
     "file": "unit-price-compare.html",
     "emoji": "💴",
     "category": "calc",
     "desc": "商品の内容量と価格から単価を自動計算・比較。スーパーでどちらがお得か一目でわかる。",
-    "yomi": "たんかひかくつーる"
+    "yomi": "こすぱひかくつーる"
   },
   {
     "id": "nutrition-cospa-tool",
@@ -131,13 +131,13 @@
   },
   {
     "id": "coffee-calculator",
-    "name": "コーヒー豆とお湯計算ツール",
+    "name": "コーヒー豆は何グラム必要かな？",
     "url": "https://arigato-tools.com/coffee-calculator",
     "file": "coffee-calculator.html",
     "emoji": "☕",
     "category": "calc",
     "desc": "豆の量or欲しいコーヒーの量から必要なお湯の量を計算",
-    "yomi": "こーひーまめとおゆけいさんつーる"
+    "yomi": "こーひーまめはなんぐらむひつようかな"
   },
   {
     "id": "jikyu-calculator",
@@ -407,7 +407,7 @@
   },
   {
     "id": "fin-chiho-koumuin-nenkin",
-    "name": "地方公務員の年金制度【解説】",
+    "name": "地方公務員の年金制度",
     "url": "https://arigato-tools.com/fin-chiho-koumuin-nenkin",
     "file": "fin-chiho-koumuin-nenkin.html",
     "emoji": "🏛️",
@@ -418,7 +418,7 @@
   },
   {
     "id": "fin-nenkin-teikibin-guide",
-    "name": "ねんきん定期便の見方ガイド【解説】",
+    "name": "ねんきん定期便の見方ガイド",
     "url": "https://arigato-tools.com/fin-nenkin-teikibin-guide",
     "file": "fin-nenkin-teikibin-guide.html",
     "emoji": "✉️",
