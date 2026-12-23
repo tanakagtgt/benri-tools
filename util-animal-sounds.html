@@ -25,10 +25,14 @@
 <link rel="stylesheet" href="/common.css">
 <style>
 html,body{overflow-x:hidden;max-width:100%}
+.kodomo-play,.kodomo-play *{-webkit-user-select:none;user-select:none;-webkit-touch-callout:none;-webkit-tap-highlight-color:transparent}
+.kodomo-play{overscroll-behavior:contain}
+.animal-grid{max-height:72vh;overflow-y:auto;overscroll-behavior:contain;touch-action:pan-y;scrollbar-width:thin}
+.animal-btn{touch-action:pan-y}
 .now-playing{text-align:center;font-size:var(--fs-l);font-weight:700;min-height:34px;margin-bottom:2px}
 .now-playing .cry-big{font-size:var(--fs-xl);line-height:1.2}
 .animal-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(140px,1fr));gap:2px;width:100%;max-width:100%}
-.animal-btn{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:2px;min-height:118px;padding:2px;border:2px solid var(--color-border);border-radius:12px;background:var(--color-card);color:var(--color-text);cursor:pointer;touch-action:manipulation;-webkit-tap-highlight-color:transparent}
+.animal-btn{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:2px;min-height:118px;padding:2px;border:2px solid var(--color-border);border-radius:12px;background:var(--color-card);color:var(--color-text);cursor:pointer}
 .animal-btn:active{transform:scale(.98)}
 .animal-btn.playing{border-color:#f57c00;background:#fff3e0;box-shadow:0 0 0 2px #f57c00 inset}
 .animal-emoji{font-size:44px;line-height:1.15}
@@ -48,7 +52,7 @@ html,body{overflow-x:hidden;max-width:100%}
 <div class="container">
 <div id="topNavSlot"></div>
 <header><h1>🐾 動物の鳴き声</h1><p class="subtitle">※ 動物のボタンをタップすると、本物の鳴き声が鳴ります<br>※ いぬ・ねこ・うし・うま・らいおん・とら・いるか・くじらなど全20種</p></header>
-<div class="card">
+<div class="card kodomo-play" id="playArea">
 <div class="now-playing" id="nowPlaying" aria-live="polite">動物を選んでね</div>
 <div class="animal-grid" id="animalGrid">
 <button type="button" class="animal-btn" data-slug="dog" data-name="いぬ" data-cry="ワンワン" aria-label="いぬの鳴き声を再生"><span class="animal-emoji" aria-hidden="true">🐶</span><span class="animal-name">いぬ</span><span class="animal-cry">ワンワン</span></button>
@@ -81,7 +85,7 @@ html,body{overflow-x:hidden;max-width:100%}
 </div>
 <section class="tool-desc">
 <h2>動物の鳴き声の使い方</h2>
-<p>動物の鳴き声は、いぬ・ねこ・うし・うま・ひつじ・ぶた・にわとり・ひよこ・あひる・かえる・ぞう・らいおん・とら・さる・いるか・くじら・すずめ・はと・やぎ・おおかみの全20種の鳴き声を、大きなボタンをタップするだけで再生できる無料ツールです。音は合成音ではなく、実際に録音された本物の鳴き声を使っています。アプリのインストールも登録も不要で、スマホでもパソコンでもブラウザだけで使えます。ボタンには動物の絵文字とひらがなの名前、「ワンワン」「ニャー」のような鳴き声の言葉も書いてあるので、小さな子供でも押しやすく、動物の名前と鳴き声を一緒に覚えるのに向いています。</p>
+<p>動物の鳴き声は、いぬ・ねこ・うし・うま・ひつじ・ぶた・にわとり・ひよこ・あひる・かえる・ぞう・らいおん・とら・さる・いるか・くじら・すずめ・はと・やぎ・おおかみの全20種の鳴き声を、大きなボタンをタップするだけで再生できる無料ツールです。音は合成音ではなく、実際に録音された本物の鳴き声を使っています。アプリのインストールも登録も不要で、スマホでもパソコンでもブラウザだけで使えます。ボタンには動物の絵文字とひらがなの名前、「ワンワン」「ニャー」のような鳴き声の言葉も書いてあるので、小さな子供でも押しやすく、動物の名前と鳴き声を一緒に覚えるのに向いています。遊ぶ画面では長押ししても文字選択やメニューが出ず、スライドしてもページ全体は動きません（動物の一覧の中だけがスクロールします）。</p>
 <h3>遊び方・使い方</h3>
 <ul>
 <li><strong>鳴らす</strong>：動物のボタンをタップすると、その動物の鳴き声が1回鳴ります。再生中のボタンはオレンジ色に光り、画面の上に鳴き声の言葉が大きく表示されます。</li>
@@ -127,6 +131,9 @@ html,body{overflow-x:hidden;max-width:100%}
 <script src="/common.js"></script>
 <script>
 const CURRENT_TOOL_ID='util-animal-sounds';
+const playArea=document.getElementById('playArea');
+['contextmenu','dragstart','selectstart'].forEach(ev=>playArea.addEventListener(ev,e=>e.preventDefault()));
+playArea.addEventListener('touchmove',e=>{if(e.touches.length>1)e.preventDefault();},{passive:false});
 let currentAudio=null,currentBtn=null;
 const nowPlaying=document.getElementById('nowPlaying');
 const errorMsg=document.getElementById('errorMsg');
