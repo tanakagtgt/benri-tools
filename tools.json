@@ -5,7 +5,7 @@
     "url": "https://arigato-tools.com/util-task-manager",
     "file": "util-task-manager.html",
     "emoji": "📝",
-    "category": "util",
+    "category": "task",
     "desc": "ブラウザで保存完結。重要度×緊急度の4象限で優先順位を整理できますGoogleカレンダーへ追加可能。",
     "yomi": "たすくかんりつーる"
   },
@@ -367,7 +367,7 @@
     "url": "https://arigato-tools.com/util-gogo-shogi",
     "file": "util-gogo-shogi.html",
     "emoji": "♟️",
-    "category": "util",
+    "category": "game",
     "desc": "5×5盤・駒6枚のお手軽2人用ゲーム。スマホ1台で2人対戦、1人でも練習できる暇つぶしミニ将棋",
     "yomi": "ごごしょうぎ",
     "date": "2026-12-15"
@@ -378,7 +378,7 @@
     "url": "https://arigato-tools.com/util-gomoku",
     "file": "util-gomoku.html",
     "emoji": "⚫",
-    "category": "util",
+    "category": "game",
     "desc": "15×15盤のお手軽2人用ゲーム。スマホ1台で2人対戦、1人でも練習できる暇つぶし五目並べ",
     "yomi": "ごもくならべ",
     "date": "2026-12-15"
@@ -389,7 +389,7 @@
     "url": "https://arigato-tools.com/util-room-chat",
     "file": "util-room-chat.html",
     "emoji": "💬",
-    "category": "util",
+    "category": "task",
     "desc": "登録不要のグループチャット。部屋を作って招待URLを送るだけで、IDを知っていれば誰でも入れます",
     "yomi": "こしつちゃっと",
     "date": "2026-12-15"
@@ -400,7 +400,7 @@
     "url": "https://arigato-tools.com/util-fusen-board",
     "file": "util-fusen-board.html",
     "emoji": "📌",
-    "category": "util",
+    "category": "task",
     "desc": "登録不要のオンラインホワイトボード。部屋を作って招待URLを送るだけで、みんなで付箋を貼って共有できます",
     "yomi": "きょうゆうふせんぼーど",
     "date": "2026-12-16"
@@ -466,7 +466,7 @@
     "url": "https://arigato-tools.com/util-gantt-chart",
     "file": "util-gantt-chart.html",
     "emoji": "📊",
-    "category": "util",
+    "category": "task",
     "desc": "作業名・開始日・終了日・担当・状態から横棒の工程表を作成。遅れると困る作業の印、マイルストーン、リスク欄つき。タスク管理から取り込み可、画像・PDF出力対応。",
     "yomi": "がんとちゃーとこうていひょう",
     "date": "2026-12-22"
@@ -477,7 +477,7 @@
     "url": "https://arigato-tools.com/util-roguelike-dungeon",
     "file": "util-roguelike-dungeon.html",
     "emoji": "🏰",
-    "category": "util",
+    "category": "game",
     "desc": "5×5のマスを1つずつタップして進む一筆書きパズルローグライク。通ったマスは穴になり二度と通れません。階段までの道を残しながらハート・剣・盾・コインを回収し、敵を倒して下の階へ。倒れたら最初から。スマホ・パソコン対応。",
     "yomi": "ろーぐらいくだんじょん",
     "date": "2026-12-23"
