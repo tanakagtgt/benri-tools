@@ -25,6 +25,8 @@
 <link rel="stylesheet" href="/common.css">
 <style>
 html,body{overflow-x:hidden;max-width:100%}
+.kodomo-play,.kodomo-play *{-webkit-user-select:none;user-select:none;-webkit-touch-callout:none;-webkit-tap-highlight-color:transparent;touch-action:none}
+.kodomo-play{overscroll-behavior:contain}
 .mode-row,.range-row,.emoji-row{display:flex;gap:2px;flex-wrap:wrap;margin-bottom:2px}
 .mode-row button,.range-row button{flex:1;min-width:100px;min-height:52px;font-size:var(--fs-m);font-weight:700}
 .emoji-row button{flex:1;min-width:52px;min-height:52px;font-size:28px;line-height:1.2}
@@ -36,7 +38,7 @@ html,body{overflow-x:hidden;max-width:100%}
 .progress{height:16px;border:2px solid var(--color-border);border-radius:8px;overflow:hidden;margin-bottom:2px;background:var(--color-card)}
 .progress-bar{height:100%;width:0;background:#f57c00;transition:width .25s}
 .item-grid{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:2px;width:100%;max-width:100%}
-.item-btn{position:relative;aspect-ratio:1;min-height:64px;padding:2px;border:2px solid var(--color-border);border-radius:14px;background:var(--color-card);color:var(--color-text);cursor:pointer;touch-action:manipulation;-webkit-tap-highlight-color:transparent;font-size:44px;line-height:1.15}
+.item-btn{position:relative;aspect-ratio:1;min-height:64px;padding:2px;border:2px solid var(--color-border);border-radius:14px;background:var(--color-card);color:var(--color-text);cursor:pointer;font-size:44px;line-height:1.15}
 .item-btn:active{transform:scale(.96)}
 .item-btn.counted{border-color:#f57c00;background:#fff3e0}
 .item-btn .badge{position:absolute;top:2px;right:2px;min-width:28px;height:28px;padding:0 4px;border-radius:14px;background:#1a56db;color:#fff;font-size:var(--fs-m);font-weight:700;line-height:28px;display:none}
@@ -62,7 +64,7 @@ html,body{overflow-x:hidden;max-width:100%}
 <div class="container">
 <div id="topNavSlot"></div>
 <header><h1>🔢 すうじをかぞえる</h1><p class="subtitle">※ えを タップして かぞえてみよう<br>※ 5まで・10まで・20まで えらべます</p></header>
-<div class="card">
+<div class="card kodomo-play" id="playArea">
 <div class="mode-row" role="group" aria-label="あそびかた">
 <button type="button" id="modeCount" aria-pressed="true">じゅんばんに かぞえる</button>
 <button type="button" id="modeAdd" aria-pressed="false">タップで ふやす</button>
@@ -96,7 +98,7 @@ html,body{overflow-x:hidden;max-width:100%}
 </div>
 <section class="tool-desc">
 <h2>すうじをかぞえるの使い方</h2>
-<p>すうじをかぞえるは、りんご・ほし・いちご・さかな・くるま・はなの絵をタップしながら、数を数える練習ができる子供向けの無料ゲームです。絵を1つタップするたびに、画面の真ん中に大きな数字と読み方（いち、に、さん…）が表示され、タップした絵には何番目かが分かる数字の札が付きます。絵をタップするたびに短い音が鳴り、全部数え終わると「テッテレー」という明るい音と「できた！」の表示、星や花でお祝いするので、数え終わりが子供にもはっきり分かります。アプリのインストールも登録も不要で、スマホでもパソコンでもブラウザだけで遊べます。ボタンも絵も大きく作ってあるので、小さな子供の指でも押しやすくなっています。</p>
+<p>すうじをかぞえるは、りんご・ほし・いちご・さかな・くるま・はなの絵をタップしながら、数を数える練習ができる子供向けの無料ゲームです。絵を1つタップするたびに、画面の真ん中に大きな数字と読み方（いち、に、さん…）が表示され、タップした絵には何番目かが分かる数字の札が付きます。絵をタップするたびに短い音が鳴り、全部数え終わると「テッテレー」という明るい音と「できた！」の表示、星や花でお祝いするので、数え終わりが子供にもはっきり分かります。アプリのインストールも登録も不要で、スマホでもパソコンでもブラウザだけで遊べます。ボタンも絵も大きく作ってあるので、小さな子供の指でも押しやすくなっています。遊ぶ画面では長押ししても文字選択やメニューが出ず、スライドしても画面が動きません。</p>
 <h3>あそび方</h3>
 <ul>
 <li><strong>じゅんばんに かぞえる</strong>：並んだ絵を1つずつタップして数えます。どの絵から数えても大丈夫です。数えた絵はオレンジ色になり、数字の札が付くので、同じ絵を2回数える心配がありません。全部タップできたら完了です。</li>
@@ -230,7 +232,10 @@ function refreshButtons(){
  v.setAttribute('aria-pressed',voice);
  v.textContent=voice?'🔊 こえ：あり':'🔇 こえ：なし';
 }
-document.getElementById('modeCount').addEventListener('click',()=>{clickSound();mode='count';saveSettings();refreshButtons();newProblem();});
+document.getElementById('modeCount').addEventListener('click',()=>{clickSound();mode='count';saveSettings();const playArea=document.getElementById('playArea');
+['contextmenu','dragstart','selectstart'].forEach(ev=>playArea.addEventListener(ev,e=>e.preventDefault()));
+playArea.addEventListener('touchmove',e=>e.preventDefault(),{passive:false});
+refreshButtons();newProblem();});
 document.getElementById('modeAdd').addEventListener('click',()=>{clickSound();mode='add';saveSettings();refreshButtons();newProblem();});
 document.querySelectorAll('.range-row button').forEach(b=>b.addEventListener('click',()=>{clickSound();maxNum=Number(b.dataset.max);saveSettings();refreshButtons();newProblem();}));
 document.querySelectorAll('.emoji-row button').forEach(b=>b.addEventListener('click',()=>{clickSound();emoji=b.dataset.emoji;emojiName=b.dataset.name;saveSettings();refreshButtons();newProblem();}));
