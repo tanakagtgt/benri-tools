@@ -1,0 +1,164 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="UTF-8">
+<link rel="icon" type="image/png" sizes="32x32" href="/icons/util-hiragana-tap-32.png">
+<link rel="icon" type="image/png" sizes="192x192" href="/icons/util-hiragana-tap-192.png">
+<link rel="apple-touch-icon" href="/icons/util-hiragana-tap-180.png">
+<script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-2195458991382480" crossorigin="anonymous"></script>
+<link rel="canonical" href="https://arigato-tools.com/util-hiragana-tap">
+<script async src="https://www.googletagmanager.com/gtag/js?id=G-NXJCSR0EX1"></script>
+<script>window.dataLayer=window.dataLayer||[];function gtag(){dataLayer.push(arguments);}gtag('js',new Date());gtag('config','G-NXJCSR0EX1');</script>
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>ひらがなタップ｜子供向け ひらがな46文字とことばをタップで聞ける無料ゲーム</title>
+<meta name="description" content="ひらがな46文字の大きなボタンをタップすると、その文字が大きく表示され、単音だけを音声で読み上げます。「ことば」タブではイラスト付きの単語46件をタップして単語だけを聞けます。読み上げの声は端末やブラウザの日本語音声から選べます。子供向け無料ゲーム、登録不要。">
+<meta property="og:title" content="ひらがなタップ｜もじとことばをタップして聞こう">
+<meta property="og:description" content="「もじ」タブは単音だけ、「ことば」タブはイラスト付き単語だけを読み上げます。声の種類も選べます。">
+<meta property="og:url" content="https://arigato-tools.com/util-hiragana-tap">
+<meta property="og:image" content="https://arigato-tools.com/images/ogp-default.png">
+<meta property="og:type" content="website">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=BIZ+UDPGothic:wght@400;700&display=swap" rel="stylesheet">
+<script src="https://cdnjs.cloudflare.com/ajax/libs/qrcodejs/1.0.0/qrcode.min.js"></script>
+<link rel="stylesheet" href="/common.css">
+<style>
+html,body{overflow-x:hidden;max-width:100%}
+.kodomo-play,.kodomo-play *{-webkit-user-select:none;user-select:none;-webkit-touch-callout:none;-webkit-tap-highlight-color:transparent}
+.kodomo-play{overscroll-behavior:contain}
+.note{font-size:var(--fs-s);text-align:center;margin:2px;color:var(--color-text-sub)}
+.tabs{display:flex;gap:2px;margin:2px}
+.tabs button{flex:1;font-size:var(--fs-l);font-weight:700;padding:12px 2px;border:0;border-radius:14px;background:#e8e8e8;color:#666;cursor:pointer;touch-action:manipulation}
+.tabs button.on{background:#ef476f;color:#fff}
+.stage{background:#fff;border:4px solid #ffd166;border-radius:24px;text-align:center;padding:2px;margin:2px;min-height:190px;display:flex;flex-direction:column;align-items:center;justify-content:center;color:#333}
+.big{font-size:110px;line-height:1.05;font-weight:800;color:#ef476f}
+.word{font-size:var(--fs-xl);font-weight:700;min-height:44px;line-height:1.2}
+.hint{font-size:var(--fs-m);color:#666;min-height:20px}
+.scrollbox{max-height:55vh;overflow-y:auto;overflow-x:hidden;touch-action:pan-y;overscroll-behavior:contain;margin:2px}
+.grid{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:2px}
+.words{display:none;grid-template-columns:repeat(3,minmax(0,1fr));gap:2px}
+.grid button,.words button{border:0;border-radius:16px;background:#caf0f8;color:#123;font-size:34px;font-weight:800;padding:14px 0;cursor:pointer;touch-action:manipulation;-webkit-user-drag:none}
+.grid button:active,.words button:active{transform:scale(.96);background:#ffd166}
+.words button{background:#ffe5ec;padding:10px 2px}
+.emo{display:block;font-size:52px;line-height:1.15}
+.wname{display:block;font-size:var(--fs-l);font-weight:800}
+.ctrl{display:flex;gap:2px;flex-wrap:wrap;margin-top:2px}
+.ctrl button{flex:1;min-width:120px;min-height:52px;font-size:var(--fs-m);font-weight:700}
+.voice-row{margin-top:2px}
+.voice-row label{display:block;font-size:var(--fs-s);font-weight:700;margin-bottom:2px}
+.voice-row select{width:100%;min-height:52px;font-size:16px;padding:2px}
+.voice-note{font-size:var(--fs-s);line-height:1.6;margin-top:2px;color:var(--color-text-sub)}
+.tool-desc{background:var(--color-card);border:1px solid var(--color-border);border-radius:var(--radius-card);padding:2px 2px;margin-bottom:2px;font-size:var(--fs-s);line-height:1.8;color:var(--color-text-sub);box-shadow:0 1px 4px rgba(0,0,0,.06)}
+.tool-desc h2{font-size:var(--fs-m);color:var(--color-text);margin-bottom:2px}
+.tool-desc h3{font-size:var(--fs-s);color:var(--color-text);margin:2px 0 2px}
+.tool-desc p{margin-bottom:2px}
+.tool-desc ul{padding-left:18px}
+.tool-desc li{margin-bottom:2px;overflow-wrap:anywhere}
+</style>
+</head>
+<body>
+<div class="container">
+<div id="topNavSlot"></div>
+<header><h1>🔤 ひらがなタップ</h1><p class="subtitle">※ もじと ことばを タップして きこう</p></header>
+<div class="card">
+<div class="kodomo-play" id="playArea">
+<p class="note" id="note">もじをタップすると、こえでよむよ</p>
+<div class="tabs"><button type="button" id="tabMoji" class="on">もじ</button><button type="button" id="tabKotoba">ことば</button></div>
+<div class="stage" aria-live="polite"><div class="big" id="big">あ</div><div class="word" id="word"></div><div class="hint" id="hint"></div></div>
+<div class="scrollbox" id="scrollBox"><div class="grid" id="grid" role="group" aria-label="ひらがなの ボタン"></div><div class="words" id="words" role="group" aria-label="ことばの ボタン"></div></div>
+</div>
+<div class="ctrl">
+<button type="button" class="btn-action" id="btnVoice" aria-pressed="true">🔊 こえ：あり</button>
+<button type="button" class="btn-action" id="btnAgain">🔁 もういちど きく</button>
+</div>
+<div class="voice-row">
+<label for="voiceSelect">こえの しゅるい（よみあげる こえ）</label>
+<select id="voiceSelect"></select>
+<div class="voice-note" id="voiceNote">こえを さがしています…</div>
+</div>
+<div class="error-msg" id="errorMsg"></div>
+</div>
+<section class="tool-desc">
+<h2>ひらがなタップの使い方</h2>
+<p>ひらがなタップは、ひらがな46文字の大きなボタンをタップすると、その文字が大きく表示され、音声で読み上げられる子供向けの無料ゲームです。「もじ」タブでは文字のボタンだけを並べ、「い」を押したら「い」と単音だけを読み上げます。「ことば」タブでは、いぬ・ねこ・りんごなど、その文字から始まる単語46件をイラスト付きで並べ、絵をタップしたら単語だけを読み上げます。文字の音と、身近なことばを分けて聞けるので、「い」の音を覚えてから「いぬ」の絵で確かめる、といった使い方ができます。アプリのインストールも登録も不要で、スマホでもパソコンでもブラウザだけで遊べます。ボタンは大きく作ってあるので、小さな子供の指でも押しやすくなっています。遊ぶ画面では長押ししても文字選択やメニューが出ず、ボタン一覧の中だけがスクロールします。</p>
+<h3>あそび方</h3>
+<ul>
+<li><strong>もじ</strong>：ひらがなのボタンを押すと、短い音が鳴って、その文字の単音だけを読み上げます。上の大きな表示もその文字に変わります。</li>
+<li><strong>ことば</strong>：タブを切り替えて絵を押すと、単語だけを読み上げます。どの文字から始まることばかも一緒に表示します。</li>
+<li><strong>もういちど きく</strong>：最後に押した文字や単語を、もう一度読み上げます。</li>
+<li><strong>こえ：なし</strong>：読み上げを止めたいときは「こえ：あり」を押して切り替えます。タップの短い音はそのまま鳴ります。</li>
+</ul>
+<h3>声の種類の選び方</h3>
+<p>下の「こえの しゅるい」で、読み上げる声を選べます。選べるのは、お使いのスマホやパソコン、ブラウザに入っている日本語の読み上げ音声です。端末によって入っている声の数や名前が違い、複数から選べることもあれば、1つだけのこともあります。声を選ぶと、その声で最後に押した文字や単語を試し読みします。選んだ声はこの端末のブラウザに保存され、次に開いたときも同じ声になります。日本語の音声が見つからない端末では、その旨を表示し、読み上げなしで文字の表示だけでも遊べます。音が出ないときは、端末の音量とマナーモード（消音スイッチ）を確認してください。iPhoneでは側面の消音スイッチが入っていると、ブラウザの音声が鳴らないことがあります。</p>
+<h3>よくある質問</h3>
+<p><strong>Q. 何歳くらいから使えますか？</strong><br>文字に興味を持ち始めた頃から使えます。最初は大人が「あ、どれかな？」と声をかけて一緒に探し、慣れてきたら子供が自分で押して音を聞く使い方がおすすめです。</p>
+<p><strong>Q. 声の種類が1つしか出てきません。</strong><br>選べる声は端末やブラウザに入っている日本語音声の数で決まります。別のブラウザで開くと違う声が出てくることもあります。</p>
+<p><strong>Q. 記録は保存されますか？</strong><br>選んだ声と、こえのあり・なしの設定だけをこの端末のブラウザに保存します。名前などの個人情報は保存も送信もされません。</p>
+</section>
+<div id="qrModalSlot"></div><div id="footerSlot"></div>
+</div>
+<script src="/common.js"></script>
+<script>
+const CURRENT_TOOL_ID='util-hiragana-tap';
+// [もじ, ことば, イラスト]
+const DATA=[["あ","あめ","🍬"],["い","いぬ","🐶"],["う","うみ","🌊"],["え","えほん","📖"],["お","おにぎり","🍙"],["か","かさ","☂️"],["き","きりん","🦒"],["く","くるま","🚗"],["け","けーき","🍰"],["こ","こあら","🐨"],["さ","さかな","🐟"],["し","しか","🦌"],["す","すいか","🍉"],["せ","せんせい","🧑‍🏫"],["そ","そら","☁️"],["た","たまご","🥚"],["ち","ちょうちょ","🦋"],["つ","つき","🌙"],["て","てぶくろ","🧤"],["と","とまと","🍅"],["な","なす","🍆"],["に","にじ","🌈"],["ぬ","ぬいぐるみ","🧸"],["ね","ねこ","🐱"],["の","のりもの","🚃"],["は","はな","🌸"],["ひ","ひこうき","✈️"],["ふ","ふね","🚢"],["へ","へび","🐍"],["ほ","ほし","⭐"],["ま","まど","🪟"],["み","みかん","🍊"],["む","むし","🐛"],["め","めがね","👓"],["も","もも","🍑"],["や","やま","⛰️"],null,["ゆ","ゆき","⛄"],null,["よ","よる","🌃"],["ら","らっぱ","🎺"],["り","りんご","🍎"],["る","るーれっと","🎡"],["れ","れもん","🍋"],["ろ","ろけっと","🚀"],["わ","わに","🐊"],null,["を","ほんを よむ","📚"],null,["ん","ぱん","🍞"]];
+let mode='moji',curText='あ',voiceOn=true,savedVoiceURI='',jaVoices=[];
+try{const s=JSON.parse(localStorage.getItem('util_hiragana_tap_settings')||'{}');voiceOn=s.voiceOn!==false;if(typeof s.voiceURI==='string')savedVoiceURI=s.voiceURI;}catch(e){}
+function saveSettings(){try{localStorage.setItem('util_hiragana_tap_settings',JSON.stringify({voiceOn:voiceOn,voiceURI:savedVoiceURI}));}catch(e){}}
+const grid=document.getElementById('grid'),words=document.getElementById('words'),big=document.getElementById('big'),word=document.getElementById('word'),hint=document.getElementById('hint'),note=document.getElementById('note');
+const voiceSelect=document.getElementById('voiceSelect'),voiceNote=document.getElementById('voiceNote');
+let audioCtx=null;
+function ensureAudio(){try{if(!audioCtx)audioCtx=new (window.AudioContext||window.webkitAudioContext)();if(audioCtx.state==='suspended')audioCtx.resume();return audioCtx;}catch(e){return null;}}
+function tapSound(){const ctx=ensureAudio();if(!ctx)return;const t=ctx.currentTime;const o=ctx.createOscillator(),g=ctx.createGain();o.type='sine';o.frequency.setValueAtTime(660,t);g.gain.setValueAtTime(0.0001,t);g.gain.exponentialRampToValueAtTime(0.06,t+0.015);g.gain.exponentialRampToValueAtTime(0.0001,t+0.14);o.connect(g);g.connect(ctx.destination);o.start(t);o.stop(t+0.2);}
+function currentVoice(){return jaVoices.find(v=>v.voiceURI===voiceSelect.value)||jaVoices[0]||null;}
+function speak(text){
+ if(!voiceOn)return;
+ if(!('speechSynthesis' in window)){voiceNote.textContent='この ぶらうざでは こえが つかえません。もじは がめんで みてね。';return;}
+ try{speechSynthesis.cancel();const u=new SpeechSynthesisUtterance(text);u.lang='ja-JP';u.rate=0.85;const v=currentVoice();if(v)u.voice=v;speechSynthesis.speak(u);}catch(e){}
+}
+function say(text){curText=text;tapSound();setTimeout(()=>speak(text),160);}
+// もじタブ: 単音だけ読み上げる
+function pickMoji(d){big.textContent=d[0];big.style.color='#ef476f';word.textContent='';hint.textContent='';say(d[0]);}
+// ことばタブ: 単語だけ読み上げる
+function pickWord(d){big.textContent=d[2];word.textContent=d[1];hint.textContent='「'+d[0]+'」からはじまる ことば';say(d[1]);}
+DATA.forEach(d=>{
+ if(!d){grid.appendChild(document.createElement('div'));return;}
+ const b=document.createElement('button');b.type='button';b.textContent=d[0];b.setAttribute('aria-label',d[0]);b.addEventListener('click',()=>pickMoji(d));grid.appendChild(b);
+ const w=document.createElement('button');w.type='button';w.innerHTML='<span class="emo" aria-hidden="true">'+d[2]+'</span><span class="wname">'+d[1]+'</span>';w.setAttribute('aria-label',d[1]);w.addEventListener('click',()=>pickWord(d));words.appendChild(w);
+});
+function setMode(m){mode=m;document.getElementById('tabMoji').classList.toggle('on',m==='moji');document.getElementById('tabKotoba').classList.toggle('on',m==='kotoba');grid.style.display=m==='moji'?'grid':'none';words.style.display=m==='kotoba'?'grid':'none';note.textContent=m==='moji'?'もじをタップすると、こえでよむよ':'えをタップすると、ことばをよむよ';document.getElementById('scrollBox').scrollTop=0;tapSound();}
+document.getElementById('tabMoji').addEventListener('click',()=>setMode('moji'));
+document.getElementById('tabKotoba').addEventListener('click',()=>setMode('kotoba'));
+function loadVoices(){
+ if(!('speechSynthesis' in window)){
+  voiceSelect.innerHTML='<option value="">えらべる こえが ありません</option>';voiceSelect.disabled=true;
+  voiceNote.textContent='この ぶらうざでは こえが つかえません。もじは がめんで みてね。';return;
+ }
+ const all=speechSynthesis.getVoices()||[];
+ jaVoices=all.filter(v=>(v.lang||'').toLowerCase().startsWith('ja'));
+ voiceSelect.innerHTML='';
+ if(!jaVoices.length){
+  voiceSelect.innerHTML='<option value="">にほんごの こえが みつかりません</option>';voiceSelect.disabled=true;
+  voiceNote.textContent='この たんまつでは にほんごの こえが みつかりませんでした。もじは がめんで みてね。べつの ぶらうざで ひらくと こえが でることもあります。';return;
+ }
+ voiceSelect.disabled=false;
+ jaVoices.forEach(v=>{const o=document.createElement('option');o.value=v.voiceURI;o.textContent=v.name+'（'+v.lang+'）';voiceSelect.appendChild(o);});
+ if(savedVoiceURI&&jaVoices.some(v=>v.voiceURI===savedVoiceURI))voiceSelect.value=savedVoiceURI;
+ voiceNote.textContent='こえは '+jaVoices.length+'しゅるい えらべます。えらぶと ためしに よみます。';
+}
+voiceSelect.addEventListener('change',()=>{savedVoiceURI=voiceSelect.value;saveSettings();const wasOn=voiceOn;voiceOn=true;speak(curText);voiceOn=wasOn;});
+if('speechSynthesis' in window){loadVoices();speechSynthesis.onvoiceschanged=loadVoices;setTimeout(loadVoices,500);}
+const btnVoice=document.getElementById('btnVoice');
+function refreshVoiceBtn(){btnVoice.setAttribute('aria-pressed',voiceOn);btnVoice.textContent=voiceOn?'🔊 こえ：あり':'🔇 こえ：なし';}
+btnVoice.addEventListener('click',()=>{tapSound();voiceOn=!voiceOn;saveSettings();refreshVoiceBtn();if(voiceOn)speak('こえを だすよ');else if('speechSynthesis' in window)speechSynthesis.cancel();});
+document.getElementById('btnAgain').addEventListener('click',()=>{tapSound();setTimeout(()=>speak(curText),160);});
+refreshVoiceBtn();
+const playArea=document.getElementById('playArea');
+['contextmenu','dragstart','selectstart'].forEach(ev=>playArea.addEventListener(ev,e=>e.preventDefault()));
+function calculateInputs(){return null;}function calculateResult(){return null;}function displayResult(){}
+function buildShareText(){return 'ひらがな46文字の単音と、イラスト付き単語46件をタップで読み上げる、子供向け無料ゲーム「ひらがなタップ」';}
+function buildShareUrl(){return 'https://arigato-tools.com/util-hiragana-tap';}
+function onResetExtra(){}
+</script>
+</body>
+</html>
