@@ -37,7 +37,17 @@ html,body{overflow-x:hidden;max-width:100%}
 .char-btn.sel{border-color:#ffd54f;background:#6a1b9a}
 .char-btn.locked{opacity:.75}
 .relic-row{display:flex;gap:2px;flex-wrap:wrap;margin-bottom:2px;font-size:var(--fs-s)}
-.relic-row span{background:#4527a0;border:1px solid #7e57c2;border-radius:999px;padding:2px 8px}
+.relic-row span,.relic-row button{background:#4527a0;border:1px solid #7e57c2;border-radius:999px;padding:2px 8px;color:#fff;font-size:var(--fs-s);cursor:pointer}
+.relic-row button.sel{background:#6a1b9a;border-color:#ffd54f}
+.relic-bubble{position:relative;background:#fff8e1;color:#3e2723;border:2px solid #ffd54f;border-radius:8px;padding:8px;margin:2px 0;font-size:var(--fs-m);line-height:1.6}
+.relic-bubble:before{content:'';position:absolute;top:-10px;left:24px;border:5px solid transparent;border-bottom-color:#ffd54f}
+.relic-bubble button{float:right;background:none;border:0;font-size:var(--fs-m);cursor:pointer;color:#3e2723}
+.char-card{display:flex;flex-direction:column;gap:2px}
+.strengthen-btn{min-height:40px;background:#f57c00;color:#fff;border:0;border-radius:8px;padding:2px;cursor:pointer;font-size:var(--fs-s);font-weight:700}
+.strengthen-btn:disabled{opacity:.6;cursor:default}
+.stairs-modal{position:fixed;inset:0;background:rgba(0,0,0,.6);display:flex;align-items:center;justify-content:center;z-index:50;padding:16px}
+.stairs-box{background:#341a63;color:#fff;border:2px solid #ffd54f;border-radius:12px;padding:16px;max-width:360px;width:100%;text-align:center;font-size:var(--fs-m)}
+.stairs-box .ctrl button{min-height:52px;font-size:var(--fs-m);font-weight:700}
 .hud{display:flex;gap:2px;flex-wrap:wrap;margin-bottom:2px}
 .hud span{flex:1;min-width:82px;background:rgba(255,255,255,.1);border:1px solid #7e57c2;color:#fff;border-radius:8px;padding:2px;font-size:var(--fs-s);font-weight:700;text-align:center;white-space:nowrap}
 .hpbar{height:14px;background:#1a0b33;border:1px solid #7e57c2;border-radius:6px;overflow:hidden;margin-bottom:2px}
@@ -87,9 +97,11 @@ html,body{overflow-x:hidden;max-width:100%}
 <div class="hud" id="hud"></div>
 <div class="hpbar"><i id="hpFill"></i></div>
 <div class="relic-row" id="relicRow"></div>
+<div class="relic-bubble" id="relicBubble" style="display:none"></div>
 <div class="status-msg" id="statusMsg"></div>
 <div class="board-wrap"><div class="board" id="board"></div></div>
 <div class="shop" id="shop" style="display:none"></div>
+<div class="stairs-modal" id="stairsModal" style="display:none"><div class="stairs-box"><p>🪜 階段があります。<br>本当に入りますか？</p><div class="ctrl"><button type="button" class="btn-action" id="btnStairsYes">はい、入る</button><button type="button" class="btn-action" id="btnStairsNo">いいえ</button></div></div></div>
 <div class="log" id="log"></div>
 <p class="status-msg">👆 白枠の隣のマスをタップすると1マス進みます。離れたマスは穴になって二度と通れません。赤枠の敵をタップすると攻撃します。</p>
 <div class="ctrl">
@@ -100,7 +112,7 @@ html,body{overflow-x:hidden;max-width:100%}
 </div>
 <section class="tool-desc">
 <h2>ローグライクダンジョンの遊び方</h2>
-<p>ローグライクダンジョンは、5×5のマス目を1マスずつタップして進む一筆書きパズルローグライクです。盤面は最初から全部見えていて、各マスにはハート、剣、盾、コイン、階段、敵のどれかが置かれています。上下左右の隣のマスをタップすると1マス進み、離れたマスは穴になって二度と通れません。つまり一筆書きとは、通ったマスを再利用できない一本道を、1手ずつ作っていくことです。階段までの道を残しながら、できるだけ多くの強化マスを回収する経路設計が攻略の中心になります。階段マスに入るとすぐ次の階へ進むので、階段は最後に踏むのが基本です。ブラウザで無料で遊べて、アプリのインストールも登録も不要です。</p>
+<p>ローグライクダンジョンは、5×5のマス目を1マスずつタップして進む一筆書きパズルローグライクです。盤面は最初から全部見えていて、各マスにはハート、剣、盾、コイン、階段、敵のどれかが置かれています。上下左右の隣のマスをタップすると1マス進み、離れたマスは穴になって二度と通れません。つまり一筆書きとは、通ったマスを再利用できない一本道を、1手ずつ作っていくことです。階段までの道を残しながら、できるだけ多くの強化マスを回収する経路設計が攻略の中心になります。階段マスをタップすると「本当に入りますか？」と確認が出て、「はい、入る」を選ぶと次の階へ進みます。隠れていた階段が現れた直後の押し間違いを防ぐためで、階段は最後に踏むのが基本です。ブラウザで無料で遊べて、アプリのインストールも登録も不要です。</p>
 <h3>操作とルール</h3>
 <ul>
 <li><strong>移動</strong>：白枠で示される上下左右の隣のマスをタップすると1マス進みます。斜めには進めません。離れたマスは穴になり、二度と通れません。</li>
@@ -120,7 +132,7 @@ html,body{overflow-x:hidden;max-width:100%}
 <p>黄色い◆が付いた敵は特殊な敵です。50階版では26階以降に出ます。タップ（攻撃できない位置では詳細表示）や長押しで能力を確認できます。倒すと体力が回復する敵、体力が多く硬い敵、反撃が強い敵、盾を壊してダメージを通す敵がいます。その分、ドロップは少し良くなります。</p>
 <p>キャラクターは全8種で、初期の旅人以外は持ち越しコイン400枚で解放できます。旅人は最大体力と攻撃+20%、守り手は盾を持っている間ダメージ1.5倍、剣客は25%で会心2倍、踊り手は移動後に左右の敵へ50%ダメージ、荒くれは盤面作り直しで失った体力の50%分攻撃アップ、術師は攻撃した敵の周囲にも50%ダメージ、祈り手は30回行動ごとに最大体力3%回復と盾補充、覇者は敵を倒すたび最大体力と攻撃+1と、進め方が変わります。キャラクターを選ぶと次の冒険から反映されます（1階ではその場で切り替わります）。</p>
 <h3>ショップと武器・レリック</h3>
-<p>ショップは5階、15階、25階、35階、45階のあとに開きます。商品はポーション、武器2種、レリック6種の計9点で、複数選んでまとめて買えます。ポーションは20コインで、最大体力の50%回復します。武器の価格は5階後のショップで30コイン、15階後で50コインと深い階ほど上がります。斧は攻撃ボーナスが高く使用60回、剣は攻撃+4・使用60回、槍は攻撃+5・使用60回・射程2で離れた敵からは反撃を受けず、弓は攻撃+4・使用20回・射程3でダメージ約90%です（数値は5階後のショップ）。使い切ると壊れてボーナスが消えます。レリックは全21種で価格は50・70・100コイン、持っているだけで効くお守りです。盾の上限が1増えるものが複数種あるほか、二回攻撃、移動後の周囲攻撃、作り直し時の攻撃上昇、撃破時回復、会心、ドロップ強化などがあり、買う前に効果が表示されます。ショップには毎回ランダムに6種並び、上限まで持っているものは出ません。5階・10階・15階などの節目階は盾マスが多い盾テーマで、強い敵も出ます。攻撃力は伸びやすい一方、体力回復と盾の回し方が生存を決めます。難易度はチュートリアル10階、かんたん30階、ふつう50階から選べます。体力が0になると倒れて最初からです。最高到達階と持ち越しコインはこの端末のブラウザに保存されます。</p>
+<p>ショップは5階、15階、25階、35階、45階のあとに開きます。商品はポーション、武器2種、レリック6種の計9点で、複数選んでまとめて買えます。ポーションは20コインで、最大体力の50%回復します。武器の価格は5階後のショップで30コイン、15階後で50コインと深い階ほど上がります。斧は攻撃ボーナスが高く使用60回、剣は攻撃+4・使用60回、槍は攻撃+5・使用60回・射程2で離れた敵からは反撃を受けず、弓は攻撃+4・使用20回・射程3でダメージ約90%です（数値は5階後のショップ）。使い切ると壊れてボーナスが消えます。レリックは全21種で価格は50・70・100コイン、持っているだけで効くお守りです。持っているレリックをタップすると、吹き出しで名前と効果を確認できます。後半に買ったレリックも同じように確認できます。盾の上限が1増えるものが複数種あるほか、二回攻撃、移動後の周囲攻撃、作り直し時の攻撃上昇、撃破時回復、会心、ドロップ強化などがあり、買う前に効果が表示されます。ショップには毎回ランダムに6種並び、上限まで持っているものは出ません。コインが余ったら、ショップの「強化・入れ替え」で攻撃強化・体力強化・盾補充を繰り返し買ったり、レリックの並びを入れ替えたりできます（使うたびに少しずつ値上がりします）。キャラクターは持ち越しコインで強化もでき、1レベルごとに最大体力+4・攻撃+2が次の冒険から付きます（最大Lv5、費用は150コインから段階的に上がります）。5階・10階・15階などの節目階は盾マスが多い盾テーマで、強い敵も出ます。攻撃力は伸びやすい一方、体力回復と盾の回し方が生存を決めます。難易度はチュートリアル10階、かんたん30階、ふつう50階から選べます。体力が0になると倒れて最初からです。最高到達階と持ち越しコインはこの端末のブラウザに保存されます。</p>
 <h3>よくある質問</h3>
 <p><strong>Q. 敵を倒さずに階段を踏んでもいいですか？</strong><br>踏めます。ただしドロップと成長を逃すので、体力と盾に余裕があるときは倒す方が得です。</p>
 <p><strong>Q. 全部のマスを回収できません。</strong><br>盤面の形によっては全マス回収が不可能な階もあります。どの領域を捨てるか選ぶのもこのゲームの駆け引きです。</p>
@@ -130,7 +142,7 @@ html,body{overflow-x:hidden;max-width:100%}
 </div>
 <script src="/common.js"></script>
 <script>
-const CURRENT_TOOL_ID='util-roguelike-dungeon';const STORAGE_KEY='util_roguelike_best';const COIN_KEY='util_roguelike_coins';const CHAR_KEY='util_roguelike_char';const UNLOCK_KEY='util_roguelike_unlocked';
+const CURRENT_TOOL_ID='util-roguelike-dungeon';const STORAGE_KEY='util_roguelike_best';const COIN_KEY='util_roguelike_coins';const CHAR_KEY='util_roguelike_char';const UNLOCK_KEY='util_roguelike_unlocked';const LEVEL_KEY='util_roguelike_char_levels';
 const CHARACTERS=[
  {id:'traveler',face:'🧙',name:'旅人',cost:0,desc:'最大体力と攻撃+20%。',apply(){player.maxhp=player.hp=Math.round(player.maxhp*1.2);player.atk=Math.round(player.atk*1.2);player.relicNames.push('📘 旅人の心得');}},
  {id:'guardian',face:'🛡',name:'守り手',cost:400,desc:'盾を持っている間、ダメージ1.5倍。',apply(){player.charEffect='shieldDmg';player.relicNames.push('🛡 守り手の心得');}},
@@ -150,6 +162,38 @@ const SPECIALS={
 function wallet(){return parseInt(localStorage.getItem(COIN_KEY)||'0',10)||0;}
 function unlockedChars(){try{return JSON.parse(localStorage.getItem(UNLOCK_KEY)||'["traveler"]');}catch(e){return ['traveler'];}}
 function selectedChar(){const id=localStorage.getItem(CHAR_KEY)||'traveler';return CHARACTERS.find(c=>c.id===id&&unlockedChars().includes(id))||CHARACTERS[0];}
+function charLevels(){try{return JSON.parse(localStorage.getItem(LEVEL_KEY)||'{}');}catch(e){return {};}}
+function charLevel(id){return Math.min(5,charLevels()[id]||0);}
+function strengthenCost(lv){return 150*(lv+1);}
+const RELIC_DESC={
+'❤ 命のレリック':'最大体力と体力が、買った時点の最大体力の10%（最低10）増えます。',
+'💗 回復のレリック':'ハートマスの効果が50%増えます（重ねがけ可）。',
+'🪙 商人のレリック':'コインマスと敵ドロップのコインが50%増えます（重ねがけ可）。',
+'⚔ 守りのレリック':'盾を持っている間、攻撃力が上がります（重ねがけ可）。',
+'🛡 鉄壁のレリック':'盾なしで受ける反撃ダメージが2減ります（最低1、重ねがけ可）。',
+'🔄 巻き戻しのレリック':'盤面を作り直す体力コストが半分になります。',
+'🪞 二撃のレリック':'攻撃時、25%の確率で60%の追撃をします（重ねがけで最大50%、上限2個）。',
+'🌀 旋風のレリック':'移動後、上下左右の敵に攻撃力30%のダメージを与えます（重ねがけ可、上限2個）。',
+'🔥 再起のレリック':'盤面を作り直すたび、攻撃力が2上がります（重ねがけ可、上限3個）。',
+'🩸 吸命のレリック':'敵を倒すたび、最大体力の3%回復します（重ねがけ可、上限3個）。',
+'💥 会心のレリック':'攻撃時、20%の確率でダメージが1.5倍になります（重ねがけで最大40%、上限2個）。',
+'🗡 研磨のレリック':'剣マスの攻撃上昇が50%増えます（重ねがけ可、上限2個）。',
+'🛡 盾鍛冶のレリック':'盾が満タンのときに盾マスを取ると、最大体力の増加が2倍になります（重ねがけ可、上限2個）。',
+'🎁 幸運のレリック':'敵ドロップの数値が50%増えます（重ねがけ可、上限2個）。',
+'🧪 薬師のレリック':'ポーションの回復量が最大体力の50%から75%になります。',
+'🧰 匠のレリック':'攻撃時、50%の確率で武器の使用回数が減りません。',
+'🌅 初撃のレリック':'各階で最初の攻撃ダメージが2倍になります。',
+'🪜 祝福のレリック':'階段を降りるたび、最大体力の10%回復しコイン10枚を得ます（重ねがけ可、上限2個）。',
+'✚ 守護盾のレリック':'盾の上限が1増えて、盾も1つ補充されます。',
+'🧤 盾手袋のレリック':'盾の上限が1増えて、盾も1つ補充されます。',
+'🛡 盾袋のレリック':'盾の上限が1増えて、盾も1つ補充されます。'};
+function relicDesc(name){
+ if(RELIC_DESC[name])return RELIC_DESC[name];
+ const ch=CHARACTERS.find(c=>name.includes(c.name+'の心得'));
+ if(ch)return ch.desc;
+ return '持っているだけで効くお守りです。';
+}
+let selectedRelic=null,pendingStairs=null,shopRelicPool=[];
 const N=5;
 const ENEMY_FACES=['👺','👹','💀','🦇','🐀','🟢','🧌','👾'];
 let cells,player,floor,totalFloors,logs,gameOver,cleared,inShop,shopItems,killsThisFloor,firstStrikeReady;
@@ -347,6 +391,11 @@ function tapCell(x,y){
  if(c.type==='enemy'&&c.special&&!attackable(x,y)){log('◆ '+SPECIALS[c.special].name+'：'+SPECIALS[c.special].desc+'（体力'+c.hp+'・攻撃'+c.atk+'）');render();return;}
  if(attackable(x,y)){attack(x,y);return;}
  if(!movable(x,y))return;
+ if(c.type==='stairs'){pendingStairs={x,y};document.getElementById('stairsModal').style.display='flex';return;}
+ moveTo(x,y);
+}
+function moveTo(x,y){
+ const c=cells[idx(x,y)];
  cells[idx(player.x,player.y)]={type:'hole'};
  player.x=x;player.y=y;
  applyCell(c);
@@ -473,6 +522,31 @@ function descend(){
  if(clearedFloor%10===5){openShop();return;}
  genFloor();
 }
+function pickItems(arr,n){const c=[...arr],o=[];while(o.length<n&&c.length)o.push(c.splice(rnd(0,c.length-1),1)[0]);return o;}
+function availableRelicPool(excludeNames){
+ return shopRelicPool.filter(it=>{
+  if(excludeNames&&excludeNames.includes(it.name))return false;
+  if(it.name.includes('巻き戻し')&&player.relics.refresh)return false;
+  if(it.id&&player.relics[it.id]>=(it.max||1))return false;
+  return true;
+ });
+}
+function rerollShopRelics(){
+ const unsold=shopItems.filter(it=>it.cat==='✨ レリック'&&!it.sold);
+ const firstIdx=shopItems.findIndex(it=>it.cat==='✨ レリック'&&!it.sold);
+ let pool=availableRelicPool(unsold.map(it=>it.name));
+ if(pool.length<6)pool=availableRelicPool();
+ const fresh=pickItems(pool,6).map(it=>({...it,cat:'✨ レリック',selected:false,sold:false}));
+ shopItems=shopItems.filter(it=>!(it.cat==='✨ レリック'&&!it.sold));
+ const insertAt=firstIdx<0?shopItems.length:Math.min(firstIdx,shopItems.length);
+ shopItems.splice(insertAt,0,...fresh);
+}
+function buyService(i){
+ const it=shopItems[i];if(!it||!it.service)return;
+ if(player.coins<it.price){log('コインが足りない。');render();return;}
+ player.coins-=it.price;it.buy();it.price+=it.step;
+ render();
+}
 function openShop(){
  inShop=true;
  const tier=floor<=6?0:floor<=16?1:floor<=26?2:floor<=36?3:4;
@@ -513,18 +587,21 @@ function openShop(){
   {id:'shieldGlove',max:1,name:'🧤 盾手袋のレリック',desc:'盾の上限が1増えて、盾も1つ補充されます。',price:50,buy(){player.relics.shieldGlove++;player.shieldMax++;player.shield++;log('🧤 盾の上限が'+player.shieldMax+'になった。');}},
   {id:'shieldBag',max:1,name:'🛡 盾袋のレリック',desc:'盾の上限が1増えて、盾も1つ補充されます。',price:70,buy(){player.relics.shieldBag++;player.shieldMax++;player.shield++;log('🛡 盾の上限が'+player.shieldMax+'になった。');}}
  );
- const pick=(arr,n)=>{const c=[...arr],o=[];while(o.length<n&&c.length)o.push(c.splice(rnd(0,c.length-1),1)[0]);return o;};
- const availableRelics=relicPool.filter(it=>{
-  if(it.name.includes('巻き戻し')&&player.relics.refresh)return false;
-  if(it.id&&player.relics[it.id]>=(it.max||1))return false;
-  return true;
- });
- shopItems=[
-  {name:'🧪 ポーション',desc:'体力を最大体力の'+Math.round((0.5+0.25*player.relics.potionBoost)*100)+'%（今回は'+heal+'）回復します。',price:20,buy(){const v=Math.ceil(player.maxhp*(0.5+0.25*player.relics.potionBoost));player.hp=Math.min(player.maxhp,player.hp+v);log('🧪 体力が'+v+'回復した。');}},
-  ...pick(weapons,2),
-  ...pick(availableRelics,6)
+ shopRelicPool=relicPool;
+ const availableRelics=availableRelicPool();
+ const services=[
+  {service:true,step:40,name:'💪 攻撃強化',desc:'攻撃力が5上がります。繰り返し買えます（買うたび+40コイン）。',price:80,buy(){player.atk+=5;log('💪 攻撃力が5上がった。（攻撃 '+effAtk()+'）');}},
+  {service:true,step:40,name:'❤ 体力強化',desc:'最大体力と体力が20増えます。繰り返し買えます（買うたび+40コイン）。',price:80,buy(){player.maxhp+=20;player.hp+=20;log('❤ 最大体力と体力が20増えた。');}},
+  {service:true,step:30,name:'🛡 盾補充',desc:'盾を上限まで補充します。繰り返し買えます（買うたび+30コイン）。',price:60,buy(){player.shield=player.shieldMax;log('🛡 盾を上限まで補充した。（'+player.shield+'/'+player.shieldMax+'）');}},
+  {service:true,step:50,name:'🔀 レリック入れ替え',desc:'まだ買っていないレリックの並びを新しい6種に入れ替えます。繰り返し使えます（使うたび+50コイン）。',price:100,buy(){rerollShopRelics();log('🔀 レリックの並びを入れ替えた。');}}
  ];
- shopItems.forEach((it,i)=>{it.cat=i===0?'🧪 回復':i<=2?'⚔ 武器':'✨ レリック';it.selected=false;});
+ shopItems=[
+  {cat:'🧪 回復',name:'🧪 ポーション',desc:'体力を最大体力の'+Math.round((0.5+0.25*player.relics.potionBoost)*100)+'%（今回は'+heal+'）回復します。',price:20,buy(){const v=Math.ceil(player.maxhp*(0.5+0.25*player.relics.potionBoost));player.hp=Math.min(player.maxhp,player.hp+v);log('🧪 体力が'+v+'回復した。');}},
+  ...pickItems(weapons,2).map(it=>({...it,cat:'⚔ 武器'})),
+  ...pickItems(availableRelics,6).map(it=>({...it,cat:'✨ レリック'})),
+  ...services.map(it=>({...it,cat:'💪 強化・入れ替え'}))
+ ];
+ shopItems.forEach(it=>{it.selected=false;});
  log('ショップが開いた。商品を選んでまとめて買おう。');
 }
 function buyItem(i){
@@ -573,8 +650,11 @@ function init(total){
  player={x:0,y:0,hp:24,maxhp:24,atk:6,coins:50,shield:0,shieldMax:1,relicNames:[],
   weapon:{name:'素手',bonus:0,range:1,uses:Infinity},charEffect:'',actionCount:0,relics:{heart:0,coin:0,shieldAtk:0,guard:0,refresh:0,double:0,surround:0,refreshAtk:0,killHeal:0,crit:0,swordBoost:0,shieldBoost:0,dropBoost:0,potionBoost:0,weaponKeep:0,firstStrike:0,stairsBonus:0,shieldCross:0,shieldGlove:0,shieldBag:0}};
  const ch=selectedChar();player.char=ch;ch.apply();
+ const lv=charLevel(ch.id);
+ if(lv>0){player.maxhp+=lv*4;player.hp+=lv*4;player.atk+=lv*2;}
  genFloor();
- log(ch.face+' '+ch.name+'でダンジョンに入った。全'+totalFloors+'階。白枠のマスをタップして進もう。');
+ log(ch.face+' '+ch.name+(lv>0?' Lv'+lv:'')+'でダンジョンに入った。全'+totalFloors+'階。白枠のマスをタップして進もう。');
+ selectedRelic=null;pendingStairs=null;
  render();
 }
 const CELL_VIEW={
@@ -586,9 +666,10 @@ function renderChars(){
  const un=unlockedChars(),sel=selectedChar();
  box.innerHTML='<h3>キャラクター（持ち越しコイン '+wallet()+'枚）</h3><div class="char-grid">'+
   CHARACTERS.map(c=>{
-   const open=un.includes(c.id);
-   return '<button type="button" class="char-btn'+(sel.id===c.id?' sel':'')+(open?'':' locked')+'" data-char="'+c.id+'">'+c.face+' '+c.name+'<br>'+c.desc+'<br><strong>'+(open?(sel.id===c.id?'選択中':'選択する'):c.cost+'コインで解放')+'</strong></button>';
-  }).join('')+'</div>';
+   const open=un.includes(c.id),lv=charLevel(c.id);
+   const strengthen=open?(lv>=5?'<button type="button" class="strengthen-btn" disabled>強化 MAX Lv5</button>':'<button type="button" class="strengthen-btn" data-strengthen="'+c.id+'">強化 Lv'+lv+'→'+(lv+1)+'（'+strengthenCost(lv)+'コイン）</button>'):'';
+   return '<div class="char-card"><button type="button" class="char-btn'+(sel.id===c.id?' sel':'')+(open?'':' locked')+'" data-char="'+c.id+'">'+c.face+' '+c.name+(lv>0?' Lv'+lv:'')+'<br>'+c.desc+'<br><strong>'+(open?(sel.id===c.id?'選択中':'選択する'):c.cost+'コインで解放')+'</strong></button>'+strengthen+'</div>';
+  }).join('')+'</div><p style="font-size:var(--fs-s)">強化は1レベルごとに最大体力+4・攻撃+2（最大Lv5）。持ち越しコインを使います。</p>';
  box.querySelectorAll('[data-char]').forEach(b=>b.addEventListener('click',()=>{
   const c=CHARACTERS.find(v=>v.id===b.dataset.char);const un2=unlockedChars();
   if(!un2.includes(c.id)){
@@ -601,12 +682,33 @@ function renderChars(){
   if(floor===1&&!gameOver&&!cleared){init(totalFloors);log(c.face+' '+c.name+'に切り替えた。');render();}
   else{log(c.face+' '+c.name+'を選んだ。次の冒険から反映されます。');render();}
  }));
+ box.querySelectorAll('[data-strengthen]').forEach(b=>b.addEventListener('click',()=>{
+  const c=CHARACTERS.find(v=>v.id===b.dataset.strengthen);
+  const lv=charLevel(c.id);
+  if(lv>=5)return;
+  const cost=strengthenCost(lv);
+  if(wallet()<cost){log('持ち越しコインが足りない。（必要'+cost+'枚）');render();return;}
+  localStorage.setItem(COIN_KEY,String(wallet()-cost));
+  const levels=charLevels();levels[c.id]=lv+1;localStorage.setItem(LEVEL_KEY,JSON.stringify(levels));
+  if(player.char&&player.char.id===c.id&&!gameOver&&!cleared){player.maxhp+=4;player.hp+=4;player.atk+=2;}
+  log(c.face+' '+c.name+'をLv'+(lv+1)+'に強化した！ 最大体力+4・攻撃+2。');
+  render();
+ }));
 }
 function render(){
  renderChars();
  document.getElementById('floorLab').textContent=floor+' / '+totalFloors+'階';
- document.getElementById('relicRow').innerHTML='<span>'+player.char.face+' '+player.char.name+'</span>'+
-  (player.relicNames.length?player.relicNames.map(n=>'<span>'+n+'</span>').join(''):'<span>レリックなし</span>');
+ const allRelics=[player.char.face+' '+player.char.name+'の心得',...player.relicNames.filter(n=>!n.includes(player.char.name+'の心得'))];
+ document.getElementById('relicRow').innerHTML=allRelics.map((n,i)=>'<button type="button" data-relic="'+i+'" class="'+(selectedRelic===n?'sel':'')+'">'+n+'</button>').join('')+(player.relicNames.length?'':'<span>レリックなし</span>');
+ document.querySelectorAll('[data-relic]').forEach(b=>b.addEventListener('click',()=>{
+  const n=allRelics[parseInt(b.dataset.relic,10)];
+  selectedRelic=(selectedRelic===n?null:n);
+  render();
+ }));
+ const bubble=document.getElementById('relicBubble');
+ if(selectedRelic){bubble.style.display='block';bubble.innerHTML='<button type="button" id="relicBubbleClose" aria-label="閉じる">✕</button><strong>'+selectedRelic+'</strong><br>'+relicDesc(selectedRelic);
+  document.getElementById('relicBubbleClose').addEventListener('click',()=>{selectedRelic=null;render();});
+ }else{bubble.style.display='none';bubble.innerHTML='';}
  const best=localStorage.getItem(STORAGE_KEY)||'—';
  document.getElementById('hud').innerHTML=
   '<span>🏰 '+floor+'/'+totalFloors+'階</span><span>❤ '+player.hp+'/'+player.maxhp+'</span>'+
@@ -652,11 +754,12 @@ function render(){
   const selTotal=shopItems.filter(it=>it.selected&&!it.sold).reduce((a,it)=>a+it.price,0);
   shop.innerHTML='<h3>🛒 ショップ（所持コイン '+player.coins+'枚）</h3>'+
    cats.map(cat=>'<div class="shop-cat"><h4>'+cat+'</h4>'+
-    shopItems.map((it,i)=>it.cat!==cat?'':'<div class="shop-item"><label><input type="checkbox" data-sel="'+i+'"'+(it.selected?' checked':'')+(it.sold?' disabled':'')+'><span><strong>'+it.name+'</strong>（'+it.price+'コイン）<br>'+(it.desc||'')+'</span></label>'+(it.sold?'<span>売り切れ</span>':'')+'</div>').join('')+
+    shopItems.map((it,i)=>it.cat!==cat?'':it.service?'<div class="shop-item"><span><strong>'+it.name+'</strong>（'+it.price+'コイン）<br>'+(it.desc||'')+'</span><button type="button" class="btn-action" data-service="'+i+'">買う</button></div>':'<div class="shop-item"><label><input type="checkbox" data-sel="'+i+'"'+(it.selected?' checked':'')+(it.sold?' disabled':'')+'><span><strong>'+it.name+'</strong>（'+it.price+'コイン）<br>'+(it.desc||'')+'</span></label>'+(it.sold?'<span>売り切れ</span>':'')+'</div>').join('')+
     '</div>').join('')+
    '<div class="shop-total">選択合計 '+selTotal+'コイン</div>'+
    '<div class="ctrl"><button type="button" class="btn-action" id="btnBuySel">選んだ商品をまとめて買う</button><button type="button" class="btn-action" id="btnNext">次の階へ（'+floor+'階）</button></div>';
   shop.querySelectorAll('[data-sel]').forEach(cb=>cb.addEventListener('change',()=>{shopItems[parseInt(cb.dataset.sel,10)].selected=cb.checked;render();}));
+  shop.querySelectorAll('[data-service]').forEach(b=>b.addEventListener('click',()=>buyService(parseInt(b.dataset.service,10))));
   document.getElementById('btnBuySel').addEventListener('click',buySelected);
   document.getElementById('btnNext').addEventListener('click',closeShop);
  }else{shop.style.display='none';shop.innerHTML='';}
@@ -668,8 +771,17 @@ document.getElementById('btnRefresh').addEventListener('click',refresh);
 document.getElementById('btnRefreshTop').addEventListener('click',refresh);
 document.getElementById('btnMenu').addEventListener('click',()=>{document.getElementById('charBox').scrollIntoView({behavior:'smooth',block:'center'});log('MENU：キャラクターと難易度を選べます。');render();});
 document.getElementById('btnRestart').addEventListener('click',()=>init());
+document.getElementById('btnStairsYes').addEventListener('click',()=>{
+ document.getElementById('stairsModal').style.display='none';
+ if(pendingStairs){const p=pendingStairs;pendingStairs=null;moveTo(p.x,p.y);}
+});
+document.getElementById('btnStairsNo').addEventListener('click',()=>{
+ document.getElementById('stairsModal').style.display='none';
+ pendingStairs=null;log('階段には入らなかった。');render();
+});
 document.addEventListener('keydown',ev=>{
  const dirs={arrowup:[0,-1],w:[0,-1],arrowdown:[0,1],s:[0,1],arrowleft:[-1,0],a:[-1,0],arrowright:[1,0],d:[1,0]};
+ if(pendingStairs)return;
  const d=dirs[ev.key.toLowerCase()];if(!d)return;
  ev.preventDefault();
  const x=player.x+d[0],y=player.y+d[1];
