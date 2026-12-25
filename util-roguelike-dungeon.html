@@ -51,6 +51,7 @@ html,body{overflow-x:hidden;max-width:100%}
 .stairs-box .ctrl button{min-height:52px;font-size:var(--fs-m);font-weight:700}
 .hud{display:flex;flex-direction:column;gap:2px;margin-bottom:2px;background:rgba(255,255,255,.08);border:1px solid #7e57c2;border-radius:8px;padding:2px}
 .hud .hud-line{color:#fff;font-size:var(--fs-m);font-weight:700;line-height:1.5;padding:2px 8px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.hud .hud-row{display:flex;gap:2px}.hud .hud-row .hud-line{flex:1 1 0;min-width:0}
 .hud .hud-refresh{display:block;width:100%;min-height:48px;background:#f57c00;color:#fff;border:0;border-radius:8px;padding:2px 8px;font-size:var(--fs-m);font-weight:700;text-align:left;cursor:pointer}
 .hud .hud-refresh:active{background:#e65100}
 .hud .hud-refresh:disabled{opacity:.55;cursor:default}
@@ -719,10 +720,8 @@ function render(){
  const canRefresh=!gameOver&&!cleared&&!inShop&&player.hp>refreshCost();
  document.getElementById('hud').innerHTML=
   '<div class="hud-line">🏰 '+floor+'/'+totalFloors+'階</div>'+
-  '<div class="hud-line">❤ '+player.hp+'/'+player.maxhp+'</div>'+
-  '<div class="hud-line">⚔ 攻撃'+effAtk()+'</div>'+
-  '<div class="hud-line">🛡 盾'+player.shield+'/'+player.shieldMax+'</div>'+
-  '<div class="hud-line">🪙 '+player.coins+'</div>'+
+  '<div class="hud-row"><div class="hud-line">❤ '+player.hp+'/'+player.maxhp+'</div><div class="hud-line">⚔ 攻撃'+effAtk()+'</div></div>'+
+  '<div class="hud-row"><div class="hud-line">🛡 盾'+player.shield+'/'+player.shieldMax+'</div><div class="hud-line">🪙 '+player.coins+'</div></div>'+
   '<div class="hud-line">武器 '+player.weapon.name+(player.weapon.uses===Infinity?'':'（残り'+player.weapon.uses+'）')+'</div>'+
   '<button type="button" class="hud-refresh" id="btnRefreshHud"'+(canRefresh?'':' disabled')+'>🔄 作り直し 体力'+refreshCost()+'（この階'+(refreshCountThisFloor+1)+'回目）</button>'+
   '<div class="hud-line">最高 '+best+'階</div>';
