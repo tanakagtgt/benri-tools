@@ -39,17 +39,21 @@ html,body{overflow-x:hidden;max-width:100%}
 .relic-row{display:flex;gap:2px;flex-wrap:wrap;margin-bottom:2px;font-size:var(--fs-s)}
 .relic-row span,.relic-row button{background:#4527a0;border:1px solid #7e57c2;border-radius:999px;padding:2px 8px;color:#fff;font-size:var(--fs-s);cursor:pointer}
 .relic-row button.sel{background:#6a1b9a;border-color:#ffd54f}
-.relic-bubble{position:relative;background:#fff8e1;color:#3e2723;border:2px solid #ffd54f;border-radius:8px;padding:8px;margin:2px 0;font-size:var(--fs-m);line-height:1.6}
-.relic-bubble:before{content:'';position:absolute;top:-10px;left:24px;border:5px solid transparent;border-bottom-color:#ffd54f}
-.relic-bubble button{float:right;background:none;border:0;font-size:var(--fs-m);cursor:pointer;color:#3e2723}
+.relic-wrap{position:relative;margin-bottom:2px}
+.relic-tooltip{position:relative;background:#fff8e1;color:#3e2723;border:2px solid #ffd54f;border-radius:8px;padding:8px;margin:2px 0;font-size:var(--fs-m);line-height:1.6;box-shadow:0 4px 14px rgba(0,0,0,.45);z-index:5}
+.relic-tooltip:before{content:'';position:absolute;top:-10px;left:24px;border:5px solid transparent;border-bottom-color:#ffd54f}
+.relic-tooltip button{float:right;background:none;border:0;font-size:var(--fs-m);cursor:pointer;color:#3e2723;min-width:40px;min-height:40px}
 .char-card{display:flex;flex-direction:column;gap:2px}
 .strengthen-btn{min-height:40px;background:#f57c00;color:#fff;border:0;border-radius:8px;padding:2px;cursor:pointer;font-size:var(--fs-s);font-weight:700}
 .strengthen-btn:disabled{opacity:.6;cursor:default}
 .stairs-modal{position:fixed;inset:0;background:rgba(0,0,0,.6);display:flex;align-items:center;justify-content:center;z-index:50;padding:16px}
 .stairs-box{background:#341a63;color:#fff;border:2px solid #ffd54f;border-radius:12px;padding:16px;max-width:360px;width:100%;text-align:center;font-size:var(--fs-m)}
 .stairs-box .ctrl button{min-height:52px;font-size:var(--fs-m);font-weight:700}
-.hud{display:flex;gap:2px;flex-wrap:wrap;margin-bottom:2px}
-.hud span{flex:1;min-width:82px;background:rgba(255,255,255,.1);border:1px solid #7e57c2;color:#fff;border-radius:8px;padding:2px;font-size:var(--fs-s);font-weight:700;text-align:center;white-space:nowrap}
+.hud{display:flex;flex-direction:column;gap:2px;margin-bottom:2px;background:rgba(255,255,255,.08);border:1px solid #7e57c2;border-radius:8px;padding:2px}
+.hud .hud-line{color:#fff;font-size:var(--fs-m);font-weight:700;line-height:1.5;padding:2px 8px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.hud .hud-refresh{display:block;width:100%;min-height:48px;background:#f57c00;color:#fff;border:0;border-radius:8px;padding:2px 8px;font-size:var(--fs-m);font-weight:700;text-align:left;cursor:pointer}
+.hud .hud-refresh:active{background:#e65100}
+.hud .hud-refresh:disabled{opacity:.55;cursor:default}
 .hpbar{height:14px;background:#1a0b33;border:1px solid #7e57c2;border-radius:6px;overflow:hidden;margin-bottom:2px}
 .hpbar i{display:block;height:100%;background:linear-gradient(90deg,#ef5350,#ffca28);transition:width .15s}
 .board-wrap{width:100%;max-width:min(520px,100%);margin:0 auto;overflow:hidden}
@@ -96,8 +100,8 @@ html,body{overflow-x:hidden;max-width:100%}
 </div>
 <div class="hud" id="hud"></div>
 <div class="hpbar"><i id="hpFill"></i></div>
-<div class="relic-row" id="relicRow"></div>
-<div class="relic-bubble" id="relicBubble" style="display:none"></div>
+<div class="relic-wrap"><div class="relic-row" id="relicRow"></div>
+<div class="relic-tooltip" id="relicBubble" role="tooltip" style="display:none"></div></div>
 <div class="status-msg" id="statusMsg"></div>
 <div class="board-wrap"><div class="board" id="board"></div></div>
 <div class="shop" id="shop" style="display:none"></div>
@@ -132,7 +136,7 @@ html,body{overflow-x:hidden;max-width:100%}
 <p>黄色い◆が付いた敵は特殊な敵です。50階版では26階以降に出ます。タップ（攻撃できない位置では詳細表示）や長押しで能力を確認できます。倒すと体力が回復する敵、体力が多く硬い敵、反撃が強い敵、盾を壊してダメージを通す敵がいます。その分、ドロップは少し良くなります。</p>
 <p>キャラクターは全8種で、初期の旅人以外は持ち越しコイン400枚で解放できます。旅人は最大体力と攻撃+20%、守り手は盾を持っている間ダメージ1.5倍、剣客は25%で会心2倍、踊り手は移動後に左右の敵へ50%ダメージ、荒くれは盤面作り直しで失った体力の50%分攻撃アップ、術師は攻撃した敵の周囲にも50%ダメージ、祈り手は30回行動ごとに最大体力3%回復と盾補充、覇者は敵を倒すたび最大体力と攻撃+1と、進め方が変わります。キャラクターを選ぶと次の冒険から反映されます（1階ではその場で切り替わります）。</p>
 <h3>ショップと武器・レリック</h3>
-<p>ショップは5階、15階、25階、35階、45階のあとに開きます。商品はポーション、武器2種、レリック6種の計9点で、複数選んでまとめて買えます。ポーションは20コインで、最大体力の50%回復します。武器の価格は5階後のショップで30コイン、15階後で50コインと深い階ほど上がります。斧は攻撃ボーナスが高く使用60回、剣は攻撃+4・使用60回、槍は攻撃+5・使用60回・射程2で離れた敵からは反撃を受けず、弓は攻撃+4・使用20回・射程3でダメージ約90%です（数値は5階後のショップ）。使い切ると壊れてボーナスが消えます。レリックは全21種で価格は50・70・100コイン、持っているだけで効くお守りです。持っているレリックをタップすると、吹き出しで名前と効果を確認できます。後半に買ったレリックも同じように確認できます。盾の上限が1増えるものが複数種あるほか、二回攻撃、移動後の周囲攻撃、作り直し時の攻撃上昇、撃破時回復、会心、ドロップ強化などがあり、買う前に効果が表示されます。ショップには毎回ランダムに6種並び、上限まで持っているものは出ません。コインが余ったら、ショップの「強化・入れ替え」で攻撃強化・体力強化・盾補充を繰り返し買ったり、レリックの並びを入れ替えたりできます（使うたびに少しずつ値上がりします）。キャラクターは持ち越しコインで強化もでき、1レベルごとに最大体力+4・攻撃+2が次の冒険から付きます（最大Lv5、費用は150コインから段階的に上がります）。5階・10階・15階などの節目階は盾マスが多い盾テーマで、強い敵も出ます。攻撃力は伸びやすい一方、体力回復と盾の回し方が生存を決めます。難易度はチュートリアル10階、かんたん30階、ふつう50階から選べます。体力が0になると倒れて最初からです。最高到達階と持ち越しコインはこの端末のブラウザに保存されます。</p>
+<p>ショップは5階、15階、25階、35階、45階のあとに開きます。商品はポーション、武器2種、レリック6種の計9点で、複数選んでまとめて買えます。ポーションは20コインで、最大体力の50%回復します。武器の価格は5階後のショップで30コイン、15階後で50コインと深い階ほど上がります。斧は攻撃ボーナスが高く使用60回、剣は攻撃+4・使用60回、槍は攻撃+5・使用60回・射程2で離れた敵からは反撃を受けず、弓は攻撃+4・使用20回・射程3でダメージ約90%です（数値は5階後のショップ）。使い切ると壊れてボーナスが消えます。レリックは全21種で価格は50・70・100コイン、持っているだけで効くお守りです。持っているレリックを選ぶと、ツールチップで名前と効果を確認できます。後半に買ったレリックも同じように確認できます。盾の上限が1増えるものが複数種あるほか、二回攻撃、移動後の周囲攻撃、作り直し時の攻撃上昇、撃破時回復、会心、ドロップ強化などがあり、買う前に効果が表示されます。ショップには毎回ランダムに6種並び、上限まで持っているものは出ません。コインが余ったら、ショップの「強化・入れ替え」で攻撃強化・体力強化・盾補充を繰り返し買ったり、レリックの並びを入れ替えたりできます（使うたびに少しずつ値上がりします）。キャラクターは持ち越しコインで強化もでき、1レベルごとに最大体力+4・攻撃+2が次の冒険から付きます（最大Lv5、費用は150コインから段階的に上がります）。5階・10階・15階などの節目階は盾マスが多い盾テーマで、強い敵も出ます。攻撃力は伸びやすい一方、体力回復と盾の回し方が生存を決めます。難易度はチュートリアル10階、かんたん30階、ふつう50階から選べます。体力が0になると倒れて最初からです。最高到達階と持ち越しコインはこの端末のブラウザに保存されます。</p>
 <h3>よくある質問</h3>
 <p><strong>Q. 敵を倒さずに階段を踏んでもいいですか？</strong><br>踏めます。ただしドロップと成長を逃すので、体力と盾に余裕があるときは倒す方が得です。</p>
 <p><strong>Q. 全部のマスを回収できません。</strong><br>盤面の形によっては全マス回収が不可能な階もあります。どの領域を捨てるか選ぶのもこのゲームの駆け引きです。</p>
@@ -701,7 +705,7 @@ function render(){
  renderChars();
  document.getElementById('floorLab').textContent=floor+' / '+totalFloors+'階';
  const allRelics=[player.char.face+' '+player.char.name+'の心得',...player.relicNames.filter(n=>!n.includes(player.char.name+'の心得'))];
- document.getElementById('relicRow').innerHTML=allRelics.map((n,i)=>'<button type="button" data-relic="'+i+'" class="'+(selectedRelic===n?'sel':'')+'">'+n+'</button>').join('')+(player.relicNames.length?'':'<span>レリックなし</span>');
+ document.getElementById('relicRow').innerHTML=allRelics.map((n,i)=>'<button type="button" data-relic="'+i+'" title="'+n+'：'+relicDesc(n)+'" aria-label="'+n+'の説明を見る" aria-expanded="'+(selectedRelic===n)+'" class="'+(selectedRelic===n?'sel':'')+'">'+n+'</button>').join('')+(player.relicNames.length?'':'<span>レリックなし</span>');
  document.querySelectorAll('[data-relic]').forEach(b=>b.addEventListener('click',()=>{
   const n=allRelics[parseInt(b.dataset.relic,10)];
   selectedRelic=(selectedRelic===n?null:n);
@@ -712,11 +716,17 @@ function render(){
   document.getElementById('relicBubbleClose').addEventListener('click',()=>{selectedRelic=null;render();});
  }else{bubble.style.display='none';bubble.innerHTML='';}
  const best=localStorage.getItem(STORAGE_KEY)||'—';
+ const canRefresh=!gameOver&&!cleared&&!inShop&&player.hp>refreshCost();
  document.getElementById('hud').innerHTML=
-  '<span>🏰 '+floor+'/'+totalFloors+'階</span><span>❤ '+player.hp+'/'+player.maxhp+'</span>'+
-  '<span>⚔ 攻撃'+effAtk()+'</span><span>🛡 盾'+player.shield+'/'+player.shieldMax+'</span>'+
-  '<span>🪙 '+player.coins+'</span><span>武器 '+player.weapon.name+(player.weapon.uses===Infinity?'':'（残り'+player.weapon.uses+'）')+'</span>'+
-  '<span>作り直し 体力'+refreshCost()+'（この階'+(refreshCountThisFloor+1)+'回目）</span><span>最高 '+best+'階</span>';
+  '<div class="hud-line">🏰 '+floor+'/'+totalFloors+'階</div>'+
+  '<div class="hud-line">❤ '+player.hp+'/'+player.maxhp+'</div>'+
+  '<div class="hud-line">⚔ 攻撃'+effAtk()+'</div>'+
+  '<div class="hud-line">🛡 盾'+player.shield+'/'+player.shieldMax+'</div>'+
+  '<div class="hud-line">🪙 '+player.coins+'</div>'+
+  '<div class="hud-line">武器 '+player.weapon.name+(player.weapon.uses===Infinity?'':'（残り'+player.weapon.uses+'）')+'</div>'+
+  '<button type="button" class="hud-refresh" id="btnRefreshHud"'+(canRefresh?'':' disabled')+'>🔄 作り直し 体力'+refreshCost()+'（この階'+(refreshCountThisFloor+1)+'回目）</button>'+
+  '<div class="hud-line">最高 '+best+'階</div>';
+ document.getElementById('btnRefreshHud').addEventListener('click',refresh);
  document.getElementById('hpFill').style.width=Math.max(0,player.hp/player.maxhp*100)+'%';
  document.getElementById('statusMsg').textContent=
   cleared?'クリア！ 難易度を選ぶか「最初から」で再挑戦できます。':
