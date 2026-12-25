@@ -27,9 +27,6 @@
 html,body{overflow-x:hidden;max-width:100%}
 .card{background:linear-gradient(180deg,#341a63,#241047);color:#fff;border-color:#5b3a9e}
 .card .status-msg{color:#ffe0b2}
-.topbar{display:flex;gap:2px;align-items:center;margin-bottom:2px}
-.topbar button{min-height:48px;background:#f57c00;color:#fff;border:0;border-radius:8px;font-weight:700;padding:2px 10px;cursor:pointer}
-.topbar .floor-lab{flex:1;text-align:center;font-size:var(--fs-l);font-weight:700;color:#ffd54f}
 .charbox{background:rgba(255,255,255,.08);border:1px solid #7e57c2;border-radius:8px;padding:2px;margin-bottom:2px}
 .charbox h3{font-size:var(--fs-m);margin-bottom:2px;color:#ffd54f}
 .char-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:2px}
@@ -93,7 +90,6 @@ html,body{overflow-x:hidden;max-width:100%}
 <div id="topNavSlot"></div>
 <header><h1>🏰 ローグライクダンジョン</h1><p class="subtitle">※ 5×5のマスを1つずつタップして進む一筆書きパズル<br>※ 通ったマスは穴になる／階段は最後に踏む／倒れたら最初から</p></header>
 <div class="card">
-<div class="topbar"><button type="button" id="btnMenu">MENU</button><div class="floor-lab" id="floorLab">1階</div><button type="button" id="btnRefreshTop">🔄 作り直し</button></div>
 <div class="charbox" id="charBox"></div>
 <div class="ctrl" id="diffCtrl">
 <button type="button" class="btn-action" data-diff="10">チュートリアル 10階</button>
@@ -118,6 +114,7 @@ html,body{overflow-x:hidden;max-width:100%}
 </div>
 <section class="tool-desc">
 <h2>ローグライクダンジョンの遊び方</h2>
+<p>白枠のマスをタップして進もう。階段は最後に踏むのが基本。</p>
 <p>ローグライクダンジョンは、5×5のマス目を1マスずつタップして進む一筆書きパズルローグライクです。盤面は最初から全部見えていて、各マスにはハート、剣、盾、コイン、階段、敵のどれかが置かれています。上下左右の隣のマスをタップすると1マス進み、離れたマスは穴になって二度と通れません。つまり一筆書きとは、通ったマスを再利用できない一本道を、1手ずつ作っていくことです。階段までの道を残しながら、できるだけ多くの強化マスを回収する経路設計が攻略の中心になります。階段マスをタップすると「本当に入りますか？」と確認が出て、「はい、入る」を選ぶと次の階へ進みます。隠れていた階段が現れた直後の押し間違いを防ぐためで、階段は最後に踏むのが基本です。ブラウザで無料で遊べて、アプリのインストールも登録も不要です。</p>
 <h3>操作とルール</h3>
 <ul>
@@ -705,7 +702,6 @@ function renderChars(){
 }
 function render(){
  renderChars();
- document.getElementById('floorLab').textContent=floor+' / '+totalFloors+'階';
  const allRelics=[player.char.face+' '+player.char.name+'の心得',...player.relicNames.filter(n=>!n.includes(player.char.name+'の心得'))];
  document.getElementById('relicRow').innerHTML=allRelics.map((n,i)=>'<button type="button" data-relic="'+i+'" aria-label="'+n+'の説明を見る" aria-expanded="'+(selectedRelic===n)+'" class="'+(selectedRelic===n?'sel':'')+'">'+n+'</button>').join('')+(player.relicNames.length?'':'<span>レリックなし</span>');
  const bubble=document.getElementById('relicBubble');
@@ -742,7 +738,7 @@ function render(){
   '<div class="hud-row"><div class="hud-line">🛡 盾'+player.shield+'/'+player.shieldMax+'</div><div class="hud-line">🪙 '+player.coins+'</div></div>'+
   '<div class="hud-line">武器 '+player.weapon.name+(player.weapon.uses===Infinity?'':'（残り'+player.weapon.uses+'）')+'</div>'+
   '<button type="button" class="hud-refresh" id="btnRefreshHud"'+(canRefresh?'':' disabled')+'>🔄 作り直し 体力'+refreshCost()+'（この階'+(refreshCountThisFloor+1)+'回目）</button>'+
-  '<div class="hud-line">最高 '+best+'階</div>';
+  '';
  document.getElementById('btnRefreshHud').addEventListener('click',refresh);
  document.getElementById('hpFill').style.width=Math.max(0,player.hp/player.maxhp*100)+'%';
  document.getElementById('statusMsg').textContent=
@@ -750,7 +746,7 @@ function render(){
   gameOver?'ゲームオーバー。「最初から」で再挑戦できます。':
   inShop?'ショップです。買ったら「次の階へ」を押してください。':
   isStuck()?'詰んでいます。「盤面を作り直す」を使ってください。':
-  '白枠のマスをタップして進もう。階段は最後に踏むのが基本。';
+  '';
  const board=document.getElementById('board');board.innerHTML='';
  board.style.display=inShop?'none':'grid';
  for(let y=0;y<N;y++)for(let x=0;x<N;x++){
@@ -794,12 +790,9 @@ function render(){
  }else{shop.style.display='none';shop.innerHTML='';}
  document.getElementById('log').innerHTML=logs.map(l=>l.replace(/</g,'&lt;')).join('<br>');
  document.getElementById('btnRefresh').textContent='🔄 盤面を作り直す（体力'+refreshCost()+'・この階'+(refreshCountThisFloor+1)+'回目）';
- document.getElementById('btnRefreshTop').textContent='🔄 作り直し（体力'+refreshCost()+'）';
 }
 document.querySelectorAll('#diffCtrl button').forEach(b=>b.addEventListener('click',()=>init(parseInt(b.dataset.diff,10))));
 document.getElementById('btnRefresh').addEventListener('click',refresh);
-document.getElementById('btnRefreshTop').addEventListener('click',refresh);
-document.getElementById('btnMenu').addEventListener('click',()=>{document.getElementById('charBox').scrollIntoView({behavior:'smooth',block:'center'});log('MENU：キャラクターと難易度を選べます。');render();});
 document.getElementById('btnRestart').addEventListener('click',()=>init());
 document.getElementById('btnStairsYes').addEventListener('click',()=>{
  document.getElementById('stairsModal').style.display='none';
