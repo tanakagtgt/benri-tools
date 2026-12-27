@@ -54,7 +54,12 @@ html[data-theme="dark"] #kojiApp #info{color:#aaa}
 #kojiApp .box{position:absolute;background:#fff}
 #kojiApp .bd .box{border:.35mm solid #000}
 #kojiApp .lb{display:flex;align-items:center;justify-content:center;font-size:10pt;background:#eee}
-#kojiApp .hi{width:100%;height:100%;border:0;outline:0;background:transparent;font-size:11pt;padding:0 2mm;font-family:inherit}
+#kojiApp .hi{width:100%;height:100%;border:0;outline:0;background:transparent;font-size:11pt;padding:0 2mm;font-family:inherit;color:#000;caret-color:#000}
+#kojiApp .hi::placeholder{color:#bbb}
+#kojiApp .hi:focus{outline:2px solid #468;outline-offset:-2px;background:#fffef2}
+#kojiApp .lb{cursor:pointer}
+#kojiApp .hdr-guide{position:absolute;left:5mm;top:5mm;width:200mm;height:27mm;border:.4mm dashed #bbb;pointer-events:none;z-index:2}
+#kojiApp .hdr-guide span{position:absolute;left:2mm;top:-2.6mm;font-size:7pt;line-height:1;color:#999;background:#fff;padding:0 1mm}
 #kojiApp .pbox canvas{width:100%;height:100%;display:block}
 #kojiApp .cbox textarea{position:absolute;left:0;top:0;width:100%;height:100%;border:0;outline:0;resize:none;overflow:hidden;background:transparent;padding:0 1.5mm;margin:0;color:#000;font-family:inherit}
 #kojiApp .rl{position:absolute;left:0;right:0;border-top:.25mm solid #666;pointer-events:none}
@@ -76,7 +81,9 @@ body > *:not(.container){display:none!important}
 .container{max-width:none;width:auto}
 .container > *:not(#kojiApp){display:none!important}
 #kojiApp{width:auto;margin:0;background:#fff;padding:0;overflow:visible}
-#kojiApp .toolbar,#kojiApp .preview-note{display:none!important}
+#kojiApp .toolbar,#kojiApp .preview-note,#kojiApp .hdr-guide{display:none!important}
+#kojiApp .hi::placeholder{color:transparent}
+#kojiApp .hi:focus{outline:none;background:transparent}
 #pagesWrap{overflow:visible;border:0;border-radius:0;background:none;margin:0}
 .no-print{display:none!important}
 #kojiApp #pages{zoom:1!important;display:block;padding:0;gap:0}
@@ -238,11 +245,13 @@ const modeLabel={pair:'⠿ ペア移動',photo:'⠿ 写真移動',comment:'⠿ �
 for(let pi=0;pi<S.pages;pi++){
 const pg=mk('div','page'+(S.border?' bd':''));pg.style.fontFamily=FONTS[S.font];
 if(S.showHeader){
+const guide=mk('div','hdr-guide no-print');guide.appendChild(mk('span',null,null,'ヘッダー（全ページ共通）'));pg.appendChild(guide);
+const hdrInputs={};
 for(const c0 of hdrCells()){
 const a=adj({...c0});
 const d=mk('div','box'+(c0.l?' lb':''),`left:${a.x}mm;top:${a.y}mm;width:${a.w}mm;height:${a.h}mm`);
-if(c0.l)d.textContent=c0.l;
-else{const inp=mk('input','hi');inp.type='text';inp.value=S[c0.f]||'';inp.dataset.f=c0.f;
+if(c0.l){d.textContent=c0.l;d.title='クリックで入力欄へ';d.onclick=()=>{const t=hdrInputs[{工事名:'title',撮影場所:'place',撮影日:'date'}[c0.l]];if(t)t.focus()}}
+else{const inp=mk('input','hi');inp.type='text';inp.value=S[c0.f]||'';inp.dataset.f=c0.f;inp.placeholder='ここに入力';hdrInputs[c0.f]=inp;
 inp.addEventListener('input',()=>{S[c0.f]=inp.value;document.querySelectorAll(`input[data-f="${c0.f}"]`).forEach(o=>{if(o!==inp)o.value=inp.value});save()});d.appendChild(inp)}
 pg.appendChild(d);
 }
