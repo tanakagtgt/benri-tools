@@ -108,7 +108,7 @@ body > *:not(.container){display:none!important}
 <input type="number" id="nFs" min="7" max="20" step="0.5" style="width:52px">pt</div>
 <div class="grp">写真の初期表示：<select id="sFit"><option value="contain">全体表示</option><option value="cover">枠いっぱい</option></select><button id="bFitAll">全写真に適用</button></div>
 <div class="grp">倍率：<select id="sZoom"><option value="0.4">40%</option><option value="0.5">50%</option><option value="0.75">75%</option><option value="1">100%</option></select></div>
-<div class="grp"><button id="bPrint">PDF保存(印刷)</button><button id="bJpg">JPEG出力</button><button id="bSave">設定保存(JSON)</button><button id="bLoad">設定読込</button><button id="bNew">新規</button></div>
+<div class="grp"><button id="bPrint">PDF保存(印刷)</button><button id="bJpg">JPEG出力</button><button id="bSave">設定保存(JSON)</button><button id="bLoad">設定読込</button><button id="bNew">新規</button><button id="bFull" title="ブラウザの全画面表示（F11でも可）。もう一度押すかEscで戻ります">⛶ 全画面</button></div>
 <div id="info"></div>
 <input type="file" id="picker" multiple accept="image/*" hidden>
 <input type="file" id="jsonIn" accept=".json,application/json" hidden>
@@ -123,7 +123,7 @@ body > *:not(.container){display:none!important}
   <h3>使い方</h3>
   <p>「画像を追加」かドラッグ＆ドロップで写真を読み込み、各枠にコメントを入力します。ページが足りなくなったら「＋ページ追加」で増やし、不要な最後のページは「最終ページ削除」で消せます。並び替えは「ペア」（写真とコメントをセットで移動）「写真のみ」「コメントのみ」から選べるので、写真だけ差し替えたいときやコメントだけ入れ替えたいときに便利です。写真の回転、枠いっぱい／全体表示の切替、枠内での位置調整も可能です。縦向きに撮れた写真や、被写体が枠からはみ出す写真は、表示方法と位置を調整して収めてください。完成したら「PDF保存(印刷)」で印刷画面の保存先を「PDFに保存」にするか、「JPEG出力」でページ単位の画像を保存します。</p>
   <h3>見た目の設定</h3>
-  <p>ヘッダーの表示、写真の黒枠、コメント欄の罫線はそれぞれ切り替えられます。フォントは明朝とゴシックから選べ、文字サイズ（pt）も変更できます。提出先の様式に合わせて、罫線ありの台帳らしくするか、写真を大きく見せるか調整してください。プレビューの倍率は40%・50%・75%・100%から選べ、全体のバランス確認には小さい倍率、コメントの文字確認には100%が向いています。プレビューは用紙イメージのため、ダークモードでも白地で表示されます。</p>
+  <p>ヘッダーの表示、写真の黒枠、コメント欄の罫線はそれぞれ切り替えられます。フォントは明朝とゴシックから選べ、文字サイズ（pt）も変更できます。提出先の様式に合わせて、罫線ありの台帳らしくするか、写真を大きく見せるか調整してください。プレビューの倍率は40%・50%・75%・100%から選べ、全体のバランス確認には小さい倍率、コメントの文字確認には100%が向いています。プレビューは用紙イメージのため、ダークモードでも白地で表示されます。ツールバーの「⛶ 全画面」を押すとブラウザが全画面表示になり、作業領域を広く使えます（キーボードのF11でも同じです）。もう一度押すかEscキーで元に戻ります。</p>
   <h3>こんな方に・利用シーン</h3>
   <p>修繕・点検・工事監理の記録を提出用にまとめたい現場担当者や、施設管理で簡易な写真帳をすぐ作りたい方に向いています。例えば、設備の修繕前・修繕中・修繕後の写真を1ページに並べてコメントを付ければ、報告書の添付資料としてそのまま使えます。点検で見つけた不具合箇所の写真に場所と状態を書き添えて共有する、といった使い方もできます。コメントには撮影場所・部位・状態など、後から見た人が分かる情報を書いておくのがコツです。</p>
   <h3>仕様の補足</h3>
@@ -411,6 +411,18 @@ if(used&&!confirm('最終ページに写真またはコメントがあります�
 S.pages--;ensure();save();render();
 };
 $('bPrint').onclick=()=>window.print();
+/* ---------- 全画面表示（F11相当） ---------- */
+(function(){
+const b=$('bFull');
+if(!document.documentElement.requestFullscreen||!document.fullscreenEnabled){b.style.display='none';return}
+b.onclick=()=>{
+if(document.fullscreenElement)document.exitFullscreen();
+else document.documentElement.requestFullscreen().catch(()=>{});
+};
+document.addEventListener('fullscreenchange',()=>{
+b.textContent=document.fullscreenElement?'⛶ 全画面を終了':'⛶ 全画面';
+});
+})();
 $('bJpg').onclick=exportJpeg;
 $('bSave').onclick=()=>{S.updatedAt=new Date().toISOString();dl(new Blob([JSON.stringify(snapshot(),null,1)],{type:'application/json'}),`工事写真_${safe(S.title)||'無題'}_${stamp()}.json`)};
 $('bLoad').onclick=()=>$('jsonIn').click();
