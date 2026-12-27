@@ -70,6 +70,13 @@ html[data-theme="dark"] #kojiApp #info{color:#aaa}
 #kojiApp .dropping{outline:3px solid #2a7;outline-offset:-3px}
 #kojiApp .over{box-shadow:inset 0 0 0 .6mm #e33}
 #kojiApp .foot{position:absolute;left:0;width:210mm;top:283mm;text-align:center;font-size:9pt}
+#kojiApp .kb-edit{position:absolute;left:0;right:0;bottom:0;background:#f4f7f4;border-top:1px dashed #9db8a4;padding:1mm 1.5mm;font-size:9pt;color:#222;z-index:2}
+#kojiApp .kb-edit .kb-head{display:flex;align-items:center;gap:2mm}
+#kojiApp .kb-edit select{font-size:9pt}
+#kojiApp .kb-row{display:flex;gap:1mm;margin-top:.8mm}
+#kojiApp .kb-row input{font-size:9.5pt;padding:.4mm 1mm;border:1px solid #bbb;border-radius:2px;color:#000;background:#fff;min-width:0}
+#kojiApp .kb-row .kb-label{width:26%;background:#123524;color:#fff;text-align:center}
+#kojiApp .kb-row .kb-val{flex:1}
 /* ---- 解説文 ---- */
 .tool-desc{background:var(--color-card);border:1px solid var(--color-border);border-radius:var(--radius-card);padding:2px;margin-bottom:2px;font-size:13px;line-height:1.9;color:var(--color-text-sub)}
 .tool-desc h2{font-size:15px;color:var(--color-text);margin:2px 0}
@@ -84,6 +91,8 @@ body > *:not(.container){display:none!important}
 #kojiApp .toolbar,#kojiApp .preview-note,#kojiApp .hdr-guide{display:none!important}
 #kojiApp .hi::placeholder{color:transparent}
 #kojiApp .hi:focus{outline:none;background:transparent}
+#kojiApp .kb-edit{display:none!important}
+#kojiApp .cbox textarea{height:100%!important}
 #pagesWrap{overflow:visible;border:0;border-radius:0;background:none;margin:0}
 .no-print{display:none!important}
 #kojiApp #pages{zoom:1!important;display:block;padding:0;gap:0}
@@ -128,7 +137,7 @@ body > *:not(.container){display:none!important}
   <h2>工事写真帳ツールの使い方・仕様</h2>
   <p>現場で撮影した工事写真を、A4縦の写真台帳に割り付けてPDFやJPEGにできる無料ツールです。工事名・撮影場所・撮影日のヘッダーと、写真ごとの罫線付きコメント欄を備え、1ページに2枚・3枚・4枚のいずれかから選べます。専用ソフトをインストールしなくても、ブラウザだけで提出用の写真帳を作れるのが特長です。写真はサーバーに送らず、ブラウザ内でのみ処理するため、現場写真を外部にアップロードしたくない場合でも安心して使えます。</p>
   <h3>使い方</h3>
-  <p>「画像を追加」かドラッグ＆ドロップで写真を読み込み、各枠にコメントを入力します。ページが足りなくなったら「＋ページ追加」で増やし、不要な最後のページは「最終ページ削除」で消せます。並び替えは「ペア」（写真とコメントをセットで移動）「写真のみ」「コメントのみ」から選べるので、写真だけ差し替えたいときやコメントだけ入れ替えたいときに便利です。写真の回転、枠いっぱい／全体表示の切替、枠内での位置調整も可能です。縦向きに撮れた写真や、被写体が枠からはみ出す写真は、表示方法と位置を調整して収めてください。完成したら「PDF保存(印刷)」で印刷画面の保存先を「PDFに保存」にするか、「JPEG出力」でページ単位の画像を保存します。</p>
+  <p>「画像を追加」かドラッグ＆ドロップで写真を読み込み、各枠にコメントを入力します。ページが足りなくなったら「＋ページ追加」で増やし、不要な最後のページは「最終ページ削除」で消せます。並び替えは「ペア」（写真とコメントをセットで移動）「写真のみ」「コメントのみ」から選べるので、写真だけ差し替えたいときやコメントだけ入れ替えたいときに便利です。写真の回転、枠いっぱい／全体表示の切替、枠内での位置調整も可能です。縦向きに撮れた写真や、被写体が枠からはみ出す写真は、表示方法と位置を調整して収めてください。完成したら「PDF保存(印刷)」で印刷画面の保存先を「PDFに保存」にするか、「JPEG出力」でページ単位の画像を保存します。コメント欄の下にある「電子黒板」にチェックを入れると、写真の上に工事名・撮影場所・撮影日・内容の黒板を合成できます。項目名も値もその場で編集でき、空欄の値はヘッダーとコメント1行目から自動で入ります。位置（四隅）と大きさも選べ、画面・PDF・JPEGの全部に焼き込まれます（編集パネル自体は印刷されません）。</p>
   <h3>見た目の設定</h3>
   <p>ヘッダーの表示、写真の黒枠、コメント欄の罫線はそれぞれ切り替えられます。フォントは明朝とゴシックから選べ、文字サイズ（pt）も変更できます。提出先の様式に合わせて、罫線ありの台帳らしくするか、写真を大きく見せるか調整してください。プレビューの倍率は40%・50%・75%・100%から選べ、全体のバランス確認には小さい倍率、コメントの文字確認には100%が向いています。プレビューは用紙イメージのため、ダークモードでも白地で表示されます。ツールバーの「⛶ 全画面」を押すとブラウザが全画面表示になり、作業領域を広く使えます（キーボードのF11でも同じです）。もう一度押すかEscキーで元に戻ります。</p>
   <h3>こんな方に・利用シーン</h3>
@@ -182,7 +191,9 @@ function handleReset(){ doNew(); }
 const FONTS={mincho:"'MS PMincho','Yu Mincho','Hiragino Mincho ProN',serif",gothic:"Meiryo,'Yu Gothic','MS PGothic',sans-serif"};
 const MG=10,PW=118,GAP=3,CX=121,CW=69,LW=.35,PXMM=11.81;
 let S={title:'',place:'',date:'',showHeader:true,N:3,pages:1,border:true,ruled:true,font:'mincho',fs:11,mode:'pair',fit:'contain',zoom:1,createdAt:null,updatedAt:null};
-let photos=[],comments=[],pool=new Map(),drag=null,pickStart=-1,saveT=null;
+let photos=[],comments=[],kbs=[],pool=new Map(),drag=null,pickStart=-1,saveT=null;
+const KB_LABELS=['工事名','撮影場所','撮影日','内容'];
+function kbDef(){return{on:false,pos:'br',size:0.42,labels:[...KB_LABELS],vals:['','','','']}}
 const $=id=>document.getElementById(id);
 function mk(tag,cls,css,txt){const e=document.createElement(tag);if(cls)e.className=cls;if(css)e.style.cssText=css;if(txt!=null)e.textContent=txt;return e}
 const pad=n=>String(n).padStart(2,'0');
@@ -191,14 +202,15 @@ function stamp(){const d=new Date();return `${d.getFullYear()}${pad(d.getMonth()
 function safe(s){return (s||'').replace(/[\\/:*?"<>|]/g,'_').trim()}
 
 /* ---------- 状態 ---------- */
-function ensure(){const t=S.pages*S.N;while(photos.length<t)photos.push(null);while(comments.length<t)comments.push('');photos.length=t;comments.length=t}
+function ensure(){const t=S.pages*S.N;while(photos.length<t)photos.push(null);while(comments.length<t)comments.push('');while(kbs.length<t)kbs.push(kbDef());photos.length=t;comments.length=t;kbs.length=t}
 function lastUsed(){let l=-1;for(let i=0;i<photos.length;i++)if(photos[i]||comments[i])l=i;return l}
-function snapshot(){return{v:1,app:'koji-photo',settings:{...S},photos:photos.map(p=>p?{name:p.name,rot:p.rot,fit:p.fit,px:p.px,py:p.py}:null),comments:[...comments]}}
+function snapshot(){return{v:1,app:'koji-photo',settings:{...S},photos:photos.map(p=>p?{name:p.name,rot:p.rot,fit:p.fit,px:p.px,py:p.py}:null),comments:[...comments],kbs:kbs.map(k=>k?{...k,labels:[...k.labels],vals:[...k.vals]}:kbDef())}}
 function save(){S.updatedAt=new Date().toISOString();updateInfo();clearTimeout(saveT);saveT=setTimeout(()=>{try{localStorage.setItem(KEY,JSON.stringify(snapshot()))}catch(e){}},300)}
 function applySnapshot(d){
 Object.assign(S,d.settings||{});
 photos=(d.photos||[]).map(p=>p?{name:p.name,img:null,rot:p.rot||0,fit:p.fit||'contain',px:p.px||0,py:p.py||0}:null);
 comments=(d.comments||[]).map(x=>x||'');
+kbs=(d.kbs||[]).map(k=>Object.assign(kbDef(),k||{}));
 S.pages=Math.max(1,S.pages||1,Math.ceil(Math.max(photos.length,comments.length)/S.N));
 ensure();
 photos.forEach(p=>{if(p&&pool.has(p.name))p.img=pool.get(p.name).img});
@@ -217,7 +229,7 @@ function hdrCells(){return[
 function adj(c){if(c.x>10){c.x-=LW;c.w+=LW}if(c.y>10){c.y-=LW;c.h+=LW}return c}
 
 /* ---------- 写真描画(canvas共通) ---------- */
-function drawPhoto(ctx,p,W,H){
+function drawPhoto(ctx,p,W,H,idx){
 ctx.fillStyle='#fff';ctx.fillRect(0,0,W,H);
 const img=p.img,r=p.rot||0,sw=(r%180)?img.naturalHeight:img.naturalWidth,sh=(r%180)?img.naturalWidth:img.naturalHeight;
 const s=p.fit==='cover'?Math.max(W/sw,H/sh):Math.min(W/sw,H/sh);
@@ -228,14 +240,41 @@ p.px=Math.max(-mx,Math.min(mx,p.px||0));p.py=Math.max(-my,Math.min(my,p.py||0));
 }
 ctx.save();ctx.translate(W/2+px*W,H/2+py*H);ctx.rotate(r*Math.PI/180);
 ctx.drawImage(img,-img.naturalWidth*s/2,-img.naturalHeight*s/2,img.naturalWidth*s,img.naturalHeight*s);ctx.restore();
+if(idx!=null)drawKokuban(ctx,W,H,idx);
 }
+
+/* ---------- 電子黒板 ---------- */
+function kbVals(idx){const k=kbs[idx]||kbDef();const inh=[S.title||'',S.place||'',S.date||'',(comments[idx]||'').split('\n')[0]||''];return k.vals.map((v,i)=>v||inh[i])}
+function drawKokuban(ctx,W,H,idx){
+const k=kbs[idx];if(!k||!k.on)return;
+const vals=kbVals(idx),rows=k.labels.map((l,i)=>[l,vals[i]]);
+const bw=W*k.size,rh=bw*0.11,bh=rh*rows.length,m=Math.max(6,W*0.015);
+let bx=m,by=m;if(k.pos[1]==='r')bx=W-bw-m;if(k.pos[0]==='b')by=H-bh-m;
+ctx.save();
+ctx.fillStyle='#123524';ctx.fillRect(bx,by,bw,bh);
+ctx.strokeStyle='#fff';ctx.lineWidth=Math.max(1.5,bw*0.006);ctx.strokeRect(bx,by,bw,bh);
+ctx.textBaseline='middle';ctx.fillStyle='#fff';
+rows.forEach((r,i)=>{
+const y=by+rh*i;
+if(i){ctx.beginPath();ctx.moveTo(bx,y);ctx.lineTo(bx+bw,y);ctx.lineWidth=Math.max(1,bw*0.003);ctx.stroke()}
+ctx.beginPath();ctx.moveTo(bx+bw*0.3,y);ctx.lineTo(bx+bw*0.3,y+rh);ctx.stroke();
+ctx.font='bold '+Math.round(rh*0.52)+'px sans-serif';ctx.textAlign='center';
+ctx.fillText(r[0],bx+bw*0.15,y+rh/2,bw*0.28);
+ctx.font=Math.round(rh*0.52)+'px sans-serif';ctx.textAlign='left';
+ctx.fillText(r[1],bx+bw*0.3+bw*0.02,y+rh/2,bw*0.66);
+});
+ctx.restore();
+}
+
+function redrawPhoto(idx){const cv=document.querySelector(`canvas[data-idx="${idx}"]`);const p=photos[idx];if(cv&&p&&p.img)drawPhoto(cv.getContext('2d'),p,cv.width,cv.height,idx)}
+function redrawAllPhotos(){photos.forEach((p,i)=>redrawPhoto(i))}
 
 /* ---------- 画面描画 ---------- */
 function isFiles(e){return e.dataTransfer&&[...e.dataTransfer.types].includes('Files')}
 function doMove(a,b,kind){
 if(a===b)return;
 if(kind!=='comment'){[photos[a],photos[b]]=[photos[b],photos[a]]}
-if(kind!=='photo'){[comments[a],comments[b]]=[comments[b],comments[a]]}
+if(kind!=='photo'){[comments[a],comments[b]]=[comments[b],comments[a]];[kbs[a],kbs[b]]=[kbs[b],kbs[a]]}
 save();render();
 }
 function chk(ta){ta.classList.toggle('over',ta.scrollHeight>ta.clientHeight+2)}
@@ -252,7 +291,7 @@ const a=adj({...c0});
 const d=mk('div','box'+(c0.l?' lb':''),`left:${a.x}mm;top:${a.y}mm;width:${a.w}mm;height:${a.h}mm`);
 if(c0.l){d.textContent=c0.l;d.title='クリックで入力欄へ';d.onclick=()=>{const t=hdrInputs[{工事名:'title',撮影場所:'place',撮影日:'date'}[c0.l]];if(t)t.focus()}}
 else{const inp=mk('input','hi');inp.type='text';inp.value=S[c0.f]||'';inp.dataset.f=c0.f;inp.placeholder='ここに入力';hdrInputs[c0.f]=inp;
-inp.addEventListener('input',()=>{S[c0.f]=inp.value;document.querySelectorAll(`input[data-f="${c0.f}"]`).forEach(o=>{if(o!==inp)o.value=inp.value});save()});d.appendChild(inp)}
+inp.addEventListener('input',()=>{S[c0.f]=inp.value;document.querySelectorAll(`input[data-f="${c0.f}"]`).forEach(o=>{if(o!==inp)o.value=inp.value});save();redrawAllPhotos()});d.appendChild(inp)}
 pg.appendChild(d);
 }
 }
@@ -261,14 +300,14 @@ const idx=pi*S.N+j,yy=g.y0+j*(g.sh+GAP),p=photos[idx];
 const slot=mk('div','slot',`left:${MG}mm;top:${yy}mm;width:190mm;height:${g.sh}mm`);
 const pbox=mk('div','box pbox',`left:0;top:0;width:${PW}mm;height:${g.sh}mm`);
 if(p&&p.img){
-const cv=document.createElement('canvas');cv.width=Math.round(PW*PXMM);cv.height=Math.round(g.sh*PXMM);
-drawPhoto(cv.getContext('2d'),p,cv.width,cv.height);pbox.appendChild(cv);
+const cv=document.createElement('canvas');cv.dataset.idx=idx;cv.width=Math.round(PW*PXMM);cv.height=Math.round(g.sh*PXMM);
+drawPhoto(cv.getContext('2d'),p,cv.width,cv.height,idx);pbox.appendChild(cv);
 if(p.fit==='cover'){
 cv.style.cursor='move';
 cv.addEventListener('pointerdown',e=>{
 e.preventDefault();cv.setPointerCapture(e.pointerId);
 const r=cv.getBoundingClientRect(),sx=e.clientX,sy2=e.clientY,ox=p.px||0,oy=p.py||0;
-const mv=ev=>{p.px=ox+(ev.clientX-sx)/r.width;p.py=oy+(ev.clientY-sy2)/r.height;drawPhoto(cv.getContext('2d'),p,cv.width,cv.height)};
+const mv=ev=>{p.px=ox+(ev.clientX-sx)/r.width;p.py=oy+(ev.clientY-sy2)/r.height;drawPhoto(cv.getContext('2d'),p,cv.width,cv.height,idx)};
 const up=()=>{cv.removeEventListener('pointermove',mv);cv.removeEventListener('pointerup',up);save()};
 cv.addEventListener('pointermove',mv);cv.addEventListener('pointerup',up);
 });
@@ -285,10 +324,38 @@ ph.onclick=()=>{pickStart=idx;$('picker').click()};pbox.appendChild(ph);
 if(p){const b3=mk('button','no-print',null,'✕');b3.style.cssText='position:absolute;right:1mm;bottom:1mm;z-index:3';b3.onclick=e=>{e.stopPropagation();photos[idx]=null;save();render()};pbox.appendChild(b3)}
 }
 const cbox=mk('div','box cbox',`left:${CX}mm;top:0;width:${CW}mm;height:${g.sh}mm`);
+const kb=kbs[idx]||(kbs[idx]=kbDef());
 const ta=document.createElement('textarea');ta.value=comments[idx]||'';
-ta.style.cssText=`font-size:${S.fs}pt;line-height:${g.pitch}mm`;
-ta.addEventListener('input',()=>{comments[idx]=ta.value;chk(ta);save()});
+ta.style.cssText=`font-size:${S.fs}pt;line-height:${g.pitch}mm;height:${kb.on?Math.max(g.pitch*2.5,g.sh-42):g.sh-8}mm`;
+ta.addEventListener('input',()=>{comments[idx]=ta.value;chk(ta);save();if(kb.on&&!kb.vals[3])redrawPhoto(idx)});
 cbox.appendChild(ta);
+const kbEdit=mk('div','kb-edit no-print');
+const kbHead=mk('div','kb-head');
+const kbChk=document.createElement('input');kbChk.type='checkbox';kbChk.checked=kb.on;
+kbChk.onchange=()=>{kb.on=kbChk.checked;save();render()};
+kbHead.append(kbChk,mk('span',null,null,'電子黒板'));
+if(kb.on){
+const posSel=document.createElement('select');
+[['br','右下'],['bl','左下'],['tr','右上'],['tl','左上']].forEach(([v,t])=>{const o=document.createElement('option');o.value=v;o.textContent=t;posSel.appendChild(o)});
+posSel.value=kb.pos;posSel.onchange=()=>{kb.pos=posSel.value;save();render()};
+const szSel=document.createElement('select');
+[[0.32,'小'],[0.42,'中'],[0.55,'大']].forEach(([v,t])=>{const o=document.createElement('option');o.value=v;o.textContent=t;szSel.appendChild(o)});
+szSel.value=String(kb.size);szSel.onchange=()=>{kb.size=+szSel.value;save();render()};
+kbHead.append(posSel,szSel);
+}
+kbEdit.appendChild(kbHead);
+if(kb.on){
+const inh=[S.title||'',S.place||'',S.date||'',(comments[idx]||'').split('\n')[0]||''];
+kb.labels.forEach((lab,i)=>{
+const row=mk('div','kb-row');
+const li=document.createElement('input');li.className='kb-label';li.value=lab;li.title='項目名（編集できます）';
+li.addEventListener('input',()=>{kb.labels[i]=li.value;save();redrawPhoto(idx)});
+const vi=document.createElement('input');vi.className='kb-val';vi.value=kb.vals[i]||'';vi.placeholder=inh[i]||'ここに入力';
+vi.addEventListener('input',()=>{kb.vals[i]=vi.value;save();redrawPhoto(idx)});
+row.append(li,vi);kbEdit.appendChild(row);
+});
+}
+cbox.appendChild(kbEdit);
 if(S.ruled)for(let k=1;k<6;k++)cbox.appendChild(mk('div','rl',`top:${k*g.pitch}mm`));
 // ハンドル
 const mkH=(side,box)=>{
@@ -365,7 +432,7 @@ else{x.textAlign='left';x.fillText(S[c0.f]||'',m(a.x+2),m(a.y+a.h/2))}
 }
 for(let j=0;j<S.N;j++){
 const idx=pi*S.N+j,yy=g.y0+j*(g.sh+GAP),p=photos[idx];
-if(p&&p.img){x.save();x.beginPath();x.rect(m(MG),m(yy),m(PW),m(g.sh));x.clip();x.translate(m(MG),m(yy));drawPhoto(x,p,m(PW),m(g.sh));x.restore()}
+if(p&&p.img){x.save();x.beginPath();x.rect(m(MG),m(yy),m(PW),m(g.sh));x.clip();x.translate(m(MG),m(yy));drawPhoto(x,p,m(PW),m(g.sh),idx);x.restore()}
 box({x:MG,y:yy,w:PW,h:g.sh});
 const cx=MG+CX;box({x:cx,y:yy,w:CW,h:g.sh});
 if(S.ruled){x.strokeStyle='#666';x.lineWidth=m(.25);for(let k=1;k<6;k++){const ly=m(yy+k*g.pitch);x.beginPath();x.moveTo(m(cx),ly);x.lineTo(m(cx+CW),ly);x.stroke()}}
@@ -389,7 +456,7 @@ b.disabled=false;b.textContent='JPEG出力';
 /* ---------- 新規（リセットボタンから呼ばれる） ---------- */
 function doNew(){
 if(!confirm('現在の内容（写真の割当・コメント・ヘッダー）をすべてクリアします。先に「設定保存」しましたか？'))return;
-photos=[];comments=[];pool.forEach(v=>URL.revokeObjectURL(v.url));pool.clear();
+photos=[];comments=[];kbs=[];pool.forEach(v=>URL.revokeObjectURL(v.url));pool.clear();
 S.pages=1;S.title=S.place=S.date='';S.createdAt=new Date().toISOString();save();syncUI();render();
 }
 
@@ -445,7 +512,7 @@ window.addEventListener('drop',e=>{if(isFiles(e)){e.preventDefault();addFiles(e.
 /* ---------- 追加ボタン（新規／テーマ切替） ---------- */
 $('bNew').onclick=()=>{
 if(!confirm('現在の内容（写真の割当・コメント・ヘッダー）をすべてクリアします。先に「設定保存」しましたか？'))return;
-photos=[];comments=[];pool.forEach(v=>URL.revokeObjectURL(v.url));pool.clear();
+photos=[];comments=[];kbs=[];pool.forEach(v=>URL.revokeObjectURL(v.url));pool.clear();
 S.pages=1;S.title=S.place=S.date='';S.createdAt=new Date().toISOString();save();syncUI();render();
 };
 
