@@ -313,6 +313,7 @@ cv.addEventListener('pointermove',mv);cv.addEventListener('pointerup',up);
 });
 }
 const tools=mk('div','tools no-print');
+if(kbs[idx]&&kbs[idx].on&&kbs[idx].pos==='br'){tools.style.bottom='auto';tools.style.top='1mm'}
 const b1=mk('button',null,null,'↻回転'),b2=mk('button',null,null,p.fit==='cover'?'枠いっぱい':'全体表示'),b3=mk('button',null,null,'✕');
 b1.onclick=()=>{p.rot=((p.rot||0)+90)%360;p.px=p.py=0;save();render()};
 b2.onclick=()=>{p.fit=p.fit==='cover'?'contain':'cover';p.px=p.py=0;save();render()};
