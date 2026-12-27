@@ -35,7 +35,7 @@ gtag('config', 'G-NXJCSR0EX1');
    ・用紙(.page)は紙の再現のためダークモードでも白／黒固定
    ===================================================== */
 .container{max-width:860px}
-#kojiApp{width:100vw;margin-left:calc(50% - 50vw);background:#888;font-family:Meiryo,'Yu Gothic',sans-serif;padding-bottom:14px;overflow-x:clip}
+#kojiApp{width:100vw;margin-left:calc(50% - 50vw);background:#888;font-family:Meiryo,'Yu Gothic',sans-serif;padding-bottom:14px;overflow-x:auto}
 html[data-theme="dark"] #kojiApp{background:#17181a}
 #kojiApp .toolbar{position:sticky;top:0;z-index:60;background:#f3f3f3;border-bottom:1px solid #999;padding:6px 10px;font-size:13px;display:flex;flex-wrap:wrap;gap:6px 16px;align-items:center;color:#222}
 html[data-theme="dark"] #kojiApp .toolbar{background:#26262b;border-bottom-color:#444;color:#eee}
@@ -70,7 +70,9 @@ html[data-theme="dark"] #kojiApp #info{color:#aaa}
 #kojiApp .dropping{outline:3px solid #2a7;outline-offset:-3px}
 #kojiApp .over{box-shadow:inset 0 0 0 .6mm #e33}
 #kojiApp .foot{position:absolute;left:0;width:210mm;top:283mm;text-align:center;font-size:9pt}
-#kojiApp .kb-edit{position:absolute;left:0;right:0;bottom:0;background:#f4f7f4;border-top:1px dashed #9db8a4;padding:1mm 1.5mm;font-size:9pt;color:#222;z-index:2}
+#kojiApp .page-row{position:relative;width:288mm}
+#kojiApp .kb-side{position:absolute;left:213mm;top:0;width:72mm;height:297mm}
+#kojiApp .kb-edit{position:absolute;left:0;right:0;background:#fff;border:1px solid #9db8a4;border-radius:2mm;padding:2mm;font-size:9pt;color:#222;z-index:2;box-shadow:0 0 4px rgba(0,0,0,.25)}
 #kojiApp .kb-edit .kb-head{display:flex;align-items:center;gap:2mm}
 #kojiApp .kb-edit select{font-size:9pt}
 #kojiApp .kb-row{display:flex;gap:1mm;margin-top:.8mm}
@@ -91,7 +93,8 @@ body > *:not(.container){display:none!important}
 #kojiApp .toolbar,#kojiApp .preview-note,#kojiApp .hdr-guide{display:none!important}
 #kojiApp .hi::placeholder{color:transparent}
 #kojiApp .hi:focus{outline:none;background:transparent}
-#kojiApp .kb-edit{display:none!important}
+#kojiApp .kb-edit,#kojiApp .kb-side{display:none!important}
+#kojiApp .page-row{width:auto}
 #kojiApp .cbox textarea{height:100%!important}
 #pagesWrap{overflow:visible;border:0;border-radius:0;background:none;margin:0}
 .no-print{display:none!important}
@@ -137,7 +140,7 @@ body > *:not(.container){display:none!important}
   <h2>工事写真帳ツールの使い方・仕様</h2>
   <p>現場で撮影した工事写真を、A4縦の写真台帳に割り付けてPDFやJPEGにできる無料ツールです。工事名・撮影場所・撮影日のヘッダーと、写真ごとの罫線付きコメント欄を備え、1ページに2枚・3枚・4枚のいずれかから選べます。専用ソフトをインストールしなくても、ブラウザだけで提出用の写真帳を作れるのが特長です。写真はサーバーに送らず、ブラウザ内でのみ処理するため、現場写真を外部にアップロードしたくない場合でも安心して使えます。</p>
   <h3>使い方</h3>
-  <p>「画像を追加」かドラッグ＆ドロップで写真を読み込み、各枠にコメントを入力します。ページが足りなくなったら「＋ページ追加」で増やし、不要な最後のページは「最終ページ削除」で消せます。並び替えは「ペア」（写真とコメントをセットで移動）「写真のみ」「コメントのみ」から選べるので、写真だけ差し替えたいときやコメントだけ入れ替えたいときに便利です。写真の回転、枠いっぱい／全体表示の切替、枠内での位置調整も可能です。縦向きに撮れた写真や、被写体が枠からはみ出す写真は、表示方法と位置を調整して収めてください。完成したら「PDF保存(印刷)」で印刷画面の保存先を「PDFに保存」にするか、「JPEG出力」でページ単位の画像を保存します。コメント欄の下にある「電子黒板」にチェックを入れると、写真の上に工事名・撮影場所・撮影日・内容の黒板を合成できます。項目名も値もその場で編集でき、空欄の値はヘッダーとコメント1行目から自動で入ります。位置（四隅）と大きさも選べ、画面・PDF・JPEGの全部に焼き込まれます（編集パネル自体は印刷されません）。</p>
+  <p>「画像を追加」かドラッグ＆ドロップで写真を読み込み、各枠にコメントを入力します。ページが足りなくなったら「＋ページ追加」で増やし、不要な最後のページは「最終ページ削除」で消せます。並び替えは「ペア」（写真とコメントをセットで移動）「写真のみ」「コメントのみ」から選べるので、写真だけ差し替えたいときやコメントだけ入れ替えたいときに便利です。写真の回転、枠いっぱい／全体表示の切替、枠内での位置調整も可能です。縦向きに撮れた写真や、被写体が枠からはみ出す写真は、表示方法と位置を調整して収めてください。完成したら「PDF保存(印刷)」で印刷画面の保存先を「PDFに保存」にするか、「JPEG出力」でページ単位の画像を保存します。用紙の右側にある「電子黒板」にチェックを入れると、写真の上に工事名・撮影場所・撮影日・内容の黒板を合成できます。項目名も値もその場で編集でき、空欄の値はヘッダーとコメント1行目から自動で入ります。位置（四隅）と大きさも選べ、画面・PDF・JPEGの全部に焼き込まれます（編集パネル自体は印刷されません）。</p>
   <h3>見た目の設定</h3>
   <p>ヘッダーの表示、写真の黒枠、コメント欄の罫線はそれぞれ切り替えられます。フォントは明朝とゴシックから選べ、文字サイズ（pt）も変更できます。提出先の様式に合わせて、罫線ありの台帳らしくするか、写真を大きく見せるか調整してください。プレビューの倍率は40%・50%・75%・100%から選べ、全体のバランス確認には小さい倍率、コメントの文字確認には100%が向いています。プレビューは用紙イメージのため、ダークモードでも白地で表示されます。ツールバーの「⛶ 全画面」を押すとブラウザが全画面表示になり、作業領域を広く使えます（キーボードのF11でも同じです）。もう一度押すかEscキーで元に戻ります。</p>
   <h3>こんな方に・利用シーン</h3>
@@ -283,6 +286,7 @@ const sy=window.scrollY;ensure();const g=geo();const root=$('pages');root.innerH
 const modeLabel={pair:'⠿ ペア移動',photo:'⠿ 写真移動',comment:'⠿ コメント移動'}[S.mode];
 for(let pi=0;pi<S.pages;pi++){
 const pg=mk('div','page'+(S.border?' bd':''));pg.style.fontFamily=FONTS[S.font];
+const prow=mk('div','page-row');const kbSide=mk('div','kb-side no-print');prow.append(pg,kbSide);
 if(S.showHeader){
 const guide=mk('div','hdr-guide no-print');guide.appendChild(mk('span',null,null,'ヘッダー（全ページ共通）'));pg.appendChild(guide);
 const hdrInputs={};
@@ -327,10 +331,10 @@ if(p){const b3=mk('button','no-print',null,'✕');b3.style.cssText='position:abs
 const cbox=mk('div','box cbox',`left:${CX}mm;top:0;width:${CW}mm;height:${g.sh}mm`);
 const kb=kbs[idx]||(kbs[idx]=kbDef());
 const ta=document.createElement('textarea');ta.value=comments[idx]||'';
-ta.style.cssText=`font-size:${S.fs}pt;line-height:${g.pitch}mm;height:${kb.on?Math.max(g.pitch*2.5,g.sh-42):g.sh-8}mm`;
+ta.style.cssText=`font-size:${S.fs}pt;line-height:${g.pitch}mm`;
 ta.addEventListener('input',()=>{comments[idx]=ta.value;chk(ta);save();if(kb.on&&!kb.vals[3])redrawPhoto(idx)});
 cbox.appendChild(ta);
-const kbEdit=mk('div','kb-edit no-print');
+const kbEdit=mk('div','kb-edit no-print',`top:${yy}mm`);
 const kbHead=mk('div','kb-head');
 const kbChk=document.createElement('input');kbChk.type='checkbox';kbChk.checked=kb.on;
 kbChk.onchange=()=>{kb.on=kbChk.checked;save();render()};
@@ -356,7 +360,7 @@ vi.addEventListener('input',()=>{kb.vals[i]=vi.value;save();redrawPhoto(idx)});
 row.append(li,vi);kbEdit.appendChild(row);
 });
 }
-cbox.appendChild(kbEdit);
+kbSide.appendChild(kbEdit);
 if(S.ruled)for(let k=1;k<6;k++)cbox.appendChild(mk('div','rl',`top:${k*g.pitch}mm`));
 // ハンドル
 const mkH=(side,box)=>{
@@ -379,7 +383,7 @@ else if(drag){const d=drag;drag=null;doMove(d.from,idx,d.kind)}
 pg.appendChild(slot);
 }
 pg.appendChild(mk('div','foot',null,`${pi+1} / ${S.pages}`));
-root.appendChild(pg);
+root.appendChild(prow);
 }
 requestAnimationFrame(()=>{document.querySelectorAll('.cbox textarea').forEach(chk);window.scrollTo(0,sy);updateInfo()});
 }
