@@ -451,13 +451,13 @@
   },
   {
     "id": "util-seimei-kakusu-sagashi",
-    "name": "姓名判断・吉画数さがし",
+    "name": "吉画数の組み合わせを探すツール",
     "url": "https://arigato-tools.com/util-seimei-kakusu-sagashi",
     "file": "util-seimei-kakusu-sagashi.html",
     "emoji": "🔍",
     "category": "util",
     "desc": "名字を入れると、五格が吉以上・大吉になる名の画数の組み合わせを全通り探して総合点順に表示。名2文字はヒートマップつき。名付けの画数決めに、名字は外部送信なし。",
-    "yomi": "せいめいはんだんきちかくすうさがし",
+    "yomi": "きちかくすうのくみあわせをさがすつーる",
     "date": "2026-12-28"
   },
   {
