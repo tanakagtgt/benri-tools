@@ -1,0 +1,1393 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>工事写真帳ツール（オフライン版）</title>
+<meta name="description" content="工事写真をA4縦の写真台帳に割り付けて、コメント・電子黒板付きでPDF・JPEG出力できるオフライン版ツール。インターネット接続不要、写真は外部送信されません。">
+<style>
+/* ===== 共通CSS（サイトのcommon.cssを内蔵） ===== */
+/* =====================================================
+   CSS変数（色・サイズの一元管理）
+   色変更はここだけ触ればOK
+   ダークモードは html[data-theme="dark"] ブロックで上書きする
+   ===================================================== */
+:root {
+  --color-primary:     #1a56db;   /* メインカラー（青） */
+  --color-primary-hover: #1546b8;
+  --color-primary-bg:  #e8f0fe;   /* 薄青背景 */
+  --color-primary-border: #c3d4f8;
+  --color-bg:          #f4f6f9;   /* ページ背景 */
+  --color-card:        #fff;      /* カード背景 */
+  --color-input-bg:    #f8fafd;   /* input背景 */
+  --color-border:      #dde3ee;   /* 標準ボーダー */
+  --color-border-input:#c7d0e0;   /* input枠 */
+  --color-text:        #222;
+  --color-text-sub:    #555;
+  --color-text-muted:  #666;
+  --color-text-label:  #aaa;
+  --color-error-bg:    #fff1f1;
+  --color-error-border:#fca5a5;
+  --color-error-text:  #b91c1c;
+  --color-chip-bg:      #f1f5fd;  /* 戻る/コピー/シェア等ボタンの薄青背景 */
+  --color-chip-hover:   #dbeafe;  /* 同ホバー */
+
+  /* ---- 警告系（オレンジ）：削除ボタン等 ---- */
+  --color-warn-bg:      #fff8f0;
+  --color-warn-border:  #f5c6a0;
+  --color-warn-text:    #c05a00;
+  --color-warn-hover:   #ffe8d0;
+  /* ---- 成功系（グリーン）：Excel用ボタン等 ---- */
+  --color-success-bg:     #f0faf4;
+  --color-success-border: #a8d5b5;
+  --color-success-text:   #217346;
+  --color-success-hover:  #d4edda;
+  /* ---- カレンダー用（営業日計算ツール等） ---- */
+  --cal-business-bg:#dbeafe;      --cal-business-border:#93c5fd;      --cal-business-text:#1e3a8a;
+  --cal-weekend-bg:#fef3c7;       --cal-weekend-border:#fcd34d;
+  --cal-weekend-sun-text:#92400e; --cal-weekend-sat-text:#1d4ed8;
+  --cal-holiday-bg:#fee2e2;       --cal-holiday-border:#fca5a5;       --cal-holiday-text:#991b1b;
+  --cal-holiday-wend-bg:#fde8e8;  --cal-holiday-wend-border:#f87171;  --cal-holiday-wend-text:#b91c1c;
+  --cal-leave-bg:#ede9fe;         --cal-leave-border:#c4b5fd;         --cal-leave-text:#5b21b6;
+  --cal-outside-bg:#f3f4f6;       --cal-outside-border:#e5e7eb;       --cal-outside-text:#bbb;
+  --cal-count-bg:#fff;            --cal-count-text:#1a56db;
+  --cal-head-sun:#dc2626;         --cal-head-sat:#1d4ed8;
+  --cal-today:#f59e0b;
+  /* ---- 文字サイズはこの4段階だけ使う（2026-12-17統一） ----
+     注釈・ラベル=--fs-s / 本文・ボタン=--fs-m（入力欄のみ16px固定: iPhoneズーム防止） /
+     見出し=--fs-l / 大きい数字・結果=--fs-xl
+     例外: 工事写真帳・見積書シート・印刷CSS・盤面/電光掲示板等の機能文字 */
+  --fs-s:  13px;
+  --fs-m:  14px;
+  --fs-l:  20px;
+  --fs-xl: 36px;
+  --radius-card:       10px;
+  --radius-btn:        8px;
+  --radius-input:      7px;
+  color-scheme: light; /* スクロールバー等ブラウザ標準UIをライト基調に */
+}
+
+/* =====================================================
+   ダークモード用の変数
+   - html要素にdata-theme="dark"が付いた時だけ上書きされる
+   - common.jsのapplyTheme()がここを切り替える
+   - ★新しい色を追加する時は基本ここにも対になる値を足すこと
+   ===================================================== */
+html[data-theme="dark"] {
+  --color-primary:        #5b93ff;
+  --color-primary-hover:  #7ca6ff;
+  --color-primary-bg:     #16233b;
+  --color-primary-border: #2b3f63;
+  --color-bg:             #14161b;
+  --color-card:           #1d2027;
+  --color-input-bg:       #23262e;
+  --color-border:         #2d313b;
+  --color-border-input:   #3a3f4b;
+  --color-text:           #e7e9ee;
+  --color-text-sub:       #b8bcc6;
+  --color-text-muted:     #9199a6;
+  --color-text-label:     #6b7280;
+  --color-error-bg:       #2a1414;
+  --color-error-border:   #7f3131;
+  --color-error-text:     #f28b82;
+  --color-chip-bg:        #202531;
+  --color-chip-hover:     #2a3040;
+
+  /* ---- 警告系（オレンジ） ---- */
+  --color-warn-bg:        #2a1d10;
+  --color-warn-border:    #7a4a1e;
+  --color-warn-text:      #f0a35e;
+  --color-warn-hover:     #3a2814;
+  /* ---- 成功系（グリーン） ---- */
+  --color-success-bg:     #14261c;
+  --color-success-border: #2f6b46;
+  --color-success-text:   #6fcf97;
+  --color-success-hover:  #1b3326;
+  /* ---- カレンダー用 ---- */
+  --cal-business-bg:#172a4a;      --cal-business-border:#2f5a9e;      --cal-business-text:#bcd4ff;
+  --cal-weekend-bg:#3a3017;       --cal-weekend-border:#7a6320;
+  --cal-weekend-sun-text:#f3c98a; --cal-weekend-sat-text:#8db4ff;
+  --cal-holiday-bg:#3b1b1b;       --cal-holiday-border:#8a3a3a;       --cal-holiday-text:#f5a3a3;
+  --cal-holiday-wend-bg:#451f1f;  --cal-holiday-wend-border:#a34a4a;  --cal-holiday-wend-text:#f8b4b4;
+  --cal-leave-bg:#2b2347;         --cal-leave-border:#5b4a9a;         --cal-leave-text:#cdbcff;
+  --cal-outside-bg:#1b1e24;       --cal-outside-border:#2a2e37;       --cal-outside-text:#5c6370;
+  --cal-count-bg:#0f172a;         --cal-count-text:#8db4ff;
+  --cal-head-sun:#f28b82;         --cal-head-sat:#8db4ff;
+  --cal-today:#f59e0b;
+  color-scheme: dark;
+}
+
+/* =====================================================
+   ベースリセット・ボディ
+   ===================================================== */
+* { box-sizing: border-box; margin: 0; padding: 0; }
+
+body {
+  background: var(--color-bg);
+  color: var(--color-text);
+  font-family: 'BIZ UDPGothic', sans-serif;
+  font-size: var(--fs-m);
+  min-height: 100vh;
+  padding: 2px 2px 2px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  /* iPhoneのフォントサイズ自動調整を無効化 */
+  -webkit-text-size-adjust: 100%;
+  /* テーマ切替時のチラつきを軽減 */
+  transition: background-color 0.2s ease, color 0.2s ease;
+}
+
+/* 入力欄だけ16px固定（16px未満だとiPhone Safariがフォーカス時に自動ズームする） */
+input, select, textarea { font-size: 16px !important; }
+
+.container { width: 100%; max-width: 600px; }
+
+/* =====================================================
+   ナビ：戻るボタン＋テーマ切替（上部）／おすすめツール（下部）
+   ===================================================== */
+.back-to-index {
+  display: flex;
+  align-items: center;
+  gap: 2px;
+  margin-bottom: 2px;
+  flex-wrap: wrap;
+}
+
+.btn-back {
+  display: inline-flex;
+  align-items: center;
+  gap: 2px;
+  background: var(--color-chip-bg);
+  border: 1px solid var(--color-primary-border);
+  border-radius: var(--radius-input);
+  color: var(--color-primary);
+  font-family: 'BIZ UDPGothic', sans-serif;
+  font-size: var(--fs-s);
+  font-weight: 700;
+  padding: 7px 13px;
+  cursor: pointer;
+  text-decoration: none;
+  transition: background 0.15s;
+  white-space: nowrap;
+}
+.btn-back:hover { background: var(--color-chip-hover); }
+
+.recommend-wrap {
+  display: flex;
+  align-items: center;
+  gap: 2px;
+  flex-wrap: wrap;
+  border-left: 2px solid var(--color-border);
+  padding-left: 2px;
+}
+.recommend-label { font-size: var(--fs-s); color: var(--color-text-label); white-space: nowrap; }
+.recommend-link {
+  font-size: var(--fs-s);
+  font-weight: 700;
+  color: var(--color-primary);
+  text-decoration: none;
+  white-space: nowrap;
+  background: var(--color-primary-bg);
+  border-radius: 5px;
+  padding: 3px 8px;
+  transition: background 0.15s;
+}
+.recommend-link:hover { background: var(--color-chip-hover); }
+
+/* =====================================================
+   テーマ切替スイッチ（上部ナビ、旧おすすめ表示の場所）
+   - 「☀️ ライト」「🌙 ダーク」の2択ボタン
+   - アクティブ側にvar(--color-primary)系の強調色を付与
+   ===================================================== */
+.theme-toggle-wrap {
+  display: flex;
+  align-items: center;
+  gap: 2px;
+  border-left: 2px solid var(--color-border);
+  padding-left: 10px;
+}
+.theme-btn {
+  font-family: 'BIZ UDPGothic', sans-serif;
+  font-size: var(--fs-s);
+  font-weight: 700;
+  color: var(--color-text-muted);
+  background: var(--color-input-bg);
+  border: 1px solid var(--color-border-input);
+  border-radius: var(--radius-input);
+  padding: 6px 10px;
+  cursor: pointer;
+  transition: all 0.15s;
+  min-height: 30px; /* 小さめだが誤タップしにくい程度は確保 */
+}
+.theme-btn:hover { background: var(--color-primary-bg); }
+.theme-btn.active {
+  border-color: var(--color-primary);
+  background: var(--color-primary-bg);
+  color: var(--color-primary);
+}
+
+/* =====================================================
+   上部ナビの収納（ハンバーガー化）
+   - 「✕ 収納」で .back-to-index を隠し、右上に「☰」だけ残す
+   - 開閉状態は common.js が localStorage(arigato_nav) で保持する
+   ===================================================== */
+.nav-collapse-btn {
+  font-family: 'BIZ UDPGothic', sans-serif;
+  font-size: var(--fs-s);
+  font-weight: 700;
+  color: var(--color-text-muted);
+  background: var(--color-input-bg);
+  border: 1px solid var(--color-border-input);
+  border-radius: var(--radius-input);
+  padding: 6px 10px;
+  cursor: pointer;
+  transition: all 0.15s;
+  min-height: 30px;
+  margin-left: auto; /* ナビ行の右端に寄せる */
+}
+.nav-collapse-btn:hover { background: var(--color-primary-bg); }
+.nav-burger-wrap {
+  display: flex;
+  justify-content: flex-end;
+  margin-bottom: 2px;
+}
+.nav-burger-btn {
+  font-family: 'BIZ UDPGothic', sans-serif;
+  font-size: var(--fs-s);
+  font-weight: 700;
+  color: var(--color-primary);
+  background: var(--color-chip-bg);
+  border: 1px solid var(--color-primary-border);
+  border-radius: var(--radius-input);
+  padding: 7px 13px;
+  cursor: pointer;
+  transition: background 0.15s;
+  min-height: 30px;
+}
+.nav-burger-btn:hover { background: var(--color-chip-hover); }
+
+/* =====================================================
+   ハンバーガーメニュー（右上から開くパネル）
+   ===================================================== */
+.back-to-index .nav-menu-btn { margin-left: auto; }
+
+/* 右上に常時固定する☰＋アカウント表示（右端がアカウント、その左が☰） */
+.nav-top-right {
+  position: fixed;
+  top: 2px;
+  right: 2px;
+  z-index: 900; /* QRモーダル(1000)より下、写真帳ツールバー(60)より上 */
+  display: flex;
+  align-items: stretch;
+  gap: 2px;
+}
+.nav-float-btn {
+  font-family: 'BIZ UDPGothic', sans-serif;
+  font-size: var(--fs-m);
+  font-weight: 700;
+  line-height: 1;
+  color: var(--color-primary);
+  background: var(--color-chip-bg);
+  border: 1px solid var(--color-primary-border);
+  border-radius: var(--radius-input);
+  width: 36px;
+  height: 32px;
+  padding: 2px;
+  cursor: pointer;
+  box-shadow: 0 2px 10px rgba(0, 0, 0, 0.18);
+  transition: background 0.15s;
+}
+.nav-float-btn:hover { background: var(--color-chip-hover); }
+/* 印刷時は浮動ボタンとパネルを出さない */
+@media print {
+  .nav-top-right, .nav-menu-panel { display: none !important; }
+}
+/* 右端のアカウント表示（ログイン中は画像、未ログインは「ゲスト」） */
+.account-badge {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 2px;
+  min-width: 32px;
+  height: 32px;
+  padding: 2px 6px;
+  font-family: 'BIZ UDPGothic', sans-serif;
+  font-size: var(--fs-s);
+  font-weight: 700;
+  white-space: nowrap;
+  box-sizing: border-box;
+  color: var(--color-primary);
+  background: var(--color-chip-bg);
+  border: 1px solid var(--color-primary-border);
+  border-radius: var(--radius-input);
+  box-shadow: 0 2px 10px rgba(0, 0, 0, 0.18);
+}
+.account-badge img {
+  width: 24px; height: 24px; border-radius: 50%; flex: none; object-fit: cover;
+}
+.account-badge-fallback {
+  width: 24px; height: 24px; border-radius: 50%; flex: none;
+  background: var(--color-primary-border);
+}
+
+.nav-menu-panel {
+  position: fixed;
+  top: 36px;
+  right: 2px;
+  width: 252px;
+  max-width: calc(100vw - 4px);
+  background: var(--color-card);
+  border: 1px solid var(--color-border);
+  border-radius: 12px;
+  box-shadow: 0 10px 30px rgba(0, 0, 0, 0.20);
+  padding: 2px;
+  z-index: 1200;
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+}
+.nav-menu-item {
+  display: block;
+  width: 100%;
+  text-align: left;
+  font-family: 'BIZ UDPGothic', sans-serif;
+  font-size: var(--fs-s);
+  font-weight: 700;
+  color: var(--color-text);
+  background: none;
+  border: none;
+  border-radius: 8px;
+  padding: 10px 12px;
+  cursor: pointer;
+  text-decoration: none;
+}
+.nav-menu-item:hover { background: var(--color-primary-bg); }
+.nav-menu-row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 2px;
+  padding: 2px 2px;
+}
+.nav-menu-label { font-size: var(--fs-s); font-weight: 700; color: var(--color-text-muted); }
+.nav-menu-themes { border-left: none; padding-left: 0; }
+.nav-menu-sep { height: 1px; background: var(--color-border); margin: 2px 2px; }
+/* トグルスイッチ（タイトル表示のON/OFF） */
+.nav-toggle-input { display: none; }
+.nav-toggle-track {
+  width: 40px;
+  height: 22px;
+  border-radius: 99px;
+  background: var(--color-border-input);
+  position: relative;
+  transition: background 0.15s;
+  flex: none;
+  cursor: pointer;
+}
+.nav-toggle-thumb {
+  position: absolute;
+  top: 3px;
+  left: 3px;
+  width: 16px;
+  height: 16px;
+  border-radius: 50%;
+  background: #fff;
+  box-shadow: 0 1px 3px rgba(0, 0, 0, 0.3);
+  transition: left 0.15s;
+}
+.nav-toggle-input:checked + .nav-toggle-track { background: var(--color-primary); }
+.nav-toggle-input:checked + .nav-toggle-track .nav-toggle-thumb { left: 21px; }
+
+
+/* =====================================================
+   広告エリア（CLS対策：高さを固定で事前確保）
+   ===================================================== */
+.ad-area {
+  width: 100%;
+  background: var(--color-input-bg);
+  border: 1px dashed var(--color-border-input);
+  border-radius: var(--radius-card);
+  margin-bottom: 2px;
+  text-align: center;
+  padding: 2px 0;
+  /* CLSを防ぐため min-height ではなく height で固定
+     ★広告本体は320×100固定サイズを想定。ラベル分＋余白を足した高さ */
+  height: 124px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  overflow: hidden; /* 広告が溢れても高さを維持 */
+}
+.ad-area-label {
+  font-size: var(--fs-s);
+  color: var(--color-text-label);
+  letter-spacing: 0.08em;
+  margin-bottom: 2px;
+}
+
+/* =====================================================
+   ヘッダー
+   ===================================================== */
+header { text-align: center; margin-bottom: 2px; }
+
+/* h1: SEO重要。ツールのキーワードを含める */
+h1 {
+  font-size: var(--fs-l);
+  font-weight: 700;
+  color: var(--color-primary);
+  margin-bottom: 2px;
+}
+.subtitle {
+  /* 11pxはズームを引き起こさない（入力欄ではないため許容） */
+  font-size: var(--fs-s);
+  color: var(--color-text-muted);
+  line-height: 1.8;
+}
+
+/* =====================================================
+   カード（入力・設定エリア共通）
+   ===================================================== */
+.card {
+  background: var(--color-card);
+  border: 1px solid var(--color-border);
+  border-radius: var(--radius-card);
+  padding: 2px;
+  margin-bottom: 2px;
+  box-shadow: 0 1px 4px rgba(0,0,0,0.06);
+}
+
+/* =====================================================
+   ラベル＋input共通
+   font-size 16px以上：iPhoneの自動ズームを防ぐ
+   ===================================================== */
+.input-group { margin-bottom: 2px; }
+.input-group label {
+  display: block;
+  font-size: var(--fs-s); /* ラベルは小さくてOK（入力欄ではない） */
+  font-weight: 700;
+  color: var(--color-text-sub);
+  letter-spacing: 0.08em;
+  margin-bottom: 2px;
+}
+
+/* ★ font-size: 16px 以上必須（16px未満だとiPhoneがズームする） */
+.input-group input,
+.input-group select {
+  width: 100%;
+  border: 1px solid var(--color-border-input);
+  border-radius: var(--radius-input);
+  background: var(--color-input-bg);
+  color: var(--color-text);
+  font-family: 'BIZ UDPGothic', sans-serif;
+  font-size: var(--fs-m); /* ★ 15px→16px に修正（iPhoneズーム防止） */
+  padding: 10px 10px; /* 少し広げてタップしやすく */
+  outline: none;
+  transition: border-color 0.18s;
+  /* 片手タップのため最低44pxのタッチターゲット確保 */
+  min-height: 44px;
+}
+.input-group input:focus,
+.input-group select:focus { border-color: var(--color-primary); }
+
+/* 2列グリッド（横並び入力） */
+.input-grid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 2px;
+  margin-bottom: 2px;
+}
+
+/* セクションタイトル */
+.section-title {
+  font-size: var(--fs-s);
+  font-weight: 700;
+  color: var(--color-text-muted);
+  letter-spacing: 0.08em;
+  margin-bottom: 2px;
+}
+
+/* =====================================================
+   トグルボタン（2択切り替え）
+   ===================================================== */
+.toggle-wrap { display: flex; gap: 2px; margin-bottom: 2px; }
+.toggle-btn {
+  flex: 1;
+  padding: 10px 6px;
+  border-radius: var(--radius-input);
+  border: 2px solid var(--color-border-input);
+  background: var(--color-input-bg);
+  font-family: 'BIZ UDPGothic', sans-serif;
+  font-size: var(--fs-m); /* 13px→14pxに（視認性アップ） */
+  font-weight: 700;
+  color: var(--color-text-sub);
+  cursor: pointer;
+  transition: all 0.15s;
+  text-align: center;
+  min-height: 44px; /* タッチターゲット確保 */
+}
+.toggle-btn.active {
+  border-color: var(--color-primary);
+  background: var(--color-primary-bg);
+  color: var(--color-primary);
+}
+
+/* =====================================================
+   チェックボックス
+   ===================================================== */
+.checkbox-item {
+  display: flex;
+  align-items: center;
+  gap: 2px;
+  cursor: pointer;
+  font-size: var(--fs-m); /* 13px→14px */
+  color: var(--color-text);
+  margin-bottom: 2px;
+  min-height: 44px; /* タッチターゲット確保 */
+}
+.checkbox-item input[type="checkbox"] {
+  width: 18px;
+  height: 18px;
+  accent-color: var(--color-primary);
+  flex-shrink: 0;
+}
+
+/* =====================================================
+   計算ボタン
+   ===================================================== */
+.btn-calc {
+  width: 100%;
+  background: var(--color-primary);
+  border: none;
+  border-radius: var(--radius-btn);
+  color: #fff;
+  font-family: 'BIZ UDPGothic', sans-serif;
+  font-size: var(--fs-m); /* ★ 15px→16px */
+  font-weight: 700;
+  padding: 14px;
+  cursor: pointer;
+  letter-spacing: 0.06em;
+  transition: background 0.15s;
+  min-height: 50px; /* 親指で押しやすいサイズ */
+}
+.btn-calc:hover { background: var(--color-primary-hover); }
+
+/* =====================================================
+   エラーメッセージ
+   ===================================================== */
+.error-msg {
+  display: none;
+  background: var(--color-error-bg);
+  border: 1px solid var(--color-error-border);
+  border-radius: var(--radius-input);
+  color: var(--color-error-text);
+  font-size: var(--fs-s);
+  padding: 9px 13px;
+  margin-top: 2px;
+}
+.error-msg.show { display: block; }
+
+/* =====================================================
+   結果パネル
+   ===================================================== */
+.result-panel {
+  background: var(--color-card);
+  border: 1px solid var(--color-border);
+  border-radius: var(--radius-card);
+  margin-bottom: 2px;
+  box-shadow: 0 1px 4px rgba(0,0,0,0.06);
+  overflow: hidden;
+}
+
+/* メイン結果（大きい数字エリア） */
+.result-main {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  background: linear-gradient(135deg, #e8f0fe 0%, #f0fdf4 100%);
+  border-bottom: 1px solid var(--color-border);
+  padding: 2px 2px 2px;
+  text-align: center;
+}
+/* ダーク時はグラデーションを暗めのトーンに差し替え */
+html[data-theme="dark"] .result-main {
+  background: linear-gradient(135deg, #16233b 0%, #14261c 100%);
+}
+.result-label {
+  font-size: var(--fs-s);
+  font-weight: 700;
+  color: var(--color-primary);
+  letter-spacing: 0.1em;
+  margin-bottom: 2px;
+}
+.result-number {
+  font-size: var(--fs-xl);
+  font-weight: 700;
+  color: #111;
+  line-height: 1;
+}
+/* ダーク時は薄い背景色に合わせて明るい文字色に */
+html[data-theme="dark"] .result-number { color: #f1f3f5; }
+.result-number.placeholder { color: #bbb; }
+.result-unit {
+  font-size: var(--fs-m);
+  color: var(--color-text-sub);
+  font-weight: 700;
+  margin-left: 2px;
+}
+.result-sub {
+  font-size: var(--fs-s);
+  color: var(--color-text-muted);
+  margin-top: 2px;
+}
+
+/* サブ結果（3列ボックス） */
+.breakdown-wrap { padding: 2px; }
+.breakdown {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 2px;
+  margin-bottom: 2px;
+}
+.breakdown-item {
+  background: var(--color-input-bg);
+  border: 1px solid var(--color-border);
+  border-radius: var(--radius-btn);
+  padding: 2px 2px;
+  text-align: center;
+}
+.b-num {
+  font-size: var(--fs-l);
+  font-weight: 700;
+  color: var(--color-text);
+}
+.b-num.placeholder { color: #ccc; }
+.b-label {
+  font-size: var(--fs-s);
+  color: var(--color-text-muted);
+  margin-top: 2px;
+}
+
+/* =====================================================
+   コピーボタン（旧・単体ボタン用。互換のため残置）
+   ===================================================== */
+.btn-copy {
+  width: 100%;
+  background: var(--color-chip-bg);
+  border: 1px solid var(--color-primary-border);
+  border-radius: var(--radius-input);
+  color: var(--color-primary);
+  font-family: 'BIZ UDPGothic', sans-serif;
+  font-size: var(--fs-m);
+  font-weight: 700;
+  padding: 11px;
+  cursor: pointer;
+  transition: background 0.15s;
+  margin-bottom: 2px;
+  min-height: 44px;
+}
+.btn-copy:hover { background: var(--color-chip-hover); }
+.btn-copy:disabled { opacity: 0.4; cursor: not-allowed; }
+
+/* =====================================================
+   ③ 結果アクションボタン（テキストコピー／PDF／QR／Excelコピー）
+   2列×2行グリッドで縦幅を節約（片手操作・1画面収まり重視）
+   ===================================================== */
+.copy-actions {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 2px;
+}
+.btn-action {
+  background: var(--color-chip-bg);
+  border: 1px solid var(--color-primary-border);
+  border-radius: var(--radius-input);
+  color: var(--color-primary);
+  font-family: 'BIZ UDPGothic', sans-serif;
+  font-size: var(--fs-s);
+  font-weight: 700;
+  padding: 10px 6px;
+  cursor: pointer;
+  transition: background 0.15s;
+  text-align: center;
+  min-height: 44px; /* タッチターゲット確保 */
+}
+.btn-action:hover { background: var(--color-chip-hover); }
+.btn-action:disabled { opacity: 0.4; cursor: not-allowed; }
+.btn-action.copied {
+  background: #d1fae5;
+  border-color: #059669;
+  color: #065f46;
+}
+
+/* =====================================================
+   シェアエリア（結果パネル外・別カードとして配置）
+   ===================================================== */
+.share-area {
+  background: var(--color-card);
+  border: 1px solid var(--color-border);
+  border-radius: var(--radius-card);
+  padding: 2px 2px;
+  margin-bottom: 2px;
+  box-shadow: 0 1px 4px rgba(0,0,0,0.06);
+}
+.share-title {
+  font-size: var(--fs-s);
+  font-weight: 700;
+  color: var(--color-text-muted);
+  letter-spacing: 0.08em;
+  margin-bottom: 2px;
+}
+
+/* シェアボタン共通：4列グリッド（★ 3列→4列に変更：QRボタン追加のため） */
+.share-btns {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 2px;
+}
+.btn-share {
+  padding: 10px 4px; /* 4列になったので左右余白を少し詰める */
+  border-radius: var(--radius-input);
+  border: 1px solid var(--color-border);
+  background: var(--color-input-bg);
+  font-family: 'BIZ UDPGothic', sans-serif;
+  font-size: var(--fs-s); /* 13px→12px（4列で幅が狭まるため） */
+  font-weight: 700;
+  color: var(--color-text-muted);
+  cursor: pointer;
+  text-align: center;
+  transition: all 0.15s;
+  min-height: 44px; /* タッチターゲット確保 */
+}
+.btn-share:hover {
+  background: var(--color-primary-bg);
+  border-color: var(--color-primary);
+  color: var(--color-primary);
+}
+/* URLコピー完了フィードバック */
+.btn-share.copied {
+  background: #d1fae5;
+  border-color: #059669;
+  color: #065f46;
+}
+/* 𝕏（Twitter）ボタン専用色（公式ブラック） */
+.btn-share.x-post {
+  background: #000;
+  border-color: #000;
+  color: #fff;
+}
+.btn-share.x-post:hover { background: #222; border-color: #222; color: #fff; }
+
+/* LINEボタン専用色（公式グリーン #06c755） */
+.btn-share.line {
+  background: #e8f8ea;
+  border-color: #06c755;
+  color: #06c755;
+}
+.btn-share.line:hover { background: #c8f0cc; }
+
+/* QRコードボタン専用色（紫系：QRっぽい印象） */
+.btn-share.qr {
+  background: #f3f0ff;
+  border-color: #7c3aed;
+  color: #7c3aed;
+}
+.btn-share.qr:hover { background: #ede9fe; }
+
+/* =====================================================
+   QRコードモーダル
+   - QRボタン押したらオーバーレイで中央表示
+   - タップ外側（オーバーレイ部分）or ✕ボタンで閉じる
+   - ★QRコード自体は白背景でないと読み取り精度が落ちるため、
+     モーダルの背景はダークモードでも意図的に白のまま固定
+   ===================================================== */
+.qr-modal-overlay {
+  display: none;                   /* 初期は非表示 */
+  position: fixed;
+  inset: 0;                        /* top/right/bottom/left: 0 の省略形 */
+  background: rgba(0, 0, 0, 0.55); /* 半透明黒背景 */
+  z-index: 1000;
+  align-items: center;
+  justify-content: center;
+}
+.qr-modal-overlay.show {
+  display: flex; /* 表示時はflexで画面中央に配置 */
+}
+.qr-modal {
+  background: #fff;
+  border-radius: 14px;
+  padding: 24px 20px 18px;
+  text-align: center;
+  max-width: 280px;
+  width: 90%;
+  box-shadow: 0 8px 32px rgba(0, 0, 0, 0.22);
+  position: relative;
+}
+.qr-modal-title {
+  font-size: var(--fs-s);
+  font-weight: 700;
+  color: #555;
+  margin-bottom: 2px;
+  letter-spacing: 0.06em;
+}
+/* qrcode.jsがcanvasをここに挿入する */
+#qrCanvas {
+  display: flex;
+  justify-content: center;
+  margin-bottom: 2px;
+}
+/* モーダル内にURLを小さく表示（読み取り確認用） */
+.qr-modal-url {
+  font-size: var(--fs-s);
+  color: #aaa;
+  word-break: break-all; /* 長いURLも折り返して表示 */
+  margin-bottom: 14px;
+}
+.qr-modal-close {
+  background: var(--color-primary-bg);
+  border: 1px solid var(--color-primary-border);
+  border-radius: var(--radius-btn);
+  color: var(--color-primary);
+  font-family: 'BIZ UDPGothic', sans-serif;
+  font-size: var(--fs-m);
+  font-weight: 700;
+  padding: 10px 24px;
+  cursor: pointer;
+  min-height: 44px; /* タッチターゲット確保 */
+  transition: background 0.15s;
+}
+.qr-modal-close:hover { background: #dbeafe; }
+
+/* =====================================================
+   ② リセットボタン
+   ===================================================== */
+.btn-reset {
+  width: 100%;
+  background: #fff8f0;                 /* 薄いオレンジ背景でリセット系の印象 */
+  border: 1px solid #f5c6a0;
+  border-radius: var(--radius-btn);
+  color: #c05a00;
+  font-family: 'BIZ UDPGothic', sans-serif;
+  font-size: var(--fs-m);
+  font-weight: 700;
+  padding: 12px;
+  cursor: pointer;
+  transition: background 0.15s;
+  margin-bottom: 2px;
+  min-height: 44px;                    /* タッチターゲット確保 */
+  letter-spacing: 0.04em;
+}
+.btn-reset:hover { background: #ffe8d0; }
+
+/* =====================================================
+   ① 下部ナビ（上部 .back-to-index と同じスタイルを流用）
+   ===================================================== */
+.bottom-nav {
+  display: flex;
+  align-items: center;
+  gap: 2px;
+  margin-bottom: 2px;
+  flex-wrap: wrap;
+}
+
+/* =====================================================
+   フッター
+   ===================================================== */
+footer {
+  margin-top: 2px;
+  text-align: center;
+  font-size: var(--fs-s);
+  color: var(--color-text-label);
+}
+
+/* フッター内リンク一覧（ツール一覧／このサイトについて／利用規約 等）
+   ・スマホでも折り返して読める横並びレイアウト
+   ・「｜」区切りはCSSのborder-leftで表現（テキストとして埋め込まない） */
+.footer-links {
+  display: flex;
+  justify-content: center;
+  flex-wrap: wrap;
+  gap: 0 2px;
+  margin-top: 2px;
+}
+.footer-back {
+  display: inline-block;
+  color: var(--color-primary);
+  font-size: var(--fs-s);
+  text-decoration: none;
+  padding-left: 2px;
+  border-left: 1px solid var(--color-border);
+}
+.footer-back:first-child { padding-left: 0; border-left: none; }
+.footer-back:hover { text-decoration: underline; }
+
+</style>
+<style>
+/* =====================================================
+   工事写真帳ツール 固有CSS（Excel風ツールバー＋広いキャンバス）
+   ・用紙(.page)は紙の再現のためダークモードでも白／黒固定
+   ===================================================== */
+.container{max-width:860px}
+#kojiApp{width:100vw;margin-left:calc(50% - 50vw);background:#888;font-family:Meiryo,'Yu Gothic',sans-serif;padding-bottom:14px;overflow-x:auto}
+html[data-theme="dark"] #kojiApp{background:#17181a}
+#kojiApp .toolbar{position:sticky;top:0;z-index:60;background:#f3f3f3;border-bottom:1px solid #999;padding:6px 10px;font-size:13px;display:flex;flex-wrap:wrap;gap:6px 16px;align-items:center;color:#222}
+html[data-theme="dark"] #kojiApp .toolbar{background:#26262b;border-bottom-color:#444;color:#eee}
+#kojiApp .grp{display:flex;gap:6px;align-items:center;flex-wrap:wrap}
+#kojiApp .toolbar button{cursor:pointer;padding:3px 8px}
+#kojiApp .toolbar .tbtn{display:inline-block;padding:3px 8px;border:1px solid #767676;border-radius:3px;background:#f0f0f0;color:#222;text-decoration:none;cursor:pointer;font-size:13px}
+html[data-theme="dark"] #kojiApp .toolbar button,html[data-theme="dark"] #kojiApp .toolbar select,html[data-theme="dark"] #kojiApp .toolbar input[type="number"]{background:#3a3a40;color:#eee;border:1px solid #666;border-radius:3px}
+html[data-theme="dark"] #kojiApp .toolbar .tbtn{background:#3a3a40;color:#eee;border-color:#666}
+#kojiApp #info{font-size:12px;color:#555}
+html[data-theme="dark"] #kojiApp #info{color:#aaa}
+#kojiApp .preview-note{color:#f5f5f5;font-size:12px;text-align:center;margin:10px 0 0;padding:0 10px}
+#kojiApp #pages{zoom:var(--z,1);display:flex;flex-direction:column;align-items:center;gap:10px;padding:10px 0}
+#kojiApp .page{position:relative;width:210mm;height:297mm;background:#fff;box-shadow:0 0 6px #000;overflow:hidden;color:#000}
+#kojiApp .page *{box-sizing:border-box}
+#kojiApp .slot{position:absolute}
+#kojiApp .box{position:absolute;background:#fff}
+#kojiApp .bd .box{border:.35mm solid #000}
+#kojiApp .lb{display:flex;align-items:center;justify-content:center;font-size:10pt;background:#eee}
+#kojiApp .hi{width:100%;height:100%;border:0;outline:0;background:transparent;font-size:11pt;padding:0 2mm;font-family:inherit;color:#000;caret-color:#000}
+#kojiApp .hi::placeholder{color:#bbb}
+#kojiApp .hi:focus{outline:2px solid #468;outline-offset:-2px;background:#fffef2}
+#kojiApp .lb{cursor:pointer}
+#kojiApp .hdr-guide{position:absolute;left:5mm;top:5mm;width:200mm;height:27mm;border:.4mm dashed #bbb;pointer-events:none;z-index:2}
+#kojiApp .hdr-guide span{position:absolute;left:2mm;top:-2.6mm;font-size:7pt;line-height:1;color:#999;background:#fff;padding:0 1mm}
+#kojiApp .pbox canvas{width:100%;height:100%;display:block}
+#kojiApp .cbox textarea{position:absolute;left:0;top:0;width:100%;height:100%;border:0;outline:0;resize:none;overflow:hidden;background:transparent;padding:0 1.5mm;margin:0;color:#000;font-family:inherit}
+#kojiApp .rl{position:absolute;left:0;right:0;border-top:.25mm solid #666;pointer-events:none}
+#kojiApp .handle{position:absolute;top:-3mm;height:3mm;width:20mm;font-size:7pt;line-height:3mm;text-align:center;background:#468;color:#fff;cursor:grab;user-select:none;z-index:3}
+#kojiApp .ph{position:absolute;left:0;top:0;right:0;bottom:0;display:flex;align-items:center;justify-content:center;text-align:center;color:#888;font-size:12px;cursor:pointer;border:1px dashed #aaa;white-space:pre-line;padding:4px}
+#kojiApp .tools{position:absolute;right:1mm;bottom:1mm;display:flex;gap:2px;z-index:3}
+#kojiApp .tools button{font-size:11px;padding:1px 5px;opacity:.85;cursor:pointer}
+#kojiApp .dropping{outline:3px solid #2a7;outline-offset:-3px}
+#kojiApp .over{box-shadow:inset 0 0 0 .6mm #e33}
+#kojiApp .foot{position:absolute;left:0;width:210mm;top:283mm;text-align:center;font-size:9pt}
+#kojiApp .page-row{position:relative;width:288mm}
+#kojiApp .kb-side{position:absolute;left:213mm;top:0;width:72mm;height:297mm}
+#kojiApp .kb-edit{position:absolute;left:0;right:0;background:#fff;border:1px solid #9db8a4;border-radius:2mm;padding:2mm;font-size:9pt;color:#222;z-index:2;box-shadow:0 0 4px rgba(0,0,0,.25)}
+#kojiApp .kb-edit .kb-head{display:flex;align-items:center;gap:2mm}
+#kojiApp .kb-edit select{font-size:9pt}
+#kojiApp .kb-row{display:flex;gap:1mm;margin-top:.8mm}
+#kojiApp .kb-row input{font-size:9.5pt;padding:.4mm 1mm;border:1px solid #bbb;border-radius:2px;color:#000;background:#fff;min-width:0}
+#kojiApp .kb-row .kb-label{width:26%;background:#123524;color:#fff;text-align:center}
+#kojiApp .kb-row .kb-val{flex:1}
+/* ---- 解説文 ---- */
+.tool-desc{background:var(--color-card);border:1px solid var(--color-border);border-radius:var(--radius-card);padding:2px;margin-bottom:2px;font-size:13px;line-height:1.9;color:var(--color-text-sub)}
+.tool-desc h2{font-size:15px;color:var(--color-text);margin:2px 0}
+.tool-desc h3{font-size:13px;color:var(--color-text);margin:2px 0}
+.tool-desc p{margin-bottom:2px}
+@media print{
+body{background:#fff!important}
+body > *:not(.container){display:none!important}
+.container{max-width:none;width:auto}
+.container > *:not(#kojiApp){display:none!important}
+#kojiApp{width:auto;margin:0;background:#fff;padding:0;overflow:visible}
+#kojiApp .toolbar,#kojiApp .preview-note,#kojiApp .hdr-guide{display:none!important}
+#kojiApp .hi::placeholder{color:transparent}
+#kojiApp .hi:focus{outline:none;background:transparent}
+#kojiApp .kb-edit,#kojiApp .kb-side{display:none!important}
+#kojiApp .page-row{width:auto}
+#kojiApp .cbox textarea{height:100%!important}
+#pagesWrap{overflow:visible;border:0;border-radius:0;background:none;margin:0}
+.no-print{display:none!important}
+#kojiApp #pages{zoom:1!important;display:block;padding:0;gap:0}
+#kojiApp .page{box-shadow:none;height:296.5mm;margin:0;break-after:page;page-break-after:always}
+#kojiApp .page:last-child{break-after:auto;page-break-after:auto}
+#kojiApp .over{box-shadow:none!important}
+#kojiApp .dropping{outline:none!important}
+*{-webkit-print-color-adjust:exact;print-color-adjust:exact}
+@page{size:A4 portrait;margin:0}
+}
+</style>
+</head>
+<body>
+<div class="container">
+<header>
+  <h1>📷 工事写真帳ツール（オフライン版）</h1>
+  <p class="subtitle">工事写真をA4縦の写真台帳に割り付けて、コメント付きでPDF・JPEG出力<br>写真は外部送信せず、ブラウザ内だけで処理します</p>
+</header>
+
+<div id="kojiApp">
+<div class="toolbar no-print">
+<div class="grp"><button id="bAdd">画像を追加</button><button id="bPage">＋ページ追加</button><button id="bDelPage">最終ページ削除</button></div>
+<div class="grp">写真枚数：<label><input type="radio" name="n" value="2">2</label><label><input type="radio" name="n" value="3">3</label><label><input type="radio" name="n" value="4">4</label></div>
+<div class="grp">並び替え：<label><input type="radio" name="mode" value="pair">ペア</label><label><input type="radio" name="mode" value="photo">写真のみ</label><label><input type="radio" name="mode" value="comment">コメントのみ</label></div>
+<div class="grp"><label><input type="checkbox" id="cHdr">ヘッダー</label><label><input type="checkbox" id="cBd">黒枠</label><label><input type="checkbox" id="cRl">罫線</label>
+<select id="sFont"><option value="mincho">明朝</option><option value="gothic">ゴシック</option></select>
+<input type="number" id="nFs" min="7" max="20" step="0.5" style="width:52px">pt</div>
+<div class="grp">写真の初期表示：<select id="sFit"><option value="contain">全体表示</option><option value="cover">枠いっぱい</option></select><button id="bFitAll">全写真に適用</button></div>
+<div class="grp">倍率：<select id="sZoom"><option value="0.4">40%</option><option value="0.5">50%</option><option value="0.75">75%</option><option value="1">100%</option></select></div>
+<div class="grp"><button id="bPrint">PDF保存(印刷)</button><button id="bJpg">JPEG出力</button><button id="bSave">設定保存(JSON)</button><button id="bLoad">設定読込</button><button id="bNew">新規</button><button id="bFull" title="ブラウザの全画面表示（F11でも可）。もう一度押すかEscで戻ります">⛶ 全画面</button></div>
+<div id="info"></div>
+<input type="file" id="picker" multiple accept="image/*" hidden>
+<input type="file" id="jsonIn" accept=".json,application/json" hidden>
+</div>
+<p class="preview-note">▼ プレビュー（用紙イメージのため白地で表示されます）</p>
+<div id="pagesWrap"><div id="pages"></div></div>
+</div>
+
+<section class="tool-desc">
+  <h2>工事写真帳ツールの使い方・仕様</h2>
+  <p>現場で撮影した工事写真を、A4縦の写真台帳に割り付けてPDFやJPEGにできるツールです。工事名・撮影場所・撮影日のヘッダーと、写真ごとの罫線付きコメント欄を備え、1ページに2枚・3枚・4枚のいずれかから選べます。このファイル1つをブラウザで開くだけで、インターネット接続なしに提出用の写真帳を作れるのが特長です。写真はサーバーに送らず、ブラウザ内でのみ処理するため、現場写真を外部にアップロードしたくない場合でも安心して使えます。</p>
+  <h3>使い方</h3>
+  <p>「画像を追加」かドラッグ＆ドロップで写真を読み込み、各枠にコメントを入力します。ページが足りなくなったら「＋ページ追加」で増やし、不要な最後のページは「最終ページ削除」で消せます。並び替えは「ペア」（写真とコメントをセットで移動）「写真のみ」「コメントのみ」から選べるので、写真だけ差し替えたいときやコメントだけ入れ替えたいときに便利です。写真の回転、枠いっぱい／全体表示の切替、枠内での位置調整も可能です。縦向きに撮れた写真や、被写体が枠からはみ出す写真は、表示方法と位置を調整して収めてください。完成したら「PDF保存(印刷)」で印刷画面の保存先を「PDFに保存」にするか、「JPEG出力」でページ単位の画像を保存します。用紙の右側にある「電子黒板」にチェックを入れると、写真の上に工事名・撮影場所・撮影日・内容の黒板を合成できます。項目名も値もその場で編集でき、空欄の値はヘッダーとコメント1行目から自動で入ります。位置（四隅）と大きさも選べ、画面・PDF・JPEGの全部に焼き込まれます（編集パネル自体は印刷されません）。</p>
+  <h3>見た目の設定</h3>
+  <p>ヘッダーの表示、写真の黒枠、コメント欄の罫線はそれぞれ切り替えられます。フォントは明朝とゴシックから選べ、文字サイズ（pt）も変更できます。提出先の様式に合わせて、罫線ありの台帳らしくするか、写真を大きく見せるか調整してください。プレビューの倍率は40%・50%・75%・100%から選べ、全体のバランス確認には小さい倍率、コメントの文字確認には100%が向いています。プレビューは用紙イメージのため白地で表示されます。ツールバーの「⛶ 全画面」を押すとブラウザが全画面表示になり、作業領域を広く使えます（キーボードのF11でも同じです）。もう一度押すかEscキーで元に戻ります。</p>
+  <h3>こんな方に・利用シーン</h3>
+  <p>修繕・点検・工事監理の記録を提出用にまとめたい現場担当者や、施設管理で簡易な写真帳をすぐ作りたい方に向いています。例えば、設備の修繕前・修繕中・修繕後の写真を1ページに並べてコメントを付ければ、報告書の添付資料としてそのまま使えます。点検で見つけた不具合箇所の写真に場所と状態を書き添えて共有する、といった使い方もできます。コメントには撮影場所・部位・状態など、後から見た人が分かる情報を書いておくのがコツです。</p>
+  <h3>仕様の補足</h3>
+  <p>割付・コメント・設定はこの端末に自動保存されますが、写真本体は保存されません。再開時は同じファイル名の写真を読み込むと元の枠に戻ります。大事なデータは「設定保存(JSON)」でバックアップし、「設定読込」で復元してください。「新規」を押すと新しい写真帳を最初から作れます。HEIC形式は未対応のため、iPhoneで撮影した写真はJPEGに変換してから読み込んでください。</p>
+  <h3>FAQ</h3>
+  <p>Q. 印刷すると余白が入ります。<br>A. 印刷画面で「余白：なし」「倍率：100%」を選んでください。用紙はA4縦に設定してください。</p>
+  <p>Q. スマホでも使えますか？<br>A. 画面が小さいためPC・タブレット推奨です。ドラッグでの並び替えはタッチ端末では動かない場合があります。</p>
+  <p>Q. 写真が枠に収まりません。<br>A. 「全体表示」に切り替えると写真全体が枠内に収まります。「枠いっぱい」は枠を埋める代わりに端が切り取られます。位置調整で見せたい部分を中心に寄せてください。</p>
+  <p>Q. 作りかけの状態は次回も残りますか？<br>A. コメントや設定はこの端末に自動保存されますが、写真本体は保存されません。同じファイル名の写真を読み込み直すと元の枠に戻ります。別の端末で続きを作る場合は「設定保存(JSON)」のファイルと写真を一緒に移してください。</p>
+</section>
+</div>
+<script>
+const KEY = 'kojiPhotoV1';  // 自動保存キー（Web版と共通。同じブラウザなら設定を引き継げます）
+/* =====================================================
+   ここから工事写真帳ツール本体
+   ===================================================== */
+const FONTS={mincho:"'MS PMincho','Yu Mincho','Hiragino Mincho ProN',serif",gothic:"Meiryo,'Yu Gothic','MS PGothic',sans-serif"};
+const MG=10,PW=118,GAP=3,CX=121,CW=69,LW=.35,PXMM=11.81;
+let S={title:'',place:'',date:'',showHeader:true,N:3,pages:1,border:true,ruled:true,font:'mincho',fs:11,mode:'pair',fit:'contain',zoom:1,createdAt:null,updatedAt:null};
+let photos=[],comments=[],kbs=[],pool=new Map(),drag=null,pickStart=-1,saveT=null;
+const KB_LABELS=['工事名','撮影場所','撮影日','内容'];
+function kbDef(){return{on:false,pos:'br',size:0.42,labels:[...KB_LABELS],vals:['','','','']}}
+const $=id=>document.getElementById(id);
+function mk(tag,cls,css,txt){const e=document.createElement(tag);if(cls)e.className=cls;if(css)e.style.cssText=css;if(txt!=null)e.textContent=txt;return e}
+const pad=n=>String(n).padStart(2,'0');
+function fmt(iso){if(!iso)return '-';const d=new Date(iso);return `${d.getFullYear()}/${pad(d.getMonth()+1)}/${pad(d.getDate())} ${pad(d.getHours())}:${pad(d.getMinutes())}`}
+function stamp(){const d=new Date();return `${d.getFullYear()}${pad(d.getMonth()+1)}${pad(d.getDate())}_${pad(d.getHours())}${pad(d.getMinutes())}`}
+function safe(s){return (s||'').replace(/[\\/:*?"<>|]/g,'_').trim()}
+
+/* ---------- 状態 ---------- */
+function ensure(){const t=S.pages*S.N;while(photos.length<t)photos.push(null);while(comments.length<t)comments.push('');while(kbs.length<t)kbs.push(kbDef());photos.length=t;comments.length=t;kbs.length=t}
+function lastUsed(){let l=-1;for(let i=0;i<photos.length;i++)if(photos[i]||comments[i])l=i;return l}
+function snapshot(){return{v:1,app:'koji-photo',settings:{...S},photos:photos.map(p=>p?{name:p.name,rot:p.rot,fit:p.fit,px:p.px,py:p.py}:null),comments:[...comments],kbs:kbs.map(k=>k?{...k,labels:[...k.labels],vals:[...k.vals]}:kbDef())}}
+function save(){S.updatedAt=new Date().toISOString();updateInfo();clearTimeout(saveT);saveT=setTimeout(()=>{try{localStorage.setItem(KEY,JSON.stringify(snapshot()))}catch(e){}},300)}
+function applySnapshot(d){
+Object.assign(S,d.settings||{});
+photos=(d.photos||[]).map(p=>p?{name:p.name,img:null,rot:p.rot||0,fit:p.fit||'contain',px:p.px||0,py:p.py||0}:null);
+comments=(d.comments||[]).map(x=>x||'');
+kbs=(d.kbs||[]).map(k=>Object.assign(kbDef(),k||{}));
+S.pages=Math.max(1,S.pages||1,Math.ceil(Math.max(photos.length,comments.length)/S.N));
+ensure();
+photos.forEach(p=>{if(p&&pool.has(p.name))p.img=pool.get(p.name).img});
+if(!S.createdAt)S.createdAt=new Date().toISOString();
+syncUI();render();
+}
+function count(){return photos.filter(p=>p&&p.img).length}
+function updateInfo(){$('info').textContent=`作成：${fmt(S.createdAt)}　更新：${fmt(S.updatedAt)}　${S.pages}ページ　写真${count()}/${S.pages*S.N}`}
+
+/* ---------- レイアウト(mm) ---------- */
+function geo(){const hdr=S.showHeader?20:0;const y0=MG+(hdr?hdr+GAP:0);const bodyH=281-y0;const sh=(bodyH-GAP*(S.N-1))/S.N;return{y0,sh,pitch:sh/6}}
+function hdrCells(){return[
+{x:10,y:10,w:24,h:10,l:'工事名'},{x:34,y:10,w:166,h:10,f:'title'},
+{x:10,y:20,w:24,h:10,l:'撮影場所'},{x:34,y:20,w:96,h:10,f:'place'},
+{x:130,y:20,w:24,h:10,l:'撮影日'},{x:154,y:20,w:46,h:10,f:'date'}]}
+function adj(c){if(c.x>10){c.x-=LW;c.w+=LW}if(c.y>10){c.y-=LW;c.h+=LW}return c}
+
+/* ---------- 写真描画(canvas共通) ---------- */
+function drawPhoto(ctx,p,W,H,idx){
+ctx.fillStyle='#fff';ctx.fillRect(0,0,W,H);
+const img=p.img,r=p.rot||0,sw=(r%180)?img.naturalHeight:img.naturalWidth,sh=(r%180)?img.naturalWidth:img.naturalHeight;
+const s=p.fit==='cover'?Math.max(W/sw,H/sh):Math.min(W/sw,H/sh);
+let px=0,py=0;
+if(p.fit==='cover'){
+const mx=Math.max(0,(sw*s-W)/2)/W,my=Math.max(0,(sh*s-H)/2)/H;
+p.px=Math.max(-mx,Math.min(mx,p.px||0));p.py=Math.max(-my,Math.min(my,p.py||0));px=p.px;py=p.py;
+}
+ctx.save();ctx.translate(W/2+px*W,H/2+py*H);ctx.rotate(r*Math.PI/180);
+ctx.drawImage(img,-img.naturalWidth*s/2,-img.naturalHeight*s/2,img.naturalWidth*s,img.naturalHeight*s);ctx.restore();
+if(idx!=null)drawKokuban(ctx,W,H,idx);
+}
+
+/* ---------- 電子黒板 ---------- */
+function kbVals(idx){const k=kbs[idx]||kbDef();const inh=[S.title||'',S.place||'',S.date||'',(comments[idx]||'').split('\n')[0]||''];return k.vals.map((v,i)=>v||inh[i])}
+function drawKokuban(ctx,W,H,idx){
+const k=kbs[idx];if(!k||!k.on)return;
+const vals=kbVals(idx),rows=k.labels.map((l,i)=>[l,vals[i]]);
+const bw=W*k.size,rh=bw*0.11,bh=rh*rows.length,m=Math.max(6,W*0.015);
+let bx=m,by=m;if(k.pos[1]==='r')bx=W-bw-m;if(k.pos[0]==='b')by=H-bh-m;
+ctx.save();
+ctx.fillStyle='#123524';ctx.fillRect(bx,by,bw,bh);
+ctx.strokeStyle='#fff';ctx.lineWidth=Math.max(1.5,bw*0.006);ctx.strokeRect(bx,by,bw,bh);
+ctx.textBaseline='middle';ctx.fillStyle='#fff';
+rows.forEach((r,i)=>{
+const y=by+rh*i;
+if(i){ctx.beginPath();ctx.moveTo(bx,y);ctx.lineTo(bx+bw,y);ctx.lineWidth=Math.max(1,bw*0.003);ctx.stroke()}
+ctx.beginPath();ctx.moveTo(bx+bw*0.3,y);ctx.lineTo(bx+bw*0.3,y+rh);ctx.stroke();
+ctx.font='bold '+Math.round(rh*0.52)+'px sans-serif';ctx.textAlign='center';
+ctx.fillText(r[0],bx+bw*0.15,y+rh/2,bw*0.28);
+ctx.font=Math.round(rh*0.52)+'px sans-serif';ctx.textAlign='left';
+ctx.fillText(r[1],bx+bw*0.3+bw*0.02,y+rh/2,bw*0.66);
+});
+ctx.restore();
+}
+
+function redrawPhoto(idx){const cv=document.querySelector(`canvas[data-idx="${idx}"]`);const p=photos[idx];if(cv&&p&&p.img)drawPhoto(cv.getContext('2d'),p,cv.width,cv.height,idx)}
+function redrawAllPhotos(){photos.forEach((p,i)=>redrawPhoto(i))}
+
+/* ---------- 画面描画 ---------- */
+function isFiles(e){return e.dataTransfer&&[...e.dataTransfer.types].includes('Files')}
+function doMove(a,b,kind){
+if(a===b)return;
+if(kind!=='comment'){[photos[a],photos[b]]=[photos[b],photos[a]]}
+if(kind!=='photo'){[comments[a],comments[b]]=[comments[b],comments[a]];[kbs[a],kbs[b]]=[kbs[b],kbs[a]]}
+save();render();
+}
+function chk(ta){ta.classList.toggle('over',ta.scrollHeight>ta.clientHeight+2)}
+function render(){
+const sy=window.scrollY;ensure();const g=geo();const root=$('pages');root.innerHTML='';root.style.setProperty('--z',S.zoom);
+const modeLabel={pair:'⠿ ペア移動',photo:'⠿ 写真移動',comment:'⠿ コメント移動'}[S.mode];
+for(let pi=0;pi<S.pages;pi++){
+const pg=mk('div','page'+(S.border?' bd':''));pg.style.fontFamily=FONTS[S.font];
+const prow=mk('div','page-row');const kbSide=mk('div','kb-side no-print');prow.append(pg,kbSide);
+if(S.showHeader){
+const guide=mk('div','hdr-guide no-print');guide.appendChild(mk('span',null,null,'ヘッダー（全ページ共通）'));pg.appendChild(guide);
+const hdrInputs={};
+for(const c0 of hdrCells()){
+const a=adj({...c0});
+const d=mk('div','box'+(c0.l?' lb':''),`left:${a.x}mm;top:${a.y}mm;width:${a.w}mm;height:${a.h}mm`);
+if(c0.l){d.textContent=c0.l;d.title='クリックで入力欄へ';d.onclick=()=>{const t=hdrInputs[{工事名:'title',撮影場所:'place',撮影日:'date'}[c0.l]];if(t)t.focus()}}
+else{const inp=mk('input','hi');inp.type='text';inp.value=S[c0.f]||'';inp.dataset.f=c0.f;inp.placeholder='ここに入力';hdrInputs[c0.f]=inp;
+inp.addEventListener('input',()=>{S[c0.f]=inp.value;document.querySelectorAll(`input[data-f="${c0.f}"]`).forEach(o=>{if(o!==inp)o.value=inp.value});save();redrawAllPhotos()});d.appendChild(inp)}
+pg.appendChild(d);
+}
+}
+for(let j=0;j<S.N;j++){
+const idx=pi*S.N+j,yy=g.y0+j*(g.sh+GAP),p=photos[idx];
+const slot=mk('div','slot',`left:${MG}mm;top:${yy}mm;width:190mm;height:${g.sh}mm`);
+const pbox=mk('div','box pbox',`left:0;top:0;width:${PW}mm;height:${g.sh}mm`);
+if(p&&p.img){
+const cv=document.createElement('canvas');cv.dataset.idx=idx;cv.width=Math.round(PW*PXMM);cv.height=Math.round(g.sh*PXMM);
+drawPhoto(cv.getContext('2d'),p,cv.width,cv.height,idx);pbox.appendChild(cv);
+if(p.fit==='cover'){
+cv.style.cursor='move';
+cv.addEventListener('pointerdown',e=>{
+e.preventDefault();cv.setPointerCapture(e.pointerId);
+const r=cv.getBoundingClientRect(),sx=e.clientX,sy2=e.clientY,ox=p.px||0,oy=p.py||0;
+const mv=ev=>{p.px=ox+(ev.clientX-sx)/r.width;p.py=oy+(ev.clientY-sy2)/r.height;drawPhoto(cv.getContext('2d'),p,cv.width,cv.height,idx)};
+const up=()=>{cv.removeEventListener('pointermove',mv);cv.removeEventListener('pointerup',up);save()};
+cv.addEventListener('pointermove',mv);cv.addEventListener('pointerup',up);
+});
+}
+const tools=mk('div','tools no-print');
+if(kbs[idx]&&kbs[idx].on&&kbs[idx].pos==='br'){tools.style.bottom='auto';tools.style.top='1mm'}
+const b1=mk('button',null,null,'↻回転'),b2=mk('button',null,null,p.fit==='cover'?'枠いっぱい':'全体表示'),b3=mk('button',null,null,'✕');
+b1.onclick=()=>{p.rot=((p.rot||0)+90)%360;p.px=p.py=0;save();render()};
+b2.onclick=()=>{p.fit=p.fit==='cover'?'contain':'cover';p.px=p.py=0;save();render()};
+b3.onclick=()=>{photos[idx]=null;save();render()};
+tools.append(b1,b2,b3);pbox.appendChild(tools);
+}else{
+const ph=mk('div','ph no-print',null,p?`未読込：${p.name}\n同名の画像を読み込むと自動で入ります\n（クリックで選択）`:'ここに画像をドロップ\n／クリックで選択');
+ph.onclick=()=>{pickStart=idx;$('picker').click()};pbox.appendChild(ph);
+if(p){const b3=mk('button','no-print',null,'✕');b3.style.cssText='position:absolute;right:1mm;bottom:1mm;z-index:3';b3.onclick=e=>{e.stopPropagation();photos[idx]=null;save();render()};pbox.appendChild(b3)}
+}
+const cbox=mk('div','box cbox',`left:${CX}mm;top:0;width:${CW}mm;height:${g.sh}mm`);
+const kb=kbs[idx]||(kbs[idx]=kbDef());
+const ta=document.createElement('textarea');ta.value=comments[idx]||'';
+ta.style.cssText=`font-size:${S.fs}pt;line-height:${g.pitch}mm`;
+ta.addEventListener('input',()=>{comments[idx]=ta.value;chk(ta);save();if(kb.on&&!kb.vals[3])redrawPhoto(idx)});
+cbox.appendChild(ta);
+const kbEdit=mk('div','kb-edit no-print',`top:${yy}mm`);
+const kbHead=mk('div','kb-head');
+const kbChk=document.createElement('input');kbChk.type='checkbox';kbChk.checked=kb.on;
+kbChk.onchange=()=>{kb.on=kbChk.checked;save();render()};
+kbHead.append(kbChk,mk('span',null,null,'電子黒板'));
+if(kb.on){
+const posSel=document.createElement('select');
+[['br','右下'],['bl','左下'],['tr','右上'],['tl','左上']].forEach(([v,t])=>{const o=document.createElement('option');o.value=v;o.textContent=t;posSel.appendChild(o)});
+posSel.value=kb.pos;posSel.onchange=()=>{kb.pos=posSel.value;save();render()};
+const szSel=document.createElement('select');
+[[0.32,'小'],[0.42,'中'],[0.55,'大']].forEach(([v,t])=>{const o=document.createElement('option');o.value=v;o.textContent=t;szSel.appendChild(o)});
+szSel.value=String(kb.size);szSel.onchange=()=>{kb.size=+szSel.value;save();render()};
+kbHead.append(posSel,szSel);
+}
+kbEdit.appendChild(kbHead);
+if(kb.on){
+const inh=[S.title||'',S.place||'',S.date||'',(comments[idx]||'').split('\n')[0]||''];
+kb.labels.forEach((lab,i)=>{
+const row=mk('div','kb-row');
+const li=document.createElement('input');li.className='kb-label';li.value=lab;li.title='項目名（編集できます）';
+li.addEventListener('input',()=>{kb.labels[i]=li.value;save();redrawPhoto(idx)});
+const vi=document.createElement('input');vi.className='kb-val';vi.value=kb.vals[i]||'';vi.placeholder=inh[i]||'ここに入力';
+vi.addEventListener('input',()=>{kb.vals[i]=vi.value;save();redrawPhoto(idx)});
+row.append(li,vi);kbEdit.appendChild(row);
+});
+}
+kbSide.appendChild(kbEdit);
+if(S.ruled)for(let k=1;k<6;k++)cbox.appendChild(mk('div','rl',`top:${k*g.pitch}mm`));
+// ハンドル
+const mkH=(side,box)=>{
+const h=mk('div','handle no-print',side+':0',modeLabel);h.draggable=true;
+h.addEventListener('dragstart',e=>{drag={from:idx,kind:S.mode};e.dataTransfer.setData('text/plain','koji');e.dataTransfer.effectAllowed='move';try{e.dataTransfer.setDragImage(S.mode==='pair'?slot:box,10,10)}catch(_){}});
+h.addEventListener('dragend',()=>{drag=null;document.querySelectorAll('.dropping').forEach(x=>x.classList.remove('dropping'))});
+box.appendChild(h);
+};
+if(S.mode!=='comment')mkH('left',pbox);
+if(S.mode!=='photo')mkH('right',cbox);
+slot.append(pbox,cbox);
+const over=e=>{if(drag||isFiles(e)){e.preventDefault();slot.classList.add('dropping')}};
+slot.addEventListener('dragenter',over);slot.addEventListener('dragover',over);
+slot.addEventListener('dragleave',e=>{if(!slot.contains(e.relatedTarget))slot.classList.remove('dropping')});
+slot.addEventListener('drop',e=>{
+e.preventDefault();e.stopPropagation();slot.classList.remove('dropping');
+if(isFiles(e)){addFiles(e.dataTransfer.files,idx)}
+else if(drag){const d=drag;drag=null;doMove(d.from,idx,d.kind)}
+});
+pg.appendChild(slot);
+}
+pg.appendChild(mk('div','foot',null,`${pi+1} / ${S.pages}`));
+root.appendChild(prow);
+}
+requestAnimationFrame(()=>{document.querySelectorAll('.cbox textarea').forEach(chk);window.scrollTo(0,sy);updateInfo()});
+}
+
+/* ---------- 画像読込 ---------- */
+function loadImg(url){return new Promise((res,rej)=>{const im=new Image();im.onload=()=>res(im);im.onerror=rej;im.src=url})}
+async function addFiles(fileList,start){
+const files=[...fileList].filter(f=>/^image\//.test(f.type)||/\.(jpe?g|png|gif|webp|bmp|avif|heic|heif)$/i.test(f.name))
+.sort((a,b)=>a.name.localeCompare(b.name,'ja',{numeric:true}));
+const ok=[],bad=[];
+for(const f of files){
+try{const url=URL.createObjectURL(f);const img=await loadImg(url);const old=pool.get(f.name);pool.set(f.name,{img,url});ok.push({name:f.name,old});}
+catch(e){bad.push(f.name)}
+}
+const fresh=[];
+for(const o of ok){
+const {img}=pool.get(o.name);let matched=false;
+photos.forEach(p=>{if(p&&p.name===o.name){p.img=img;matched=true}});
+if(!matched)fresh.push(o.name);
+if(o.old)URL.revokeObjectURL(o.old.url);
+}
+if(fresh.length===1&&start>=0&&photos[start]){
+const n=fresh[0];photos[start]={name:n,img:pool.get(n).img,rot:0,fit:S.fit,px:0,py:0};
+}else{
+let pos=start>=0?start:0;
+for(const n of fresh){
+while(true){if(pos>=photos.length){S.pages++;ensure()}if(!photos[pos])break;pos++}
+photos[pos]={name:n,img:pool.get(n).img,rot:0,fit:S.fit,px:0,py:0};pos++;
+}
+}
+save();render();
+if(bad.length)alert('読み込めなかった画像：\n'+bad.join('\n')+'\n\n（HEICなどは未対応です。JPEGに変換してください）');
+}
+
+/* ---------- JPEG出力 ---------- */
+function wrapLines(ctx,text,maxW){const out=[];for(const para of (text||'').split('\n')){let line='';for(const ch of para){if(ctx.measureText(line+ch).width>maxW&&line){out.push(line);line=ch}else line+=ch}out.push(line)}return out}
+function pageCanvas(pi){
+const K=1654/210,m=v=>v*K;
+const c=document.createElement('canvas');c.width=1654;c.height=Math.round(297*K);
+const x=c.getContext('2d');x.fillStyle='#fff';x.fillRect(0,0,c.width,c.height);
+const ff=FONTS[S.font],g=geo();
+const box=(a,fill)=>{
+if(fill){x.fillStyle=fill;x.fillRect(m(a.x),m(a.y),m(a.w),m(a.h))}
+if(S.border){x.strokeStyle='#000';x.lineWidth=m(LW);x.strokeRect(m(a.x+LW/2),m(a.y+LW/2),m(a.w-LW),m(a.h-LW))}
+};
+x.textBaseline='middle';
+if(S.showHeader)for(const c0 of hdrCells()){
+const a=adj({...c0});box(a,c0.l?'#eee':null);x.fillStyle='#000';x.font=`${m((c0.l?10:11)*.3528)}px ${ff}`;
+if(c0.l){x.textAlign='center';x.fillText(c0.l,m(a.x+a.w/2),m(a.y+a.h/2))}
+else{x.textAlign='left';x.fillText(S[c0.f]||'',m(a.x+2),m(a.y+a.h/2))}
+}
+for(let j=0;j<S.N;j++){
+const idx=pi*S.N+j,yy=g.y0+j*(g.sh+GAP),p=photos[idx];
+if(p&&p.img){x.save();x.beginPath();x.rect(m(MG),m(yy),m(PW),m(g.sh));x.clip();x.translate(m(MG),m(yy));drawPhoto(x,p,m(PW),m(g.sh),idx);x.restore()}
+box({x:MG,y:yy,w:PW,h:g.sh});
+const cx=MG+CX;box({x:cx,y:yy,w:CW,h:g.sh});
+if(S.ruled){x.strokeStyle='#666';x.lineWidth=m(.25);for(let k=1;k<6;k++){const ly=m(yy+k*g.pitch);x.beginPath();x.moveTo(m(cx),ly);x.lineTo(m(cx+CW),ly);x.stroke()}}
+x.fillStyle='#000';x.textAlign='left';x.textBaseline='middle';x.font=`${m(S.fs*.3528)}px ${ff}`;
+wrapLines(x,comments[idx],m(CW-3)).slice(0,6).forEach((ln,k)=>x.fillText(ln,m(cx+1.5),m(yy+(k+.5)*g.pitch)));
+}
+x.fillStyle='#000';x.textAlign='center';x.font=`${m(9*.3528)}px ${ff}`;x.fillText(`${pi+1} / ${S.pages}`,m(105),m(285));
+return c;
+}
+function dl(blob,name){const a=document.createElement('a');a.href=URL.createObjectURL(blob);a.download=name;document.body.appendChild(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(a.href),2000)}
+async function exportJpeg(){
+const b=$('bJpg');b.disabled=true;b.textContent='出力中...';
+const base=safe(S.title)||'工事写真';
+for(let pi=0;pi<S.pages;pi++){
+const blob=await new Promise(r=>pageCanvas(pi).toBlob(r,'image/jpeg',.92));
+dl(blob,`${base}_p${pi+1}.jpg`);await new Promise(r=>setTimeout(r,400));
+}
+b.disabled=false;b.textContent='JPEG出力';
+}
+
+/* ---------- 新規（リセットボタンから呼ばれる） ---------- */
+function doNew(){
+if(!confirm('現在の内容（写真の割当・コメント・ヘッダー）をすべてクリアします。先に「設定保存」しましたか？'))return;
+photos=[];comments=[];kbs=[];pool.forEach(v=>URL.revokeObjectURL(v.url));pool.clear();
+S.pages=1;S.title=S.place=S.date='';S.createdAt=new Date().toISOString();save();syncUI();render();
+}
+
+/* ---------- UI ---------- */
+function syncUI(){
+document.querySelectorAll('input[name=n]').forEach(r=>r.checked=+r.value===S.N);
+document.querySelectorAll('input[name=mode]').forEach(r=>r.checked=r.value===S.mode);
+$('cHdr').checked=S.showHeader;$('cBd').checked=S.border;$('cRl').checked=S.ruled;
+$('sFont').value=S.font;$('nFs').value=S.fs;$('sFit').value=S.fit;$('sZoom').value=String(S.zoom);
+}
+document.querySelectorAll('input[name=n]').forEach(r=>r.onchange=()=>{S.N=+r.value;S.pages=Math.max(1,Math.ceil((lastUsed()+1)/S.N));save();render()});
+document.querySelectorAll('input[name=mode]').forEach(r=>r.onchange=()=>{S.mode=r.value;save();render()});
+$('cHdr').onchange=e=>{S.showHeader=e.target.checked;save();render()};
+$('cBd').onchange=e=>{S.border=e.target.checked;save();render()};
+$('cRl').onchange=e=>{S.ruled=e.target.checked;save();render()};
+$('sFont').onchange=e=>{S.font=e.target.value;save();render()};
+$('nFs').onchange=e=>{S.fs=Math.max(7,Math.min(20,+e.target.value||11));e.target.value=S.fs;save();render()};
+$('sFit').onchange=e=>{S.fit=e.target.value;save()};
+$('sZoom').onchange=e=>{S.zoom=+e.target.value;$('pages').style.setProperty('--z',S.zoom);save()};
+$('bFitAll').onclick=()=>{photos.forEach(p=>{if(p){p.fit=S.fit;p.px=p.py=0}});save();render()};
+$('bAdd').onclick=()=>{pickStart=-1;$('picker').click()};
+$('picker').onchange=e=>{addFiles(e.target.files,pickStart);e.target.value=''};
+$('bPage').onclick=()=>{S.pages++;save();render()};
+$('bDelPage').onclick=()=>{
+if(S.pages<=1)return;
+const from=(S.pages-1)*S.N;let used=false;for(let i=from;i<from+S.N;i++)if(photos[i]||comments[i])used=true;
+if(used&&!confirm('最終ページに写真またはコメントがあります。削除しますか？'))return;
+S.pages--;ensure();save();render();
+};
+$('bPrint').onclick=()=>window.print();
+/* ---------- 全画面表示（F11相当） ---------- */
+(function(){
+const b=$('bFull');
+if(!document.documentElement.requestFullscreen||!document.fullscreenEnabled){b.style.display='none';return}
+b.onclick=()=>{
+if(document.fullscreenElement)document.exitFullscreen();
+else document.documentElement.requestFullscreen().catch(()=>{});
+};
+document.addEventListener('fullscreenchange',()=>{
+b.textContent=document.fullscreenElement?'⛶ 全画面を終了':'⛶ 全画面';
+});
+})();
+$('bJpg').onclick=exportJpeg;
+$('bSave').onclick=()=>{S.updatedAt=new Date().toISOString();dl(new Blob([JSON.stringify(snapshot(),null,1)],{type:'application/json'}),`工事写真_${safe(S.title)||'無題'}_${stamp()}.json`)};
+$('bLoad').onclick=()=>$('jsonIn').click();
+$('jsonIn').onchange=async e=>{
+const f=e.target.files[0];e.target.value='';if(!f)return;
+try{const d=JSON.parse(await f.text());if(d.app!=='koji-photo')throw 0;applySnapshot(d);save()}catch(_){alert('このツールの設定ファイルではありません')}
+};
+window.addEventListener('dragover',e=>{if(isFiles(e))e.preventDefault()});
+window.addEventListener('drop',e=>{if(isFiles(e)){e.preventDefault();addFiles(e.dataTransfer.files,-1)}});
+
+/* ---------- 追加ボタン（新規／テーマ切替） ---------- */
+$('bNew').onclick=()=>{
+if(!confirm('現在の内容（写真の割当・コメント・ヘッダー）をすべてクリアします。先に「設定保存」しましたか？'))return;
+photos=[];comments=[];kbs=[];pool.forEach(v=>URL.revokeObjectURL(v.url));pool.clear();
+S.pages=1;S.title=S.place=S.date='';S.createdAt=new Date().toISOString();save();syncUI();render();
+};
+
+/* ---------- 起動 ---------- */
+// 画面幅に収まる最大のプレビュー倍率を選ぶ（A4≒794px）
+function autoZoom(){const w=window.innerWidth-28;for(const z of [1,0.75,0.5,0.4])if(794*z<=w)return z;return 0.4}
+(function init(){
+try{const raw=localStorage.getItem(KEY);if(raw){const d=JSON.parse(raw);if(d.app==='koji-photo'){applySnapshot(d);return}}}catch(e){}
+S.zoom=autoZoom();S.createdAt=new Date().toISOString();syncUI();render();
+})();
+</script>
+</body>
+</html>
