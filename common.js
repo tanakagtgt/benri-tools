@@ -398,6 +398,7 @@ function injectCommonUI() {
     <a class="footer-back" href="/about.html">${L.about}</a>
     <a class="footer-back" href="/updates">${L.updates}</a>
     <a class="footer-back" href="/guide">${L.guide}</a>
+    ${IS_EN ? '' : '<a class="footer-back" href="/order">制作依頼</a>'}
     <a class="footer-back" href="/privacy-policy.html">${L.privacy}</a>
     <a class="footer-back" href="/terms.html">${L.terms}</a>
     <a class="footer-back" href="https://docs.google.com/forms/d/e/1FAIpQLSfUe9UzcRcIRFb4TmDAYKsZ75CcGRjF8Z7Ar_u7a4KgyyNyzQ/viewform?usp=publish-editor" target="_blank" rel="noopener">${L.contact}</a>
