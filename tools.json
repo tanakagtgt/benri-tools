@@ -450,6 +450,17 @@
     "date": "2026-12-19"
   },
   {
+    "id": "util-seimei-kakusu-sagashi",
+    "name": "姓名判断・吉画数さがし",
+    "url": "https://arigato-tools.com/util-seimei-kakusu-sagashi",
+    "file": "util-seimei-kakusu-sagashi.html",
+    "emoji": "🔍",
+    "category": "util",
+    "desc": "名字を入れると、五格が吉以上・大吉になる名の画数の組み合わせを全通り探して総合点順に表示。名2文字はヒートマップつき。名付けの画数決めに、名字は外部送信なし。",
+    "yomi": "せいめいはんだんきちかくすうさがし",
+    "date": "2026-12-28"
+  },
+  {
     "id": "util-kaisei-hikaku",
     "name": "改姓前後・二人の五格比較",
     "url": "https://arigato-tools.com/util-kaisei-hikaku",
