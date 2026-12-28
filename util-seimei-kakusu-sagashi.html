@@ -43,6 +43,9 @@
 .combo{border:1px solid var(--color-border);border-radius:var(--radius-card);background:var(--color-card);padding:2px}
 .combo summary{cursor:pointer;font-size:var(--fs-m);font-weight:700;line-height:1.7}
 .combo .detail{font-size:var(--fs-s);color:var(--color-text-sub);line-height:1.8;margin-top:2px}
+.copy-combo{cursor:pointer;text-decoration:underline dotted;text-underline-offset:3px;color:var(--color-primary);padding:2px;border-radius:4px}
+.copy-combo:active{background:var(--color-primary-bg)}
+.copy-row{display:flex;gap:2px;flex-wrap:wrap;align-items:center;margin-bottom:2px}
 .heat-wrap{overflow-x:auto;margin-bottom:2px}
 table.heat{border-collapse:separate;border-spacing:1px;font-size:var(--fs-s)}
 table.heat th,table.heat td{min-width:26px;height:26px;text-align:center;padding:0;border-radius:3px}
@@ -81,7 +84,7 @@ table.heat td.h-bad{background:var(--color-error-bg);color:var(--color-error-tex
 <section class="tool-desc">
 <h2>吉画数さがしの使い方</h2>
 <p>名付けでは、気に入った漢字を集めてから画数を確かめる進め方だと、五格のどれかが凶になって選び直しになることがよくあります。このツールは順番を逆にして、名字に対して五格（天格・人格・地格・外格・総格）が吉以上・大吉になる「名の画数の組み合わせ」を先に全部洗い出します。画数の組み合わせが決まれば、あとはその画数の漢字の中から意味や響きで選ぶだけです。</p>
-<p>使い方は、姓（名字）を入れて、名の文字数と条件を選んで「吉画数の組み合わせを探す」を押すだけです。名字の画数は約13,400字分の辞書で自動判定し、1文字ずつ手で修正もできます。名の各文字は1〜30画の全組み合わせ（2文字なら900通り、3文字なら27,000通り）を計算し、条件に合うものを総合点の高い順に並べます。各組み合わせをタップすると五格の内訳が見えます。</p>
+<p>使い方は、姓（名字）を入れて、名の文字数と条件を選んで「吉画数の組み合わせを探す」を押すだけです。名字の画数は約13,400字分の辞書で自動判定し、1文字ずつ手で修正もできます。名の各文字は1〜30画の全組み合わせ（2文字なら900通り、3文字なら27,000通り）を計算し、条件に合うものを総合点の高い順に並べます。各組み合わせをタップすると五格の内訳が見えます。「名 ○画＋○画」の部分をタップすると、その画数の組み合わせ表記だけをコピーできます。一覧全体は「一覧をExcel用にコピー」ボタンで、Excelに貼れる表形式（表示中の上位200通りまで）でコピーできます。</p>
 <h3>具体例：山田（3画＋5画）で名2文字の場合</h3>
 <p>例えば「山田」は山3画・田5画で、天格は8画（吉）です。名2文字で「吉以上（五格すべて）」の条件に合う組み合わせは900通り中112通りあります。総合点が満点の100点になる組み合わせも複数あり、例えば名が「28画＋3画」なら人格33画・地格31画・外格6画・総格39画で、天格以外はすべて大吉です。「19画＋12画」でも人格24画・地格31画・外格15画・総格39画で同じく100点になります。ただし28画の字は日常ではほとんど使わないため、実際は19画＋12画のように、使える漢字が多い画数の組み合わせを選ぶのが現実的です。</p>
 <h3>条件の選び方</h3>
@@ -170,6 +173,27 @@ function condOk(g,cond){
   if(cond.startsWith('dai'))return keys.every(k=>judge(g[k])==='大吉');
   return keys.every(k=>{const l=judge(g[k]);return l==='大吉'||l==='吉';});
 }
+let lastShown=[];
+function copyText(text){
+  if(navigator.clipboard&&navigator.clipboard.writeText){
+    return navigator.clipboard.writeText(text).then(()=>true).catch(()=>copyFallback(text));
+  }
+  return Promise.resolve(copyFallback(text));
+}
+function copyFallback(text){
+  const ta=document.createElement('textarea');
+  ta.value=text;ta.style.position='fixed';ta.style.opacity='0';
+  document.body.appendChild(ta);ta.focus();ta.select();
+  let ok=false;
+  try{ok=document.execCommand('copy');}catch(e){ok=false;}
+  document.body.removeChild(ta);
+  return ok;
+}
+function flashText(el,msg){
+  const orig=el.textContent;el.textContent=msg;
+  setTimeout(function(){el.textContent=orig;},1500);
+}
+function comboLabel(mei){return mei.join('画＋')+'画';}
 function detailHtml(sei,mei,g){
   return ['ten','jin','chi','gai','sou'].map(function(k){
     const read=g[k]>81?'（'+(g[k]-80)+'画として判定）':'';
@@ -211,14 +235,40 @@ function search(){
   if(!results.length){
     html+='<p class="note">条件に合う組み合わせがありませんでした。条件を緩めるか、名の文字数を変えてみてください。</p>';
   }else{
+    lastShown=results.slice(0,200);
+    html+='<div class="copy-row"><button type="button" class="btn-action" id="btnCopyTsv">📋 一覧をExcel用にコピー（表示中の'+lastShown.length+'通り）</button></div>';
+    html+='<p class="note">「名 ○画＋○画」の部分をタップすると、その表記（例：3画＋2画）だけコピーできます。行の他の部分をタップすると五格の内訳が開きます。</p>';
     html+='<div class="combo-list">';
-    results.slice(0,200).forEach(function(r,i){
-      html+='<details class="combo"'+(i===0?' open':'')+'><summary>'+(i+1)+'位　名 '+r.mei.join('画＋')+'画　総合点'+r.score+'点</summary><div class="detail">'+detailHtml(seiStrokes,r.mei,r.g)+'</div></details>';
+    lastShown.forEach(function(r,i){
+      const label=comboLabel(r.mei);
+      html+='<details class="combo"'+(i===0?' open':'')+'><summary>'+(i+1)+'位　<span class="copy-combo" data-copy="'+label+'" title="タップでコピー">名 '+label+'</span>　総合点'+r.score+'点</summary><div class="detail">'+detailHtml(seiStrokes,r.mei,r.g)+'</div></details>';
     });
     html+='</div>';
     if(results.length>200)html+='<p class="note">上位200通りまで表示しています（全'+results.length.toLocaleString()+'通り）。</p>';
   }
   area.innerHTML=html;
+  area.querySelectorAll('.copy-combo').forEach(function(el){
+    el.addEventListener('click',function(ev){
+      ev.preventDefault();ev.stopPropagation();
+      const text=el.dataset.copy;
+      copyText(text).then(function(ok){
+        flashText(el,ok?'コピーしました':'コピーできませんでした');
+      });
+    });
+  });
+  const btnTsv=document.getElementById('btnCopyTsv');
+  if(btnTsv)btnTsv.addEventListener('click',function(){
+    const head=['順位','名の画数','総合点','天格画数','天格吉凶','人格画数','人格吉凶','地格画数','地格吉凶','外格画数','外格吉凶','総格画数','総格吉凶'];
+    const lines=[head.join('\t')];
+    lastShown.forEach(function(r,i){
+      const row=[i+1,comboLabel(r.mei),r.score];
+      ['ten','jin','chi','gai','sou'].forEach(function(k){row.push(r.g[k],judge(r.g[k]));});
+      lines.push(row.join('\t'));
+    });
+    copyText(lines.join('\n')).then(function(ok){
+      flashText(btnTsv,ok?'コピーしました（Excelに貼り付けできます）':'コピーできませんでした');
+    });
+  });
   area.querySelectorAll('table.heat td').forEach(function(td){
     td.addEventListener('click',function(){
       const a=+td.dataset.a,b=+td.dataset.b;const cell=grid[a+','+b];
