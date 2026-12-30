@@ -48,14 +48,14 @@ html,body{overflow-x:hidden;max-width:100%}
 .char-card{display:flex;flex-direction:column;gap:2px}
 .strengthen-btn{min-height:40px;background:#f57c00;color:#fff;border:0;border-radius:8px;padding:2px;cursor:pointer;font-size:var(--fs-s);font-weight:700}
 .strengthen-btn:disabled{opacity:.6;cursor:default}
-.stairs-modal{position:fixed;inset:0;background:rgba(0,0,0,.6);display:flex;align-items:center;justify-content:center;z-index:50;padding:16px}
-.stairs-box{background:#341a63;color:#fff;border:2px solid #ffd54f;border-radius:12px;padding:16px;max-width:360px;width:100%;text-align:center;font-size:var(--fs-m)}
+.stairs-modal{position:fixed;inset:0;background:rgba(0,0,0,.6);display:flex;align-items:center;justify-content:center;z-index:50;padding:8px;box-sizing:border-box}
+.stairs-box{background:#341a63;color:#fff;border:2px solid #ffd54f;border-radius:12px;padding:8px;max-width:360px;width:100%;max-height:calc(100dvh - 16px);box-sizing:border-box;display:flex;flex-direction:column;text-align:center;font-size:var(--fs-m)}
 .stairs-box .ctrl button{min-height:52px;font-size:var(--fs-m);font-weight:700}
 .reward-box{max-width:520px;text-align:left}
 .reward-box h3{font-size:var(--fs-l);color:#ffd54f;margin-bottom:2px;text-align:center}
 .reward-box>p{margin-bottom:2px;text-align:center}
-.reward-list{display:flex;flex-direction:column;gap:2px}
-.reward-item{display:block;width:100%;min-height:64px;background:#4527a0;color:#fff;border:2px solid #7e57c2;border-radius:8px;padding:2px 8px;cursor:pointer;font-size:var(--fs-m);line-height:1.5;text-align:left}
+.reward-list{display:flex;flex-direction:column;gap:2px;overflow-y:auto;min-height:0;-webkit-overflow-scrolling:touch;overscroll-behavior:contain}
+.reward-item{display:block;width:100%;min-height:64px;flex:none;box-sizing:border-box;overflow-wrap:anywhere;background:#4527a0;color:#fff;border:2px solid #7e57c2;border-radius:8px;padding:2px 8px;cursor:pointer;font-size:var(--fs-m);line-height:1.5;text-align:left}
 .reward-item:hover,.reward-item:focus{border-color:#ffd54f;background:#6a1b9a}
 .reward-item strong{display:block;color:#ffd54f}
 .reward-skip{width:100%;min-height:48px;margin-top:2px}
