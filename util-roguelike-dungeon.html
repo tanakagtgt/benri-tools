@@ -124,10 +124,11 @@ html,body{overflow-x:hidden;max-width:100%}
 <div class="stairs-modal" id="stairsModal" style="display:none"><div class="stairs-box"><p>🪜 階段があります。<br>本当に入りますか？</p><div class="ctrl"><button type="button" class="btn-action" id="btnStairsYes">はい、入る</button><button type="button" class="btn-action" id="btnStairsNo">いいえ</button></div></div></div>
 <div class="stairs-modal" id="rewardModal" style="display:none"><div class="stairs-box reward-box" role="dialog" aria-modal="true" aria-labelledby="rewardTitle"><h3 id="rewardTitle">🎁 報酬を選ぼう</h3><p id="rewardLead"></p><div class="reward-list" id="rewardList"></div><button type="button" class="btn-action reward-skip" id="btnRewardSkip">選ばない（スキップ）</button></div></div>
 <div class="stairs-modal" id="routeModal" style="display:none"><div class="stairs-box reward-box" role="dialog" aria-modal="true" aria-labelledby="routeTitle"><h3 id="routeTitle">🧭 次の階のルートを選ぼう</h3><p id="routeLead"></p><div class="reward-list" id="routeList"></div></div></div>
+<div class="stairs-modal" id="upgradeModal" style="display:none"><div class="stairs-box reward-box" role="dialog" aria-modal="true" aria-labelledby="upgradeTitle"><h3 id="upgradeTitle">⬆ キャラ強化</h3><p id="upgradeLead"></p><div class="reward-list" id="upgradeList"></div><button type="button" class="btn-action reward-skip" id="btnUpgradeCancel">やめる</button></div></div>
 <div class="log" id="log"></div>
 <p class="status-msg">👆 白枠の隣のマスをタップすると1マス進みます。離れたマスは穴になって二度と通れません。赤枠の敵をタップすると攻撃します。</p>
 <div class="ctrl">
-<button type="button" class="btn-action" id="btnRefresh">🔄 盤面を作り直す</button>
+<button type="button" class="btn-action" id="btnRefresh">🔄 床再構築</button>
 <button type="button" class="btn-action" id="btnRestart">↩ 最初から</button>
 </div>
 <div class="error-msg" id="errorMsg"></div>
@@ -142,7 +143,7 @@ html,body{overflow-x:hidden;max-width:100%}
 <li><strong>攻撃</strong>：敵のマスはそのままでは通れません。赤く光る敵をタップすると、その場から攻撃します。敵は移動しませんが、倒しても倒しきれなくても反撃してきて、敵の攻撃力ぶん体力が減ります。</li>
 <li><strong>盾</strong>：盾を持っていると、反撃ダメージを1回だけ0にして盾を1つ消費します。盾マスを通ると補充されます。敵を殴る前に盾を拾う順序が大切です。</li>
 <li><strong>ドロップ</strong>：敵を倒すと、そのマスに銀コイン+10〜+30、剣+3前後、ハート+1〜+10のどれかが残ります（節目階は大きめ）。改めてタップして入ると拾えます。階段は基本的に最初から盤面に1つありますが、50階版の25階だけは敵を倒すと階段が現れます。</li>
-<li><strong>詰み</strong>：階段までの道がなくなったら「盤面を作り直す」で、通ったマスを効果のない空きマスとして復活させられます。コストは同じ階の1回目が最大体力の10%、2回目20%、3回目35%、4回目55%、5回目以降80%と、同じ階で繰り返すほど重くなります（無限稼ぎ防止のため。次の階でリセット）。現在の体力がコスト以下だと実行できません。敵の体力も回復します。</li>
+<li><strong>詰み</strong>：階段までの道がなくなったら「床再構築」で、通ったマスを効果のない空きマスとして復活させられます。コストは同じ階の1回目が最大体力の10%、2回目20%、3回目35%、4回目55%、5回目以降80%と、同じ階で繰り返すほど重くなります（無限稼ぎ防止のため。次の階でリセット）。現在の体力がコスト以下だと実行できません。敵の体力も回復します。</li>
 </ul>
 <h3>マスの種類</h3>
 <ul>
@@ -153,14 +154,14 @@ html,body{overflow-x:hidden;max-width:100%}
 </ul>
 <h3>特殊な敵とキャラクター解放</h3>
 <p>黄色い◆が付いた敵は特殊な敵です。50階版では26階以降に出ます。タップ（攻撃できない位置では詳細表示）や長押しで能力を確認できます。倒すと体力が回復する敵、体力が多く硬い敵、反撃が強い敵、盾を壊してダメージを通す敵がいます。その分、ドロップは少し良くなります。</p>
-<p>キャラクターは全8種で、初期の旅人以外は金コイン400枚で解放できます。旅人は最大体力と攻撃+20%、守り手は盾を持っている間ダメージ1.5倍、剣客は25%で会心2倍、踊り手は移動後に左右の敵へ50%ダメージ、荒くれは盤面作り直しで失った体力の50%分攻撃アップ、術師は攻撃した敵の周囲にも50%ダメージ、祈り手は30回行動ごとに最大体力3%回復と盾補充、覇者は敵を倒すたび最大体力と攻撃+1と、進め方が変わります。キャラクターを選ぶと次の冒険から反映されます（1階ではその場で切り替わります）。選ぶとキャラ選択欄は自動で閉じてゲーム画面が見やすくなり、「キャラ選択」ボタンでいつでも開き直せます。</p>
+<p>キャラクターは全8種で、初期の旅人以外は金コイン400枚で解放できます。旅人は最大体力と攻撃+20%、守り手は盾を持っている間ダメージ1.5倍、剣客は25%で会心2倍、踊り手は移動後に左右の敵へ50%ダメージ、荒くれは床再構築で失った体力の50%分攻撃アップ、術師は攻撃した敵の周囲にも50%ダメージ、祈り手は30回行動ごとに最大体力3%回復と盾補充、覇者は敵を倒すたび最大体力と攻撃+1と、進め方が変わります。キャラクターを選ぶと次の冒険から反映されます（1階ではその場で切り替わります）。選ぶとキャラ選択欄は自動で閉じてゲーム画面が見やすくなり、「キャラ選択」ボタンでいつでも開き直せます。</p>
 <h3>報酬3択</h3>
 <p>3階、10階、17階、24階、31階、38階をクリアして階段を降りると、報酬画面が開きます（45階クリア後はショップが優先されます）。全27種のレリックからランダムに3つ提示され、1つ選んで無料で取得できます。既に持っているレリックは候補に出ません。候補が足りない場合は回復・銀コイン・攻撃アップが代わりに並びます。「選ばない（スキップ）」で受け取らずに進むこともできます。</p>
 <h3>ルート選択とアセンション</h3>
 <p>6階、11階、16階、21階、26階、36階、41階、46階をクリアして階段を降りると、次の階のタイプを2択で選べます（報酬3択と重なる31階クリア後は報酬が優先されます）。「敵多め・報酬多め」は敵が2体増える代わりに銀コインマスが5枚になり、「回復あり」はハートマスが増えて敵が1体減り、「銀コイン多め」は銀コインマスが5枚・盾マスが増えて敵が1体減り、「剣多め」は剣マスが増えます。体力や銀コインの残り具合で選ぶのがコツです。</p>
 <p>アセンションは、クリアするごとに解放される難易度段階です（最大10段階）。段階を1つ上げるごとに敵の体力が8%、反撃が6%上がります。チュートリアル・かんたん・ふつうのどれとでも組み合わせられ、到達段階はこの端末に保存されます。難易度ボタンの下の「−」「＋」で段階を下げて遊ぶこともできます。クリアすると次の段階が解放され、自動でその段階が選ばれます。</p>
 <h3>ショップと武器・レリック</h3>
-<p>ショップは5階、15階、25階、35階、45階のあとに開きます。商品はポーション、武器2種、レリック6種の計9点で、複数選んでまとめて買えます。ポーションは銀20枚で、最大体力の50%回復します。武器の価格は5階後のショップで銀30枚、15階後で銀50枚と深い階ほど上がります。斧は攻撃ボーナスが高く使用60回、剣は攻撃+4・使用60回、槍は攻撃+5・使用60回・射程2で離れた敵からは反撃を受けず、弓は攻撃+4・使用20回・射程3でダメージ約90%です（数値は5階後のショップ）。使い切ると壊れてボーナスが消えます。レリックは全27種で価格は銀50・70・100枚、持っているだけで効くお守りです。持っているレリックにマウスを乗せる／タップすると、UI用語図鑑のツールチップのような吹き出しで名前と効果を確認できます。後半に買ったレリックも同じように確認できます。盾の上限が1増えるものが複数種あるほか、二回攻撃、移動後の周囲攻撃、作り直し時の攻撃上昇、撃破時回復、会心、ドロップ強化、反撃を返す棘の鎧・鏡の盾、倒すたび攻撃が上がる連撃の証、銀コインで最大体力が増える黄金の心臓、1回だけ復活する不死鳥の羽、ショップが安くなる欲張り袋などがあり、買う前に効果が表示されます。ショップには毎回ランダムに6種並び、上限まで持っているものは出ません。銀コインが余ったら、ショップの「強化・入れ替え」で攻撃強化・体力強化・盾補充を繰り返し買ったり、レリックの並びを入れ替えたりできます（使うたびに少しずつ値上がりします）。キャラクターは金コインで強化もでき、1レベルごとに最大体力+4・攻撃+2が次の冒険から付きます（最大Lv5、費用は金150枚から段階的に上がります）。金コインは冒険が終わるたび、到達階×2枚に、クリア時は難易度ボーナス（チュートリアル30枚・かんたん100枚・ふつう200枚）を加えてもらえます（アセンション1段階ごとに+10%）。銀コインは冒険が終わると消えるので、ショップで使い切るのがコツです。5階・10階・15階などの節目階は盾マスが多い盾テーマで、強い敵も出ます。攻撃力は伸びやすい一方、体力回復と盾の回し方が生存を決めます。難易度はチュートリアル10階、かんたん30階、ふつう50階から選べます。体力が0になると倒れて最初からです。最高到達階と金コインはこの端末のブラウザに保存されます。</p>
+<p>ショップは5階、15階、25階、35階、45階のあとに開きます。商品はポーション、武器2種、レリック6種の計9点で、複数選んでまとめて買えます。ポーションは銀20枚で、最大体力の50%回復します。武器の価格は5階後のショップで銀30枚、15階後で銀50枚と深い階ほど上がります。斧は攻撃ボーナスが高く使用60回、剣は攻撃+4・使用60回、槍は攻撃+5・使用60回・射程2で離れた敵からは反撃を受けず、弓は攻撃+4・使用20回・射程3でダメージ約90%です（数値は5階後のショップ）。使い切ると壊れてボーナスが消えます。レリックは全27種で価格は銀50・70・100枚、持っているだけで効くお守りです。持っているレリックにマウスを乗せる／タップすると、UI用語図鑑のツールチップのような吹き出しで名前と効果を確認できます。後半に買ったレリックも同じように確認できます。盾の上限が1増えるものが複数種あるほか、二回攻撃、移動後の周囲攻撃、床再構築時の攻撃上昇、撃破時回復、会心、ドロップ強化、反撃を返す棘の鎧・鏡の盾、倒すたび攻撃が上がる連撃の証、銀コインで最大体力が増える黄金の心臓、1回だけ復活する不死鳥の羽、ショップが安くなる欲張り袋などがあり、買う前に効果が表示されます。ショップには毎回ランダムに6種並び、上限まで持っているものは出ません。銀コインが余ったら、ショップの「強化・入れ替え」で攻撃強化・体力強化・盾補充を繰り返し買ったり、レリックの並びを入れ替えたりできます（使うたびに少しずつ値上がりします）。キャラクターは金コインで強化もでき、1レベルごとに「ステータス強化（最大体力+4・攻撃+2）」か「ピック強化（キャラ専用の候補3つから1つ。旅人は開始時レリックや報酬4択、守り手は盾上限アップ、剣客は会心率アップ、踊り手は移動後の攻撃範囲拡大、荒くれは床再構築コスト半減、術師はレリック値引き、祈り手は復活、覇者は金コイン獲得量アップなど）」を選べます（最大Lv5、費用はどちらも同じで金150枚から段階的に上がります。ピックは重ねがけできません）。これまでに強化済みの分は、キャラ選択欄の「強化の選び直し」から無料で選び直せます。金コインは冒険が終わるたび、到達階×2枚に、クリア時は難易度ボーナス（チュートリアル30枚・かんたん100枚・ふつう200枚）を加えてもらえます（アセンション1段階ごとに+10%）。銀コインは冒険が終わると消えるので、ショップで使い切るのがコツです。5階・10階・15階などの節目階は盾マスが多い盾テーマで、強い敵も出ます。攻撃力は伸びやすい一方、体力回復と盾の回し方が生存を決めます。難易度はチュートリアル10階、かんたん30階、ふつう50階から選べます。体力が0になると倒れて最初からです。最高到達階と金コインはこの端末のブラウザに保存されます。</p>
 <h3>よくある質問</h3>
 <p><strong>Q. 敵を倒さずに階段を踏んでもいいですか？</strong><br>踏めます。ただしドロップと成長を逃すので、体力と盾に余裕があるときは倒す方が得です。</p>
 <p><strong>Q. 全部のマスを回収できません。</strong><br>盤面の形によっては全マス回収が不可能な階もあります。どの領域を捨てるか選ぶのもこのゲームの駆け引きです。</p>
@@ -170,7 +171,7 @@ html,body{overflow-x:hidden;max-width:100%}
 </div>
 <script src="/common.js"></script>
 <script>
-const CURRENT_TOOL_ID='util-roguelike-dungeon';const STORAGE_KEY='util_roguelike_best';const COIN_KEY='util_roguelike_coins';/*金コイン保存キー（旧データの残高をそのまま引き継ぐ）*/const CHAR_KEY='util_roguelike_char';const UNLOCK_KEY='util_roguelike_unlocked';const LEVEL_KEY='util_roguelike_char_levels';const ASC_MAX_KEY='util_roguelike_ascension_max';const ASC_SEL_KEY='util_roguelike_ascension_sel';const ASC_CAP=10;
+const CURRENT_TOOL_ID='util-roguelike-dungeon';const STORAGE_KEY='util_roguelike_best';const COIN_KEY='util_roguelike_coins';/*金コイン保存キー（旧データの残高をそのまま引き継ぐ）*/const CHAR_KEY='util_roguelike_char';const UNLOCK_KEY='util_roguelike_unlocked';const LEVEL_KEY='util_roguelike_char_levels';const PICK_KEY='util_roguelike_char_picks';const ASC_MAX_KEY='util_roguelike_ascension_max';const ASC_SEL_KEY='util_roguelike_ascension_sel';const ASC_CAP=10;
 function ascensionMax(){return Math.min(ASC_CAP,Math.max(0,parseInt(localStorage.getItem(ASC_MAX_KEY)||'0',10)||0));}
 function selectedAscension(){return Math.min(ascensionMax(),Math.max(0,parseInt(localStorage.getItem(ASC_SEL_KEY)||'0',10)||0));}
 const CHARACTERS=[
@@ -178,7 +179,7 @@ const CHARACTERS=[
  {id:'guardian',face:'🛡',name:'守り手',cost:400,desc:'盾を持っている間、ダメージ1.5倍。',apply(){player.charEffect='shieldDmg';player.relicNames.push('🛡 守り手の心得');}},
  {id:'swordsman',face:'⚔',name:'剣客',cost:400,desc:'25%の確率で会心2倍。',apply(){player.charEffect='crit25';player.relicNames.push('⚔ 剣客の心得');}},
  {id:'dancer',face:'💃',name:'踊り手',cost:400,desc:'移動後、左右の敵に50%ダメージ。',apply(){player.charEffect='sideAttack';player.relicNames.push('💃 踊り手の心得');}},
- {id:'wild',face:'🔥',name:'荒くれ',cost:400,desc:'盤面作り直しで失った体力の50%分、攻撃アップ。',apply(){player.charEffect='refreshPower';player.relicNames.push('🔥 荒くれの心得');}},
+ {id:'wild',face:'🔥',name:'荒くれ',cost:400,desc:'床再構築で失った体力の50%分、攻撃アップ。',apply(){player.charEffect='refreshPower';player.relicNames.push('🔥 荒くれの心得');}},
  {id:'mage',face:'🔮',name:'術師',cost:400,desc:'攻撃した敵の周囲にも50%ダメージ。',apply(){player.charEffect='splash';player.relicNames.push('🔮 術師の心得');}},
  {id:'cleric',face:'🕊',name:'祈り手',cost:400,desc:'30回行動ごとに最大体力3%回復と盾補充。',apply(){player.charEffect='pray';player.relicNames.push('🕊 祈り手の心得');}},
  {id:'overlord',face:'👑',name:'覇者',cost:400,desc:'敵を倒すたび最大体力と攻撃+1。',apply(){player.charEffect='growKill';player.relicNames.push('👑 覇者の心得');}}
@@ -197,16 +198,65 @@ function selectedChar(){const id=localStorage.getItem(CHAR_KEY)||'traveler';retu
 function charLevels(){try{return JSON.parse(localStorage.getItem(LEVEL_KEY)||'{}');}catch(e){return {};}}
 function charLevel(id){return Math.min(5,charLevels()[id]||0);}
 function strengthenCost(lv){return 150*(lv+1);}
+const CHAR_PICKS={
+ traveler:[
+  {id:'startRelic',name:'🎒 旅支度',desc:'冒険の開始時に、ランダムなレリックを1つ持って始まります。'},
+  {id:'startSilver',name:'🥈 旅費',desc:'冒険の開始時の銀コインが50枚増えます（合計100枚）。'},
+  {id:'reward4',name:'🎁 目利き',desc:'報酬3択が4択になります。'}],
+ guardian:[
+  {id:'shieldMaxUp',name:'🛡 大盾',desc:'盾の上限が1増え、冒険開始時に盾を1つ持って始まります。'},
+  {id:'shieldHeal',name:'💚 守りの癒し',desc:'盾で反撃を防ぐたび、最大体力の3%回復します。'},
+  {id:'guardMinus',name:'🧱 鉄壁',desc:'受ける反撃ダメージが1減ります（最低1）。'}],
+ swordsman:[
+  {id:'critUp',name:'⚔ 剣の冴え',desc:'会心（ダメージ2倍）の確率が25%から40%に上がります。'},
+  {id:'firstDmg',name:'🌅 一閃',desc:'各階で最初の攻撃ダメージが1.5倍になります。'},
+  {id:'swordUp',name:'🗡 研ぎ澄まし',desc:'剣マスの攻撃上昇が50%増えます。'}],
+ dancer:[
+  {id:'sideWide',name:'💃 舞踏',desc:'移動後の攻撃が、左右だけでなく上下の敵にも当たるようになります（50%ダメージ）。'},
+  {id:'moveCoin',name:'🪙 投げ銭',desc:'移動するたび、25%の確率で銀コインを2枚得ます。'},
+  {id:'evade',name:'🩰 軽やかなステップ',desc:'15%の確率で敵の反撃を回避します。'}],
+ wild:[
+  {id:'refreshHalf',name:'🔄 床職人',desc:'床再構築の体力コストが半分になります（巻き戻しのレリックと重なります）。'},
+  {id:'killAtk',name:'🔥 血の昂り',desc:'敵を倒すたび攻撃力が1上がります（その冒険で最大+20）。'},
+  {id:'lowHp',name:'💢 瀕死の底力',desc:'体力が最大体力の半分以下の間、攻撃力が30%上がります。'}],
+ mage:[
+  {id:'splashWide',name:'🔮 拡散術',desc:'攻撃した敵の周囲への余波が、斜めを含む8方向に当たるようになります（50%ダメージ）。'},
+  {id:'relicDiscount',name:'📖 値切り上手',desc:'ショップのレリック価格（銀コイン）が20%下がります。'},
+  {id:'rewardQuality',name:'✨ 選球眼',desc:'報酬候補に価格70枚以上のレリックだけが並ぶようになります（候補が足りる場合）。'}],
+ cleric:[
+  {id:'stairsHeal',name:'🪜 祝福の階段',desc:'階段を降りるたび、最大体力の10%回復します。'},
+  {id:'heartUp',name:'💗 祈りの心',desc:'ハートマスの効果が50%増えます。'},
+  {id:'revive',name:'🕊 守護の祈り',desc:'体力が0になった時、その冒険で1回だけ最大体力の30%で復活します。'}],
+ overlord:[
+  {id:'growUp',name:'👑 覇道',desc:'敵を倒すたびの成長が、最大体力と攻撃+2になります。'},
+  {id:'startAtk',name:'⚔ 覇気',desc:'冒険の開始時の攻撃力が8上がります。'},
+  {id:'goldUp',name:'🥇 徴税',desc:'冒険終了時にもらえる金コインが30%増えます。'}]
+};
+function charPickAll(){try{return JSON.parse(localStorage.getItem(PICK_KEY)||'{}');}catch(e){return {};}}
+/*強化の内訳。旧セーブ（レベルだけ保存）は未選択=選び直し分として扱う*/
+function charPickData(id){
+ const all=charPickAll();
+ const d=all[id];
+ if(d&&typeof d==='object')return{stat:d.stat||0,picks:Array.isArray(d.picks)?d.picks:[],pending:d.pending||0};
+ return{stat:0,picks:[],pending:charLevel(id)};
+}
+function saveCharPickData(id,d){
+ const all=charPickAll();all[id]=d;
+ localStorage.setItem(PICK_KEY,JSON.stringify(all));
+}
+function hasPick(id){return !!(player&&player.picks&&player.picks.includes(id));}
+function pickName(charId,pickId){const p=(CHAR_PICKS[charId]||[]).find(v=>v.id===pickId);return p?p.name:pickId;}
+
 const RELIC_DESC={
 '❤ 命のレリック':'最大体力と体力が、買った時点の最大体力の10%（最低10）増えます。',
 '💗 回復のレリック':'ハートマスの効果が50%増えます（重ねがけ可）。',
 '🪙 商人のレリック':'銀コインマスと敵ドロップの銀コインが50%増えます（重ねがけ可）。',
 '⚔ 守りのレリック':'盾を持っている間、攻撃力が上がります（重ねがけ可）。',
 '🛡 鉄壁のレリック':'盾なしで受ける反撃ダメージが2減ります（最低1、重ねがけ可）。',
-'🔄 巻き戻しのレリック':'盤面を作り直す体力コストが半分になります。',
+'🔄 巻き戻しのレリック':'床再構築の体力コストが半分になります。',
 '🪞 二撃のレリック':'攻撃時、25%の確率で60%の追撃をします（重ねがけで最大50%、上限2個）。',
 '🌀 旋風のレリック':'移動後、上下左右の敵に攻撃力30%のダメージを与えます（重ねがけ可、上限2個）。',
-'🔥 再起のレリック':'盤面を作り直すたび、攻撃力が2上がります（重ねがけ可、上限3個）。',
+'🔥 再起のレリック':'床を再構築するたび、攻撃力が2上がります（重ねがけ可、上限3個）。',
 '🩸 吸命のレリック':'敵を倒すたび、最大体力の3%回復します（重ねがけ可、上限3個）。',
 '💥 会心のレリック':'攻撃時、20%の確率でダメージが1.5倍になります（重ねがけで最大40%、上限2個）。',
 '🗡 研磨のレリック':'剣マスの攻撃上昇が50%増えます（重ねがけ可、上限2個）。',
@@ -234,11 +284,11 @@ function relicDesc(name){
 let selectedRelic=null,hoverRelic=null,pendingStairs=null,shopRelicPool=[];
 const N=5;
 const ENEMY_FACES=['👺','👹','💀','🦇','🐀','🟢','🧌','👾'];
-let cells,player,floor,totalFloors,logs,gameOver,cleared,inShop,shopItems,killsThisFloor,firstStrikeReady,refreshCountThisFloor=0,inReward=false,rewardItems=[],inRoute=false,routeItems=[],floorRoute=null,runAscension=0,goldAwarded=false;
+let cells,player,floor,totalFloors,logs,gameOver,cleared,inShop,shopItems,killsThisFloor,firstStrikeReady,refreshCountThisFloor=0,inReward=false,rewardItems=[],inRoute=false,routeItems=[],floorRoute=null,runAscension=0,goldAwarded=false,inUpgrade=false,pendingUpgrade=null;
 const rnd=(a,b)=>a+Math.floor(Math.random()*(b-a+1));
 const idx=(x,y)=>y*N+x;
 function log(msg){logs.push(msg);if(logs.length>4)logs.shift();}
-function effAtk(){return player.atk+player.weapon.bonus+(player.relics.shieldAtk&&player.shield>0?Math.max(3,Math.round(player.atk*0.1))*player.relics.shieldAtk:0)+(player.relics.combo?killsThisFloor:0);}
+function effAtk(){let a=player.atk+player.weapon.bonus+(player.relics.shieldAtk&&player.shield>0?Math.max(3,Math.round(player.atk*0.1))*player.relics.shieldAtk:0)+(player.relics.combo?killsThisFloor:0);if(hasPick('lowHp')&&player.hp<=player.maxhp/2)a=Math.round(a*1.3);return a;}
 function syncGolden(){
  if(!player||!player.relics)return;
  const want=player.relics.goldenHeart?Math.floor(player.coins/100)*5:0;
@@ -258,13 +308,16 @@ function reflectDamage(c,dmg,icon,label){
  log(icon+' '+label+'！ 敵に'+dmg+'のダメージを返した。（残り体力 '+Math.max(0,c.hp)+'）');
 }
 function applyGreedDiscount(){
- if(!player.relics.greedBag)return;
- shopItems.forEach(it=>{if(!it.sold&&!it.discounted){it.price=Math.max(1,Math.floor(it.price*0.8));it.discounted=true;}});
+ shopItems.forEach(it=>{
+  if(it.sold)return;
+  if(player.relics.greedBag&&!it.discounted){it.price=Math.max(1,Math.floor(it.price*0.8));it.discounted=true;}
+  if(hasPick('relicDiscount')&&it.cat==='✨ レリック'&&!it.pickDiscounted){it.price=Math.max(1,Math.floor(it.price*0.8));it.pickDiscounted=true;}
+ });
 }
 function counterCap(){return totalFloors<=10?4:totalFloors<=30?20:30;}
 function baseCounter(){const t=totalFloors<=1?1:(floor-1)/(totalFloors-1);return Math.max(1,Math.round(1+(counterCap()-1)*t));}
 function refreshRate(){return [10,20,35,55,80][Math.min(refreshCountThisFloor,4)];}
-function refreshCost(){return Math.max(1,Math.ceil(player.maxhp*refreshRate()/100*(player.relics.refresh?0.5:1)));}
+function refreshCost(){return Math.max(1,Math.ceil(player.maxhp*refreshRate()/100*(player.relics.refresh?0.5:1)*(hasPick('refreshHalf')?0.5:1)));}
 function killHeal(){if(player.relics.killHeal&&player.hp>0){const v=Math.min(player.maxhp-player.hp,Math.max(2,Math.ceil(player.maxhp*0.03))*player.relics.killHeal);if(v>0){player.hp+=v;log('🩸 撃破で体力が'+v+'回復した。');}}}
 function enemyDrop(c){
  killsThisFloor++;
@@ -275,7 +328,8 @@ function enemyDrop(c){
  if(drop.type==='heart')drop.v=Math.min(10+5*player.relics.dropBoost,drop.v);
  if(c.special==='heal'&&player.hp>0){const v=Math.min(player.maxhp-player.hp,Math.max(5,Math.ceil(player.maxhp*0.12)));player.hp+=v;log('◆ 倒した敵の力で体力が'+v+'回復した。');}
  killHeal();
- if(player.charEffect==='growKill'){player.maxhp++;player.atk++;log('👑 覇者の力で最大体力と攻撃が1上がった。');}
+ if(player.charEffect==='growKill'){const g=hasPick('growUp')?2:1;player.maxhp+=g;player.atk+=g;log('👑 覇者の力で最大体力と攻撃が'+g+'上がった。');}
+ if(hasPick('killAtk')&&(player.pickKillAtk||0)<20){player.pickKillAtk=(player.pickKillAtk||0)+1;player.atk++;}
  return drop;
 }
 function genFloor(){
@@ -296,7 +350,7 @@ function genFloor(){
  for(let y=0;y<N;y++)for(let x=0;x<N;x++)
   if(cells[idx(x,y)].type==='empty'&&!(x===sx&&y===sy))free.push([x,y]);
  const take=()=>free.splice(rnd(0,free.length-1),1)[0];
- killsThisFloor=0;firstStrikeReady=true;refreshCountThisFloor=0;
+ killsThisFloor=0;firstStrikeReady=true;if(player)player.pickFirstReady=true;refreshCountThisFloor=0;
  const theme=floor===5||floor===10||floor===15||floor===25||floor===35||floor===45;
  const swarm=floor===9||(floor>20&&floor%10===9);
  const hiddenStairs=(totalFloors>=50&&floor===25);
@@ -450,13 +504,13 @@ function stairsReachable(){
  return false;
 }
 function isStuck(){
- if(gameOver||cleared||inShop||inReward||inRoute)return false;
+ if(gameOver||cleared||inShop||inReward||inRoute||inUpgrade)return false;
  for(let y=0;y<N;y++)for(let x=0;x<N;x++)
   if(movable(x,y)||attackable(x,y))return !stairsReachable();
  return true;
 }
 function tapCell(x,y){
- if(gameOver||cleared||inShop||inReward||inRoute)return;
+ if(gameOver||cleared||inShop||inReward||inRoute||inUpgrade)return;
  const c=cells[idx(x,y)];
  if(c.type==='enemy'&&c.special&&!attackable(x,y)){log('◆ '+SPECIALS[c.special].name+'：'+SPECIALS[c.special].desc+'（体力'+c.hp+'・攻撃'+c.atk+'）');render();return;}
  if(attackable(x,y)){attack(x,y);return;}
@@ -469,6 +523,7 @@ function moveTo(x,y){
  cells[idx(player.x,player.y)]={type:'hole'};
  player.x=x;player.y=y;
  applyCell(c);
+ if(hasPick('moveCoin')&&Math.random()<0.25)player.coins+=2;
  if(gameOver||cleared||inShop||inReward||inRoute){render();return;}
  countAction();
  sideAttack();
@@ -489,15 +544,16 @@ function sideAttack(){
  if(player.charEffect!=='sideAttack')return;
  const dmg=Math.max(1,Math.round(effAtk()*0.5));
  let hit=0;
- for(const dx of [-1,1]){
-  const x=player.x+dx,y=player.y;
-  if(x<0||x>=N)continue;
+ const dirs=hasPick('sideWide')?[[-1,0],[1,0],[0,-1],[0,1]]:[[-1,0],[1,0]];
+ for(const [dx,dy] of dirs){
+  const x=player.x+dx,y=player.y+dy;
+  if(x<0||x>=N||y<0||y>=N)continue;
   const e=cells[idx(x,y)];
   if(e.type!=='enemy')continue;
   hit++;e.hp-=dmg;
-  if(e.hp<=0){cells[idx(x,y)]=enemyDrop(e);log('💃 横の敵を倒した！ ドロップが残った。');}
+  if(e.hp<=0){cells[idx(x,y)]=enemyDrop(e);log('💃 周りの敵を倒した！ ドロップが残った。');}
  }
- if(hit)log('💃 移動後の横攻撃！ 左右の敵'+hit+'体に'+dmg+'ダメージ。');
+ if(hit)log('💃 移動後の攻撃！ '+(hasPick('sideWide')?'上下左右':'左右')+'の敵'+hit+'体に'+dmg+'ダメージ。');
 }
 function surroundAttack(){
  if(!player.relics.surround)return;
@@ -515,10 +571,10 @@ function surroundAttack(){
 }
 function applyCell(c){
  if(c.type==='heart'){
-  const v=Math.round(c.v*(1+0.5*player.relics.heart));
+  const v=Math.round(c.v*(1+0.5*player.relics.heart+(hasPick('heartUp')?0.5:0)));
   player.maxhp+=v;player.hp+=v;log('❤ 最大体力と体力が'+v+'増えた。');
  }else if(c.type==='sword'){
-  const v=Math.round(c.v*(1+0.5*player.relics.swordBoost));player.atk+=v;log('⚔ 攻撃力が'+v+'上がった。（攻撃 '+effAtk()+'）');
+  const v=Math.round(c.v*(1+0.5*player.relics.swordBoost+(hasPick('swordUp')?0.5:0)));player.atk+=v;log('⚔ 攻撃力が'+v+'上がった。（攻撃 '+effAtk()+'）');
  }else if(c.type==='shield'){
   if(player.shield<player.shieldMax){player.shield++;log('🛡 盾を補充した。（'+player.shield+'/'+player.shieldMax+'）');}
   else{const v=rnd(1,2)*(1+player.relics.shieldBoost);player.maxhp+=v;player.hp+=v;log('🛡 盾は満タンなので、最大体力と体力が'+v+'増えた。');}
@@ -537,9 +593,10 @@ function attack(x,y){
  let dmg=effAtk();
  if(player.weapon.dmgRate)dmg=Math.max(1,Math.round(dmg*player.weapon.dmgRate));
  if(player.charEffect==='shieldDmg'&&player.shield>0){dmg=Math.round(dmg*1.5);log('🛡 盾を持っているのでダメージ1.5倍！');}
- if(player.charEffect==='crit25'&&Math.random()<0.25){dmg*=2;log('⚔ 剣客の会心！ ダメージ2倍！');}
+ if(player.charEffect==='crit25'&&Math.random()<(hasPick('critUp')?0.4:0.25)){dmg*=2;log('⚔ 剣客の会心！ ダメージ2倍！');}
  if(player.relics.firstStrike&&firstStrikeReady){dmg*=2;log('🌅 初撃のレリック！ この階の最初の攻撃が2倍。');}
- firstStrikeReady=false;
+ if(hasPick('firstDmg')&&player.pickFirstReady){dmg=Math.round(dmg*1.5);log('🌅 一閃！ この階の最初の攻撃が1.5倍。');}
+ firstStrikeReady=false;player.pickFirstReady=false;
  if(player.relics.crit&&Math.random()<Math.min(0.5,0.2*player.relics.crit)){dmg=Math.round(dmg*1.5);log('💥 会心の一撃！');}
  c.hp-=dmg;
  log('敵に'+dmg+'のダメージ！（残り体力 '+Math.max(0,c.hp)+'）');
@@ -549,7 +606,8 @@ function attack(x,y){
  }
  if(player.charEffect==='splash'){
   const sdmg=Math.max(1,Math.round(effAtk()*0.5));let shit=0;
-  for(const [dx,dy] of [[1,0],[-1,0],[0,1],[0,-1]]){
+  const sdirs=hasPick('splashWide')?[[1,0],[-1,0],[0,1],[0,-1],[1,1],[1,-1],[-1,1],[-1,-1]]:[[1,0],[-1,0],[0,1],[0,-1]];
+  for(const [dx,dy] of sdirs){
    const nx=x+dx,ny=y+dy;
    if(nx<0||ny<0||nx>=N||ny>=N||(nx===player.x&&ny===player.y))continue;
    const e=cells[idx(nx,ny)];
@@ -565,11 +623,13 @@ function attack(x,y){
   if(player.weapon.uses<=0){log(player.weapon.name+'が壊れた！');player.weapon={name:'素手',bonus:0,range:1,uses:Infinity};}
  }
  // counterattack happens whether the enemy survives or dies
+ const counterDmg=Math.max(1,c.atk-2*player.relics.guard-(hasPick('guardMinus')?1:0));
  if(player.weapon.noCounter&&dist>1){log('🔱 離れて攻撃したので反撃を受けなかった。');}
- else if(c.pierce){const dmg=Math.max(1,c.atk-2*player.relics.guard);player.hp-=dmg;log('敵の反撃が盾を貫通した！ '+dmg+'のダメージを受けた。');if(player.relics.thorns)reflectDamage(c,Math.max(1,Math.round(dmg*0.5*player.relics.thorns)),'🌵','棘の鎧');}
- else if(c.special==='shieldBreak'&&player.shield>0){player.shield--;const dmg=Math.max(1,c.atk-2*player.relics.guard);player.hp-=dmg;log('◆ 盾を壊された！ 反撃'+dmg+'のダメージを受けた。（盾 残り'+player.shield+'）');if(player.relics.thorns)reflectDamage(c,Math.max(1,Math.round(dmg*0.5*player.relics.thorns)),'🌵','棘の鎧');}
- else if(player.shield>0){player.shield--;log('🛡 盾が反撃を防いだ！（盾 残り'+player.shield+'）');if(player.relics.mirrorShield)reflectDamage(c,c.atk,'🛡','鏡の盾');}
- else{const dmg=Math.max(1,c.atk-2*player.relics.guard);player.hp-=dmg;log('敵の反撃！ '+dmg+'のダメージを受けた。');if(player.relics.thorns)reflectDamage(c,Math.max(1,Math.round(dmg*0.5*player.relics.thorns)),'🌵','棘の鎧');}
+ else if(hasPick('evade')&&Math.random()<0.15){log('🩰 軽やかなステップ！ 反撃を回避した。');}
+ else if(c.pierce){const dmg=counterDmg;player.hp-=dmg;log('敵の反撃が盾を貫通した！ '+dmg+'のダメージを受けた。');if(player.relics.thorns)reflectDamage(c,Math.max(1,Math.round(dmg*0.5*player.relics.thorns)),'🌵','棘の鎧');}
+ else if(c.special==='shieldBreak'&&player.shield>0){player.shield--;const dmg=counterDmg;player.hp-=dmg;log('◆ 盾を壊された！ 反撃'+dmg+'のダメージを受けた。（盾 残り'+player.shield+'）');if(player.relics.thorns)reflectDamage(c,Math.max(1,Math.round(dmg*0.5*player.relics.thorns)),'🌵','棘の鎧');}
+ else if(player.shield>0){player.shield--;log('🛡 盾が反撃を防いだ！（盾 残り'+player.shield+'）');if(hasPick('shieldHeal')){const v=Math.min(player.maxhp-player.hp,Math.max(1,Math.ceil(player.maxhp*0.03)));if(v>0){player.hp+=v;log('💚 守りの癒しで体力が'+v+'回復した。');}}if(player.relics.mirrorShield)reflectDamage(c,c.atk,'🛡','鏡の盾');}
+ else{const dmg=counterDmg;player.hp-=dmg;log('敵の反撃！ '+dmg+'のダメージを受けた。');if(player.relics.thorns)reflectDamage(c,Math.max(1,Math.round(dmg*0.5*player.relics.thorns)),'🌵','棘の鎧');}
  if(c.hp<=0){
   const drop=enemyDrop(c);
   cells[idx(x,y)]=drop;
@@ -579,6 +639,10 @@ function attack(x,y){
  render();
 }
 function descend(){
+ if(hasPick('stairsHeal')&&floor<totalFloors){
+  const v=Math.min(player.maxhp-player.hp,Math.ceil(player.maxhp*0.1));
+  if(v>0){player.hp+=v;log('🪜 祝福の階段！ 体力が'+v+'回復した。');}
+ }
  if(player.relics.stairsBonus&&floor<totalFloors){
   const v=Math.min(player.maxhp-player.hp,Math.ceil(player.maxhp*0.1)*player.relics.stairsBonus);
   player.hp+=v;player.coins+=10*player.relics.stairsBonus;
@@ -626,12 +690,12 @@ function buildRelicPool(){
   {name:'🪙 商人のレリック',desc:'銀コインマスと敵ドロップの銀コインが50%増えます（重ねがけ可）。',price:50,buy(){player.relics.coin++;log('🥈 銀コインの入手量が上がった。');}},
   {name:'⚔ 守りのレリック',desc:'盾を持っている間、攻撃力が上がります（重ねがけ可）。',price:70,buy(){player.relics.shieldAtk++;log('⚔ 盾を持っている間、攻撃が強くなる。');}},
   {name:'🛡 鉄壁のレリック',desc:'盾なしで受ける反撃ダメージが2減ります（最低1、重ねがけ可）。',price:70,buy(){player.relics.guard++;log('🛡 反撃ダメージが減るようになった。');}},
-  {name:'🔄 巻き戻しのレリック',desc:'盤面を作り直す体力コストが半分になります。',price:50,buy(){player.relics.refresh++;log('🔄 盤面作り直しのコストが半分になった。');}}
+  {name:'🔄 巻き戻しのレリック',desc:'床再構築の体力コストが半分になります。',price:50,buy(){player.relics.refresh++;log('🔄 床再構築のコストが半分になった。');}}
  ];
  relicPool.push(
   {id:'double',max:2,name:'🪞 二撃のレリック',desc:'攻撃時、25%の確率で60%の追撃をします（重ねがけで最大50%、上限2個）。',price:100,buy(){player.relics.double++;log('🪞 二回攻撃が出るようになった。');}},
   {id:'surround',max:2,name:'🌀 旋風のレリック',desc:'移動後、上下左右の敵に攻撃力30%のダメージを与えます（重ねがけ可、上限2個）。',price:100,buy(){player.relics.surround++;log('🌀 移動後に周囲を攻撃するようになった。');}},
-  {id:'refreshAtk',max:3,name:'🔥 再起のレリック',desc:'盤面を作り直すたび、攻撃力が2上がります（重ねがけ可、上限3個）。',price:70,buy(){player.relics.refreshAtk++;log('🔥 作り直すたび攻撃が上がるようになった。');}},
+  {id:'refreshAtk',max:3,name:'🔥 再起のレリック',desc:'床を再構築するたび、攻撃力が2上がります（重ねがけ可、上限3個）。',price:70,buy(){player.relics.refreshAtk++;log('🔥 床を再構築するたび攻撃が上がるようになった。');}},
   {id:'killHeal',max:3,name:'🩸 吸命のレリック',desc:'敵を倒すたび、最大体力の3%回復します（重ねがけ可、上限3個）。',price:70,buy(){player.relics.killHeal++;log('🩸 倒すたび回復するようになった。');}},
   {id:'crit',max:2,name:'💥 会心のレリック',desc:'攻撃時、20%の確率でダメージが1.5倍になります（重ねがけで最大40%、上限2個）。',price:100,buy(){player.relics.crit++;log('💥 会心が出るようになった。');}},
   {id:'swordBoost',max:2,name:'🗡 研磨のレリック',desc:'剣マスの攻撃上昇が50%増えます（重ねがけ可、上限2個）。',price:50,buy(){player.relics.swordBoost++;log('🗡 剣マスの効果が上がった。');}},
@@ -660,13 +724,16 @@ function buildRelicPool(){
 function openReward(clearedFloor){
  inReward=true;
  shopRelicPool=buildRelicPool();
- rewardItems=pickItems(availableRelicPool(player.relicNames),3).map(it=>({...it,isRelic:true}));
+ const rewardCount=hasPick('reward4')?4:3;
+ let rewardPool=availableRelicPool(player.relicNames);
+ if(hasPick('rewardQuality')){const hi=rewardPool.filter(it=>it.price>=70);if(hi.length>=rewardCount)rewardPool=hi;}
+ rewardItems=pickItems(rewardPool,rewardCount).map(it=>({...it,isRelic:true}));
  const alts=[
   {name:'🧪 回復ポーション',desc:'体力を最大体力の30%回復します。',buy(){const v=Math.ceil(player.maxhp*0.3);player.hp=Math.min(player.maxhp,player.hp+v);log('🧪 報酬で体力が'+v+'回復した。');}},
   {name:'🥈 銀コイン50枚',desc:'銀コインを50枚得ます。ショップで使えます（冒険が終わると消えます）。',buy(){player.coins+=50;log('🥈 報酬で銀コイン50枚を得た。');}},
   {name:'💪 攻撃+3',desc:'攻撃力が3上がります。',buy(){player.atk+=3;log('💪 報酬で攻撃力が3上がった。（攻撃 '+effAtk()+'）');}}
  ];
- for(const a of alts){if(rewardItems.length>=3)break;rewardItems.push(a);}
+ for(const a of alts){if(rewardItems.length>=rewardCount)break;rewardItems.push(a);}
  document.getElementById('rewardLead').textContent=clearedFloor+'階クリアの報酬です。1つ選んでください。';
  const list=document.getElementById('rewardList');list.innerHTML='';
  rewardItems.forEach((it,i)=>{const b=document.createElement('button');b.type='button';b.className='reward-item';b.innerHTML='<strong></strong><span></span>';b.querySelector('strong').textContent=it.name;b.querySelector('span').textContent=it.desc||'';b.addEventListener('click',()=>chooseReward(i));list.appendChild(b);});
@@ -743,14 +810,14 @@ function buySelected(){
 }
 function closeShop(){inShop=false;shopItems=[];floorRoute=null;genFloor();render();}
 function refresh(){
- if(gameOver||cleared||inShop||inReward||inRoute)return;
+ if(gameOver||cleared||inShop||inReward||inRoute||inUpgrade)return;
  const cost=refreshCost();
- if(player.hp<=cost){log('体力が足りず、盤面を作り直せない。（必要 '+cost+'）');render();return;}
+ if(player.hp<=cost){log('体力が足りず、床を再構築できない。（必要 '+cost+'）');render();return;}
  player.hp-=cost;
  refreshCountThisFloor++;
  let revived=0;
  cells.forEach(c=>{if(c.type==='hole'){c.type='empty';revived++;}else if(c.type==='enemy')c.hp=c.maxhp;});
- log('体力を'+cost+'使って盤面を作り直した（この階'+refreshCountThisFloor+'回目）。穴'+revived+'マスが空きマスに戻り、敵の体力も回復した。次は体力'+refreshCost()+'必要。');
+ log('体力を'+cost+'使って床を再構築した（この階'+refreshCountThisFloor+'回目）。穴'+revived+'マスが空きマスに戻り、敵の体力も回復した。次は体力'+refreshCost()+'必要。');
  if(player.charEffect==='refreshPower'){const up=Math.floor(cost*0.5);player.atk+=up;log('🔥 荒くれの力で攻撃力が'+up+'上がった。');}
  if(player.relics.refreshAtk){player.atk+=2*player.relics.refreshAtk;log('🔥 再起の力で攻撃力が'+(2*player.relics.refreshAtk)+'上がった。');}
  render();
@@ -765,11 +832,17 @@ function awardGold(isClear){
  goldAwarded=true;
  const reach=floor*2;
  const clearBonus=isClear?(totalFloors>=50?200:totalFloors>=30?100:30):0;
- const gold=Math.round((reach+clearBonus)*(1+runAscension*0.1));
+ const gold=Math.round((reach+clearBonus)*(1+runAscension*0.1)*(hasPick('goldUp')?1.3:1));
  localStorage.setItem(COIN_KEY,String(wallet()+gold));
  return gold;
 }
 function die(){
+ if(hasPick('revive')&&!player.pickReviveUsed){
+  player.pickReviveUsed=true;
+  player.hp=Math.max(1,Math.ceil(player.maxhp*0.3));
+  log('🕊 守護の祈り！ 体力'+player.hp+'で復活した。');
+  return;
+ }
  if(player.relics.phoenix&&!player.phoenixUsed){
   player.phoenixUsed=true;
   player.hp=Math.max(1,Math.ceil(player.maxhp*0.3));
@@ -790,12 +863,22 @@ function clear(){
 }
 function init(total){
  totalFloors=total||totalFloors||10;
- floor=1;logs=[];gameOver=false;cleared=false;goldAwarded=false;inShop=false;shopItems=[];killsThisFloor=0;inReward=false;rewardItems=[];inRoute=false;routeItems=[];floorRoute=null;runAscension=selectedAscension();document.getElementById('rewardModal').style.display='none';document.getElementById('routeModal').style.display='none';
+ floor=1;logs=[];gameOver=false;cleared=false;goldAwarded=false;inShop=false;shopItems=[];killsThisFloor=0;inReward=false;rewardItems=[];inRoute=false;routeItems=[];floorRoute=null;runAscension=selectedAscension();document.getElementById('rewardModal').style.display='none';document.getElementById('routeModal').style.display='none';document.getElementById('upgradeModal').style.display='none';inUpgrade=false;pendingUpgrade=null;
  player={x:0,y:0,hp:24,maxhp:24,atk:6,coins:50,shield:0,shieldMax:1,relicNames:[],
-  weapon:{name:'素手',bonus:0,range:1,uses:Infinity},charEffect:'',actionCount:0,goldenBonus:0,phoenixUsed:false,relics:{heart:0,coin:0,shieldAtk:0,guard:0,refresh:0,double:0,surround:0,refreshAtk:0,killHeal:0,crit:0,swordBoost:0,shieldBoost:0,dropBoost:0,potionBoost:0,weaponKeep:0,firstStrike:0,stairsBonus:0,shieldCross:0,shieldGlove:0,shieldBag:0,thorns:0,combo:0,goldenHeart:0,phoenix:0,mirrorShield:0,greedBag:0}};
+  weapon:{name:'素手',bonus:0,range:1,uses:Infinity},charEffect:'',actionCount:0,goldenBonus:0,phoenixUsed:false,picks:[],pickFirstReady:true,pickKillAtk:0,pickReviveUsed:false,relics:{heart:0,coin:0,shieldAtk:0,guard:0,refresh:0,double:0,surround:0,refreshAtk:0,killHeal:0,crit:0,swordBoost:0,shieldBoost:0,dropBoost:0,potionBoost:0,weaponKeep:0,firstStrike:0,stairsBonus:0,shieldCross:0,shieldGlove:0,shieldBag:0,thorns:0,combo:0,goldenHeart:0,phoenix:0,mirrorShield:0,greedBag:0}};
  const ch=selectedChar();player.char=ch;ch.apply();
  const lv=charLevel(ch.id);
- if(lv>0){player.maxhp+=lv*4;player.hp+=lv*4;player.atk+=lv*2;}
+ const pd=charPickData(ch.id);
+ player.picks=[...pd.picks];
+ if(pd.stat>0){player.maxhp+=pd.stat*4;player.hp+=pd.stat*4;player.atk+=pd.stat*2;}
+ if(hasPick('startSilver'))player.coins+=50;
+ if(hasPick('shieldMaxUp')){player.shieldMax++;player.shield++;}
+ if(hasPick('startAtk'))player.atk+=8;
+ if(hasPick('startRelic')){
+  shopRelicPool=buildRelicPool();
+  const cand=pickItems(availableRelicPool(player.relicNames),1);
+  if(cand.length){cand[0].buy();player.relicNames.push(cand[0].name);log('🎒 旅支度で「'+cand[0].name+'」を持って始まった。');}
+ }
  genFloor();
  log(ch.face+' '+ch.name+(lv>0?' Lv'+lv:'')+'でダンジョンに入った。全'+totalFloors+'階'+(runAscension>0?'・アセンション段階'+runAscension:'')+'。白枠のマスをタップして進もう。');
  selectedRelic=null;hoverRelic=null;pendingStairs=null;
@@ -814,15 +897,84 @@ function setCharOpen(open){
  if(box)box.style.display=charOpen?'':'none';
  if(btn){const sel=selectedChar();btn.innerHTML='👤 キャラ選択（'+charImg(sel)+sel.name+'） '+(charOpen?'▲ 閉じる':'▼ 開く');btn.setAttribute('aria-expanded',String(charOpen));}
 }
+
+function openUpgrade(c){
+ const pd=charPickData(c.id);
+ const free=pd.pending>0;
+ const lv=charLevel(c.id);
+ if(!free&&lv>=5)return;
+ if(!free&&wallet()<strengthenCost(lv)){log('金コインが足りない。（必要'+strengthenCost(lv)+'枚）');render();return;}
+ pendingUpgrade={charId:c.id,free};
+ inUpgrade=true;
+ document.getElementById('upgradeTitle').textContent='⬆ '+c.name+'の強化'+(free?'（選び直し）':' Lv'+lv+'→'+(lv+1));
+ document.getElementById('upgradeLead').textContent=free
+  ?'これまでの強化'+pd.pending+'回分を、無料で選び直せます。残り'+pd.pending+'回。ステータス強化かピック強化を選んでください。'
+  :'金コイン'+strengthenCost(lv)+'枚で強化します。ステータス強化かピック強化を選んでください。';
+ const list=document.getElementById('upgradeList');list.innerHTML='';
+ const mkBtn=(title,desc,fn)=>{
+  const b=document.createElement('button');b.type='button';b.className='reward-item';
+  b.innerHTML='<strong></strong><span></span>';
+  b.querySelector('strong').textContent=title;
+  b.querySelector('span').textContent=desc;
+  b.addEventListener('click',fn);list.appendChild(b);
+ };
+ mkBtn('💪 ステータス強化','最大体力+4・攻撃+2。確実に強くなります。',()=>chooseUpgrade(null));
+ (CHAR_PICKS[c.id]||[]).filter(p=>!pd.picks.includes(p.id)).forEach(p=>{
+  mkBtn(p.name+'（ピック強化）',p.desc,()=>chooseUpgrade(p.id));
+ });
+ document.getElementById('upgradeModal').style.display='flex';
+}
+function closeUpgrade(){
+ inUpgrade=false;pendingUpgrade=null;
+ document.getElementById('upgradeModal').style.display='none';
+ render();
+}
+function chooseUpgrade(pickId){
+ if(!inUpgrade||!pendingUpgrade)return;
+ const c=CHARACTERS.find(v=>v.id===pendingUpgrade.charId);
+ const free=pendingUpgrade.free;
+ const pd=charPickData(c.id);
+ if(free){
+  if(pd.pending<=0){closeUpgrade();return;}
+  pd.pending--;
+ }else{
+  const lv=charLevel(c.id);
+  const cost=strengthenCost(lv);
+  if(lv>=5||wallet()<cost){closeUpgrade();return;}
+  localStorage.setItem(COIN_KEY,String(wallet()-cost));
+  const levels=charLevels();levels[c.id]=lv+1;localStorage.setItem(LEVEL_KEY,JSON.stringify(levels));
+ }
+ if(pickId){
+  if(!pd.picks.includes(pickId))pd.picks.push(pickId);
+  saveCharPickData(c.id,pd);
+  if(player.char&&player.char.id===c.id&&!gameOver&&!cleared&&!player.picks.includes(pickId)){
+   player.picks.push(pickId);
+   if(pickId==='shieldMaxUp'){player.shieldMax++;player.shield++;}
+   if(pickId==='startAtk')player.atk+=8;
+   if(pickId==='startSilver')player.coins+=50;
+  }
+  log(c.face+' '+c.name+'のピック強化「'+pickName(c.id,pickId)+'」を選んだ！'+(free?'（選び直し）':''));
+ }else{
+  pd.stat++;
+  saveCharPickData(c.id,pd);
+  if(player.char&&player.char.id===c.id&&!gameOver&&!cleared){player.maxhp+=4;player.hp+=4;player.atk+=2;}
+  log(c.face+' '+c.name+'をステータス強化した！ 最大体力+4・攻撃+2。'+(free?'（選び直し）':''));
+ }
+ /*選び直しがまだ残っていれば続けて選ばせる*/
+ const pd2=charPickData(c.id);
+ if(free&&pd2.pending>0){openUpgrade(c);render();return;}
+ closeUpgrade();
+}
 function renderChars(){
  const box=document.getElementById('charBox');if(!box)return;
  const un=unlockedChars(),sel=selectedChar();
  box.innerHTML='<h3>キャラクター（🥇金コイン '+wallet()+'枚）</h3><div class="char-grid">'+
   CHARACTERS.map(c=>{
-   const open=un.includes(c.id),lv=charLevel(c.id);
-   const strengthen=open?(lv>=5?'<button type="button" class="strengthen-btn" disabled>強化 MAX Lv5</button>':'<button type="button" class="strengthen-btn" data-strengthen="'+c.id+'">強化 Lv'+lv+'→'+(lv+1)+'（'+strengthenCost(lv)+'金コイン）</button>'):'';
-   return '<div class="char-card"><button type="button" class="char-btn'+(sel.id===c.id?' sel':'')+(open?'':' locked')+'" data-char="'+c.id+'">'+charImg(c)+c.name+(lv>0?' Lv'+lv:'')+'<br>'+c.desc+'<br><strong>'+(open?(sel.id===c.id?'選択中':'選択する'):c.cost+'金コインで解放')+'</strong></button>'+strengthen+'</div>';
-  }).join('')+'</div><p style="font-size:var(--fs-s)">強化は1レベルごとに最大体力+4・攻撃+2（最大Lv5）。解放・強化には金コインを使います。金コインは到達階とクリアで貯まります。</p>';
+   const open=un.includes(c.id),lv=charLevel(c.id),pd=charPickData(c.id);
+   const strengthen=!open?'':pd.pending>0?'<button type="button" class="strengthen-btn" data-strengthen="'+c.id+'">強化の選び直し（あと'+pd.pending+'回・無料）</button>':lv>=5?'<button type="button" class="strengthen-btn" disabled>強化 MAX Lv5</button>':'<button type="button" class="strengthen-btn" data-strengthen="'+c.id+'">強化 Lv'+lv+'→'+(lv+1)+'（'+strengthenCost(lv)+'金コイン）</button>';
+   const pickLine=pd.picks.length?'<br><span>ピック：'+pd.picks.map(id=>pickName(c.id,id)).join('／')+'</span>':'';
+   return '<div class="char-card"><button type="button" class="char-btn'+(sel.id===c.id?' sel':'')+(open?'':' locked')+'" data-char="'+c.id+'">'+charImg(c)+c.name+(lv>0?' Lv'+lv:'')+'<br>'+c.desc+pickLine+'<br><strong>'+(open?(sel.id===c.id?'選択中':'選択する'):c.cost+'金コインで解放')+'</strong></button>'+strengthen+'</div>';
+  }).join('')+'</div><p style="font-size:var(--fs-s)">強化は1レベルごとに「ステータス強化（最大体力+4・攻撃+2）」か「ピック強化（キャラ専用の候補から1つ）」を選べます（最大Lv5、費用はどちらも同じ金コイン）。ピックは重ねがけできません。これまでに強化済みの分は、無料で選び直せます。解放・強化には金コインを使います。金コインは到達階とクリアで貯まります。</p>';
  box.querySelectorAll('[data-char]').forEach(b=>b.addEventListener('click',()=>{
   const c=CHARACTERS.find(v=>v.id===b.dataset.char);const un2=unlockedChars();
   if(!un2.includes(c.id)){
@@ -838,15 +990,7 @@ function renderChars(){
  }));
  box.querySelectorAll('[data-strengthen]').forEach(b=>b.addEventListener('click',()=>{
   const c=CHARACTERS.find(v=>v.id===b.dataset.strengthen);
-  const lv=charLevel(c.id);
-  if(lv>=5)return;
-  const cost=strengthenCost(lv);
-  if(wallet()<cost){log('金コインが足りない。（必要'+cost+'枚）');render();return;}
-  localStorage.setItem(COIN_KEY,String(wallet()-cost));
-  const levels=charLevels();levels[c.id]=lv+1;localStorage.setItem(LEVEL_KEY,JSON.stringify(levels));
-  if(player.char&&player.char.id===c.id&&!gameOver&&!cleared){player.maxhp+=4;player.hp+=4;player.atk+=2;}
-  log(c.face+' '+c.name+'をLv'+(lv+1)+'に強化した！ 最大体力+4・攻撃+2。');
-  render();
+  openUpgrade(c);
  }));
  setCharOpen(charOpen);
 }
@@ -882,7 +1026,7 @@ function render(){
  });
  showSelected();
  const best=localStorage.getItem(STORAGE_KEY)||'—';
- const canRefresh=!gameOver&&!cleared&&!inShop&&!inReward&&!inRoute&&player.hp>refreshCost();
+ const canRefresh=!gameOver&&!cleared&&!inShop&&!inReward&&!inRoute&&!inUpgrade&&player.hp>refreshCost();
  const ascSel=selectedAscension(),ascMax=ascensionMax();
  document.getElementById('ascLabel').textContent='⛰ アセンション 段階'+ascSel+'（解放済み '+ascMax+'/'+ASC_CAP+'）'+(ascSel>0?' 敵の体力+'+(ascSel*8)+'%・反撃+'+(ascSel*6)+'%':'')+(ascSel!==runAscension?' ※次の冒険から反映':'');
  document.getElementById('btnAscMinus').disabled=ascSel<=0;
@@ -892,7 +1036,7 @@ function render(){
   '<div class="hud-row"><div class="hud-line">❤ '+player.hp+'/'+player.maxhp+'</div><div class="hud-line">⚔ 攻撃'+effAtk()+'</div></div>'+
   '<div class="hud-row"><div class="hud-line">🛡 盾'+player.shield+'/'+player.shieldMax+'</div><div class="hud-line">🥈銀 '+player.coins+'　🥇金 '+wallet()+'</div></div>'+
   '<div class="hud-line">武器 '+player.weapon.name+(player.weapon.uses===Infinity?'':'（残り'+player.weapon.uses+'）')+'</div>'+
-  '<button type="button" class="hud-refresh" id="btnRefreshHud"'+(canRefresh?'':' disabled')+'>🔄 作り直し 体力'+refreshCost()+'（この階'+(refreshCountThisFloor+1)+'回目）</button>'+
+  '<button type="button" class="hud-refresh" id="btnRefreshHud"'+(canRefresh?'':' disabled')+'>🔄 床再構築 体力'+refreshCost()+'（この階'+(refreshCountThisFloor+1)+'回目）</button>'+
   '';
  document.getElementById('btnRefreshHud').addEventListener('click',refresh);
  document.getElementById('hpFill').style.width=Math.max(0,player.hp/player.maxhp*100)+'%';
@@ -945,11 +1089,12 @@ function render(){
   document.getElementById('btnNext').addEventListener('click',closeShop);
  }else{shop.style.display='none';shop.innerHTML='';}
  document.getElementById('log').innerHTML=logs.map(l=>l.replace(/</g,'&lt;')).join('<br>');
- document.getElementById('btnRefresh').textContent='🔄 盤面を作り直す（体力'+refreshCost()+'・この階'+(refreshCountThisFloor+1)+'回目）';
+ document.getElementById('btnRefresh').textContent='🔄 床再構築（体力'+refreshCost()+'・この階'+(refreshCountThisFloor+1)+'回目）';
 }
 document.querySelectorAll('#diffCtrl button').forEach(b=>b.addEventListener('click',()=>{init(parseInt(b.dataset.diff,10));setCharOpen(false);}));
 document.getElementById('charToggle').addEventListener('click',()=>setCharOpen(!charOpen));
 document.getElementById('btnRewardSkip').addEventListener('click',skipReward);
+document.getElementById('btnUpgradeCancel').addEventListener('click',closeUpgrade);
 function changeAscension(delta){
  const next=Math.min(ascensionMax(),Math.max(0,selectedAscension()+delta));
  if(next===selectedAscension())return;
@@ -971,7 +1116,7 @@ document.getElementById('btnStairsNo').addEventListener('click',()=>{
 });
 document.addEventListener('keydown',ev=>{
  const dirs={arrowup:[0,-1],w:[0,-1],arrowdown:[0,1],s:[0,1],arrowleft:[-1,0],a:[-1,0],arrowright:[1,0],d:[1,0]};
- if(pendingStairs||inReward||inRoute)return;
+ if(pendingStairs||inReward||inRoute||inUpgrade)return;
  const d=dirs[ev.key.toLowerCase()];if(!d)return;
  ev.preventDefault();
  const x=player.x+d[0],y=player.y+d[1];
