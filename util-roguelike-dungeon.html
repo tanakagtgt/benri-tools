@@ -114,8 +114,8 @@ html,body{overflow-x:hidden;max-width:100%}
 <div class="charbox" id="charBox"></div>
 <div class="ctrl" id="diffCtrl">
 <button type="button" class="btn-action" data-diff="10">チュートリアル 10階</button>
-<button type="button" class="btn-action" data-diff="30">かんたん 30階</button>
-<button type="button" class="btn-action" data-diff="50">ふつう 50階</button>
+<button type="button" class="btn-action" data-diff="30">さっくり 30階</button>
+<button type="button" class="btn-action" data-diff="50">じっくり 50階</button>
 </div>
 <div class="asc-row"><div class="asc-label" id="ascLabel">⛰ アセンション 段階0</div><button type="button" id="btnAscMinus" aria-label="アセンション段階を下げる">−</button><button type="button" id="btnAscPlus" aria-label="アセンション段階を上げる">＋</button></div>
 <div class="hud" id="hud"></div>
@@ -164,9 +164,9 @@ html,body{overflow-x:hidden;max-width:100%}
 <p>3階、10階、17階、24階、31階、38階をクリアして階段を降りると、報酬画面が開きます（45階クリア後はショップが優先されます。ピック強化「1階クリア報酬」を選んだキャラは、1階クリア時にも開きます）。悪ピック除外で選んだレリックは候補に出ません。全46種のレリック（うちターン発動系16種は、7ターンごと・31ターンごとに発動し、どのキャラクターでも入手できます）からランダムに3つ提示され、1つ選んで無料で取得できます。既に持っているレリックは候補に出ません。候補が足りない場合は回復・コイン・攻撃アップが代わりに並びます。「選ばない（スキップ）」で受け取らずに進むこともできます。</p>
 <h3>ルート選択とアセンション</h3>
 <p>6階、11階、16階、21階、26階、36階、41階、46階をクリアして階段を降りると、次の階のタイプを2択で選べます（報酬3択と重なる31階クリア後は報酬が優先されます）。「敵多め・報酬多め」は敵が2体増える代わりにコインマスが5マスになり、「回復あり」はハートマスが増えて敵が1体減り、「コイン多め」はコインマスが5マス・盾マスが増えて敵が1体減り、「剣多め」は剣マスが増えます。体力やコインの残り具合で選ぶのがコツです。</p>
-<p>アセンションは、クリアするごとに解放される難易度段階です（最大10段階）。段階を1つ上げるごとに敵の体力が8%、反撃が6%上がります。チュートリアル・かんたん・ふつうのどれとでも組み合わせられ、到達段階はこの端末に保存されます。難易度ボタンの下の「−」「＋」で段階を下げて遊ぶこともできます。クリアすると次の段階が解放され、自動でその段階が選ばれます。</p>
+<p>アセンションは、クリアするごとに解放される難易度段階です（最大10段階）。段階を1つ上げるごとに敵の体力が8%、反撃が6%上がります。チュートリアル・さっくり・じっくりのどれとでも組み合わせられ、到達段階はこの端末に保存されます。難易度ボタンの下の「−」「＋」で段階を下げて遊ぶこともできます。クリアすると次の段階が解放され、自動でその段階が選ばれます。</p>
 <h3>ショップと武器・レリック</h3>
-<p>ショップは5階、15階、25階、35階、45階のあとに開きます。商品はポーション、武器2種、レリック6種の計9点で、複数選んでまとめて買えます。ポーションはコイン20枚で、最大体力の50%回復します。武器の価格は5階後のショップでコイン30枚、15階後でコイン50枚と深い階ほど上がります。斧は攻撃ボーナスが高く使用60回、剣は攻撃+4・使用60回、槍は攻撃+5・使用60回・射程2で離れた敵からは反撃を受けず、弓は攻撃+4・使用20回・射程3でダメージ約90%です（数値は5階後のショップ）。使い切ると壊れてボーナスが消えます。レリックは全46種で価格はコイン50・70・100枚、持っているだけで効くお守りです。うちターン発動系16種は、7ターンごと・31ターンごとに発動し、どのキャラクターでも入手できます（例えば7ターンごとにコイン+5の「旅人の方位磁石」、31ターンごとに攻撃+3の「鬼の金棒」）。複数持てば、それぞれ独立にターンが進みます。移動と攻撃が1ターンで、持っているレリックをタップすると次の発動までの残りターンも確認できます。持っているレリックは、名前の下に灰色で効果が表示されます（ピック強化中のレリックは強化後の数値で表示されます）。マウスを乗せる／タップすると、UI用語図鑑のツールチップのような吹き出しでも確認できます。後半に買ったレリックも同じように確認できます。盾の上限が1増えるものが複数種あるほか、二回攻撃、移動後の周囲攻撃、床再構築時の攻撃上昇、撃破時回復、会心、ドロップ強化、反撃を返す棘の鎧・鏡の盾、倒すたび攻撃が上がる連撃の証、コインで最大体力が増える黄金の心臓、1回だけ復活する不死鳥の羽、ショップが安くなる欲張り袋などがあり、買う前に効果が表示されます。ジェム稼ぎレリックも3種あります（いずれもコイン100枚・1個まで、階をクリアするごとにジェム+1個で、冒険終了時にまとめて加算されます）。「ジェムの原石」は所持中、最大体力と攻撃が10%下がります。「破砕のジェム核」は入手時に他のレリックがランダムで2つ破壊され、他のレリックが2つ未満では入手できません（初期レリックでは選べません）。「賭博師のジェム」は、冒険クリアで今回のジェム獲得（到達階・クリア・アセンション分とジェム稼ぎレリック分の合計）が2倍になり、失敗すると今回得るはずだったジェムの1.5倍（端数切り上げ）がジェム残高から引かれます（残高0未満にはなりません）。ショップには毎回ランダムに6種並び、上限まで持っているものは出ません。コインが余ったら、ショップの「強化・入れ替え」で攻撃強化・体力強化・盾補充を繰り返し買ったり、レリックの並びを入れ替えたりできます（使うたびに少しずつ値上がりします）。キャラクターはジェムで強化もでき、1レベルごとに「ステータス強化（最大体力+4・攻撃+2）」か「ピック強化」を選べます（最大Lv5、費用はどちらも同じでジェム150個から段階的に上がります）。ピック強化は4系統あります。悪ピック除外は、ショップと報酬3択で出なくなるレリックを1種選べるもので、最大4種まで除外できます（そのキャラでのみ有効）。レリック強化はキャラ適性のレリックの効果を強くします（旅人は商人の天秤がコイン+100%、守り手は鏡の盾が反撃の150%返し、剣客は急所突きの針が30%、踊り手は旋風の扇が攻撃力の50%、荒くれは棘の鎧が75%返し、術師は双影の鏡が40%、祈り手は血吸いの短剣が最大体力の5%回復、覇者は連撃の証が倒すたび攻撃+2）。初期レリック枠は、好きなレリックを1つ選んで1階から持ち込めるようになります（キャラ選択欄の「初期レリック変更」から無料で変更できます）。1階クリア報酬は、1階をクリアした時にも報酬3択が出るようになります。旧ピックを選んでいた分は、キャラ選択欄の「強化の選び直し」から無料で選び直せます（ステータス強化の回数はそのまま残ります）。キャラ選択欄の「強化をリセット（無料）」を押すと、レベルとジェムを減らさずに、そのキャラの強化内訳（ステータス強化・悪ピック除外・レリック強化・初期レリック枠・1階クリア報酬）をすべて未選択に戻し、レベル分の回数を無料で選び直せます。冒険中にリセットした場合は今の冒険には影響せず、選び直した内容は次の冒険から反映されます。ジェムは冒険が終わるたび、到達階×2個に、クリア時は難易度ボーナス（チュートリアル30個・かんたん100個・ふつう200個）を加えてもらえます（アセンション1段階ごとに+10%。この補正は到達・クリア分だけにかかり、ジェム稼ぎレリック分にはかかりません）。コインは冒険が終わると消えるので、ショップで使い切るのがコツです。5階・10階・15階などの節目階は盾マスが多い盾テーマで、強い敵も出ます。攻撃力は伸びやすい一方、体力回復と盾の回し方が生存を決めます。難易度はチュートリアル10階、かんたん30階、ふつう50階から選べます。体力が0になると倒れて最初からです。最高到達階とジェムはこの端末のブラウザに保存されます。</p>
+<p>ショップは5階、15階、25階、35階、45階のあとに開きます。商品はポーション、武器2種、レリック6種の計9点で、複数選んでまとめて買えます。ポーションはコイン20枚で、最大体力の50%回復します。武器の価格は5階後のショップでコイン30枚、15階後でコイン50枚と深い階ほど上がります。斧は攻撃ボーナスが高く使用60回、剣は攻撃+4・使用60回、槍は攻撃+5・使用60回・射程2で離れた敵からは反撃を受けず、弓は攻撃+4・使用20回・射程3でダメージ約90%です（数値は5階後のショップ）。使い切ると壊れてボーナスが消えます。レリックは全46種で価格はコイン50・70・100枚、持っているだけで効くお守りです。うちターン発動系16種は、7ターンごと・31ターンごとに発動し、どのキャラクターでも入手できます（例えば7ターンごとにコイン+5の「旅人の方位磁石」、31ターンごとに攻撃+3の「鬼の金棒」）。複数持てば、それぞれ独立にターンが進みます。移動と攻撃が1ターンで、持っているレリックをタップすると次の発動までの残りターンも確認できます。持っているレリックは、名前の下に灰色で効果が表示されます（ピック強化中のレリックは強化後の数値で表示されます）。マウスを乗せる／タップすると、UI用語図鑑のツールチップのような吹き出しでも確認できます。後半に買ったレリックも同じように確認できます。盾の上限が1増えるものが複数種あるほか、二回攻撃、移動後の周囲攻撃、床再構築時の攻撃上昇、撃破時回復、会心、ドロップ強化、反撃を返す棘の鎧・鏡の盾、倒すたび攻撃が上がる連撃の証、コインで最大体力が増える黄金の心臓、1回だけ復活する不死鳥の羽、ショップが安くなる欲張り袋などがあり、買う前に効果が表示されます。ジェム稼ぎレリックも3種あります（いずれもコイン100枚・1個まで、階をクリアするごとにジェム+1個で、冒険終了時にまとめて加算されます）。「ジェムの原石」は所持中、最大体力と攻撃が10%下がります。「破砕のジェム核」は入手時に他のレリックがランダムで2つ破壊され、他のレリックが2つ未満では入手できません（初期レリックでは選べません）。「賭博師のジェム」は、冒険クリアで今回のジェム獲得（到達階・クリア・成果ボーナス・アセンション分とジェム稼ぎレリック分の合計）が2倍になり、失敗すると今回得るはずだったジェムの1.5倍（端数切り上げ）がジェム残高から引かれます（残高0未満にはなりません）。ショップには毎回ランダムに6種並び、上限まで持っているものは出ません。コインが余ったら、ショップの「強化・入れ替え」で攻撃強化・体力強化・盾補充を繰り返し買ったり、レリックの並びを入れ替えたりできます（使うたびに少しずつ値上がりします）。キャラクターはジェムで強化もでき、1レベルごとに「ステータス強化（最大体力+4・攻撃+2）」か「ピック強化」を選べます（最大Lv5、費用はどちらも同じでジェム150個から段階的に上がります）。ピック強化は4系統あります。悪ピック除外は、ショップと報酬3択で出なくなるレリックを1種選べるもので、最大4種まで除外できます（そのキャラでのみ有効）。レリック強化はキャラ適性のレリックの効果を強くします（旅人は商人の天秤がコイン+100%、守り手は鏡の盾が反撃の150%返し、剣客は急所突きの針が30%、踊り手は旋風の扇が攻撃力の50%、荒くれは棘の鎧が75%返し、術師は双影の鏡が40%、祈り手は血吸いの短剣が最大体力の5%回復、覇者は連撃の証が倒すたび攻撃+2）。初期レリック枠は、好きなレリックを1つ選んで1階から持ち込めるようになります（キャラ選択欄の「初期レリック変更」から無料で変更できます）。1階クリア報酬は、1階をクリアした時にも報酬3択が出るようになります。旧ピックを選んでいた分は、キャラ選択欄の「強化の選び直し」から無料で選び直せます（ステータス強化の回数はそのまま残ります）。キャラ選択欄の「強化をリセット（無料）」を押すと、レベルとジェムを減らさずに、そのキャラの強化内訳（ステータス強化・悪ピック除外・レリック強化・初期レリック枠・1階クリア報酬）をすべて未選択に戻し、レベル分の回数を無料で選び直せます。冒険中にリセットした場合は今の冒険には影響せず、選び直した内容は次の冒険から反映されます。ジェムは冒険が終わるたび、到達階×2個に、クリア時は難易度ボーナス（チュートリアル30個・さっくり100個・じっくり200個）と、成果ボーナスを加えてもらえます。成果ボーナスは、冒険中に稼いだコイン総額（開始時の所持分は含みません）の1%と、冒険終了時点の攻撃力の1%と、最大体力の1%と、冒険中に取得した盾の総数の10%を合算して切り捨てた分です（合計が1未満でも最低1個）。アセンション1段階ごとに+10%の補正は、到達・クリア分と成果ボーナスの合計にかかります（ジェム稼ぎレリック分にはかかりません）。終了時のログに内訳が出ます。コインは冒険が終わると消えるので、ショップで使い切るのがコツです。5階・10階・15階などの節目階は盾マスが多い盾テーマで、強い敵も出ます。攻撃力は伸びやすい一方、体力回復と盾の回し方が生存を決めます。難易度はチュートリアル10階、さっくり30階、じっくり50階から選べます。体力が0になると倒れて最初からです。最高到達階とジェムはこの端末のブラウザに保存されます。</p>
 <h3>よくある質問</h3>
 <p><strong>Q. 敵を倒さずに階段を踏んでもいいですか？</strong><br>踏めます。ただしドロップと成長を逃すので、体力と盾に余裕があるときは倒す方が得です。</p>
 <p><strong>Q. 全部のマスを回収できません。</strong><br>盤面の形によっては全マス回収が不可能な階もあります。どの領域を捨てるか選ぶのもこのゲームの駆け引きです。</p>
@@ -374,7 +374,7 @@ const RELIC_DESC={
 '🪙 帝王の玉璽':'31ターンごとに最大体力+3・攻撃+1。',
 '💎 ジェムの原石':'階をクリアするごとにジェム+1個（冒険終了時に加算）。所持中は最大体力と攻撃が10%下がります。',
 '💠 破砕のジェム核':'階をクリアするごとにジェム+1個（冒険終了時に加算）。入手時に他のレリックがランダムで2つ破壊されます（他のレリックが2つ未満では入手できません。初期レリックでは選べません）。',
-'🎲 賭博師のジェム':'階をクリアするごとにジェム+1個（冒険終了時に加算）。冒険クリアで今回のジェム獲得（到達・クリア・アセンション分とジェム稼ぎ分）が2倍、失敗すると今回得るはずだったジェムの1.5倍が残高から引かれます（残高0未満にはなりません）。'};
+'🎲 賭博師のジェム':'階をクリアするごとにジェム+1個（冒険終了時に加算）。冒険クリアで今回のジェム獲得（到達・クリア・成果ボーナス・アセンション分とジェム稼ぎ分）が2倍、失敗すると今回得るはずだったジェムの1.5倍が残高から引かれます（残高0未満にはなりません）。'};
 function relicDesc(name){
  const gem=gemRelicByName(name);
  if(gem&&player&&player.relics&&player.relics[gem.id]){
@@ -407,6 +407,9 @@ let cells,player,floor,totalFloors,logs,gameOver,cleared,inShop,shopItems,killsT
 const rnd=(a,b)=>a+Math.floor(Math.random()*(b-a+1));
 const idx=(x,y)=>y*N+x;
 function log(msg){logs.push(msg);if(logs.length>4)logs.shift();}
+/*冒険中の成果記録: 稼いだコイン総額（開始時所持分は含めない）と取得した盾の総数。冒険終了時のジェム加算に使う*/
+function gainCoins(n){if(n>0){player.coins+=n;player.coinsEarned=(player.coinsEarned||0)+n;}}
+function gainShield(n){const before=player.shield;player.shield=Math.min(player.shieldMax,player.shield+n);const got=player.shield-before;if(got>0)player.shieldsGained=(player.shieldsGained||0)+got;return got;}
 function effAtk(){let a=player.atk+(player.turnAtkBonus||0)+player.weapon.bonus+(player.relics.shieldAtk&&player.shield>0?Math.max(3,Math.round(player.atk*0.1))*player.relics.shieldAtk:0)+(player.relics.combo?killsThisFloor*(upIs('combo')?2:1):0);if(player.relics.gemOre)a=Math.max(1,Math.floor(a*0.9));return a;}
 function syncGolden(){
  if(!player||!player.relics)return;
@@ -664,7 +667,7 @@ function countAction(){
  if(player.charEffect==='pray'&&player.actionCount%30===0){
   const v=Math.min(player.maxhp-player.hp,Math.max(1,Math.ceil(player.maxhp*0.03)));
   player.hp+=v;
-  if(player.shield<player.shieldMax)player.shield++;
+  gainShield(1);
   log('🕊 祈りの力で体力が'+v+'回復し、盾が補充された。（盾 '+player.shield+'/'+player.shieldMax+'）');
  }
 }
@@ -686,9 +689,9 @@ function turnAreaDamage(rate,icon,label,all){
 function triggerTurnRelic(id){
  const info=turnRelicById(id);if(!info)return;
  log(info.name+'が発動した！');
- if(id==='turnCompass'){player.coins+=5;log('🧭 コインを5枚得た。（所持 '+player.coins+'枚）');}
+ if(id==='turnCompass'){gainCoins(5);log('🧭 コインを5枚得た。（所持 '+player.coins+'枚）');}
  else if(id==='turnBell'){
-  if(player.shield<player.shieldMax){player.shield++;log('🔔 盾が1つ補充された。（'+player.shield+'/'+player.shieldMax+'）');}
+  if(gainShield(1)>0){log('🔔 盾が1つ補充された。（'+player.shield+'/'+player.shieldMax+'）');}
   else{player.maxhp++;player.hp++;log('🔔 盾は満タンなので最大体力+1。');}
  }
  else if(id==='turnSheath'){player.nextCrit=true;log('🗡 次の攻撃は会心確定！');}
@@ -697,13 +700,13 @@ function triggerTurnRelic(id){
  else if(id==='turnStar'){turnAreaDamage(0.25,'🌟','星読みの盤',false);}
  else if(id==='turnBeads'){const v=Math.min(player.maxhp-player.hp,Math.max(1,Math.ceil(player.maxhp*0.03)));player.hp+=v;log('📿 体力が'+v+'回復した。');}
  else if(id==='turnRing'){player.maxhp++;player.hp++;log('💍 最大体力が1増えた。（最大体力 '+player.maxhp+'）');}
- else if(id==='turnGoldenCompass'){player.coins+=30;log('🌐 コインを30枚得た。（所持 '+player.coins+'枚）');}
- else if(id==='turnCastle'){player.shield=player.shieldMax;player.maxhp+=2;player.hp+=2;log('🏯 盾が上限まで補充され、最大体力+2。（盾 '+player.shield+'/'+player.shieldMax+'）');}
+ else if(id==='turnGoldenCompass'){gainCoins(30);log('🌐 コインを30枚得た。（所持 '+player.coins+'枚）');}
+ else if(id==='turnCastle'){gainShield(player.shieldMax);player.maxhp+=2;player.hp+=2;log('🏯 盾が上限まで補充され、最大体力+2。（盾 '+player.shield+'/'+player.shieldMax+'）');}
  else if(id==='turnFlash'){player.nextTriple=true;log('⚡ 次の攻撃は3倍！');}
  else if(id==='turnFan'){turnAreaDamage(0.5,'🪭','千手の舞扇',true);}
  else if(id==='turnClub'){player.atk+=3;log('👹 攻撃力が3上がった。（攻撃 '+effAtk()+'）');}
- else if(id==='turnOrb'){turnAreaDamage(0.4,'🔭','天文の宝珠',true);player.coins+=10;log('🔭 コインを10枚得た。（所持 '+player.coins+'枚）');}
- else if(id==='turnGrail'){const v=Math.min(player.maxhp-player.hp,Math.max(1,Math.ceil(player.maxhp*0.15)));player.hp+=v;let m='';if(player.shield<player.shieldMax){player.shield++;m='、盾が1つ補充された（'+player.shield+'/'+player.shieldMax+'）';}else{player.maxhp++;player.hp++;m='、盾は満タンなので最大体力+1';}log('🏆 体力が'+v+'回復した'+m+'。');}
+ else if(id==='turnOrb'){turnAreaDamage(0.4,'🔭','天文の宝珠',true);gainCoins(10);log('🔭 コインを10枚得た。（所持 '+player.coins+'枚）');}
+ else if(id==='turnGrail'){const v=Math.min(player.maxhp-player.hp,Math.max(1,Math.ceil(player.maxhp*0.15)));player.hp+=v;let m='';if(gainShield(1)>0){m='、盾が1つ補充された（'+player.shield+'/'+player.shieldMax+'）';}else{player.maxhp++;player.hp++;m='、盾は満タンなので最大体力+1';}log('🏆 体力が'+v+'回復した'+m+'。');}
  else if(id==='turnSeal'){player.maxhp+=3;player.hp+=3;player.atk+=1;log('🪙 最大体力+3・攻撃+1成長した。（攻撃 '+effAtk()+'）');}
 }
 function processTurnRelics(){
@@ -749,11 +752,11 @@ function applyCell(c){
  }else if(c.type==='sword'){
   const v=Math.round(c.v*(1+0.5*player.relics.swordBoost));player.atk+=v;log('⚔ 攻撃力が'+v+'上がった。（攻撃 '+effAtk()+'）');
  }else if(c.type==='shield'){
-  if(player.shield<player.shieldMax){player.shield++;log('🛡 盾を補充した。（'+player.shield+'/'+player.shieldMax+'）');}
+  if(gainShield(1)>0){log('🛡 盾を補充した。（'+player.shield+'/'+player.shieldMax+'）');}
   else{const v=rnd(1,2)*(1+player.relics.shieldBoost);player.maxhp+=v;player.hp+=v;log('🛡 盾は満タンなので、最大体力と体力が'+v+'増えた。');}
  }else if(c.type==='coin'){
   const v=Math.round(c.v*(1+(upIs('coin')?1:0.5)*player.relics.coin));
-  player.coins+=v;log('🪙 コインを'+v+'枚拾った。');
+  gainCoins(v);log('🪙 コインを'+v+'枚拾った。');
  }else if(c.type==='specialTile'){
   applyCharTile();
  }else if(c.type==='stairs'){
@@ -780,10 +783,10 @@ function applyCharTile(){
  if(id==='traveler'){
   const base=Math.min(30,10+floor);
   const v=Math.round(base*(1+(upIs('coin')?1:0.5)*player.relics.coin));
-  player.coins+=v;log('🧰 宝箱を開けた！ コインを'+v+'枚手に入れた。');
+  gainCoins(v);log('🧰 宝箱を開けた！ コインを'+v+'枚手に入れた。');
  }else if(id==='guardian'){
   const gain=Math.min(2,Math.max(0,player.shieldMax-player.shield));
-  player.shield+=gain;const over=2-gain;
+  player.shield+=gain;player.shieldsGained=(player.shieldsGained||0)+gain;const over=2-gain;
   if(over>0){player.maxhp+=over;player.hp+=over;}
   log('🏰 城壁で守りを固めた！ 盾+'+gain+'（'+player.shield+'/'+player.shieldMax+'）'+(over>0?'、余った分で最大体力+'+over:'')+'。');
  }else if(id==='swordsman'){
@@ -798,7 +801,7 @@ function applyCharTile(){
   const v=Math.min(player.maxhp-player.hp,Math.max(1,Math.ceil(player.maxhp*0.1)));
   player.hp+=v;
   let shieldMsg='';
-  if(player.shield<player.shieldMax){player.shield++;shieldMsg='、盾が1つ補充された（'+player.shield+'/'+player.shieldMax+'）';}
+  if(gainShield(1)>0){shieldMsg='、盾が1つ補充された（'+player.shield+'/'+player.shieldMax+'）';}
   else{player.maxhp++;player.hp++;shieldMsg='、盾は満タンなので最大体力+1';}
   log('🕯 祭壇で祈った！ 体力が'+v+'回復した'+shieldMsg+'。');
  }else if(id==='overlord'){
@@ -866,7 +869,7 @@ function descend(){
  if(gemGain>0)log('💎 ジェム稼ぎレリックでジェム+'+gemGain+'個。（今回の冒険で合計'+gemRelicEarnedTotal()+'個、冒険終了時に加算）');
  if(player.relics.stairsBonus&&floor<totalFloors){
   const v=Math.min(player.maxhp-player.hp,Math.ceil(player.maxhp*0.1)*player.relics.stairsBonus);
-  player.hp+=v;player.coins+=10*player.relics.stairsBonus;
+  player.hp+=v;gainCoins(10*player.relics.stairsBonus);
   log('🪜 階段の祝福！ 体力'+v+'回復、コイン'+(10*player.relics.stairsBonus)+'枚。');
  }
  if(floor>=totalFloors){clear();return;}
@@ -930,9 +933,9 @@ function buildRelicPool(){
   {id:'stairsBonus',max:2,name:'🪜 巡礼者の鈴',desc:'階段を降りるたび、最大体力の10%回復しコイン10枚を得ます（重ねがけ可、上限2個）。',price:100,buy(){player.relics.stairsBonus++;log('🪜 階段を降りるたび祝福を受けるようになった。');}}
  );
  relicPool.push(
-  {id:'shieldCross',max:1,name:'✚ 守護の十字架',desc:'盾の上限が1増えて、盾も1つ補充されます。',price:50,buy(){player.relics.shieldCross++;player.shieldMax++;player.shield++;log('✚ 盾の上限が'+player.shieldMax+'になった。');}},
-  {id:'shieldGlove',max:1,name:'🧤 騎士の手袋',desc:'盾の上限が1増えて、盾も1つ補充されます。',price:50,buy(){player.relics.shieldGlove++;player.shieldMax++;player.shield++;log('🧤 盾の上限が'+player.shieldMax+'になった。');}},
-  {id:'shieldBag',max:1,name:'🛡 盾の背負い袋',desc:'盾の上限が1増えて、盾も1つ補充されます。',price:70,buy(){player.relics.shieldBag++;player.shieldMax++;player.shield++;log('🛡 盾の上限が'+player.shieldMax+'になった。');}}
+  {id:'shieldCross',max:1,name:'✚ 守護の十字架',desc:'盾の上限が1増えて、盾も1つ補充されます。',price:50,buy(){player.relics.shieldCross++;player.shieldMax++;gainShield(1);log('✚ 盾の上限が'+player.shieldMax+'になった。');}},
+  {id:'shieldGlove',max:1,name:'🧤 騎士の手袋',desc:'盾の上限が1増えて、盾も1つ補充されます。',price:50,buy(){player.relics.shieldGlove++;player.shieldMax++;gainShield(1);log('🧤 盾の上限が'+player.shieldMax+'になった。');}},
+  {id:'shieldBag',max:1,name:'🛡 盾の背負い袋',desc:'盾の上限が1増えて、盾も1つ補充されます。',price:70,buy(){player.relics.shieldBag++;player.shieldMax++;gainShield(1);log('🛡 盾の上限が'+player.shieldMax+'になった。');}}
  );
  relicPool.push(
   {id:'thorns',max:2,name:'🌵 棘の鎧',desc:'反撃でダメージを受けた時、その50%を敵に返します（重ねがけで最大100%、上限2個）。',price:70,buy(){player.relics.thorns++;log('🌵 反撃のダメージを返すようになった。');}},
@@ -962,7 +965,7 @@ function openReward(clearedFloor){
  rewardItems=pickItems(rewardPool,rewardCount).map(it=>({...it,isRelic:true}));
  const alts=[
   {name:'🧪 回復ポーション',desc:'体力を最大体力の30%回復します。',buy(){const v=Math.ceil(player.maxhp*0.3);player.hp=Math.min(player.maxhp,player.hp+v);log('🧪 報酬で体力が'+v+'回復した。');}},
-  {name:'🪙 コイン50枚',desc:'コインを50枚得ます。ショップで使えます（冒険が終わると消えます）。',buy(){player.coins+=50;log('🪙 報酬でコイン50枚を得た。');}},
+  {name:'🪙 コイン50枚',desc:'コインを50枚得ます。ショップで使えます（冒険が終わると消えます）。',buy(){gainCoins(50);log('🪙 報酬でコイン50枚を得た。');}},
   {name:'💪 攻撃+3',desc:'攻撃力が3上がります。',buy(){player.atk+=3;log('💪 報酬で攻撃力が3上がった。（攻撃 '+effAtk()+'）');}}
  ];
  for(const a of alts){if(rewardItems.length>=rewardCount)break;rewardItems.push(a);}
@@ -1010,7 +1013,7 @@ function openShop(){
  const services=[
   {service:true,step:40,name:'💪 攻撃強化',desc:'攻撃力が5上がります。繰り返し買えます（買うたびコイン+40枚）。',price:80,buy(){player.atk+=5;log('💪 攻撃力が5上がった。（攻撃 '+effAtk()+'）');}},
   {service:true,step:40,name:'❤ 体力強化',desc:'最大体力と体力が20増えます。繰り返し買えます（買うたびコイン+40枚）。',price:80,buy(){player.maxhp+=20;player.hp+=20;log('❤ 最大体力と体力が20増えた。');}},
-  {service:true,step:30,name:'🛡 盾補充',desc:'盾を上限まで補充します。繰り返し買えます（買うたびコイン+30枚）。',price:60,buy(){player.shield=player.shieldMax;log('🛡 盾を上限まで補充した。（'+player.shield+'/'+player.shieldMax+'）');}},
+  {service:true,step:30,name:'🛡 盾補充',desc:'盾を上限まで補充します。繰り返し買えます（買うたびコイン+30枚）。',price:60,buy(){gainShield(player.shieldMax);log('🛡 盾を上限まで補充した。（'+player.shield+'/'+player.shieldMax+'）');}},
   {service:true,step:50,name:'🔀 レリック入れ替え',desc:'まだ買っていないレリックの並びを新しい6種に入れ替えます。繰り返し使えます（使うたびコイン+50枚）。',price:100,buy(){rerollShopRelics();log('🔀 レリックの並びを入れ替えた。');}}
  ];
  shopItems=[
@@ -1062,9 +1065,12 @@ function saveRecords(){
  const best=Math.max(floor,parseInt(localStorage.getItem(STORAGE_KEY)||'0',10));
  localStorage.setItem(STORAGE_KEY,String(best));
 }
-/*ジェム獲得: 到達階×2 + クリアボーナス(10階30/30階100/50階200)、アセンション1段階ごとに+10%（到達・クリア分のみ）。
+/*ジェム獲得: 到達階×2 + クリアボーナス(10階30/30階100/50階200) + 成果ボーナス。
+  成果ボーナス = 稼いだコイン総額（開始時所持分を除く）の1% + 攻撃力（終了時点）の1% + 最大体力の1% + 取得した盾の総数の10%。
+  4項目を合算して切り捨て（合計が0より大きく1未満のときは最低1個）。
+  アセンション1段階ごとに+10%は、到達・クリア分と成果ボーナスの合計にかける（ジェム稼ぎレリック分にはかけない）。
   ジェム稼ぎレリック分（階クリアごとに+1）は冒険終了時にここでまとめて加算する。
-  賭博師のジェム所持時: クリアで今回の合計（到達・クリア・アセンション分＋ジェム稼ぎ分）が2倍、
+  賭博師のジェム所持時: クリアで今回の合計（アセンション補正後＋ジェム稼ぎ分）が2倍、
   失敗で今回得るはずだった合計の1.5倍（切り上げ）が残高から引かれる（0未満にはならない）。*/
 let lastGemDetail='';
 function awardGold(isClear){
@@ -1072,19 +1078,26 @@ function awardGold(isClear){
  goldAwarded=true;
  const reach=floor*2;
  const clearBonus=isClear?(totalFloors>=50?200:totalFloors>=30?100:30):0;
- const base=Math.round((reach+clearBonus)*(1+runAscension*0.1));
+ const coinsEarned=player.coinsEarned||0;
+ const atk=effAtk();
+ const shieldsGained=player.shieldsGained||0;
+ const bonusRaw=coinsEarned*0.01+atk*0.01+player.maxhp*0.01+shieldsGained*0.10;
+ const bonus=bonusRaw>0?Math.max(1,Math.floor(bonusRaw)):0;
+ const base=Math.round((reach+clearBonus+bonus)*(1+runAscension*0.1));
  const relicGems=gemRelicEarnedTotal();
  const runTotal=base+relicGems;
- lastGemDetail='（到達・クリア分'+base+'個'+(relicGems>0?'＋ジェム稼ぎレリック'+relicGems+'個':'')+'）';
+ const bonusDetail='成果ボーナス'+bonus+'個（稼いだコイン'+coinsEarned+'枚×1%＋攻撃'+atk+'×1%＋最大体力'+player.maxhp+'×1%＋取得した盾'+shieldsGained+'個×10%＝'+bonusRaw.toFixed(2)+'、合算して切り捨て'+(bonusRaw>0&&bonusRaw<1?'・最低1個':'')+'）';
+ const detail='到達・クリア分'+(reach+clearBonus)+'個＋'+bonusDetail+(runAscension>0?'、アセンション段階'+runAscension+'で+'+(runAscension*10)+'%して'+base+'個':'')+(relicGems>0?'＋ジェム稼ぎレリック'+relicGems+'個':'');
+ lastGemDetail='（'+detail+'）';
  if(player.relics.gamblerGem){
   if(isClear){
    const gold=runTotal*2;
-   lastGemDetail='（今回の'+runTotal+'個を賭博師のジェムで2倍）';
+   lastGemDetail='（'+detail+'、今回の'+runTotal+'個を賭博師のジェムで2倍）';
    localStorage.setItem(COIN_KEY,String(wallet()+gold));
    return gold;
   }
   const deduction=Math.min(wallet(),Math.ceil(runTotal*1.5));
-  lastGemDetail='（賭博師のジェムで、今回得るはずだった'+runTotal+'個の1.5倍を引いた）';
+  lastGemDetail='（'+detail+'、賭博師のジェムで今回得るはずだった'+runTotal+'個の1.5倍を引いた）';
   localStorage.setItem(COIN_KEY,String(wallet()-deduction));
   return -deduction;
  }
@@ -1127,7 +1140,7 @@ function grantStartRelic(ch,name){
 function init(total){
  totalFloors=total||totalFloors||10;
  floor=1;logs=[];gameOver=false;cleared=false;goldAwarded=false;inShop=false;shopItems=[];killsThisFloor=0;inReward=false;rewardItems=[];inRoute=false;routeItems=[];floorRoute=null;runAscension=selectedAscension();document.getElementById('rewardModal').style.display='none';document.getElementById('routeModal').style.display='none';document.getElementById('upgradeModal').style.display='none';inUpgrade=false;pendingUpgrade=null;
- player={x:0,y:0,hp:24,maxhp:24,atk:6,coins:50,shield:0,shieldMax:1,relicNames:[],
+ player={x:0,y:0,hp:24,maxhp:24,atk:6,coins:50,coinsEarned:0,shield:0,shieldsGained:0,shieldMax:1,relicNames:[],
   weapon:{name:'素手',bonus:0,range:1,uses:Infinity},charEffect:'',actionCount:0,turnCounters:{},turnPending:[],nextCrit:false,nextTriple:false,turnAtkBonus:0,goldenBonus:0,phoenixUsed:false,gemRelicEarned:{gemOre:0,gemCore:0,gamblerGem:0},gemOreMaxhpPenalty:0,bans:[],relicUpTarget:null,firstReward:false,startRelicGranted:false,upgradeResetRun:false,relics:{heart:0,coin:0,shieldAtk:0,guard:0,refresh:0,double:0,surround:0,refreshAtk:0,killHeal:0,crit:0,swordBoost:0,shieldBoost:0,dropBoost:0,potionBoost:0,weaponKeep:0,firstStrike:0,stairsBonus:0,shieldCross:0,shieldGlove:0,shieldBag:0,thorns:0,combo:0,goldenHeart:0,phoenix:0,mirrorShield:0,greedBag:0,turnCompass:0,turnBell:0,turnSheath:0,turnSuzume:0,turnDrum:0,turnStar:0,turnBeads:0,turnRing:0,turnGoldenCompass:0,turnCastle:0,turnFlash:0,turnFan:0,turnClub:0,turnOrb:0,turnGrail:0,turnSeal:0,gemOre:0,gemCore:0,gamblerGem:0}};
  const ch=selectedChar();player.char=ch;ch.apply();
  const lv=charLevel(ch.id);
