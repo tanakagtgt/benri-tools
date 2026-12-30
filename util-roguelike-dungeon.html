@@ -469,7 +469,6 @@ function moveTo(x,y){
  sideAttack();
  surroundAttack();
  if(player.hp<=0){player.hp=0;die();render();return;}
- if(isStuck())log('階段までの道がなくなった…「盤面を作り直す」（体力'+refreshCost()+'消費）が使えます。');
  render();
 }
 function countAction(){
@@ -572,7 +571,6 @@ function attack(x,y){
   log(drop.type==='stairs'?'敵を倒した！ 隠れていた階段が現れた！':'敵を倒した！ ドロップが残った。');
  }
  if(player.hp<=0){player.hp=0;die();}
- else if(isStuck())log('階段までの道がなくなった…「盤面を作り直す」（体力'+refreshCost()+'消費）が使えます。');
  render();
 }
 function descend(){
@@ -890,7 +888,6 @@ function render(){
   inReward?'報酬を1つ選んでください。':
   inRoute?'次の階のルートを選んでください。':
   inShop?'ショップです。買ったら「次の階へ」を押してください。':
-  isStuck()?'詰んでいます。「盤面を作り直す」を使ってください。':
   '';
  const board=document.getElementById('board');board.innerHTML='';
  board.style.display=inShop?'none':'grid';
