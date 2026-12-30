@@ -56,6 +56,10 @@ html,body{overflow-x:hidden;max-width:100%}
 .reward-item:hover,.reward-item:focus{border-color:#ffd54f;background:#6a1b9a}
 .reward-item strong{display:block;color:#ffd54f}
 .reward-skip{width:100%;min-height:48px;margin-top:2px}
+.asc-row{display:flex;gap:2px;align-items:center;background:rgba(255,255,255,.08);border:1px solid #7e57c2;border-radius:8px;padding:2px;margin-top:2px;margin-bottom:2px}
+.asc-row .asc-label{flex:1;min-width:0;font-size:var(--fs-s);font-weight:700;line-height:1.5;padding:2px 8px}
+.asc-row button{min-width:48px;min-height:48px;background:#4527a0;color:#fff;border:1px solid #7e57c2;border-radius:8px;cursor:pointer;font-size:var(--fs-m);font-weight:700}
+.asc-row button:disabled{opacity:.45;cursor:default}
 .hud{display:flex;flex-direction:column;gap:2px;margin-bottom:2px;background:rgba(255,255,255,.08);border:1px solid #7e57c2;border-radius:8px;padding:2px}
 .hud .hud-line{color:#fff;font-size:var(--fs-m);font-weight:700;line-height:1.5;padding:2px 8px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
 .hud .hud-row{display:flex;gap:2px}.hud .hud-row .hud-line{flex:1 1 0;min-width:0}
@@ -106,6 +110,7 @@ html,body{overflow-x:hidden;max-width:100%}
 <button type="button" class="btn-action" data-diff="30">かんたん 30階</button>
 <button type="button" class="btn-action" data-diff="50">ふつう 50階</button>
 </div>
+<div class="asc-row"><div class="asc-label" id="ascLabel">⛰ アセンション 段階0</div><button type="button" id="btnAscMinus" aria-label="アセンション段階を下げる">−</button><button type="button" id="btnAscPlus" aria-label="アセンション段階を上げる">＋</button></div>
 <div class="hud" id="hud"></div>
 <div class="hpbar"><i id="hpFill"></i></div>
 <div class="relic-wrap"><div class="relic-row" id="relicRow"></div>
@@ -115,6 +120,7 @@ html,body{overflow-x:hidden;max-width:100%}
 <div class="shop" id="shop" style="display:none"></div>
 <div class="stairs-modal" id="stairsModal" style="display:none"><div class="stairs-box"><p>🪜 階段があります。<br>本当に入りますか？</p><div class="ctrl"><button type="button" class="btn-action" id="btnStairsYes">はい、入る</button><button type="button" class="btn-action" id="btnStairsNo">いいえ</button></div></div></div>
 <div class="stairs-modal" id="rewardModal" style="display:none"><div class="stairs-box reward-box" role="dialog" aria-modal="true" aria-labelledby="rewardTitle"><h3 id="rewardTitle">🎁 報酬を選ぼう</h3><p id="rewardLead"></p><div class="reward-list" id="rewardList"></div><button type="button" class="btn-action reward-skip" id="btnRewardSkip">選ばない（スキップ）</button></div></div>
+<div class="stairs-modal" id="routeModal" style="display:none"><div class="stairs-box reward-box" role="dialog" aria-modal="true" aria-labelledby="routeTitle"><h3 id="routeTitle">🧭 次の階のルートを選ぼう</h3><p id="routeLead"></p><div class="reward-list" id="routeList"></div></div></div>
 <div class="log" id="log"></div>
 <p class="status-msg">👆 白枠の隣のマスをタップすると1マス進みます。離れたマスは穴になって二度と通れません。赤枠の敵をタップすると攻撃します。</p>
 <div class="ctrl">
@@ -147,6 +153,9 @@ html,body{overflow-x:hidden;max-width:100%}
 <p>キャラクターは全8種で、初期の旅人以外は持ち越しコイン400枚で解放できます。旅人は最大体力と攻撃+20%、守り手は盾を持っている間ダメージ1.5倍、剣客は25%で会心2倍、踊り手は移動後に左右の敵へ50%ダメージ、荒くれは盤面作り直しで失った体力の50%分攻撃アップ、術師は攻撃した敵の周囲にも50%ダメージ、祈り手は30回行動ごとに最大体力3%回復と盾補充、覇者は敵を倒すたび最大体力と攻撃+1と、進め方が変わります。キャラクターを選ぶと次の冒険から反映されます（1階ではその場で切り替わります）。選ぶとキャラ選択欄は自動で閉じてゲーム画面が見やすくなり、「キャラ選択」ボタンでいつでも開き直せます。</p>
 <h3>報酬3択</h3>
 <p>3階、10階、17階、24階、31階、38階をクリアして階段を降りると、報酬画面が開きます（45階クリア後はショップが優先されます）。全21種のレリックからランダムに3つ提示され、1つ選んで無料で取得できます。既に持っているレリックは候補に出ません。候補が足りない場合は回復・コイン・攻撃アップが代わりに並びます。「選ばない（スキップ）」で受け取らずに進むこともできます。</p>
+<h3>ルート選択とアセンション</h3>
+<p>6階、11階、16階、21階、26階、36階、41階、46階をクリアして階段を降りると、次の階のタイプを2択で選べます（報酬3択と重なる31階クリア後は報酬が優先されます）。「敵多め・報酬多め」は敵が2体増える代わりにコインマスが5枚になり、「回復あり」はハートマスが増えて敵が1体減り、「コイン多め」はコインマスが5枚・盾マスが増えて敵が1体減り、「剣多め」は剣マスが増えます。体力やコインの残り具合で選ぶのがコツです。</p>
+<p>アセンションは、クリアするごとに解放される難易度段階です（最大10段階）。段階を1つ上げるごとに敵の体力が8%、反撃が6%上がります。チュートリアル・かんたん・ふつうのどれとでも組み合わせられ、到達段階はこの端末に保存されます。難易度ボタンの下の「−」「＋」で段階を下げて遊ぶこともできます。クリアすると次の段階が解放され、自動でその段階が選ばれます。</p>
 <h3>ショップと武器・レリック</h3>
 <p>ショップは5階、15階、25階、35階、45階のあとに開きます。商品はポーション、武器2種、レリック6種の計9点で、複数選んでまとめて買えます。ポーションは20コインで、最大体力の50%回復します。武器の価格は5階後のショップで30コイン、15階後で50コインと深い階ほど上がります。斧は攻撃ボーナスが高く使用60回、剣は攻撃+4・使用60回、槍は攻撃+5・使用60回・射程2で離れた敵からは反撃を受けず、弓は攻撃+4・使用20回・射程3でダメージ約90%です（数値は5階後のショップ）。使い切ると壊れてボーナスが消えます。レリックは全21種で価格は50・70・100コイン、持っているだけで効くお守りです。持っているレリックにマウスを乗せる／タップすると、UI用語図鑑のツールチップのような吹き出しで名前と効果を確認できます。後半に買ったレリックも同じように確認できます。盾の上限が1増えるものが複数種あるほか、二回攻撃、移動後の周囲攻撃、作り直し時の攻撃上昇、撃破時回復、会心、ドロップ強化などがあり、買う前に効果が表示されます。ショップには毎回ランダムに6種並び、上限まで持っているものは出ません。コインが余ったら、ショップの「強化・入れ替え」で攻撃強化・体力強化・盾補充を繰り返し買ったり、レリックの並びを入れ替えたりできます（使うたびに少しずつ値上がりします）。キャラクターは持ち越しコインで強化もでき、1レベルごとに最大体力+4・攻撃+2が次の冒険から付きます（最大Lv5、費用は150コインから段階的に上がります）。5階・10階・15階などの節目階は盾マスが多い盾テーマで、強い敵も出ます。攻撃力は伸びやすい一方、体力回復と盾の回し方が生存を決めます。難易度はチュートリアル10階、かんたん30階、ふつう50階から選べます。体力が0になると倒れて最初からです。最高到達階と持ち越しコインはこの端末のブラウザに保存されます。</p>
 <h3>よくある質問</h3>
@@ -158,7 +167,9 @@ html,body{overflow-x:hidden;max-width:100%}
 </div>
 <script src="/common.js"></script>
 <script>
-const CURRENT_TOOL_ID='util-roguelike-dungeon';const STORAGE_KEY='util_roguelike_best';const COIN_KEY='util_roguelike_coins';const CHAR_KEY='util_roguelike_char';const UNLOCK_KEY='util_roguelike_unlocked';const LEVEL_KEY='util_roguelike_char_levels';
+const CURRENT_TOOL_ID='util-roguelike-dungeon';const STORAGE_KEY='util_roguelike_best';const COIN_KEY='util_roguelike_coins';const CHAR_KEY='util_roguelike_char';const UNLOCK_KEY='util_roguelike_unlocked';const LEVEL_KEY='util_roguelike_char_levels';const ASC_MAX_KEY='util_roguelike_ascension_max';const ASC_SEL_KEY='util_roguelike_ascension_sel';const ASC_CAP=10;
+function ascensionMax(){return Math.min(ASC_CAP,Math.max(0,parseInt(localStorage.getItem(ASC_MAX_KEY)||'0',10)||0));}
+function selectedAscension(){return Math.min(ascensionMax(),Math.max(0,parseInt(localStorage.getItem(ASC_SEL_KEY)||'0',10)||0));}
 const CHARACTERS=[
  {id:'traveler',face:'🧙',name:'旅人',cost:0,desc:'最大体力と攻撃+20%。',apply(){player.maxhp=player.hp=Math.round(player.maxhp*1.2);player.atk=Math.round(player.atk*1.2);player.relicNames.push('📘 旅人の心得');}},
  {id:'guardian',face:'🛡',name:'守り手',cost:400,desc:'盾を持っている間、ダメージ1.5倍。',apply(){player.charEffect='shieldDmg';player.relicNames.push('🛡 守り手の心得');}},
@@ -212,7 +223,7 @@ function relicDesc(name){
 let selectedRelic=null,hoverRelic=null,pendingStairs=null,shopRelicPool=[];
 const N=5;
 const ENEMY_FACES=['👺','👹','💀','🦇','🐀','🟢','🧌','👾'];
-let cells,player,floor,totalFloors,logs,gameOver,cleared,inShop,shopItems,killsThisFloor,firstStrikeReady,refreshCountThisFloor=0,inReward=false,rewardItems=[];
+let cells,player,floor,totalFloors,logs,gameOver,cleared,inShop,shopItems,killsThisFloor,firstStrikeReady,refreshCountThisFloor=0,inReward=false,rewardItems=[],inRoute=false,routeItems=[],floorRoute=null,runAscension=0;
 const rnd=(a,b)=>a+Math.floor(Math.random()*(b-a+1));
 const idx=(x,y)=>y*N+x;
 function log(msg){logs.push(msg);if(logs.length>4)logs.shift();}
@@ -258,7 +269,7 @@ function genFloor(){
  const hiddenStairs=(totalFloors>=50&&floor===25);
  if(!hiddenStairs&&free.length){const [x,y]=take();cells[idx(x,y)]={type:'stairs'};}
  let stairsPlaced=!hiddenStairs;
- const counts=floor===1?{enemy:2,heart:3,sword:6,shield:3}:
+ let counts=floor===1?{enemy:2,heart:3,sword:6,shield:3}:
   swarm?{enemy:10,heart:3,sword:4,shield:3}:
   floor===15?{enemy:7,heart:2,sword:2,shield:8}:
   floor===25?{enemy:7,heart:2,sword:2,shield:8}:
@@ -272,9 +283,17 @@ function genFloor(){
   floor===23?{enemy:5,heart:4,sword:4,shield:3}:
   floor===24?{enemy:6,heart:4,sword:4,shield:2}:
   {enemy:Math.min(7,3+Math.floor(floor/8)+rnd(0,1)),heart:rnd(3,4),sword:rnd(4,6),shield:rnd(2,3)};
+ if(floorRoute){
+  counts={...counts};
+  if(floorRoute.id==='battle'){counts.enemy+=2;}
+  else if(floorRoute.id==='heal'){counts.enemy=Math.max(1,counts.enemy-1);counts.heart+=3;}
+  else if(floorRoute.id==='treasure'){counts.enemy=Math.max(1,counts.enemy-1);counts.shield+=1;}
+  else if(floorRoute.id==='training'){counts.sword+=3;counts.heart=Math.max(1,counts.heart-1);}
+ }
  const bag=[];
  for(const [type,n] of Object.entries(counts))for(let i=0;i<n;i++)bag.push(type);
- while(bag.length>free.length){const i=bag.findIndex(t=>t==='sword'||t==='heart');if(i<0)break;bag.splice(i,1);}
+ const trimOrder=floorRoute&&floorRoute.id==='heal'?['sword','shield','heart']:floorRoute&&floorRoute.id==='training'?['heart','shield','sword']:['sword','heart','shield'];
+ while(bag.length>free.length){let i=-1;for(const t of trimOrder){i=bag.findIndex(v=>v===t);if(i>=0)break;}if(i<0)break;bag.splice(i,1);}
  while(bag.length<free.length)bag.push('coin');
  // shuffle
  for(let i=bag.length-1;i>0;i--){const j=rnd(0,i);[bag[i],bag[j]]=[bag[j],bag[i]];}
@@ -282,10 +301,10 @@ function genFloor(){
  free.forEach(([x,y],i)=>{
   const type=bag[i];
   if(type==='enemy')cells[idx(x,y)]=makeEnemy(theme,swarm,enemyIdx++);
-  else if(type==='heart')cells[idx(x,y)]={type:'heart',v:floor<=10?rnd(1,2):floor<=20?rnd(2,3):floor<=35?rnd(2,4):rnd(3,5)};
-  else if(type==='sword')cells[idx(x,y)]={type:'sword',v:floor<=10?rnd(1,2):floor<=20?2:floor<=35?rnd(2,3):rnd(3,4)};
+  else if(type==='heart')cells[idx(x,y)]={type:'heart',v:(floor<=10?rnd(1,2):floor<=20?rnd(2,3):floor<=35?rnd(2,4):rnd(3,5))+(floorRoute&&floorRoute.id==='heal'?2:0)};
+  else if(type==='sword')cells[idx(x,y)]={type:'sword',v:(floor<=10?rnd(1,2):floor<=20?2:floor<=35?rnd(2,3):rnd(3,4))+(floorRoute&&floorRoute.id==='training'?1:0)};
   else if(type==='shield')cells[idx(x,y)]={type:'shield'};
-  else cells[idx(x,y)]={type:'coin',v:1};
+  else cells[idx(x,y)]={type:'coin',v:floorRoute&&(floorRoute.id==='battle'||floorRoute.id==='treasure')?5:1};
  });
  if(hiddenStairs){
   const enemies=cells.filter(c=>c.type==='enemy');
@@ -296,6 +315,7 @@ function genFloor(){
  else if(theme)log(floor+'階は盾テーマの節目階。強い敵が出るが盾マスも多い。');
  if(floor===20)log('20階は小さい敵がたくさん出る階。ドロップを集めよう。');
  if(swarm)log(floor+'階は弱い敵がたくさん出る階。盾と体力を温存しよう。');
+ if(floorRoute)log('🧭 ルート「'+floorRoute.name+'」の階。');
  log(floor+'階。階段までの道を残しながら回収しよう。');
 }
 function connected(sx,sy){
@@ -358,7 +378,7 @@ function makeEnemy(theme,swarm,enemyIdx){
  if(patterns[floor])tpl=patterns[floor][(enemyIdx||0)%patterns[floor].length];
  else if(swarm){const w=tpls[0];tpl=[Math.max(15,Math.round(w[0]*0.6)),Math.max(1,w[1]-1)];}
  else tpl=tpls[rnd(0,tpls.length-1)];
- const hp=tpl[0],atk=tpl[1];
+ const hp=Math.max(1,Math.round(tpl[0]*(1+0.08*runAscension))),atk=Math.max(1,Math.round(tpl[1]*(1+0.06*runAscension)));
  const enemy={type:'enemy',face:hp<=1?'🐣':ENEMY_FACES[rnd(0,ENEMY_FACES.length-1)],hp,maxhp:hp,atk,drop:makeDrop(theme,hp)};
  if(floor===25&&totalFloors>=50)enemy.pierce=true;
  const specialFrom=totalFloors>=50?26:3;
@@ -397,13 +417,13 @@ function stairsReachable(){
  return false;
 }
 function isStuck(){
- if(gameOver||cleared||inShop||inReward)return false;
+ if(gameOver||cleared||inShop||inReward||inRoute)return false;
  for(let y=0;y<N;y++)for(let x=0;x<N;x++)
   if(movable(x,y)||attackable(x,y))return !stairsReachable();
  return true;
 }
 function tapCell(x,y){
- if(gameOver||cleared||inShop||inReward)return;
+ if(gameOver||cleared||inShop||inReward||inRoute)return;
  const c=cells[idx(x,y)];
  if(c.type==='enemy'&&c.special&&!attackable(x,y)){log('◆ '+SPECIALS[c.special].name+'：'+SPECIALS[c.special].desc+'（体力'+c.hp+'・攻撃'+c.atk+'）');render();return;}
  if(attackable(x,y)){attack(x,y);return;}
@@ -416,7 +436,7 @@ function moveTo(x,y){
  cells[idx(player.x,player.y)]={type:'hole'};
  player.x=x;player.y=y;
  applyCell(c);
- if(gameOver||cleared||inShop||inReward){render();return;}
+ if(gameOver||cleared||inShop||inReward||inRoute){render();return;}
  countAction();
  sideAttack();
  surroundAttack();
@@ -538,6 +558,8 @@ function descend(){
  floor++;
  if(clearedFloor%10===5){openShop();render();return;}
  if(clearedFloor%7===3){openReward(clearedFloor);render();return;}
+ if(clearedFloor>1&&clearedFloor%5===1){openRoute(clearedFloor);render();return;}
+ floorRoute=null;
  genFloor();
 }
 function pickItems(arr,n){const c=[...arr],o=[];while(o.length<n&&c.length)o.push(c.splice(rnd(0,c.length-1),1)[0]);return o;}
@@ -611,9 +633,26 @@ function openReward(clearedFloor){
  document.getElementById('rewardModal').style.display='flex';
  log('🎁 '+clearedFloor+'階クリア！ 報酬を1つ選ぼう。');
 }
-function closeReward(){inReward=false;rewardItems=[];document.getElementById('rewardModal').style.display='none';genFloor();render();}
+function closeReward(){inReward=false;rewardItems=[];floorRoute=null;document.getElementById('rewardModal').style.display='none';genFloor();render();}
 function chooseReward(i){const it=rewardItems[i];if(!inReward||!it)return;it.buy();if(it.isRelic)player.relicNames.push(it.name);log('🎁 報酬「'+it.name+'」を受け取った。');closeReward();}
 function skipReward(){if(!inReward)return;log('🎁 報酬を選ばずに進んだ。');closeReward();}
+const ROUTES=[
+ {id:'battle',name:'⚔ 敵多め・報酬多め',desc:'敵が2体増えます。その代わりコインマスが5枚になります。'},
+ {id:'heal',name:'❤ 回復あり',desc:'ハートマスが3つ増えて効果も上がり、敵が1体減ります。'},
+ {id:'treasure',name:'🪙 コイン多め（ショップ寄り）',desc:'コインマスが5枚になり、盾マスが1つ増えて敵が1体減ります。'},
+ {id:'training',name:'🗡 剣多め',desc:'剣マスが3つ増えて効果も上がります。ハートマスは少し減ります。'},
+ {id:'normal',name:'🏰 通常',desc:'いつもの階です。'}
+];
+function openRoute(clearedFloor){
+ inRoute=true;
+ routeItems=pickItems(ROUTES,2);
+ document.getElementById('routeLead').textContent=clearedFloor+'階クリア。'+floor+'階はどちらのルートにしますか？';
+ const list=document.getElementById('routeList');list.innerHTML='';
+ routeItems.forEach((it,i)=>{const b=document.createElement('button');b.type='button';b.className='reward-item';b.innerHTML='<strong></strong><span></span>';b.querySelector('strong').textContent=it.name;b.querySelector('span').textContent=it.desc;b.addEventListener('click',()=>chooseRoute(i));list.appendChild(b);});
+ document.getElementById('routeModal').style.display='flex';
+ log('🧭 次の階のルートを2択から選ぼう。');
+}
+function chooseRoute(i){const it=routeItems[i];if(!inRoute||!it)return;inRoute=false;routeItems=[];floorRoute=it.id==='normal'?null:it;document.getElementById('routeModal').style.display='none';log('🧭 ルート「'+it.name+'」を選んだ。');genFloor();render();}
 function openShop(){
  inShop=true;
  const tier=floor<=6?0:floor<=16?1:floor<=26?2:floor<=36?3:4;
@@ -661,9 +700,9 @@ function buySelected(){
  log('まとめて'+sel.length+'点買った。（'+total+'コイン）');
  render();
 }
-function closeShop(){inShop=false;shopItems=[];genFloor();render();}
+function closeShop(){inShop=false;shopItems=[];floorRoute=null;genFloor();render();}
 function refresh(){
- if(gameOver||cleared||inShop||inReward)return;
+ if(gameOver||cleared||inShop||inReward||inRoute)return;
  const cost=refreshCost();
  if(player.hp<=cost){log('体力が足りず、盤面を作り直せない。（必要 '+cost+'）');render();return;}
  player.hp-=cost;
@@ -684,17 +723,23 @@ function die(){gameOver=true;saveRecords();log('倒れてしまった… 到達 
 function clear(){
  cleared=true;const bonus=50+floor*5;player.coins+=bonus;saveRecords();
  log('🎉 '+totalFloors+'階を踏破した！ ボーナス'+bonus+'コイン。持ち越しコインは'+player.coins+'枚。');
+ if(runAscension>=ascensionMax()&&ascensionMax()<ASC_CAP){
+  const next=ascensionMax()+1;
+  localStorage.setItem(ASC_MAX_KEY,String(next));
+  localStorage.setItem(ASC_SEL_KEY,String(next));
+  log('⛰ アセンション段階'+next+'が解放された！ 次の冒険は段階'+next+'（敵の体力+'+(next*8)+'%・反撃+'+(next*6)+'%）。「−」で下げられます。');
+ }
 }
 function init(total){
  totalFloors=total||totalFloors||10;
- floor=1;logs=[];gameOver=false;cleared=false;inShop=false;shopItems=[];killsThisFloor=0;inReward=false;rewardItems=[];document.getElementById('rewardModal').style.display='none';
+ floor=1;logs=[];gameOver=false;cleared=false;inShop=false;shopItems=[];killsThisFloor=0;inReward=false;rewardItems=[];inRoute=false;routeItems=[];floorRoute=null;runAscension=selectedAscension();document.getElementById('rewardModal').style.display='none';document.getElementById('routeModal').style.display='none';
  player={x:0,y:0,hp:24,maxhp:24,atk:6,coins:50,shield:0,shieldMax:1,relicNames:[],
   weapon:{name:'素手',bonus:0,range:1,uses:Infinity},charEffect:'',actionCount:0,relics:{heart:0,coin:0,shieldAtk:0,guard:0,refresh:0,double:0,surround:0,refreshAtk:0,killHeal:0,crit:0,swordBoost:0,shieldBoost:0,dropBoost:0,potionBoost:0,weaponKeep:0,firstStrike:0,stairsBonus:0,shieldCross:0,shieldGlove:0,shieldBag:0}};
  const ch=selectedChar();player.char=ch;ch.apply();
  const lv=charLevel(ch.id);
  if(lv>0){player.maxhp+=lv*4;player.hp+=lv*4;player.atk+=lv*2;}
  genFloor();
- log(ch.face+' '+ch.name+(lv>0?' Lv'+lv:'')+'でダンジョンに入った。全'+totalFloors+'階。白枠のマスをタップして進もう。');
+ log(ch.face+' '+ch.name+(lv>0?' Lv'+lv:'')+'でダンジョンに入った。全'+totalFloors+'階'+(runAscension>0?'・アセンション段階'+runAscension:'')+'。白枠のマスをタップして進もう。');
  selectedRelic=null;hoverRelic=null;pendingStairs=null;
  render();
 }
@@ -778,9 +823,13 @@ function render(){
  });
  showSelected();
  const best=localStorage.getItem(STORAGE_KEY)||'—';
- const canRefresh=!gameOver&&!cleared&&!inShop&&!inReward&&player.hp>refreshCost();
+ const canRefresh=!gameOver&&!cleared&&!inShop&&!inReward&&!inRoute&&player.hp>refreshCost();
+ const ascSel=selectedAscension(),ascMax=ascensionMax();
+ document.getElementById('ascLabel').textContent='⛰ アセンション 段階'+ascSel+'（解放済み '+ascMax+'/'+ASC_CAP+'）'+(ascSel>0?' 敵の体力+'+(ascSel*8)+'%・反撃+'+(ascSel*6)+'%':'')+(ascSel!==runAscension?' ※次の冒険から反映':'');
+ document.getElementById('btnAscMinus').disabled=ascSel<=0;
+ document.getElementById('btnAscPlus').disabled=ascSel>=ascMax;
  document.getElementById('hud').innerHTML=
-  '<div class="hud-line">🏰 '+floor+'/'+totalFloors+'階</div>'+
+   '<div class="hud-line">🏰 '+floor+'/'+totalFloors+'階'+(runAscension>0?' ⛰A'+runAscension:'')+'</div>'+
   '<div class="hud-row"><div class="hud-line">❤ '+player.hp+'/'+player.maxhp+'</div><div class="hud-line">⚔ 攻撃'+effAtk()+'</div></div>'+
   '<div class="hud-row"><div class="hud-line">🛡 盾'+player.shield+'/'+player.shieldMax+'</div><div class="hud-line">🪙 '+player.coins+'</div></div>'+
   '<div class="hud-line">武器 '+player.weapon.name+(player.weapon.uses===Infinity?'':'（残り'+player.weapon.uses+'）')+'</div>'+
@@ -792,6 +841,7 @@ function render(){
   cleared?'クリア！ 難易度を選ぶか「最初から」で再挑戦できます。':
   gameOver?'ゲームオーバー。「最初から」で再挑戦できます。':
   inReward?'報酬を1つ選んでください。':
+  inRoute?'次の階のルートを選んでください。':
   inShop?'ショップです。買ったら「次の階へ」を押してください。':
   isStuck()?'詰んでいます。「盤面を作り直す」を使ってください。':
   '';
@@ -842,6 +892,15 @@ function render(){
 document.querySelectorAll('#diffCtrl button').forEach(b=>b.addEventListener('click',()=>{init(parseInt(b.dataset.diff,10));setCharOpen(false);}));
 document.getElementById('charToggle').addEventListener('click',()=>setCharOpen(!charOpen));
 document.getElementById('btnRewardSkip').addEventListener('click',skipReward);
+function changeAscension(delta){
+ const next=Math.min(ascensionMax(),Math.max(0,selectedAscension()+delta));
+ if(next===selectedAscension())return;
+ localStorage.setItem(ASC_SEL_KEY,String(next));
+ if(floor===1&&!gameOver&&!cleared&&!player.actionCount){init(totalFloors);log('⛰ アセンション段階'+next+'で始める。');render();}
+ else{log('⛰ アセンション段階'+next+'を選んだ。次の冒険から反映されます。');render();}
+}
+document.getElementById('btnAscMinus').addEventListener('click',()=>changeAscension(-1));
+document.getElementById('btnAscPlus').addEventListener('click',()=>changeAscension(1));
 document.getElementById('btnRefresh').addEventListener('click',refresh);
 document.getElementById('btnRestart').addEventListener('click',()=>init());
 document.getElementById('btnStairsYes').addEventListener('click',()=>{
@@ -854,7 +913,7 @@ document.getElementById('btnStairsNo').addEventListener('click',()=>{
 });
 document.addEventListener('keydown',ev=>{
  const dirs={arrowup:[0,-1],w:[0,-1],arrowdown:[0,1],s:[0,1],arrowleft:[-1,0],a:[-1,0],arrowright:[1,0],d:[1,0]};
- if(pendingStairs||inReward)return;
+ if(pendingStairs||inReward||inRoute)return;
  const d=dirs[ev.key.toLowerCase()];if(!d)return;
  ev.preventDefault();
  const x=player.x+d[0],y=player.y+d[1];
