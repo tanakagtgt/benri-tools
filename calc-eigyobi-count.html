@@ -111,7 +111,7 @@
 .era-conv-note { font-size: var(--fs-s); color: var(--color-text-muted); margin-top: 2px; line-height: 1.4; }
 .era-conv-note.error { color: var(--color-error-text); }
 
-/* オプション欄・有給休暇欄の区切り線（同じ見た目なので1クラスに共通化） */
+/* オプション欄・休業日欄の区切り線（同じ見た目なので1クラスに共通化） */
 .bordered-section {
   border-top: 1px solid var(--color-border);
   padding-top: 2px;
@@ -121,7 +121,7 @@
 /* common.cssの.checkbox-item（min-height:44px）は9個並ぶと間延びするため、この一覧だけ詰める */
 .checkbox-list .checkbox-item { min-height:32px; }
 
-/* 対象休日日数の表示（チェックボックスの左）
+/* 対象休業日数の表示（チェックボックスの左）
    ・除外ON＆1日以上＝赤（.on）／OFFまたは0日＝グレー */
 .rule-cnt { flex-shrink:0; width:44px; text-align:right; font-size:var(--fs-m); font-weight:700; color:var(--color-text-muted); font-variant-numeric:tabular-nums; }
 .rule-cnt.on { color:var(--color-error-text); }
@@ -177,7 +177,7 @@
 .result-reiwa { font-size:var(--fs-m); font-weight:700; color:var(--color-text); margin-top:2px; line-height:1.6; text-align:center; }
 .result-reiwa .nw { white-space:nowrap; } /* 日付の途中で折り返さない（「～」の所で折り返す） */
 
-/* 結果：総日数 － 休日合計 ＝ 営業日数（3分割＋演算記号） */
+/* 結果：総日数 － 休業日合計 ＝ 営業日数（3分割＋演算記号） */
 .eq-row {
   display: grid;
   grid-template-columns: 1fr auto 1fr auto 1.25fr; /* 営業日数の枠だけ少し広く */
@@ -205,16 +205,16 @@
 .kyugyo-summary.show { display: block; }
 .kyugyo-summary .b-label { margin: 0 0 2px; }
 
-/* 結果：土日／祝日等／月～金休日／追加休日（4分割。ラベルが長いので余白を詰める） */
+/* 結果：土日／祝日等／月～金休業日／追加休業日（4分割。ラベルが長いので余白を詰める） */
 .breakdown-4 { grid-template-columns: repeat(4, 1fr); gap: 2px; }
 .breakdown-4 .breakdown-item { padding: 2px 2px; }
 
 /* サブ結果6項目のアクセントカラー（デフォルト色以外だけ上書き） */
-.b-offtotal { color:var(--color-error-text); } /* 休日合計 */
+.b-offtotal { color:var(--color-error-text); } /* 休業日合計 */
 .b-weekend  { color:var(--color-error-text); } /* 土日 */
-.b-specified{ color:var(--color-error-text); } /* 月～金休日 */
+.b-specified{ color:var(--color-error-text); } /* 月～金休業日 */
 .b-holiday  { color:var(--color-error-text); } /* 祝日等 */
-.b-leave    { color:var(--color-error-text); } /* 追加休日（有給＋休業期間） */
+.b-leave    { color:var(--color-error-text); } /* 追加休業日（有給など＋休業期間） */
 
 /* 期間内の祝日・年末年始 一覧 */
 .holiday-section {
@@ -462,19 +462,19 @@
           <span>毎週金曜日は営業しない</span>
         </label>
       </div>
-      <p class="leave-note">※ 左の数字＝期間内の該当日数（赤＝除外ON／グレー＝OFF）。重複する日は「休日合計」で二重カウントしません</p>
+      <p class="leave-note">※ 左の数字＝期間内の該当日数（赤＝除外ON／グレー＝OFF）。重複する日は「休業日合計」で二重カウントしません</p>
     </div>
 
     <!-- =====================================================
-         有給休暇・休業期間などの除外日数
-         ★将来的に休暇区分を追加する場合は、この中に
+         休業日・休業期間などの除外日数
+         ★将来的に休業区分を追加する場合は、この中に
            input-group（日数入力）か date-grid（期間入力）を足すだけでOK
          ===================================================== -->
     <div class="bordered-section">
-      <div class="section-title">▶ 有給休暇・休業期間を除外する（任意）</div>
+      <div class="section-title">▶ 休業日（有給など）・休業期間を除外する（任意）</div>
 
       <div class="input-group" style="margin-bottom:2px;">
-        <label for="leaveAnnual">有給休暇（日）</label>
+        <label for="leaveAnnual">休業日（有給など）（日）</label>
         <input type="number" id="leaveAnnual" inputmode="numeric" placeholder="例：3" min="0" oninput="onInputChange()">
       </div>
 
@@ -483,11 +483,11 @@
       <button type="button" class="btn-kyugyo-add" onclick="addKyugyoRow()">＋ 休業期間を追加</button>
 
       <p class="leave-note">
-        ※ 有給休暇＋休業期間の合計日数を営業日数から差し引きます<br>
-        ※ 有給休暇は日数だけを差し引くため、カレンダーの営業日番号には反映されません<br>
+        ※ 休業日（有給など）＋休業期間の合計日数を営業日数から差し引きます<br>
+        ※ 休業日（有給など）は日数だけを差し引くため、カレンダーの営業日番号には反映されません<br>
         ※ 休業期間はメイン期間（開始日〜終了日）と重複する日数のみ対象<br>
         ※ 開始日左の赤数字＝その休業期間で実際に休みになる日数<br>
-        ※ 休業期間どうしが重なる場合は各行に同じ日数が表示されますが、追加休日の合計は重複を除いて計算します<br>
+        ※ 休業期間どうしが重なる場合は各行に同じ日数が表示されますが、追加休業日の合計は重複を除いて計算します<br>
         ※ 土日・祝日・指定曜日と重複する日は二重カウントしません（除外済みの日はスキップ）
       </p>
     </div>
@@ -503,7 +503,7 @@
       <div class="result-reiwa" id="resultReiwa"></div>
     </div>
     <div class="breakdown-wrap">
-      <!-- 総日数 － 休日合計 ＝ 営業日数（3分割。休日合計だけ赤） -->
+      <!-- 総日数 － 休業日合計 ＝ 営業日数（3分割。休業日合計だけ赤） -->
       <div class="eq-row" id="breakdownGrid1">
         <div class="breakdown-item">
           <div class="b-num placeholder" id="bTotal">—</div>
@@ -512,7 +512,7 @@
         <div class="eq-op">－</div>
         <div class="breakdown-item">
           <div class="b-num b-offtotal placeholder" id="bOffTotal">—</div>
-          <div class="b-label">休日合計</div>
+          <div class="b-label">休業日合計</div>
         </div>
         <div class="eq-op">＝</div>
         <div class="breakdown-item eq-main">
@@ -522,7 +522,7 @@
           <span id="resultUnitEl" hidden>日</span>
         </div>
       </div>
-      <!-- 休日の内訳（4分割・すべて赤）：土日／祝日等／月～金休日／追加休日 -->
+      <!-- 休業日の内訳（4分割・すべて赤）：土日／祝日等／月～金休業日／追加休業日 -->
       <div class="breakdown breakdown-4" id="breakdownGrid2" style="margin-bottom:2px;">
         <div class="breakdown-item">
           <div class="b-num b-weekend placeholder" id="bWeekend">—</div>
@@ -534,11 +534,11 @@
         </div>
         <div class="breakdown-item">
           <div class="b-num b-specified placeholder" id="bSpecified">—</div>
-          <div class="b-label">月～金休日</div>
+          <div class="b-label">月～金休業日</div>
         </div>
         <div class="breakdown-item">
           <div class="b-num b-leave placeholder" id="bLeave">—</div>
-          <div class="b-label">追加休日</div>
+          <div class="b-label">追加休業日</div>
         </div>
       </div>
 
@@ -562,10 +562,10 @@
       <div class="count-toggle-wrap">
         <span class="count-toggle-label active" id="countLabelBusiness">営業日カウント</span>
         <label class="count-switch">
-          <input type="checkbox" id="countModeToggle" onchange="onCountModeToggle(this)" aria-label="営業日カウントと休暇日カウントの切り替え">
+          <input type="checkbox" id="countModeToggle" onchange="onCountModeToggle(this)" aria-label="営業日カウントと休業日カウントの切り替え">
           <span class="count-slider"></span>
         </label>
-        <span class="count-toggle-label" id="countLabelHoliday">休暇日カウント</span>
+        <span class="count-toggle-label" id="countLabelHoliday">休業日カウント</span>
       </div>
     </div>
     <div class="cal-count-result" id="calCountResult"></div>
@@ -595,7 +595,7 @@
   <li>「開始日」と「終了日」を入力すると、その場で営業日数が再計算されます。</li>
   <li>逆に「開始日から〇日後」「終了日の〇日前」を入力すれば、日付側を自動で逆算できます。工期の目安日を先に出したいときに使えます。</li>
   <li>土日・祝日以外にも、定休日として特定の曜日（例：毎週水曜）や、有給休暇・休業期間を個別に除外日数として加えられます。</li>
-  <li>カレンダー表示では、月ごとに「営業日〇日　休暇日〇日」を並べて確認できます。トグルスイッチで「営業日カウント」と「休暇日カウント」を切り替えると、カレンダーの番号が営業日／休暇日のどちらを数えるかに変わります。</li>
+  <li>カレンダー表示では、月ごとに「営業日〇日　休業日〇日」を並べて確認できます。トグルスイッチで「営業日カウント」と「休業日カウント」を切り替えると、カレンダーの番号が営業日／休業日のどちらを数えるかに変わります。休暇日や休日として数えたい日を確認したいときや、有給休暇の日数確認にも使えます。</li>
 </ul>
 
 <h3>年末年始の扱いについて</h3>
@@ -658,6 +658,10 @@
 <p>
 <strong>Q. 営業日とは何ですか？</strong><br>
 A. 土日・祝日を除いた、会社や役所が営業している日のことです。本ツールでは、祝日・振替休日・国民の休日を自動で判定して除外します。
+</p>
+<p>
+<strong>Q. 休暇日や休日の日数も数えられますか？</strong><br>
+A. 数えられます。カレンダー表示のトグルスイッチを「休業日カウント」に切り替えると、土日・祝日・指定曜日・休業期間など、営業日でない日（休暇日・休日）に番号が付いて日数を確認できます。有給休暇の日数確認にも使えますが、日数だけを入力する休業日（有給など）はカレンダーの番号には反映されません。
 </p>
 <p>
 <strong>Q. 年末年始はどう扱いますか？</strong><br>
@@ -761,10 +765,10 @@ const STORAGE_FIELDS = [
 const INPUT_LABELS = {
   startDate: '開始日', endDate: '終了日',
   chkSat: '土曜除外', chkSun: '日曜除外', chkHoliday: '祝日除外',
-  leaveAnnual: '有給休暇',
+  leaveAnnual: '休業日（有給など）',
 };
 const RESULT_LABELS = {
-  main: '営業日数', subA: '総日数', subB: '休日合計', subC: '祝日等',
+  main: '営業日数', subA: '総日数', subB: '休業日合計', subC: '祝日等',
 };
 
 /* =====================================================
@@ -1010,10 +1014,10 @@ function calcPastDate() {
 const MONTH_JP = ['1月','2月','3月','4月','5月','6月','7月','8月','9月','10月','11月','12月'];
 const todayYMD = toYMD(new Date());
 let lastCalc = null;
-let countMode = 'business'; // カレンダーのカウント対象（営業日／休暇日）
+let countMode = 'business'; // カレンダーのカウント対象（営業日／休業日）
 
 /* =====================================================
-   対象休日日数の表示
+   対象休業日数の表示
    - チェックボックス左：chk○○ に対応する cnt○○ に期間内の該当日数を表示
    - 休業期間：各行の .kyugyo-cnt に「実際に休みになる日数」を表示
    ===================================================== */
@@ -1034,7 +1038,7 @@ function updateRuleCounts(counts){
   });
 }
 
-// 休業期間 各行の「実際に休みになる日数」を更新（他の休日と重なる日は除く）
+// 休業期間 各行の「実際に休みになる日数」を更新（他の休業日と重なる日は除く）
 function updateKyugyoCounts(dayMap){
   document.querySelectorAll('#kyugyoList .kyugyo-row').forEach(row=>{
     const el=row.querySelector('.kyugyo-cnt');
@@ -1179,9 +1183,9 @@ function toggleNenmatsu(type) {
 }
 
 /* =====================================================
-   カウント対象の切り替え（営業日カウント／休暇日カウント）
+   カウント対象の切り替え（営業日カウント／休業日カウント）
    - 既定は営業日。切り替えるとカレンダーの番号とカウント結果が
-     休暇日（期間内の営業日でない日）ベースに変わる
+     休業日（期間内の営業日でない日）ベースに変わる
    ===================================================== */
 function onCountModeToggle(el){
   countMode = el.checked ? 'holiday' : 'business';
@@ -1204,13 +1208,13 @@ function updateCountModeUI(){
   document.getElementById('countLabelBusiness')?.classList.toggle('active', !holiday);
   document.getElementById('countLabelHoliday')?.classList.toggle('active', holiday);
   const legendLabel = document.getElementById('legendCountLabel');
-  if(legendLabel) legendLabel.textContent = holiday ? '休暇日（番号＝カウント順）' : '営業日（番号＝カウント順）';
+  if(legendLabel) legendLabel.textContent = holiday ? '休業日（番号＝カウント順）' : '営業日（番号＝カウント順）';
   const legendDot = document.getElementById('legendCountDot');
   if(legendDot) legendDot.className = 'legend-dot ' + (holiday ? 'ld-holiday' : 'ld-business');
   const resultEl = document.getElementById('calCountResult');
   if(resultEl){
     resultEl.textContent = lastCalc
-      ? `カウント結果：${holiday ? `休暇日 ${lastCalc.kyukaCount}日` : `営業日 ${lastCalc.eigyoCalCount}日`}`
+      ? `カウント結果：${holiday ? `休業日 ${lastCalc.kyukaCount}日` : `営業日 ${lastCalc.eigyoCalCount}日`}`
       : '';
   }
 }
@@ -1321,12 +1325,12 @@ function calculate(){
       eigyoCount++;
       eigyoNum=eigyoCount;
     }
-    if(cls!=='business'){ kyukaCount++; kyukaNum=kyukaCount; } // 休暇日カウント用の通し番号
+    if(cls!=='business'){ kyukaCount++; kyukaNum=kyukaCount; } // 休業日カウント用の通し番号
     dayMap.set(ymd,{cls,eigyoNum,kyukaNum});
     cur.setDate(cur.getDate()+1);
   }
 
-  // 対象休日日数の表示を更新
+  // 対象休業日数の表示を更新
   updateRuleCounts(ruleCnt);
   updateKyugyoCounts(dayMap);
 
@@ -1424,21 +1428,21 @@ function copyText(){
   const leaveBreakdown = (() => {
     if(totalLeave === 0) return '';
     const parts = [];
-    if(leaveAnnual > 0) parts.push(`有給休暇 ${leaveAnnual}日`);
+    if(leaveAnnual > 0) parts.push(`休業日（有給など） ${leaveAnnual}日`);
     if(kyugyoDays > 0 && kyugyoPeriods.length > 0){
       const periodsStr = kyugyoPeriods
         .map(p => `${formatSlashingDate(p.start)}～${formatSlashingDate(p.end)}`)
         .join('、');
       parts.push(`休業期間 ${kyugyoDays}日（${periodsStr}）`);
     }
-    return `\n追加休日：${totalLeave}日（${parts.join('・')}）`;
+    return `\n追加休業日：${totalLeave}日（${parts.join('・')}）`;
   })();
 
   const text = `【営業日計算結果】
 期間：${formatSlashingDate(start, true)} 〜 ${formatSlashingDate(end, true)}
 期間：${toReiwa(start, true)}　～${toReiwa(end, true)}
 営業日数：${eigyo}日
-（総日数 ${total}日／休日合計 ${offTotal}日：土日 ${weekendOnly}日・月～金休日 ${specifiedWeekday}日・祝日等 ${holidays}日・追加休日 ${totalLeave}日）${leaveBreakdown}`;
+（総日数 ${total}日／休業日合計 ${offTotal}日：土日 ${weekendOnly}日・月～金休業日 ${specifiedWeekday}日・祝日等 ${holidays}日・追加休業日 ${totalLeave}日）${leaveBreakdown}`;
 
   copyToClipboard(text, 'btnCopyText', '📋 結果をテキストでコピー');
 }
@@ -1476,10 +1480,10 @@ function copyExcelCalendar(){
 function copyExcelList(){
   if(!lastCalc) return;
   const {start,end,dayMap}=lastCalc;
-  const header='日付\t曜日\t区分\t' + (countMode==='holiday' ? '休暇日カウント' : '営業日カウント');
+  const header='日付\t曜日\t区分\t' + (countMode==='holiday' ? '休業日カウント' : '営業日カウント');
   const DOW_JP=['日','月','火','水','木','金','土'];
   const TYPE_LABEL={
-    'business':'営業日','weekend-sun':'休日(日)','weekend-sat':'休日(土)',
+    'business':'営業日','weekend-sun':'休業日(日)','weekend-sat':'休業日(土)',
     'holiday-wday':'祝日等','holiday-wend':'祝日等(土日)','leave-kyugyo':'休業期間'
   };
   const rows=[header];
@@ -1529,7 +1533,7 @@ function renderCalendar(start,end,dayMap){
     if(monthBusiness + monthHoliday > 0){
       const badge=document.createElement('div');
       badge.className='cal-month-count';
-      badge.innerHTML=`営業日 ${monthBusiness}日　<span class="cal-count-off">休暇日 ${monthHoliday}日</span>`;
+      badge.innerHTML=`営業日 ${monthBusiness}日　<span class="cal-count-off">休業日 ${monthHoliday}日</span>`;
       header.appendChild(badge);
     }
     block.appendChild(header);
@@ -1641,7 +1645,7 @@ window.addEventListener('DOMContentLoaded', () => {
   // 日付入力の上の「今日の日付」を表示
   showToday();
 
-  // カウント対象（営業日／休暇日）の復元
+  // カウント対象（営業日／休業日）の復元
   restoreCountMode();
 
   // 休業期間：保存があれば復元、無ければ空欄1行を用意
