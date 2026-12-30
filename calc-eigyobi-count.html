@@ -247,6 +247,19 @@
 .calendar-area.show { display:block; animation:fadeUp 0.3s ease; }
 /* ※色は common.css の --cal-* 変数（ライト／ダーク両対応） */
 .cal-section-title { font-size:var(--fs-s); font-weight:700; color:var(--color-text); margin-bottom:2px; }
+.cal-head-row { display:flex; align-items:center; justify-content:space-between; gap:2px; flex-wrap:wrap; margin-bottom:2px; }
+.cal-head-row .cal-section-title { margin-bottom:0; }
+.count-toggle-wrap { display:flex; align-items:center; gap:2px; font-size:var(--fs-s); color:var(--color-text-sub); }
+.count-toggle-label { white-space:nowrap; }
+.count-toggle-label.active { color:var(--color-primary); font-weight:700; }
+.count-switch { position:relative; display:inline-block; width:44px; height:24px; flex-shrink:0; }
+.count-switch input { opacity:0; width:0; height:0; position:absolute; }
+.count-slider { position:absolute; inset:0; cursor:pointer; background:var(--color-primary); border-radius:99px; transition:background 0.15s; }
+.count-slider::before { content:''; position:absolute; width:18px; height:18px; left:3px; top:3px; background:#fff; border-radius:50%; transition:transform 0.15s; }
+.count-switch input:checked + .count-slider { background:var(--color-error-text); }
+.count-switch input:checked + .count-slider::before { transform:translateX(20px); }
+.count-switch input:focus-visible + .count-slider { outline:2px solid var(--color-primary); outline-offset:2px; }
+.cal-count-result { font-size:var(--fs-s); font-weight:700; color:var(--color-text); margin-bottom:2px; }
 .calendar-legend { display:flex; gap:2px; flex-wrap:wrap; margin-bottom:2px; }
 .legend-item { display:flex; align-items:center; gap:2px; font-size:var(--fs-s); color:var(--color-text-sub); }
 .legend-dot { width:13px; height:13px; border-radius:3px; flex-shrink:0; }
@@ -261,9 +274,10 @@
 .cal-month-header { display:flex; align-items:center; justify-content:space-between; margin-bottom:2px; }
 .cal-month-label { font-size:var(--fs-s); font-weight:700; color:var(--color-primary); letter-spacing:0.04em; }
 .cal-month-count {
-  font-size:var(--fs-s); font-weight:700; color:var(--color-primary);
-  background:var(--color-primary-bg); border:1px solid var(--color-primary-border); border-radius:99px; padding:2px 2px;
+  font-size:var(--fs-s); font-weight:700; color:var(--color-primary); white-space:nowrap;
+  background:var(--color-primary-bg); border:1px solid var(--color-primary-border); border-radius:99px; padding:2px 6px;
 }
+.cal-month-count .cal-count-off { color:var(--color-error-text); }
 .cal-grid { display:grid; grid-template-columns:repeat(7,1fr); gap:2px; }
 .cal-head { text-align:center; font-size:var(--fs-s); font-weight:700; padding:2px 2px; color:var(--color-text-sub); }
 .cal-head.sun { color:var(--cal-head-sun); }
@@ -543,9 +557,20 @@
 
   <!-- カレンダー表示（このツール専用機能） -->
   <div class="card calendar-area" id="calendarArea">
-    <div class="cal-section-title">📆 カレンダー表示</div>
+    <div class="cal-head-row">
+      <div class="cal-section-title">📆 カレンダー表示</div>
+      <div class="count-toggle-wrap">
+        <span class="count-toggle-label active" id="countLabelBusiness">営業日カウント</span>
+        <label class="count-switch">
+          <input type="checkbox" id="countModeToggle" onchange="onCountModeToggle(this)" aria-label="営業日カウントと休暇日カウントの切り替え">
+          <span class="count-slider"></span>
+        </label>
+        <span class="count-toggle-label" id="countLabelHoliday">休暇日カウント</span>
+      </div>
+    </div>
+    <div class="cal-count-result" id="calCountResult"></div>
     <div class="calendar-legend">
-      <div class="legend-item"><div class="legend-dot ld-business"></div>営業日（番号＝カウント順）</div>
+      <div class="legend-item"><div class="legend-dot ld-business" id="legendCountDot"></div><span id="legendCountLabel">営業日（番号＝カウント順）</span></div>
       <div class="legend-item"><div class="legend-dot ld-weekend"></div>土日・指定曜日</div>
       <div class="legend-item"><div class="legend-dot ld-holiday"></div>祝日等</div>
       <div class="legend-item"><div class="legend-dot ld-leave"></div>休業期間</div>
@@ -570,6 +595,7 @@
   <li>「開始日」と「終了日」を入力すると、その場で営業日数が再計算されます。</li>
   <li>逆に「開始日から〇日後」「終了日の〇日前」を入力すれば、日付側を自動で逆算できます。工期の目安日を先に出したいときに使えます。</li>
   <li>土日・祝日以外にも、定休日として特定の曜日（例：毎週水曜）や、有給休暇・休業期間を個別に除外日数として加えられます。</li>
+  <li>カレンダー表示では、月ごとに「営業日〇日　休暇日〇日」を並べて確認できます。トグルスイッチで「営業日カウント」と「休暇日カウント」を切り替えると、カレンダーの番号が営業日／休暇日のどちらを数えるかに変わります。</li>
 </ul>
 
 <h3>年末年始の扱いについて</h3>
@@ -718,6 +744,7 @@ const STORAGE_KEY = 'calc-eigyobi-count_inputs';
 // 休業期間（複数行）は行数が可変なので、通常のSTORAGE_FIELDSとは別に
 // 専用のlocalStorageキーでJSON配列として保存する（saveKyugyoPeriods/restoreKyugyoPeriods参照）
 const KYUGYO_STORAGE_KEY = STORAGE_KEY + '_kyugyoPeriods';
+const COUNT_MODE_STORAGE_KEY = STORAGE_KEY + '_countMode'; // 'business'（既定）／'holiday'
 
 // LocalStorageに保存する入力項目（daysAfter/daysBeforeは
 // calculate()内で開始日・終了日から毎回自動算出されるため対象外。
@@ -983,6 +1010,7 @@ function calcPastDate() {
 const MONTH_JP = ['1月','2月','3月','4月','5月','6月','7月','8月','9月','10月','11月','12月'];
 const todayYMD = toYMD(new Date());
 let lastCalc = null;
+let countMode = 'business'; // カレンダーのカウント対象（営業日／休暇日）
 
 /* =====================================================
    対象休日日数の表示
@@ -1151,6 +1179,49 @@ function toggleNenmatsu(type) {
 }
 
 /* =====================================================
+   カウント対象の切り替え（営業日カウント／休暇日カウント）
+   - 既定は営業日。切り替えるとカレンダーの番号とカウント結果が
+     休暇日（期間内の営業日でない日）ベースに変わる
+   ===================================================== */
+function onCountModeToggle(el){
+  countMode = el.checked ? 'holiday' : 'business';
+  try { localStorage.setItem(COUNT_MODE_STORAGE_KEY, countMode); } catch (e) {}
+  updateCountModeUI();
+  if(lastCalc) renderCalendar(new Date(lastCalc.start), new Date(lastCalc.end), lastCalc.dayMap);
+}
+
+function restoreCountMode(){
+  try {
+    if(localStorage.getItem(COUNT_MODE_STORAGE_KEY) === 'holiday') countMode = 'holiday';
+  } catch (e) {}
+  updateCountModeUI();
+}
+
+function updateCountModeUI(){
+  const holiday = countMode === 'holiday';
+  const toggle = document.getElementById('countModeToggle');
+  if(toggle) toggle.checked = holiday;
+  document.getElementById('countLabelBusiness')?.classList.toggle('active', !holiday);
+  document.getElementById('countLabelHoliday')?.classList.toggle('active', holiday);
+  const legendLabel = document.getElementById('legendCountLabel');
+  if(legendLabel) legendLabel.textContent = holiday ? '休暇日（番号＝カウント順）' : '営業日（番号＝カウント順）';
+  const legendDot = document.getElementById('legendCountDot');
+  if(legendDot) legendDot.className = 'legend-dot ' + (holiday ? 'ld-holiday' : 'ld-business');
+  const resultEl = document.getElementById('calCountResult');
+  if(resultEl){
+    resultEl.textContent = lastCalc
+      ? `カウント結果：${holiday ? `休暇日 ${lastCalc.kyukaCount}日` : `営業日 ${lastCalc.eigyoCalCount}日`}`
+      : '';
+  }
+}
+
+// 現在のカウント対象の日かどうか（番号表示・コピー用）
+function countNumOf(info){
+  if(!info) return null;
+  return countMode === 'holiday' ? info.kyukaNum : info.eigyoNum;
+}
+
+/* =====================================================
    メイン計算処理
    ===================================================== */
 function calculate(){
@@ -1200,7 +1271,7 @@ function calculate(){
   // 休業期間（複数行）を事前にパース。1日でもどれかの期間に入っていればOK
   const kyugyoPeriods = collectKyugyoPeriods();
 
-  let total=0, weekendOnly=0, specifiedWeekday=0, holidays=0, kyugyoDays=0, eigyoCount=0;
+  let total=0, weekendOnly=0, specifiedWeekday=0, holidays=0, kyugyoDays=0, eigyoCount=0, kyukaCount=0;
   const hitHols=[];
   const dayMap=new Map();
   const ruleCnt = Object.fromEntries(RULE_KEYS.map(k=>[k,0])); // チェックボックス左の日数用
@@ -1223,7 +1294,7 @@ function calculate(){
     if(isNenmatsuBank(ymd)) ruleCnt.NenmatsuBank++;
     if(isNenmatsuGovt(ymd)) ruleCnt.NenmatsuGovt++;
 
-    let cls='business', eigyoNum=null;
+    let cls='business', eigyoNum=null, kyukaNum=null;
 
     // 土曜／日曜は個別に「営業しない」を判定（チェックOFFの曜日は通常の営業日扱い）
     const isWeekOff = (dow===6 && chkSat) || (dow===0 && chkSun);
@@ -1250,7 +1321,8 @@ function calculate(){
       eigyoCount++;
       eigyoNum=eigyoCount;
     }
-    dayMap.set(ymd,{cls,eigyoNum});
+    if(cls!=='business'){ kyukaCount++; kyukaNum=kyukaCount; } // 休暇日カウント用の通し番号
+    dayMap.set(ymd,{cls,eigyoNum,kyukaNum});
     cur.setDate(cur.getDate()+1);
   }
 
@@ -1301,8 +1373,10 @@ function calculate(){
     weekendOnly, specifiedWeekday, holidays,
     leaveAnnual, kyugyoDays, kyugyoPeriods,
     totalLeave, offTotal,
+    eigyoCalCount: eigyoCount, kyukaCount,
     hitHols, dayMap
   };
+  updateCountModeUI();
   renderCalendar(new Date(start),new Date(end),dayMap);
 }
 
@@ -1328,6 +1402,7 @@ function resetDisplay(){
   });
   document.getElementById('calendarArea').classList.remove('show');
   lastCalc = null;
+  updateCountModeUI();
 }
 
 function showError(msg){
@@ -1386,7 +1461,7 @@ function copyExcelCalendar(){
       const info=dayMap.get(ymd);
       let cell='';
       if(!info){ cell=String(d); }
-      else if(info.eigyoNum!==null){ cell=`${d}(${info.eigyoNum})`; }
+      else if(countNumOf(info)!==null){ cell=`${d}(${countNumOf(info)})`; }
       else { cell=String(d); }
       row.push(cell);
       if(row.length===7){ tsv+=row.join('\t')+'\n'; row=[]; }
@@ -1401,7 +1476,7 @@ function copyExcelCalendar(){
 function copyExcelList(){
   if(!lastCalc) return;
   const {start,end,dayMap}=lastCalc;
-  const header='日付\t曜日\t区分\t営業日カウント';
+  const header='日付\t曜日\t区分\t' + (countMode==='holiday' ? '休暇日カウント' : '営業日カウント');
   const DOW_JP=['日','月','火','水','木','金','土'];
   const TYPE_LABEL={
     'business':'営業日','weekend-sun':'休日(日)','weekend-sat':'休日(土)',
@@ -1414,7 +1489,7 @@ function copyExcelList(){
     const info=dayMap.get(ymd);
     const [y,m,d]=ymd.split('-');
     const dow=cur.getDay();
-    rows.push(`${y}/${m}/${d}\t${DOW_JP[dow]}\t${info?(TYPE_LABEL[info.cls]||info.cls):''}\t${(info&&info.eigyoNum!==null)?String(info.eigyoNum):''}`);
+    rows.push(`${y}/${m}/${d}\t${DOW_JP[dow]}\t${info?(TYPE_LABEL[info.cls]||info.cls):''}\t${countNumOf(info)!==null?String(countNumOf(info)):''}`);
     cur.setDate(cur.getDate()+1);
   }
   copyToClipboard(rows.join('\n'), 'btnCopyList', '📋 Excel用コピー（縦リスト形式）');
@@ -1437,11 +1512,12 @@ function renderCalendar(start,end,dayMap){
     block.className='cal-month-block';
 
     const daysInMonth=new Date(year,month+1,0).getDate();
-    let monthCount=0;
+    let monthBusiness=0, monthHoliday=0;
     for(let d=1; d<=daysInMonth; d++){
       const ymd=`${year}-${String(month+1).padStart(2,'0')}-${String(d).padStart(2,'0')}`;
       const info=dayMap.get(ymd);
-      if(info && info.eigyoNum!==null) monthCount++;
+      if(!info) continue; // 範囲外の日は数えない
+      if(info.cls==='business') monthBusiness++; else monthHoliday++;
     }
 
     const header=document.createElement('div');
@@ -1450,10 +1526,10 @@ function renderCalendar(start,end,dayMap){
     lbl.className='cal-month-label';
     lbl.textContent=`${year}年 ${MONTH_JP[month]}`;
     header.appendChild(lbl);
-    if(monthCount > 0){
+    if(monthBusiness + monthHoliday > 0){
       const badge=document.createElement('div');
       badge.className='cal-month-count';
-      badge.textContent=`営業日 ${monthCount}日`;
+      badge.innerHTML=`営業日 ${monthBusiness}日　<span class="cal-count-off">休暇日 ${monthHoliday}日</span>`;
       header.appendChild(badge);
     }
     block.appendChild(header);
@@ -1482,10 +1558,10 @@ function renderCalendar(start,end,dayMap){
         cell.className='cal-cell outside';
       } else {
         cell.className=`cal-cell ${info.cls}`;
-        if(info.eigyoNum!==null){
+        if(countNumOf(info)!==null){
           const cnt=document.createElement('span');
           cnt.className='cal-count';
-          cnt.textContent=info.eigyoNum;
+          cnt.textContent=countNumOf(info);
           cell.appendChild(cnt);
         }
         if(ymd===startYMD) cell.classList.add('range-s');
@@ -1534,6 +1610,11 @@ function onResetExtra() {
   document.getElementById('chkHoliday').checked = true;
   document.getElementById('chkNenmatsuBank').checked = true;
 
+  // カウント対象も既定の営業日カウントに戻す
+  countMode = 'business';
+  try { localStorage.removeItem(COUNT_MODE_STORAGE_KEY); } catch (e) {}
+  updateCountModeUI();
+
   // 休業期間リストも空欄1行に戻す
   const list = document.getElementById('kyugyoList');
   list.innerHTML = '';
@@ -1559,6 +1640,9 @@ window.addEventListener('DOMContentLoaded', () => {
 
   // 日付入力の上の「今日の日付」を表示
   showToday();
+
+  // カウント対象（営業日／休暇日）の復元
+  restoreCountMode();
 
   // 休業期間：保存があれば復元、無ければ空欄1行を用意
   restoreKyugyoPeriods();
