@@ -126,6 +126,7 @@ html,body{overflow-x:hidden;max-width:100%}
 <div class="stairs-modal" id="rewardModal" style="display:none"><div class="stairs-box reward-box" role="dialog" aria-modal="true" aria-labelledby="rewardTitle"><h3 id="rewardTitle">🎁 報酬を選ぼう</h3><p id="rewardLead"></p><div class="reward-list" id="rewardList"></div><button type="button" class="btn-action reward-skip" id="btnRewardSkip">選ばない（スキップ）</button></div></div>
 <div class="stairs-modal" id="routeModal" style="display:none"><div class="stairs-box reward-box" role="dialog" aria-modal="true" aria-labelledby="routeTitle"><h3 id="routeTitle">🧭 次の階のルートを選ぼう</h3><p id="routeLead"></p><div class="reward-list" id="routeList"></div></div></div>
 <div class="stairs-modal" id="upgradeModal" style="display:none"><div class="stairs-box reward-box" role="dialog" aria-modal="true" aria-labelledby="upgradeTitle"><h3 id="upgradeTitle">⬆ キャラ強化</h3><p id="upgradeLead"></p><div class="reward-list" id="upgradeList"></div><button type="button" class="btn-action reward-skip" id="btnUpgradeCancel">やめる</button></div></div>
+<div class="stairs-modal" id="codexModal" style="display:none"><div class="stairs-box reward-box" role="dialog" aria-modal="true" aria-labelledby="codexTitle"><h3 id="codexTitle">📖 レリック図鑑</h3><p id="codexLead"></p><div class="reward-list" id="codexList"></div><button type="button" class="btn-action reward-skip" id="btnCodexClose">閉じる</button></div></div>
 <div class="log" id="log"></div>
 <p class="status-msg">👆 白枠の隣のマスをタップすると1マス進みます。離れたマスは穴になって二度と通れません。赤枠の敵をタップすると攻撃します。</p>
 <div class="ctrl">
@@ -163,17 +164,17 @@ html,body{overflow-x:hidden;max-width:100%}
 <p>6階、11階、16階、21階、26階、36階、41階、46階をクリアして階段を降りると、次の階のタイプを2択で選べます（報酬3択と重なる31階クリア後は報酬が優先されます）。「敵多め・報酬多め」は敵が2体増える代わりにコインマスが5マスになり、「回復あり」はハートマスが増えて敵が1体減り、「コイン多め」はコインマスが5マス・盾マスが増えて敵が1体減り、「剣多め」は剣マスが増えます。体力やコインの残り具合で選ぶのがコツです。</p>
 <p>アセンションは、クリアするごとに解放される難易度段階です（最大10段階）。段階を1つ上げるごとに敵の体力が8%、反撃が6%上がります。チュートリアル・さっくり・じっくりのどれとでも組み合わせられ、到達段階はこの端末に保存されます。難易度ボタンの下の「−」「＋」で段階を下げて遊ぶこともできます。クリアすると次の段階が解放され、自動でその段階が選ばれます。</p>
 <h3>ショップと武器・レリック</h3>
-<p>ショップは5階、15階、25階、35階、45階のあとに開きます。商品はポーション、武器2種、レリック6種の計9点で、複数選んでまとめて買えます。ポーションはコイン20枚で、最大体力の50%回復します。武器の価格は5階後のショップでコイン30枚、15階後でコイン50枚と深い階ほど上がります。斧は攻撃ボーナスが高く使用60回、剣は攻撃+4・使用60回、槍は攻撃+5・使用60回・射程2で離れた敵からは反撃を受けず、弓は攻撃+4・使用20回・射程3でダメージ約90%です（数値は5階後のショップ）。使い切ると壊れてボーナスが消えます。レリックは全46種で価格はコイン50・70・100枚、持っているだけで効くお守りです。うちターン発動系16種は、7ターンごと・31ターンごとに発動し、どのキャラクターでも入手できます（例えば7ターンごとにコイン+5の「旅人の方位磁石」、31ターンごとに攻撃+3の「鬼の金棒」）。複数持てば、それぞれ独立にターンが進みます。移動と攻撃が1ターンで、持っているレリックをタップすると次の発動までの残りターンも確認できます。持っているレリックは名前だけが並び、マウスを乗せる／タップすると、UI用語図鑑のツールチップのような吹き出しで効果を確認できます（ピック強化中のレリックは強化後の数値で表示されます）。後半に買ったレリックも同じように確認できます。盾の上限が1増えるものが複数種あるほか、二回攻撃、移動後の周囲攻撃、床再構築時の攻撃上昇、撃破時回復、会心、ドロップ強化、反撃を返す棘の鎧・鏡の盾、倒すたび攻撃が上がる連撃の証、コインで最大体力が増える黄金の心臓、1回だけ復活する不死鳥の羽、ショップが安くなる欲張り袋などがあり、買う前に効果が表示されます。ジェム稼ぎレリックも3種あります（いずれもコイン100枚・1個まで、階をクリアするごとにジェム+1個で、冒険終了時にまとめて加算されます）。「ジェムの原石」は所持中、最大体力と攻撃が10%下がります。「破砕のジェム核」は入手時に他のレリックがランダムで2つ破壊され、他のレリックが2つ未満では入手できません（初期レリックでは選べません）。「賭博師のジェム」は、冒険クリアで今回のジェム獲得（到達階・クリア・成果ボーナス・アセンション分とジェム稼ぎレリック分の合計）が2倍になり、失敗すると今回得るはずだったジェムの1.5倍（端数切り上げ）がジェム残高から引かれます（残高0未満にはなりません）。ショップには毎回ランダムに6種並び、上限まで持っているものは出ません。コインが余ったら、ショップの「強化・入れ替え」で攻撃強化・体力強化・盾補充を繰り返し買ったり、レリックの並びを入れ替えたりできます（使うたびに少しずつ値上がりします）。キャラクターはジェムで強化もでき、1レベルごとに「ステータス強化（最大体力+4・攻撃+2）」か「ピック強化」を選べます（最大Lv5、費用はどちらも同じでジェム150個から段階的に上がります）。ピック強化は4系統あります。悪ピック除外は、ショップと報酬3択で出なくなるレリックを1種選べるもので、最大4種まで除外できます（そのキャラでのみ有効）。レリック強化はキャラ適性のレリックの効果を強くします（旅人は商人の天秤がコイン+100%、守り手は鏡の盾が反撃の150%返し、剣客は急所突きの針が30%、踊り手は旋風の扇が攻撃力の50%、荒くれは棘の鎧が75%返し、術師は双影の鏡が40%、祈り手は血吸いの短剣が最大体力の5%回復、覇者は連撃の証が倒すたび攻撃+2）。初期レリック枠は、好きなレリックを1つ選んで1階から持ち込めるようになります（キャラ選択欄の「初期レリック変更」から無料で変更できます）。1階クリア報酬は、1階をクリアした時にも報酬3択が出るようになります。旧ピックを選んでいた分は、キャラ選択欄の「強化の選び直し」から無料で選び直せます（ステータス強化の回数はそのまま残ります）。キャラ選択欄の「強化をリセット（無料）」を押すと、レベルとジェムを減らさずに、そのキャラの強化内訳（ステータス強化・悪ピック除外・レリック強化・初期レリック枠・1階クリア報酬）をすべて未選択に戻し、レベル分の回数を無料で選び直せます。冒険中にリセットした場合は今の冒険には影響せず、選び直した内容は次の冒険から反映されます。ジェムは冒険が終わるたび、到達階×2個に、クリア時は難易度ボーナス（チュートリアル30個・さっくり100個・じっくり200個）と、成果ボーナスを加えてもらえます。成果ボーナスは、冒険中に稼いだコイン総額（開始時の所持分は含みません）の1%と、冒険終了時点の攻撃力の1%と、最大体力の1%と、冒険中に取得した盾の総数の10%を合算して切り捨てた分です（合計が1未満でも最低1個）。アセンション1段階ごとに+10%の補正は、到達・クリア分と成果ボーナスの合計にかかります（ジェム稼ぎレリック分にはかかりません）。終了時のログに内訳が出ます。コインは冒険が終わると消えるので、ショップで使い切るのがコツです。5階・10階・15階などの節目階は盾マスが多い盾テーマで、強い敵も出ます。攻撃力は伸びやすい一方、体力回復と盾の回し方が生存を決めます。難易度はチュートリアル10階、さっくり30階、じっくり50階から選べます。体力が0になると倒れて最初からです。最高到達階とジェムはこの端末のブラウザに保存されます。</p>
+<p>ショップは5階、15階、25階、35階、45階のあとに開きます。商品はポーション、武器2種、レリック6種の計9点で、複数選んでまとめて買えます。ポーションはコイン20枚で、最大体力の50%回復します。武器の価格は5階後のショップでコイン30枚、15階後でコイン50枚と深い階ほど上がります。斧は攻撃ボーナスが高く使用60回、剣は攻撃+4・使用60回、槍は攻撃+5・使用60回・射程2で離れた敵からは反撃を受けず、弓は攻撃+4・使用20回・射程3でダメージ約90%です（数値は5階後のショップ）。使い切ると壊れてボーナスが消えます。レリックは全46種で価格はコイン50・70・100枚、持っているだけで効くお守りです。うちターン発動系16種は、7ターンごと・31ターンごとに発動し、どのキャラクターでも入手できます（例えば7ターンごとにコイン+5の「旅人の方位磁石」、31ターンごとに攻撃+3の「鬼の金棒」）。複数持てば、それぞれ独立にターンが進みます。移動と攻撃が1ターンで、持っているレリックをタップすると次の発動までの残りターンも確認できます。持っているレリックは名前だけが並び、マウスを乗せる／タップすると、UI用語図鑑のツールチップのような吹き出しで効果を確認できます（ピック強化中のレリックは強化後の数値で表示されます）。後半に買ったレリックも同じように確認できます。盾の上限が1増えるものが複数種あるほか、二回攻撃、移動後の周囲攻撃、床再構築時の攻撃上昇、撃破時回復、会心、ドロップ強化、反撃を返す棘の鎧・鏡の盾、倒すたび攻撃が上がる連撃の証、コインで最大体力が増える黄金の心臓、1回だけ復活する不死鳥の羽、ショップが安くなる欲張り袋などがあり、買う前に効果が表示されます。ジェム稼ぎレリックも3種あります（いずれもコイン100枚・1個まで、階をクリアするごとにジェム+1個で、冒険終了時にまとめて加算されます）。「ジェムの原石」は所持中、最大体力と攻撃が10%下がります。「破砕のジェム核」は入手時に他のレリックがランダムで2つ破壊され、他のレリックが2つ未満では入手できません（初期レリックでは選べません）。「賭博師のジェム」は、冒険クリアで今回のジェム獲得（到達階・クリア・成果ボーナス・アセンション分とジェム稼ぎレリック分の合計）が2倍になり、失敗すると今回得るはずだったジェムの1.5倍（端数切り上げ）がジェム残高から引かれます（残高0未満にはなりません）。ショップには毎回ランダムに6種並び、上限まで持っているものは出ません。コインが余ったら、ショップの「強化・入れ替え」で攻撃強化・体力強化・盾補充を繰り返し買ったり、レリックの並びを入れ替えたりできます（使うたびに少しずつ値上がりします）。キャラクターはジェムで強化もでき、1レベルごとに「ステータス強化（最大体力+4・攻撃+2）」か「ピック強化」を選べます（最大Lv10、費用はどちらも同じでジェム150個から段階的に上がり、Lv5→6は1000個、Lv9→10は2000個です）。ピック強化は4系統あります。悪ピック除外は、ショップと報酬3択で出なくなるレリックを1種選べるもので、最大8種まで除外できます（そのキャラでのみ有効）。レリック強化はキャラ適性のレリックの効果を強くします（旅人は商人の天秤がコイン+100%、守り手は鏡の盾が反撃の150%返し、剣客は急所突きの針が30%、踊り手は旋風の扇が攻撃力の50%、荒くれは棘の鎧が75%返し、術師は双影の鏡が40%、祈り手は血吸いの短剣が最大体力の5%回復、覇者は連撃の証が倒すたび攻撃+2）。初期レリック枠は、好きなレリックを1つ選んで1階から持ち込めるようになります（キャラ選択欄の「初期レリック変更」から無料で変更できます）。1階クリア報酬は、1階をクリアした時にも報酬3択が出るようになります。旧ピックを選んでいた分は、キャラ選択欄の「強化の選び直し」から無料で選び直せます（ステータス強化の回数はそのまま残ります）。キャラ選択欄の「強化をリセット（無料）」を押すと、レベルとジェムを減らさずに、そのキャラの強化内訳（ステータス強化・悪ピック除外・レリック強化・初期レリック枠・1階クリア報酬）をすべて未選択に戻し、レベル分の回数を無料で選び直せます。冒険中にリセットした場合は今の冒険には影響せず、選び直した内容は次の冒険から反映されます。一度入手したレリックは全46種のレリック図鑑に記録され（キャラ選択欄の「レリック図鑑」ボタンで確認でき、未入手は「？？？」と表示されます）、10種集めるごとにジェム獲得が1%増えます（最大+4%）。キャラクターごとにクリア回数・最高到達階・最高アセンションクリアが熟練度として記録され、初クリアで称号「見習い」、5回クリアで「一人前」、10回クリアで「熟練」、アセンション段階5クリアで「達人」、段階10クリアで「伝説」が付きます。ジェムは冒険が終わるたび、到達階×2個に、クリア時は難易度ボーナス（チュートリアル30個・さっくり100個・じっくり200個）と、成果ボーナスを加えてもらえます。成果ボーナスは、冒険中に稼いだコイン総額（開始時の所持分は含みません）の1%と、冒険終了時点の攻撃力の1%と、最大体力の1%と、冒険中に取得した盾の総数の10%を合算して切り捨てた分です（合計が1未満でも最低1個）。アセンション1段階ごとに+10%の補正は、到達・クリア分と成果ボーナスの合計にかかります（ジェム稼ぎレリック分にはかかりません）。終了時のログに内訳が出ます。コインは冒険が終わると消えるので、ショップで使い切るのがコツです。5階・10階・15階などの節目階は盾マスが多い盾テーマで、強い敵も出ます。攻撃力は伸びやすい一方、体力回復と盾の回し方が生存を決めます。難易度はチュートリアル10階、さっくり30階、じっくり50階から選べます。体力が0になると倒れて最初からです。最高到達階とジェムはこの端末のブラウザに保存されます。</p>
 <h3>よくある質問</h3>
 <p><strong>Q. 敵を倒さずに階段を踏んでもいいですか？</strong><br>踏めます。ただしドロップと成長を逃すので、体力と盾に余裕があるときは倒す方が得です。</p>
 <p><strong>Q. 全部のマスを回収できません。</strong><br>盤面の形によっては全マス回収が不可能な階もあります。どの領域を捨てるか選ぶのもこのゲームの駆け引きです。</p>
-<p><strong>Q. セーブはできますか？</strong><br>途中の状態は保存されません。最高到達階とジェムだけが記録として残ります。コインは冒険が終わると消えます。</p>
+<p><strong>Q. セーブはできますか？</strong><br>途中の状態は保存されません。最高到達階、ジェム、キャラクターの解放・強化、レリック図鑑、キャラ熟練度、アセンション段階が記録として残ります。コインは冒険が終わると消えます。</p>
 </section>
 <div id="qrModalSlot"></div><div id="footerSlot"></div>
 </div>
 <script src="/common.js"></script>
 <script>
-const CURRENT_TOOL_ID='util-roguelike-dungeon';const STORAGE_KEY='util_roguelike_best';const COIN_KEY='util_roguelike_coins';/*ジェム保存キー（旧データの残高をそのまま引き継ぐ）*/const CHAR_KEY='util_roguelike_char';const UNLOCK_KEY='util_roguelike_unlocked';const LEVEL_KEY='util_roguelike_char_levels';const PICK_KEY='util_roguelike_char_picks';const ASC_MAX_KEY='util_roguelike_ascension_max';const ASC_SEL_KEY='util_roguelike_ascension_sel';const ASC_CAP=10;
+const CURRENT_TOOL_ID='util-roguelike-dungeon';const STORAGE_KEY='util_roguelike_best';const COIN_KEY='util_roguelike_coins';/*ジェム保存キー（旧データの残高をそのまま引き継ぐ）*/const CHAR_KEY='util_roguelike_char';const UNLOCK_KEY='util_roguelike_unlocked';const LEVEL_KEY='util_roguelike_char_levels';const PICK_KEY='util_roguelike_char_picks';const ASC_MAX_KEY='util_roguelike_ascension_max';const ASC_SEL_KEY='util_roguelike_ascension_sel';const ASC_CAP=10;const CODEX_KEY='util_roguelike_relic_codex';const MASTERY_KEY='util_roguelike_char_mastery';const LEVEL_CAP=10;
 function ascensionMax(){return Math.min(ASC_CAP,Math.max(0,parseInt(localStorage.getItem(ASC_MAX_KEY)||'0',10)||0));}
 function selectedAscension(){return Math.min(ascensionMax(),Math.max(0,parseInt(localStorage.getItem(ASC_SEL_KEY)||'0',10)||0));}
 const CHARACTERS=[
@@ -210,9 +211,10 @@ function wallet(){return parseInt(localStorage.getItem(COIN_KEY)||'0',10)||0;}
 function unlockedChars(){try{return JSON.parse(localStorage.getItem(UNLOCK_KEY)||'["traveler"]');}catch(e){return ['traveler'];}}
 function selectedChar(){const id=localStorage.getItem(CHAR_KEY)||'traveler';return CHARACTERS.find(c=>c.id===id&&unlockedChars().includes(id))||CHARACTERS[0];}
 function charLevels(){try{return JSON.parse(localStorage.getItem(LEVEL_KEY)||'{}');}catch(e){return {};}}
-function charLevel(id){return Math.min(5,charLevels()[id]||0);}
-function strengthenCost(lv){return 150*(lv+1);}
-/*ピック強化（新4系統）: 悪ピック除外(最大4種) / レリック強化 / 初期レリック枠(好きなレリックを自由選択) / 1階クリア報酬*/
+function charLevel(id){return Math.min(LEVEL_CAP,charLevels()[id]||0);}
+/*強化費用: Lv0→1は150個から150個ずつ増え、Lv5→6は1000個、以降250個ずつ増えてLv9→10は2000個*/
+function strengthenCost(lv){return lv<5?150*(lv+1):1000+(lv-5)*250;}
+/*ピック強化（新4系統）: 悪ピック除外(最大8種) / レリック強化 / 初期レリック枠(好きなレリックを自由選択) / 1階クリア報酬*/
 const CHAR_RELIC_UP={
  traveler:{key:'coin',relic:'🪙 商人の天秤',desc:'商人の天秤の効果が、コイン+50%から+100%（1個ごと）になります。',boostedDesc:'コインマスと敵ドロップのコインが100%増えます（1個ごと、重ねがけ可）（強化中）。'},
  guardian:{key:'mirrorShield',relic:'🛡 鏡の盾',desc:'鏡の盾で返すダメージが、反撃の100%から150%になります。',boostedDesc:'盾で反撃を防いだ時、敵に反撃ダメージの150%を返します（強化中）。'},
@@ -223,7 +225,7 @@ const CHAR_RELIC_UP={
  cleric:{key:'killHeal',relic:'🩸 血吸いの短剣',desc:'血吸いの短剣の撃破時回復が、最大体力の3%から5%（1個ごと）になります。',boostedDesc:'敵を倒すたび、最大体力の5%回復します（1個ごと、重ねがけ可、上限3個）（強化中）。'},
  overlord:{key:'combo',relic:'⛓ 連撃の証',desc:'連撃の証の攻撃上昇が、倒すたび+1から+2になります。',boostedDesc:'同じ階で敵を倒すたび、その階の間だけ攻撃力が2上がります。階が変わると戻ります（強化中）。'}
 };
-const BAN_MAX=4;
+const BAN_MAX=8;
 /*旧レリック名→新名（保存済みの除外・初期レリックを引き継ぐ）*/
 const RELIC_RENAME={'❤ 命のレリック':'❤ 命の聖杯','💗 回復のレリック':'💗 慈愛の首飾り','🪙 商人のレリック':'🪙 商人の天秤','⚔ 守りのレリック':'⚔ 守りの紋章','🛡 鉄壁のレリック':'🛡 鉄壁の兜','🔄 巻き戻しのレリック':'🔄 時戻しの砂時計','🪞 二撃のレリック':'🪞 双影の鏡','🌀 旋風のレリック':'🌀 旋風の扇','🔥 再起のレリック':'🔥 不屈の火種','🩸 吸命のレリック':'🩸 血吸いの短剣','💥 会心のレリック':'💥 急所突きの針','🗡 研磨のレリック':'🗡 名刀の鞘','🛡 盾鍛冶のレリック':'🛡 盾鍛冶の金床','🎁 幸運のレリック':'🎁 福の小槌','🧪 薬師のレリック':'🧪 薬師の秘薬','🧰 匠のレリック':'🧰 匠の油差し','🌅 初撃のレリック':'🌅 暁の剣','🪜 祝福のレリック':'🪜 巡礼者の鈴','✚ 守護盾のレリック':'✚ 守護の十字架','🧤 盾手袋のレリック':'🧤 騎士の手袋','🛡 盾袋のレリック':'🛡 盾の背負い袋'};
 function migrateRelicName(n){return RELIC_RENAME[n]||n;}
@@ -372,6 +374,72 @@ const RELIC_DESC={
 '💎 ジェムの原石':'階をクリアするごとにジェム+1個（冒険終了時に加算）。所持中は最大体力と攻撃が10%下がります。',
 '💠 破砕のジェム核':'階をクリアするごとにジェム+1個（冒険終了時に加算）。入手時に他のレリックがランダムで2つ破壊されます（他のレリックが2つ未満では入手できません。初期レリックでは選べません）。',
 '🎲 賭博師のジェム':'階をクリアするごとにジェム+1個（冒険終了時に加算）。冒険クリアで今回のジェム獲得（到達・クリア・成果ボーナス・アセンション分とジェム稼ぎ分）が2倍、失敗すると今回得るはずだったジェムの1.5倍が残高から引かれます（残高0未満にはなりません）。'};
+
+/*レリック図鑑: 一度入手したレリック（全46種）を記録。10種集めるごとにジェム獲得+1%（最大+4%）*/
+function codexSet(){
+ let arr=[];
+ try{arr=JSON.parse(localStorage.getItem(CODEX_KEY)||'[]');}catch(e){arr=[];}
+ const set=new Set((Array.isArray(arr)?arr:[]).map(migrateRelicName).filter(n=>RELIC_DESC[n]));
+ /*既存セーブで除外・初期選択しているレリックは入手済み扱い*/
+ Object.values(charPickAll()).forEach(d=>{
+  if(!d||typeof d!=='object')return;
+  if(Array.isArray(d.bans))d.bans.forEach(n=>{const m=migrateRelicName(n);if(RELIC_DESC[m])set.add(m);});
+  if(typeof d.startRelic==='string'){const m=migrateRelicName(d.startRelic);if(RELIC_DESC[m])set.add(m);}
+ });
+ if(typeof player!=='undefined'&&player&&Array.isArray(player.relicNames))player.relicNames.forEach(n=>{if(RELIC_DESC[n])set.add(n);});
+ return set;
+}
+function syncCodex(){
+ const set=codexSet();
+ let arr=[];
+ try{arr=JSON.parse(localStorage.getItem(CODEX_KEY)||'[]');}catch(e){arr=[];}
+ const cur=new Set((Array.isArray(arr)?arr:[]).map(migrateRelicName).filter(n=>RELIC_DESC[n]));
+ if(set.size!==cur.size||[...set].some(n=>!cur.has(n)))localStorage.setItem(CODEX_KEY,JSON.stringify([...set]));
+ return set;
+}
+function codexBonusPct(){return Math.floor(syncCodex().size/10);}
+function openCodex(){
+ const set=syncCodex();
+ const total=Object.keys(RELIC_DESC).length;
+ const pct=total?Math.round(set.size/total*100):0;
+ document.getElementById('codexLead').textContent=set.size+'/'+total+'種（'+pct+'%）入手済み。10種集めるごとにジェム獲得+1%（現在+'+codexBonusPct()+'%、最大+4%）。未入手のレリックは「？？？」で表示されます。';
+ const list=document.getElementById('codexList');list.innerHTML='';
+ allRelicEntries(selectedChar()).forEach(([name,desc])=>{
+  const got=set.has(name);
+  const d=document.createElement('div');d.className='reward-item';d.style.cursor='default';
+  d.innerHTML='<strong></strong><span></span>';
+  d.querySelector('strong').textContent=got?name:'？？？';
+  d.querySelector('span').textContent=got?desc:'まだ入手していません。';
+  if(!got)d.style.opacity='.6';
+  list.appendChild(d);
+ });
+ document.getElementById('codexModal').style.display='flex';
+}
+function closeCodex(){document.getElementById('codexModal').style.display='none';render();}
+/*キャラ熟練度: クリア回数・最高到達階・最高アセンションクリアと称号*/
+function masteryAll(){try{return JSON.parse(localStorage.getItem(MASTERY_KEY)||'{}');}catch(e){return {};}}
+function charMastery(id){
+ const d=masteryAll()[id];
+ if(d&&typeof d==='object')return{clears:d.clears||0,bestFloor:d.bestFloor||0,bestAsc:(typeof d.bestAsc==='number'?d.bestAsc:-1)};
+ return{clears:0,bestFloor:0,bestAsc:-1};
+}
+function masteryTitle(m){
+ if(m.bestAsc>=10)return '伝説';
+ if(m.bestAsc>=5)return '達人';
+ if(m.clears>=10)return '熟練';
+ if(m.clears>=5)return '一人前';
+ if(m.clears>=1)return '見習い';
+ return '未クリア';
+}
+function recordMastery(isClear){
+ if(!player||!player.char)return;
+ const all=masteryAll();
+ const m=charMastery(player.char.id);
+ m.bestFloor=Math.max(m.bestFloor,floor);
+ if(isClear){m.clears++;m.bestAsc=Math.max(m.bestAsc,runAscension);}
+ all[player.char.id]=m;
+ localStorage.setItem(MASTERY_KEY,JSON.stringify(all));
+}
 function relicDesc(name){
  const gem=gemRelicByName(name);
  if(gem&&player&&player.relics&&player.relics[gem.id]){
@@ -1058,9 +1126,11 @@ function refresh(){
  if(player.relics.refreshAtk){player.atk+=2*player.relics.refreshAtk;log('🔥 再起の力で攻撃力が'+(2*player.relics.refreshAtk)+'上がった。');}
  render();
 }
-function saveRecords(){
+function saveRecords(isClear){
  const best=Math.max(floor,parseInt(localStorage.getItem(STORAGE_KEY)||'0',10));
  localStorage.setItem(STORAGE_KEY,String(best));
+ recordMastery(!!isClear);
+ syncCodex();
 }
 /*ジェム獲得: 到達階×2 + クリアボーナス(10階30/30階100/50階200) + 成果ボーナス。
   成果ボーナス = 稼いだコイン総額（開始時所持分を除く）の1% + 攻撃力（終了時点）の1% + 最大体力の1% + 取得した盾の総数の10%。
@@ -1080,11 +1150,12 @@ function awardGold(isClear){
  const shieldsGained=player.shieldsGained||0;
  const bonusRaw=coinsEarned*0.01+atk*0.01+player.maxhp*0.01+shieldsGained*0.10;
  const bonus=bonusRaw>0?Math.max(1,Math.floor(bonusRaw)):0;
- const base=Math.round((reach+clearBonus+bonus)*(1+runAscension*0.1));
+ const codexPct=codexBonusPct();
+ const base=Math.round((reach+clearBonus+bonus)*(1+runAscension*0.1)*(1+codexPct/100));
  const relicGems=gemRelicEarnedTotal();
  const runTotal=base+relicGems;
  const bonusDetail='成果ボーナス'+bonus+'個（稼いだコイン'+coinsEarned+'枚×1%＋攻撃'+atk+'×1%＋最大体力'+player.maxhp+'×1%＋取得した盾'+shieldsGained+'個×10%＝'+bonusRaw.toFixed(2)+'、合算して切り捨て'+(bonusRaw>0&&bonusRaw<1?'・最低1個':'')+'）';
- const detail='到達・クリア分'+(reach+clearBonus)+'個＋'+bonusDetail+(runAscension>0?'、アセンション段階'+runAscension+'で+'+(runAscension*10)+'%して'+base+'個':'')+(relicGems>0?'＋ジェム稼ぎレリック'+relicGems+'個':'');
+ const detail='到達・クリア分'+(reach+clearBonus)+'個＋'+bonusDetail+(runAscension>0?'、アセンション段階'+runAscension+'で+'+(runAscension*10)+'%':'')+(codexPct>0?'、図鑑ボーナス+'+codexPct+'%':'')+((runAscension>0||codexPct>0)?'して'+base+'個':'')+(relicGems>0?'＋ジェム稼ぎレリック'+relicGems+'個':'');
  lastGemDetail='（'+detail+'）';
  if(player.relics.gamblerGem){
   if(isClear){
@@ -1109,9 +1180,9 @@ function die(){
   log('🪶 不死鳥の羽！ 体力'+player.hp+'で復活した。（羽は使い切った）');
   return;
  }
- gameOver=true;saveRecords();const gold=awardGold(false);log('倒れてしまった… 到達 '+floor+'階。コイン'+player.coins+'枚は消えた。ジェム'+(gold>=0?'+':'')+gold+'個'+lastGemDetail+'（所持'+wallet()+'個）。');}
+ gameOver=true;saveRecords(false);const gold=awardGold(false);log('倒れてしまった… 到達 '+floor+'階。コイン'+player.coins+'枚は消えた。ジェム'+(gold>=0?'+':'')+gold+'個'+lastGemDetail+'（所持'+wallet()+'個）。');}
 function clear(){
- cleared=true;saveRecords();const gold=awardGold(true);
+ cleared=true;saveRecords(true);const gold=awardGold(true);
  log('🎉 '+totalFloors+'階を踏破した！ ジェム+'+gold+'個'+lastGemDetail+'（所持'+wallet()+'個）。コイン'+player.coins+'枚は消えた。');
  if(runAscension>=ascensionMax()&&ascensionMax()<ASC_CAP){
   const next=ascensionMax()+1;
@@ -1170,7 +1241,7 @@ function openUpgrade(c){
  const pd=charPickData(c.id);
  const free=pd.pending>0;
  const lv=charLevel(c.id);
- if(!free&&lv>=5)return;
+ if(!free&&lv>=LEVEL_CAP)return;
  if(!free&&wallet()<strengthenCost(lv)){log('ジェムが足りない。（必要'+strengthenCost(lv)+'個）');render();return;}
  pendingUpgrade={charId:c.id,free};
  inUpgrade=true;
@@ -1272,7 +1343,7 @@ function chooseUpgrade(kind,arg){
  }else{
   const lv=charLevel(c.id);
   const cost=strengthenCost(lv);
-  if(lv>=5||wallet()<cost){closeUpgrade();return;}
+  if(lv>=LEVEL_CAP||wallet()<cost){closeUpgrade();return;}
   localStorage.setItem(COIN_KEY,String(wallet()-cost));
   const levels=charLevels();levels[c.id]=lv+1;localStorage.setItem(LEVEL_KEY,JSON.stringify(levels));
  }
@@ -1334,16 +1405,19 @@ function resetUpgrade(c){
 function renderChars(){
  const box=document.getElementById('charBox');if(!box)return;
  const un=unlockedChars(),sel=selectedChar();
- box.innerHTML='<h3>キャラクター（💎ジェム '+wallet()+'個）</h3><div class="char-grid">'+
+ const codex=syncCodex();const codexTotal=Object.keys(RELIC_DESC).length;
+ box.innerHTML='<h3>キャラクター（💎ジェム '+wallet()+'個）</h3><button type="button" class="strengthen-btn" data-codex="1" style="width:100%;margin-bottom:2px">📖 レリック図鑑 '+codex.size+'/'+codexTotal+'種（'+Math.round(codex.size/codexTotal*100)+'%）・ジェム獲得+'+codexBonusPct()+'%</button><div class="char-grid">'+
   CHARACTERS.map(c=>{
    const open=un.includes(c.id),lv=charLevel(c.id),pd=charPickData(c.id);
    const startBtn=open&&pd.startRelic?'<button type="button" class="strengthen-btn" data-startrelic="'+c.id+'">初期レリック変更：'+pd.startRelic+'</button>':'';
-   const strengthen=!open?'':pd.pending>0?'<button type="button" class="strengthen-btn" data-strengthen="'+c.id+'">強化の選び直し（あと'+pd.pending+'回・無料）</button>':lv>=5?'<button type="button" class="strengthen-btn" disabled>強化 MAX Lv5</button>':'<button type="button" class="strengthen-btn" data-strengthen="'+c.id+'">強化 Lv'+lv+'→'+(lv+1)+'（ジェム'+strengthenCost(lv)+'個）</button>';
+   const strengthen=!open?'':pd.pending>0?'<button type="button" class="strengthen-btn" data-strengthen="'+c.id+'">強化の選び直し（あと'+pd.pending+'回・無料）</button>':lv>=LEVEL_CAP?'<button type="button" class="strengthen-btn" disabled>強化 MAX Lv10</button>':'<button type="button" class="strengthen-btn" data-strengthen="'+c.id+'">強化 Lv'+lv+'→'+(lv+1)+'（ジェム'+strengthenCost(lv)+'個）</button>';
    const resetBtn=open&&lv>0?'<button type="button" class="strengthen-btn" data-resetupgrade="'+c.id+'">強化をリセット（無料）</button>':'';
    const summary=pickSummary(c,pd);
    const pickLine=summary?'<br><span>ピック：'+summary+'</span>':'';
-   return '<div class="char-card"><button type="button" class="char-btn'+(sel.id===c.id?' sel':'')+(open?'':' locked')+'" data-char="'+c.id+'">'+charImg(c)+c.name+(lv>0?' Lv'+lv:'')+'<br>'+c.desc+'<br>専用マス：'+CHAR_TILES[c.id].icon+' '+CHAR_TILES[c.id].name+pickLine+'<br><strong>'+(open?(sel.id===c.id?'選択中':'選択する'):'ジェム'+c.cost+'個で解放')+'</strong></button>'+strengthen+startBtn+resetBtn+'</div>';
-  }).join('')+'</div><p style="font-size:var(--fs-s)">強化は1レベルごとに「ステータス強化（最大体力+4・攻撃+2）」か「ピック強化」を選べます（最大Lv5、費用はどちらも同じジェム）。ピック強化は4系統で、悪ピック除外（ショップと報酬3択で出なくなるレリックを1種選ぶ、最大4種）・レリック強化（適性レリックの効果アップ）・初期レリック枠（好きなレリックを1つ選んで1階から持ち込み、あとから変更も可能）・1階クリア報酬（1階クリア時にも報酬3択）から選べます。旧ピックを選んでいた分は、無料で選び直せます。「強化をリセット（無料）」を押すと、レベルとジェムを減らさずに強化内訳をすべて未選択に戻して選び直せます（冒険中の場合は今の冒険には影響せず、次の冒険から反映されます）。解放・強化にはジェムを使います。ジェムは到達階とクリアで貯まります。</p>';
+   const mst=charMastery(c.id);
+   const masteryLine='<br><span>🏅称号「'+masteryTitle(mst)+'」<br>クリア'+mst.clears+'回・最高'+mst.bestFloor+'階<br>アセンション最高'+(mst.bestAsc>=0?'段階'+mst.bestAsc+'クリア':'未クリア')+'</span>';
+   return '<div class="char-card"><button type="button" class="char-btn'+(sel.id===c.id?' sel':'')+(open?'':' locked')+'" data-char="'+c.id+'">'+charImg(c)+c.name+(lv>0?' Lv'+lv:'')+'<br>'+c.desc+'<br>専用マス：'+CHAR_TILES[c.id].icon+' '+CHAR_TILES[c.id].name+masteryLine+pickLine+'<br><strong>'+(open?(sel.id===c.id?'選択中':'選択する'):'ジェム'+c.cost+'個で解放')+'</strong></button>'+strengthen+startBtn+resetBtn+'</div>';
+  }).join('')+'</div><p style="font-size:var(--fs-s)">強化は1レベルごとに「ステータス強化（最大体力+4・攻撃+2）」か「ピック強化」を選べます（最大Lv10、費用はどちらも同じジェムで、Lv5→6は1000個、Lv9→10は2000個）。ピック強化は4系統で、悪ピック除外（ショップと報酬3択で出なくなるレリックを1種選ぶ、最大8種）・レリック強化（適性レリックの効果アップ）・初期レリック枠（好きなレリックを1つ選んで1階から持ち込み、あとから変更も可能）・1階クリア報酬（1階クリア時にも報酬3択）から選べます。旧ピックを選んでいた分は、無料で選び直せます。「強化をリセット（無料）」を押すと、レベルとジェムを減らさずに強化内訳をすべて未選択に戻して選び直せます（冒険中の場合は今の冒険には影響せず、次の冒険から反映されます）。解放・強化にはジェムを使います。ジェムは到達階とクリアで貯まります。レリック図鑑は10種集めるごとにジェム獲得+1%（最大+4%）。称号は初クリアで「見習い」、5回で「一人前」、10回で「熟練」、アセンション段階5クリアで「達人」、段階10クリアで「伝説」です。</p>';
  box.querySelectorAll('[data-char]').forEach(b=>b.addEventListener('click',()=>{
   const c=CHARACTERS.find(v=>v.id===b.dataset.char);const un2=unlockedChars();
   if(!un2.includes(c.id)){
@@ -1370,6 +1444,7 @@ function renderChars(){
   pendingUpgrade={charId:c.id,free:false};inUpgrade=true;
   openStartRelicList(c,'change');
  }));
+ box.querySelectorAll('[data-codex]').forEach(b=>b.addEventListener('click',openCodex));
  setCharOpen(charOpen);
 }
 function render(){
@@ -1474,6 +1549,7 @@ document.querySelectorAll('#diffCtrl button').forEach(b=>b.addEventListener('cli
 document.getElementById('charToggle').addEventListener('click',()=>setCharOpen(!charOpen));
 document.getElementById('btnRewardSkip').addEventListener('click',skipReward);
 document.getElementById('btnUpgradeCancel').addEventListener('click',closeUpgrade);
+document.getElementById('btnCodexClose').addEventListener('click',closeCodex);
 function changeAscension(delta){
  const next=Math.min(ascensionMax(),Math.max(0,selectedAscension()+delta));
  if(next===selectedAscension())return;
