@@ -130,9 +130,9 @@ html,body{overflow-x:hidden;max-width:100%}
 <div class="status-msg" id="statusMsg"></div>
 <div class="board-wrap"><div class="board" id="board"></div></div>
 <div class="shop" id="shop" style="display:none"></div>
-<div class="stairs-modal" id="stairsModal" style="display:none"><div class="stairs-box"><p>🪜 階段があります。<br>本当に入りますか？</p><div class="ctrl"><button type="button" class="btn-action" id="btnStairsYes">はい、入る</button><button type="button" class="btn-action" id="btnStairsNo">いいえ</button></div></div></div>
+<div class="stairs-modal" id="stairsModal" style="display:none"><div class="stairs-box"><p><span class="tile-ic" aria-hidden="true"><svg viewBox="0 0 48 48" focusable="false"><path d="M6 42h12V32h10V22h10V12h6" fill="none" stroke="#fff" stroke-width="5" stroke-linejoin="round"/><path d="M6 42h12V32h10V22h10V12h6" fill="none" stroke="#01579b" stroke-width="1.6" stroke-linejoin="round"/><path d="M34 4l8 6-10 2z" fill="#ffeb3b" stroke="#f9a825" stroke-width="1.5"/></svg></span> 階段があります。<br>本当に入りますか？（Enterで入る／Escで戻る）</p><div class="ctrl"><button type="button" class="btn-action" id="btnStairsYes">はい、入る</button><button type="button" class="btn-action" id="btnStairsNo">いいえ</button></div></div></div>
 <div class="stairs-modal" id="rewardModal" style="display:none"><div class="stairs-box reward-box" role="dialog" aria-modal="true" aria-labelledby="rewardTitle"><h3 id="rewardTitle">🎁 報酬を選ぼう</h3><p id="rewardLead"></p><div class="reward-list" id="rewardList"></div><button type="button" class="btn-action reward-skip" id="btnRewardSkip">選ばない（スキップ）</button></div></div>
-<div class="stairs-modal" id="routeModal" style="display:none"><div class="stairs-box reward-box" role="dialog" aria-modal="true" aria-labelledby="routeTitle"><h3 id="routeTitle">🧭 次の階のルートを選ぼう</h3><p id="routeLead"></p><div class="reward-list" id="routeList"></div></div></div>
+<div class="stairs-modal" id="routeModal" style="display:none"><div class="stairs-box reward-box" role="dialog" aria-modal="true" aria-labelledby="routeTitle"><h3 id="routeTitle">🗺 次の階のルートを選ぼう</h3><p id="routeLead"></p><div class="reward-list" id="routeList"></div></div></div>
 <div class="stairs-modal" id="upgradeModal" style="display:none"><div class="stairs-box reward-box" role="dialog" aria-modal="true" aria-labelledby="upgradeTitle"><h3 id="upgradeTitle">⬆ キャラ強化</h3><p id="upgradeLead"></p><div class="reward-list" id="upgradeList"></div><button type="button" class="btn-action reward-skip" id="btnUpgradeCancel">やめる</button></div></div>
 <div class="stairs-modal" id="codexModal" style="display:none"><div class="stairs-box reward-box" role="dialog" aria-modal="true" aria-labelledby="codexTitle"><h3 id="codexTitle">📖 レリック図鑑</h3><p id="codexLead"></p><div class="reward-list" id="codexList"></div><button type="button" class="btn-action reward-skip" id="btnCodexClose">閉じる</button></div></div>
 <div class="stairs-modal" id="masteryModal" style="display:none"><div class="stairs-box reward-box" role="dialog" aria-modal="true" aria-labelledby="masteryTitle"><h3 id="masteryTitle">🏆 称号・熟練度</h3><p id="masteryLead"></p><div class="reward-list" id="masteryList"></div><button type="button" class="btn-action reward-skip" id="btnMasteryClose">閉じる</button></div></div>
@@ -151,6 +151,7 @@ html,body{overflow-x:hidden;max-width:100%}
 <h3>操作とルール</h3>
 <ul>
 <li><strong>移動</strong>：白枠で示される上下左右の隣のマスをタップすると1マス進みます。斜めには進めません。離れたマスは穴になり、二度と通れません。</li>
+<li><strong>キーボード（パソコン）</strong>：矢印キーまたはWASDで移動・攻撃できます。確認や選択のダイアログではEnterで進む・確定し（選択肢はTabで選んでEnter）、Escで戻る・閉じます。</li>
 <li><strong>攻撃</strong>：敵のマスはそのままでは通れません。赤く光る敵をタップすると、その場から攻撃します。敵は移動しませんが、倒しても倒しきれなくても反撃してきて、敵の攻撃力ぶん体力が減ります。</li>
 <li><strong>盾</strong>：盾を持っていると、反撃ダメージを1回だけ0にして盾を1つ消費します。盾マスを通ると補充されます。敵を殴る前に盾を拾う順序が大切です。</li>
 <li><strong>ドロップ</strong>：敵を倒すと、そのマスにコイン+10〜+30、剣+3前後、ハート+1〜+10のどれかが残ります（節目階は大きめ）。改めてタップして入ると拾えます。階段は基本的に最初から盤面に1つありますが、50階版の25階だけは敵を倒すと階段が現れます。</li>
@@ -187,7 +188,10 @@ const CURRENT_TOOL_ID='util-roguelike-dungeon';
 /*コイン・ジェムのアイコン: 絵文字(🪙はWindowsで豆腐になる)を使わずCSSで描く。内部のレリック名はセーブ互換のため絵文字のまま、表示時だけ置き換える*/
 const COIN_IC='<span class="coin-ic" aria-hidden="true"></span>';
 const GEM_IC='<span class="gem-ic" aria-hidden="true"></span>';
-function iconify(t){return String(t).replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;').split('🪙').join(COIN_IC).split('💎').join(GEM_IC);}
+const STAIRS_IC='<span class="tile-ic" aria-hidden="true"><svg viewBox="0 0 48 48" focusable="false"><path d="M6 42h12V32h10V22h10V12h6" fill="none" stroke="#fff" stroke-width="5" stroke-linejoin="round"/><path d="M6 42h12V32h10V22h10V12h6" fill="none" stroke="#01579b" stroke-width="1.6" stroke-linejoin="round"/><path d="M34 4l8 6-10 2z" fill="#ffeb3b" stroke="#f9a825" stroke-width="1.5"/></svg></span>';
+/*新しい絵文字(🪜🪞🩸など)は古いWindowsで豆腐になるため、表示時だけ古い絵文字やSVGに置き換える。内部のレリック名・保存データは元の絵文字のまま*/
+const EMOJI_FIX={'🪙':COIN_IC,'💎':GEM_IC,'🪜':STAIRS_IC,'🪞':'👥','🩸':'🔪','🧪':'💊','🧰':'🔧','🧤':'✊','🪶':'🍃','🪭':'💨','🧭':'🗺','🧙':'🚶','🪓':'🔨','🧱':'🏚','🪨':'🗿'};
+function iconify(t){let r=String(t).replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;');for(const k in EMOJI_FIX)r=r.split(k).join(EMOJI_FIX[k]);return r;}
 /*盤面アイテムは絵文字でなくインラインSVGで描く（Windowsでも文字化けしない）*/
 function svgIc(inner){return '<svg viewBox="0 0 48 48" aria-hidden="true" focusable="false">'+inner+'</svg>';}
 const TILE_ICONS={
@@ -1560,7 +1564,7 @@ function render(){
    '<div class="hud-line">🏰 '+floor+'/'+totalFloors+'階'+(runAscension>0?' ⛰A'+runAscension:'')+'</div>'+
   '<div class="hud-row"><div class="hud-line">❤ '+player.hp+'/'+player.maxhp+'</div><div class="hud-line">⚔ 攻撃'+effAtk()+'</div></div>'+
   '<div class="hud-row"><div class="hud-line">🛡 盾'+player.shield+'/'+player.shieldMax+'</div><div class="hud-line">'+COIN_IC+'コイン '+player.coins+'　'+GEM_IC+'ジェム '+wallet()+'</div></div>'+
-  '<div class="hud-line">武器 '+player.weapon.name+(player.weapon.uses===Infinity?'':'（残り'+player.weapon.uses+'）')+'</div>'+
+  '<div class="hud-line">武器 '+iconify(player.weapon.name)+(player.weapon.uses===Infinity?'':'（残り'+player.weapon.uses+'）')+'</div>'+
   '<button type="button" class="hud-refresh" id="btnRefreshHud"'+(canRefresh?'':' disabled')+'>🔄 床再構築 体力'+refreshCost()+'（この階'+(refreshCountThisFloor+1)+'回目）</button>'+
   '';
  document.getElementById('btnRefreshHud').addEventListener('click',refresh);
@@ -1642,9 +1646,29 @@ document.getElementById('btnStairsNo').addEventListener('click',()=>{
  document.getElementById('stairsModal').style.display='none';
  pendingStairs=null;log('階段には入らなかった。');render();
 });
+function modalOpen(id){const el=document.getElementById(id);return !!el&&el.style.display!=='none'&&el.style.display!=='';}
+function clickBtn(el){if(el&&!el.disabled)el.click();}
 document.addEventListener('keydown',ev=>{
+ if(ev.isComposing)return;
+ const t=ev.target;
+ if(t&&(t.tagName==='INPUT'||t.tagName==='TEXTAREA'||t.tagName==='SELECT'||t.isContentEditable))return;
+ /*開いているダイアログ（優先順）: 階段確認→報酬→ルート→強化→図鑑→称号*/
+ const modals=[['stairsModal','btnStairsYes','btnStairsNo'],['rewardModal',null,'btnRewardSkip'],['routeModal',null,null],['upgradeModal',null,'btnUpgradeCancel'],['codexModal','btnCodexClose','btnCodexClose'],['masteryModal','btnMasteryClose','btnMasteryClose']];
+ const open=modals.find(m=>modalOpen(m[0]));
+ if(open&&(ev.key==='Enter'||ev.key==='Escape')){
+  ev.preventDefault();
+  if(ev.key==='Enter'){
+   /*フォーカス中のボタンがあればそれを、なければ既定のボタン（選択肢は先頭）を確定する*/
+   const focused=(t&&t.tagName==='BUTTON'&&document.getElementById(open[0]).contains(t))?t:null;
+   const def=open[1]?document.getElementById(open[1]):document.querySelector('#'+open[0]+' .reward-item:not([disabled])');
+   clickBtn(focused||def);
+  }else if(open[2]){
+   clickBtn(document.getElementById(open[2]));
+  }
+  return;
+ }
+ if(open||pendingStairs||inReward||inRoute||inUpgrade)return;
  const dirs={arrowup:[0,-1],w:[0,-1],arrowdown:[0,1],s:[0,1],arrowleft:[-1,0],a:[-1,0],arrowright:[1,0],d:[1,0]};
- if(pendingStairs||inReward||inRoute||inUpgrade)return;
  const d=dirs[ev.key.toLowerCase()];if(!d)return;
  ev.preventDefault();
  const x=player.x+d[0],y=player.y+d[1];
