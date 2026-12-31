@@ -127,6 +127,7 @@ html,body{overflow-x:hidden;max-width:100%}
 <div class="stairs-modal" id="routeModal" style="display:none"><div class="stairs-box reward-box" role="dialog" aria-modal="true" aria-labelledby="routeTitle"><h3 id="routeTitle">🧭 次の階のルートを選ぼう</h3><p id="routeLead"></p><div class="reward-list" id="routeList"></div></div></div>
 <div class="stairs-modal" id="upgradeModal" style="display:none"><div class="stairs-box reward-box" role="dialog" aria-modal="true" aria-labelledby="upgradeTitle"><h3 id="upgradeTitle">⬆ キャラ強化</h3><p id="upgradeLead"></p><div class="reward-list" id="upgradeList"></div><button type="button" class="btn-action reward-skip" id="btnUpgradeCancel">やめる</button></div></div>
 <div class="stairs-modal" id="codexModal" style="display:none"><div class="stairs-box reward-box" role="dialog" aria-modal="true" aria-labelledby="codexTitle"><h3 id="codexTitle">📖 レリック図鑑</h3><p id="codexLead"></p><div class="reward-list" id="codexList"></div><button type="button" class="btn-action reward-skip" id="btnCodexClose">閉じる</button></div></div>
+<div class="stairs-modal" id="masteryModal" style="display:none"><div class="stairs-box reward-box" role="dialog" aria-modal="true" aria-labelledby="masteryTitle"><h3 id="masteryTitle">🏆 称号・熟練度</h3><p id="masteryLead"></p><div class="reward-list" id="masteryList"></div><button type="button" class="btn-action reward-skip" id="btnMasteryClose">閉じる</button></div></div>
 <div class="log" id="log"></div>
 <p class="status-msg">👆 白枠の隣のマスをタップすると1マス進みます。離れたマスは穴になって二度と通れません。赤枠の敵をタップすると攻撃します。</p>
 <div class="ctrl">
@@ -164,7 +165,7 @@ html,body{overflow-x:hidden;max-width:100%}
 <p>6階、11階、16階、21階、26階、36階、41階、46階をクリアして階段を降りると、次の階のタイプを2択で選べます（報酬3択と重なる31階クリア後は報酬が優先されます）。「敵多め・報酬多め」は敵が2体増える代わりにコインマスが5マスになり、「回復あり」はハートマスが増えて敵が1体減り、「コイン多め」はコインマスが5マス・盾マスが増えて敵が1体減り、「剣多め」は剣マスが増えます。体力やコインの残り具合で選ぶのがコツです。</p>
 <p>アセンションは、クリアするごとに解放される難易度段階です（最大10段階）。段階を1つ上げるごとに敵の体力が8%、反撃が6%上がります。チュートリアル・さっくり・じっくりのどれとでも組み合わせられ、到達段階はこの端末に保存されます。難易度ボタンの下の「−」「＋」で段階を下げて遊ぶこともできます。クリアすると次の段階が解放され、自動でその段階が選ばれます。</p>
 <h3>ショップと武器・レリック</h3>
-<p>ショップは5階、15階、25階、35階、45階のあとに開きます。商品はポーション、武器2種、レリック6種の計9点で、複数選んでまとめて買えます。ポーションはコイン20枚で、最大体力の50%回復します。武器の価格は5階後のショップでコイン30枚、15階後でコイン50枚と深い階ほど上がります。斧は攻撃ボーナスが高く使用60回、剣は攻撃+4・使用60回、槍は攻撃+5・使用60回・射程2で離れた敵からは反撃を受けず、弓は攻撃+4・使用20回・射程3でダメージ約90%です（数値は5階後のショップ）。使い切ると壊れてボーナスが消えます。レリックは全46種で価格はコイン50・70・100枚、持っているだけで効くお守りです。うちターン発動系16種は、7ターンごと・31ターンごとに発動し、どのキャラクターでも入手できます（例えば7ターンごとにコイン+5の「旅人の方位磁石」、31ターンごとに攻撃+3の「鬼の金棒」）。複数持てば、それぞれ独立にターンが進みます。移動と攻撃が1ターンで、持っているレリックをタップすると次の発動までの残りターンも確認できます。持っているレリックは名前だけが並び、マウスを乗せる／タップすると、UI用語図鑑のツールチップのような吹き出しで効果を確認できます（ピック強化中のレリックは強化後の数値で表示されます）。後半に買ったレリックも同じように確認できます。盾の上限が1増えるものが複数種あるほか、二回攻撃、移動後の周囲攻撃、床再構築時の攻撃上昇、撃破時回復、会心、ドロップ強化、反撃を返す棘の鎧・鏡の盾、倒すたび攻撃が上がる連撃の証、コインで最大体力が増える黄金の心臓、1回だけ復活する不死鳥の羽、ショップが安くなる欲張り袋などがあり、買う前に効果が表示されます。ジェム稼ぎレリックも3種あります（いずれもコイン100枚・1個まで、階をクリアするごとにジェム+1個で、冒険終了時にまとめて加算されます）。「ジェムの原石」は所持中、最大体力と攻撃が10%下がります。「破砕のジェム核」は入手時に他のレリックがランダムで2つ破壊され、他のレリックが2つ未満では入手できません（初期レリックでは選べません）。「賭博師のジェム」は、冒険クリアで今回のジェム獲得（到達階・クリア・成果ボーナス・アセンション分とジェム稼ぎレリック分の合計）が2倍になり、失敗すると今回得るはずだったジェムの1.5倍（端数切り上げ）がジェム残高から引かれます（残高0未満にはなりません）。ショップには毎回ランダムに6種並び、上限まで持っているものは出ません。コインが余ったら、ショップの「強化・入れ替え」で攻撃強化・体力強化・盾補充を繰り返し買ったり、レリックの並びを入れ替えたりできます（使うたびに少しずつ値上がりします）。キャラクターはジェムで強化もでき、1レベルごとに「ステータス強化（最大体力+4・攻撃+2）」か「ピック強化」を選べます（最大Lv10、費用はどちらも同じでジェム150個から段階的に上がり、Lv5→6は1000個、Lv9→10は2000個です）。ピック強化は4系統あります。悪ピック除外は、ショップと報酬3択で出なくなるレリックを1種選べるもので、最大8種まで除外できます（そのキャラでのみ有効）。レリック強化はキャラ適性のレリックの効果を強くします（旅人は商人の天秤がコイン+100%、守り手は鏡の盾が反撃の150%返し、剣客は急所突きの針が30%、踊り手は旋風の扇が攻撃力の50%、荒くれは棘の鎧が75%返し、術師は双影の鏡が40%、祈り手は血吸いの短剣が最大体力の5%回復、覇者は連撃の証が倒すたび攻撃+2）。初期レリック枠は、好きなレリックを1つ選んで1階から持ち込めるようになります（キャラ選択欄の「初期レリック変更」から無料で変更できます）。1階クリア報酬は、1階をクリアした時にも報酬3択が出るようになります。旧ピックを選んでいた分は、キャラ選択欄の「強化の選び直し」から無料で選び直せます（ステータス強化の回数はそのまま残ります）。キャラ選択欄の「強化をリセット（無料）」を押すと、レベルとジェムを減らさずに、そのキャラの強化内訳（ステータス強化・悪ピック除外・レリック強化・初期レリック枠・1階クリア報酬）をすべて未選択に戻し、レベル分の回数を無料で選び直せます。冒険中にリセットした場合は今の冒険には影響せず、選び直した内容は次の冒険から反映されます。一度入手したレリックは全46種のレリック図鑑に記録され（キャラ選択欄の「レリック図鑑」ボタンで確認でき、未入手は「？？？」と表示されます）、10種集めるごとにジェム獲得が1%増えます（最大+4%）。キャラクターごとにクリア回数・最高到達階・最高アセンションクリアが熟練度として記録され、初クリアで称号「見習い」、5回クリアで「一人前」、10回クリアで「熟練」、アセンション段階5クリアで「達人」、段階10クリアで「伝説」が付きます。ジェムは冒険が終わるたび、到達階×2個に、クリア時は難易度ボーナス（チュートリアル30個・さっくり100個・じっくり200個）と、成果ボーナスを加えてもらえます。成果ボーナスは、冒険中に稼いだコイン総額（開始時の所持分は含みません）の1%と、冒険終了時点の攻撃力の1%と、最大体力の1%と、冒険中に取得した盾の総数の10%を合算して切り捨てた分です（合計が1未満でも最低1個）。アセンション1段階ごとに+10%の補正は、到達・クリア分と成果ボーナスの合計にかかります（ジェム稼ぎレリック分にはかかりません）。終了時のログに内訳が出ます。コインは冒険が終わると消えるので、ショップで使い切るのがコツです。5階・10階・15階などの節目階は盾マスが多い盾テーマで、強い敵も出ます。攻撃力は伸びやすい一方、体力回復と盾の回し方が生存を決めます。難易度はチュートリアル10階、さっくり30階、じっくり50階から選べます。体力が0になると倒れて最初からです。最高到達階とジェムはこの端末のブラウザに保存されます。</p>
+<p>ショップは5階、15階、25階、35階、45階のあとに開きます。商品はポーション、武器2種、レリック6種の計9点で、複数選んでまとめて買えます。ポーションはコイン20枚で、最大体力の50%回復します。武器の価格は5階後のショップでコイン30枚、15階後でコイン50枚と深い階ほど上がります。斧は攻撃ボーナスが高く使用60回、剣は攻撃+4・使用60回、槍は攻撃+5・使用60回・射程2で離れた敵からは反撃を受けず、弓は攻撃+4・使用20回・射程3でダメージ約90%です（数値は5階後のショップ）。使い切ると壊れてボーナスが消えます。レリックは全46種で価格はコイン50・70・100枚、持っているだけで効くお守りです。うちターン発動系16種は、7ターンごと・31ターンごとに発動し、どのキャラクターでも入手できます（例えば7ターンごとにコイン+5の「旅人の方位磁石」、31ターンごとに攻撃+3の「鬼の金棒」）。複数持てば、それぞれ独立にターンが進みます。移動と攻撃が1ターンで、持っているレリックをタップすると次の発動までの残りターンも確認できます。持っているレリックは名前だけが並び、マウスを乗せる／タップすると、UI用語図鑑のツールチップのような吹き出しで効果を確認できます（ピック強化中のレリックは強化後の数値で表示されます）。後半に買ったレリックも同じように確認できます。盾の上限が1増えるものが複数種あるほか、二回攻撃、移動後の周囲攻撃、床再構築時の攻撃上昇、撃破時回復、会心、ドロップ強化、反撃を返す棘の鎧・鏡の盾、倒すたび攻撃が上がる連撃の証、コインで最大体力が増える黄金の心臓、1回だけ復活する不死鳥の羽、ショップが安くなる欲張り袋などがあり、買う前に効果が表示されます。ジェム稼ぎレリックも3種あります（いずれもコイン100枚・1個まで、階をクリアするごとにジェム+1個で、冒険終了時にまとめて加算されます）。「ジェムの原石」は所持中、最大体力と攻撃が10%下がります。「破砕のジェム核」は入手時に他のレリックがランダムで2つ破壊され、他のレリックが2つ未満では入手できません（初期レリックでは選べません）。「賭博師のジェム」は、冒険クリアで今回のジェム獲得（到達階・クリア・成果ボーナス・アセンション分とジェム稼ぎレリック分の合計）が2倍になり、失敗すると今回得るはずだったジェムの1.5倍（端数切り上げ）がジェム残高から引かれます（残高0未満にはなりません）。ショップには毎回ランダムに6種並び、上限まで持っているものは出ません。コインが余ったら、ショップの「強化・入れ替え」で攻撃強化・体力強化・盾補充を繰り返し買ったり、レリックの並びを入れ替えたりできます（使うたびに少しずつ値上がりします）。キャラクターはジェムで強化もでき、1レベルごとに「ステータス強化（最大体力+4・攻撃+2）」か「ピック強化」を選べます（最大Lv10、費用はどちらも同じでジェム150個から段階的に上がり、Lv5→6は1000個、Lv9→10は2000個です）。ピック強化は4系統あります。悪ピック除外は、ショップと報酬3択で出なくなるレリックを1種選べるもので、最大8種まで除外できます（そのキャラでのみ有効）。レリック強化はキャラ適性のレリックの効果を強くします（旅人は商人の天秤がコイン+100%、守り手は鏡の盾が反撃の150%返し、剣客は急所突きの針が30%、踊り手は旋風の扇が攻撃力の50%、荒くれは棘の鎧が75%返し、術師は双影の鏡が40%、祈り手は血吸いの短剣が最大体力の5%回復、覇者は連撃の証が倒すたび攻撃+2）。初期レリック枠は、好きなレリックを1つ選んで1階から持ち込めるようになります（キャラ選択欄の「初期レリック変更」から無料で変更できます）。1階クリア報酬は、1階をクリアした時にも報酬3択が出るようになります。旧ピックを選んでいた分は、キャラ選択欄の「強化の選び直し」から無料で選び直せます（ステータス強化の回数はそのまま残ります）。キャラ選択欄の「強化をリセット（無料）」を押すと、レベルとジェムを減らさずに、そのキャラの強化内訳（ステータス強化・悪ピック除外・レリック強化・初期レリック枠・1階クリア報酬）をすべて未選択に戻し、レベル分の回数を無料で選び直せます。冒険中にリセットした場合は今の冒険には影響せず、選び直した内容は次の冒険から反映されます。一度入手したレリックは全46種のレリック図鑑に記録され（キャラ選択欄の「レリック図鑑」ボタンで確認でき、未入手は「？？？」と表示されます）、10種集めるごとにジェム獲得が1%増えます（最大+4%）。キャラクターごとにクリア回数・最高到達階・最高アセンションクリアが熟練度として記録され、初クリアで称号「見習い」、5回クリアで「一人前」、10回クリアで「熟練」、アセンション段階5クリアで「達人」、段階10クリアで「伝説」が付きます。称号と熟練度は、キャラ選択欄の「🏆 称号・熟練度」ボタンからレリック図鑑と同じ一覧で確認できます（未取得の称号は薄く表示されます）。ジェムは冒険が終わるたび、到達階×2個に、クリア時は難易度ボーナス（チュートリアル30個・さっくり100個・じっくり200個）と、成果ボーナスを加えてもらえます。成果ボーナスは、冒険中に稼いだコイン総額（開始時の所持分は含みません）の1%と、冒険終了時点の攻撃力の1%と、最大体力の1%と、冒険中に取得した盾の総数の10%を合算して切り捨てた分です（合計が1未満でも最低1個）。アセンション1段階ごとに+10%の補正は、到達・クリア分と成果ボーナスの合計にかかります（ジェム稼ぎレリック分にはかかりません）。終了時のログに内訳が出ます。コインは冒険が終わると消えるので、ショップで使い切るのがコツです。5階・10階・15階などの節目階は盾マスが多い盾テーマで、強い敵も出ます。攻撃力は伸びやすい一方、体力回復と盾の回し方が生存を決めます。難易度はチュートリアル10階、さっくり30階、じっくり50階から選べます。体力が0になると倒れて最初からです。最高到達階とジェムはこの端末のブラウザに保存されます。</p>
 <h3>よくある質問</h3>
 <p><strong>Q. 敵を倒さずに階段を踏んでもいいですか？</strong><br>踏めます。ただしドロップと成長を逃すので、体力と盾に余裕があるときは倒す方が得です。</p>
 <p><strong>Q. 全部のマスを回収できません。</strong><br>盤面の形によっては全マス回収が不可能な階もあります。どの領域を捨てるか選ぶのもこのゲームの駆け引きです。</p>
@@ -431,6 +432,43 @@ function masteryTitle(m){
  if(m.clears>=1)return '見習い';
  return '未クリア';
 }
+const TITLE_DEFS=[
+ {name:'見習い',cond:'初クリア',test:m=>m.clears>=1},
+ {name:'一人前',cond:'5回クリア',test:m=>m.clears>=5},
+ {name:'熟練',cond:'10回クリア',test:m=>m.clears>=10},
+ {name:'達人',cond:'アセンション段階5クリア',test:m=>m.bestAsc>=5},
+ {name:'伝説',cond:'アセンション段階10クリア',test:m=>m.bestAsc>=10}
+];
+function openMastery(){
+ const list=document.getElementById('masteryList');list.innerHTML='';
+ const addItem=(title,desc,dim)=>{
+  const d=document.createElement('div');d.className='reward-item';d.style.cursor='default';
+  d.innerHTML='<strong></strong><span></span>';
+  d.querySelector('strong').textContent=title;
+  d.querySelector('span').textContent=desc;
+  if(dim)d.style.opacity='.6';
+  list.appendChild(d);
+ };
+ const head=document.createElement('div');head.className='reward-item';head.style.cursor='default';
+ head.innerHTML='<strong>キャラクターごとの熟練度</strong><span>クリア回数・最高到達階・最高アセンションクリアの記録です。</span>';
+ list.appendChild(head);
+ CHARACTERS.forEach(c=>{
+  const m=charMastery(c.id),t=masteryTitle(m),got=t!=='未クリア';
+  addItem(c.face+' '+c.name+'　🏅称号「'+(got?t:'？？？')+'」',
+   'クリア'+m.clears+'回・最高'+m.bestFloor+'階・アセンション最高'+(m.bestAsc>=0?'段階'+m.bestAsc+'クリア':'未クリア'),!got);
+ });
+ const head2=document.createElement('div');head2.className='reward-item';head2.style.cursor='default';
+ head2.innerHTML='<strong>称号の条件</strong><span>いずれかのキャラクターで条件を満たすと取得済みになります。未取得の称号は薄く表示されます。</span>';
+ list.appendChild(head2);
+ TITLE_DEFS.forEach(td=>{
+  const got=CHARACTERS.some(c=>td.test(charMastery(c.id)));
+  addItem('🏅「'+td.name+'」'+(got?'':'（未取得）'),td.cond+'で取得',!got);
+ });
+ const gotTitles=TITLE_DEFS.filter(td=>CHARACTERS.some(c=>td.test(charMastery(c.id)))).length;
+ document.getElementById('masteryLead').textContent='称号 '+gotTitles+'/'+TITLE_DEFS.length+'種取得済み。称号と熟練度はキャラクターごとに記録されます。';
+ document.getElementById('masteryModal').style.display='flex';
+}
+function closeMastery(){document.getElementById('masteryModal').style.display='none';render();}
 function recordMastery(isClear){
  if(!player||!player.char)return;
  const all=masteryAll();
@@ -1406,7 +1444,7 @@ function renderChars(){
  const box=document.getElementById('charBox');if(!box)return;
  const un=unlockedChars(),sel=selectedChar();
  const codex=syncCodex();const codexTotal=Object.keys(RELIC_DESC).length;
- box.innerHTML='<h3>キャラクター（💎ジェム '+wallet()+'個）</h3><button type="button" class="strengthen-btn" data-codex="1" style="width:100%;margin-bottom:2px">📖 レリック図鑑 '+codex.size+'/'+codexTotal+'種（'+Math.round(codex.size/codexTotal*100)+'%）・ジェム獲得+'+codexBonusPct()+'%</button><div class="char-grid">'+
+ box.innerHTML='<h3>キャラクター（💎ジェム '+wallet()+'個）</h3><button type="button" class="strengthen-btn" data-codex="1" style="width:100%;margin-bottom:2px">📖 レリック図鑑 '+codex.size+'/'+codexTotal+'種（'+Math.round(codex.size/codexTotal*100)+'%）・ジェム獲得+'+codexBonusPct()+'%</button><button type="button" class="strengthen-btn" data-mastery="1" style="width:100%;margin-bottom:2px">🏆 称号・熟練度</button><div class="char-grid">'+
   CHARACTERS.map(c=>{
    const open=un.includes(c.id),lv=charLevel(c.id),pd=charPickData(c.id);
    const startBtn=open&&pd.startRelic?'<button type="button" class="strengthen-btn" data-startrelic="'+c.id+'">初期レリック変更：'+pd.startRelic+'</button>':'';
@@ -1414,10 +1452,8 @@ function renderChars(){
    const resetBtn=open&&lv>0?'<button type="button" class="strengthen-btn" data-resetupgrade="'+c.id+'">強化をリセット（無料）</button>':'';
    const summary=pickSummary(c,pd);
    const pickLine=summary?'<br><span>ピック：'+summary+'</span>':'';
-   const mst=charMastery(c.id);
-   const masteryLine='<br><span>🏅称号「'+masteryTitle(mst)+'」<br>クリア'+mst.clears+'回・最高'+mst.bestFloor+'階<br>アセンション最高'+(mst.bestAsc>=0?'段階'+mst.bestAsc+'クリア':'未クリア')+'</span>';
-   return '<div class="char-card"><button type="button" class="char-btn'+(sel.id===c.id?' sel':'')+(open?'':' locked')+'" data-char="'+c.id+'">'+charImg(c)+c.name+(lv>0?' Lv'+lv:'')+'<br>'+c.desc+'<br>専用マス：'+CHAR_TILES[c.id].icon+' '+CHAR_TILES[c.id].name+masteryLine+pickLine+'<br><strong>'+(open?(sel.id===c.id?'選択中':'選択する'):'ジェム'+c.cost+'個で解放')+'</strong></button>'+strengthen+startBtn+resetBtn+'</div>';
-  }).join('')+'</div><p style="font-size:var(--fs-s)">強化は1レベルごとに「ステータス強化（最大体力+4・攻撃+2）」か「ピック強化」を選べます（最大Lv10、費用はどちらも同じジェムで、Lv5→6は1000個、Lv9→10は2000個）。ピック強化は4系統で、悪ピック除外（ショップと報酬3択で出なくなるレリックを1種選ぶ、最大8種）・レリック強化（適性レリックの効果アップ）・初期レリック枠（好きなレリックを1つ選んで1階から持ち込み、あとから変更も可能）・1階クリア報酬（1階クリア時にも報酬3択）から選べます。旧ピックを選んでいた分は、無料で選び直せます。「強化をリセット（無料）」を押すと、レベルとジェムを減らさずに強化内訳をすべて未選択に戻して選び直せます（冒険中の場合は今の冒険には影響せず、次の冒険から反映されます）。解放・強化にはジェムを使います。ジェムは到達階とクリアで貯まります。レリック図鑑は10種集めるごとにジェム獲得+1%（最大+4%）。称号は初クリアで「見習い」、5回で「一人前」、10回で「熟練」、アセンション段階5クリアで「達人」、段階10クリアで「伝説」です。</p>';
+   return '<div class="char-card"><button type="button" class="char-btn'+(sel.id===c.id?' sel':'')+(open?'':' locked')+'" data-char="'+c.id+'">'+charImg(c)+c.name+(lv>0?' Lv'+lv:'')+'<br>'+c.desc+'<br>専用マス：'+CHAR_TILES[c.id].icon+' '+CHAR_TILES[c.id].name+pickLine+'<br><strong>'+(open?(sel.id===c.id?'選択中':'選択する'):'ジェム'+c.cost+'個で解放')+'</strong></button>'+strengthen+startBtn+resetBtn+'</div>';
+  }).join('')+'</div><p style="font-size:var(--fs-s)">強化は1レベルごとに「ステータス強化（最大体力+4・攻撃+2）」か「ピック強化」を選べます（最大Lv10、費用はどちらも同じジェムで、Lv5→6は1000個、Lv9→10は2000個）。ピック強化は4系統で、悪ピック除外（ショップと報酬3択で出なくなるレリックを1種選ぶ、最大8種）・レリック強化（適性レリックの効果アップ）・初期レリック枠（好きなレリックを1つ選んで1階から持ち込み、あとから変更も可能）・1階クリア報酬（1階クリア時にも報酬3択）から選べます。旧ピックを選んでいた分は、無料で選び直せます。「強化をリセット（無料）」を押すと、レベルとジェムを減らさずに強化内訳をすべて未選択に戻して選び直せます（冒険中の場合は今の冒険には影響せず、次の冒険から反映されます）。解放・強化にはジェムを使います。ジェムは到達階とクリアで貯まります。レリック図鑑は10種集めるごとにジェム獲得+1%（最大+4%）。称号と熟練度は上の「🏆 称号・熟練度」ボタンで確認できます。</p>';
  box.querySelectorAll('[data-char]').forEach(b=>b.addEventListener('click',()=>{
   const c=CHARACTERS.find(v=>v.id===b.dataset.char);const un2=unlockedChars();
   if(!un2.includes(c.id)){
@@ -1445,6 +1481,7 @@ function renderChars(){
   openStartRelicList(c,'change');
  }));
  box.querySelectorAll('[data-codex]').forEach(b=>b.addEventListener('click',openCodex));
+ box.querySelectorAll('[data-mastery]').forEach(b=>b.addEventListener('click',openMastery));
  setCharOpen(charOpen);
 }
 function render(){
@@ -1550,6 +1587,7 @@ document.getElementById('charToggle').addEventListener('click',()=>setCharOpen(!
 document.getElementById('btnRewardSkip').addEventListener('click',skipReward);
 document.getElementById('btnUpgradeCancel').addEventListener('click',closeUpgrade);
 document.getElementById('btnCodexClose').addEventListener('click',closeCodex);
+document.getElementById('btnMasteryClose').addEventListener('click',closeMastery);
 function changeAscension(delta){
  const next=Math.min(ascensionMax(),Math.max(0,selectedAscension()+delta));
  if(next===selectedAscension())return;
