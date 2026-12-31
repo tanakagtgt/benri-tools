@@ -62,6 +62,9 @@ html,body{overflow-x:hidden;max-width:100%}
 .reward-list{display:flex;flex-direction:column;gap:2px;overflow-y:auto;min-height:0;-webkit-overflow-scrolling:touch;overscroll-behavior:contain}
 .reward-item{display:block;width:100%;min-height:64px;flex:none;box-sizing:border-box;overflow-wrap:anywhere;background:#4527a0;color:#fff;border:2px solid #7e57c2;border-radius:8px;padding:2px 8px;cursor:pointer;font-size:var(--fs-m);line-height:1.5;text-align:left}
 .reward-item:hover,.reward-item:focus{border-color:#ffd54f;background:#6a1b9a}
+.stairs-modal button.kb-sel{outline:3px solid #ffd54f;outline-offset:1px}
+.stairs-modal .reward-item.kb-sel{border-color:#ffd54f;background:#6a1b9a;box-shadow:inset 0 0 0 2px #ffd54f}
+.stairs-modal .btn-action.kb-sel{background:#6a1b9a;color:#fff;box-shadow:inset 0 0 0 2px #ffd54f}
 .reward-item strong{display:block;color:#ffd54f}
 .reward-skip{width:100%;min-height:48px;margin-top:2px}
 .asc-row{display:flex;gap:2px;align-items:center;background:rgba(255,255,255,.08);border:1px solid #7e57c2;border-radius:8px;padding:2px;margin-top:2px;margin-bottom:2px}
@@ -130,7 +133,7 @@ html,body{overflow-x:hidden;max-width:100%}
 <div class="status-msg" id="statusMsg"></div>
 <div class="board-wrap"><div class="board" id="board"></div></div>
 <div class="shop" id="shop" style="display:none"></div>
-<div class="stairs-modal" id="stairsModal" style="display:none"><div class="stairs-box"><p><span class="tile-ic" aria-hidden="true"><svg viewBox="0 0 48 48" focusable="false"><path d="M6 42h12V32h10V22h10V12h6" fill="none" stroke="#fff" stroke-width="5" stroke-linejoin="round"/><path d="M6 42h12V32h10V22h10V12h6" fill="none" stroke="#01579b" stroke-width="1.6" stroke-linejoin="round"/><path d="M34 4l8 6-10 2z" fill="#ffeb3b" stroke="#f9a825" stroke-width="1.5"/></svg></span> 階段があります。<br>本当に入りますか？（Enterで入る／Escで戻る）</p><div class="ctrl"><button type="button" class="btn-action" id="btnStairsYes">はい、入る</button><button type="button" class="btn-action" id="btnStairsNo">いいえ</button></div></div></div>
+<div class="stairs-modal" id="stairsModal" style="display:none"><div class="stairs-box"><p><span class="tile-ic" aria-hidden="true"><svg viewBox="0 0 48 48" focusable="false"><path d="M6 42h12V32h10V22h10V12h6" fill="none" stroke="#fff" stroke-width="5" stroke-linejoin="round"/><path d="M6 42h12V32h10V22h10V12h6" fill="none" stroke="#01579b" stroke-width="1.6" stroke-linejoin="round"/><path d="M34 4l8 6-10 2z" fill="#ffeb3b" stroke="#f9a825" stroke-width="1.5"/></svg></span> 階段があります。<br>本当に入りますか？（カーソルキーで選んでEnterで確定／Escで戻る）</p><div class="ctrl"><button type="button" class="btn-action" id="btnStairsYes">はい、入る</button><button type="button" class="btn-action" id="btnStairsNo">いいえ</button></div></div></div>
 <div class="stairs-modal" id="rewardModal" style="display:none"><div class="stairs-box reward-box" role="dialog" aria-modal="true" aria-labelledby="rewardTitle"><h3 id="rewardTitle">🎁 報酬を選ぼう</h3><p id="rewardLead"></p><div class="reward-list" id="rewardList"></div><button type="button" class="btn-action reward-skip" id="btnRewardSkip">選ばない（スキップ）</button></div></div>
 <div class="stairs-modal" id="routeModal" style="display:none"><div class="stairs-box reward-box" role="dialog" aria-modal="true" aria-labelledby="routeTitle"><h3 id="routeTitle">🗺 次の階のルートを選ぼう</h3><p id="routeLead"></p><div class="reward-list" id="routeList"></div></div></div>
 <div class="stairs-modal" id="upgradeModal" style="display:none"><div class="stairs-box reward-box" role="dialog" aria-modal="true" aria-labelledby="upgradeTitle"><h3 id="upgradeTitle">⬆ キャラ強化</h3><p id="upgradeLead"></p><div class="reward-list" id="upgradeList"></div><button type="button" class="btn-action reward-skip" id="btnUpgradeCancel">やめる</button></div></div>
@@ -151,7 +154,7 @@ html,body{overflow-x:hidden;max-width:100%}
 <h3>操作とルール</h3>
 <ul>
 <li><strong>移動</strong>：白枠で示される上下左右の隣のマスをタップすると1マス進みます。斜めには進めません。離れたマスは穴になり、二度と通れません。</li>
-<li><strong>キーボード（パソコン）</strong>：矢印キーまたはWASDで移動・攻撃できます。確認や選択のダイアログではEnterで進む・確定し（選択肢はTabで選んでEnter）、Escで戻る・閉じます。</li>
+<li><strong>キーボード（パソコン）</strong>：矢印キーまたはWASDで移動・攻撃できます。確認や選択のダイアログでは、カーソルキー（上下左右）で選択肢を選んでEnterで確定し、Escで戻る・閉じます。</li>
 <li><strong>攻撃</strong>：敵のマスはそのままでは通れません。赤く光る敵をタップすると、その場から攻撃します。敵は移動しませんが、倒しても倒しきれなくても反撃してきて、敵の攻撃力ぶん体力が減ります。</li>
 <li><strong>盾</strong>：盾を持っていると、反撃ダメージを1回だけ0にして盾を1つ消費します。盾マスを通ると補充されます。敵を殴る前に盾を拾う順序が大切です。</li>
 <li><strong>ドロップ</strong>：敵を倒すと、そのマスにコイン+10〜+30、剣+3前後、ハート+1〜+10のどれかが残ります（節目階は大きめ）。改めてタップして入ると拾えます。階段は基本的に最初から盤面に1つありますが、50階版の25階だけは敵を倒すと階段が現れます。</li>
@@ -451,7 +454,7 @@ function openCodex(){
   if(!got)d.style.opacity='.6';
   list.appendChild(d);
  });
- document.getElementById('codexModal').style.display='flex';
+ document.getElementById('codexModal').style.display='flex';activateModal('codexModal');
 }
 function closeCodex(){document.getElementById('codexModal').style.display='none';render();}
 /*キャラ熟練度: クリア回数・最高到達階・最高アセンションクリアと称号*/
@@ -503,7 +506,7 @@ function openMastery(){
  });
  const gotTitles=TITLE_DEFS.filter(td=>CHARACTERS.some(c=>td.test(charMastery(c.id)))).length;
  document.getElementById('masteryLead').textContent='称号 '+gotTitles+'/'+TITLE_DEFS.length+'種取得済み。称号と熟練度はキャラクターごとに記録されます。';
- document.getElementById('masteryModal').style.display='flex';
+ document.getElementById('masteryModal').style.display='flex';activateModal('masteryModal');
 }
 function closeMastery(){document.getElementById('masteryModal').style.display='none';render();}
 function recordMastery(isClear){
@@ -780,7 +783,7 @@ function tapCell(x,y){
  if(c.type==='enemy'&&c.special&&!attackable(x,y)){log('◆ '+SPECIALS[c.special].name+'：'+SPECIALS[c.special].desc+'（体力'+c.hp+'・攻撃'+c.atk+'）');render();return;}
  if(attackable(x,y)){attack(x,y);return;}
  if(!movable(x,y))return;
- if(c.type==='stairs'){pendingStairs={x,y};document.getElementById('stairsModal').style.display='flex';return;}
+ if(c.type==='stairs'){pendingStairs={x,y};document.getElementById('stairsModal').style.display='flex';activateModal('stairsModal');return;}
  moveTo(x,y);
 }
 function moveTo(x,y){
@@ -1113,7 +1116,7 @@ function openReward(clearedFloor){
  document.getElementById('rewardLead').textContent=clearedFloor+'階クリアの報酬です。1つ選んでください。';
  const list=document.getElementById('rewardList');list.innerHTML='';
  rewardItems.forEach((it,i)=>{const b=document.createElement('button');b.type='button';b.className='reward-item';b.innerHTML='<strong></strong><span></span>';setIconText(b.querySelector('strong'),it.name);setIconText(b.querySelector('span'),it.desc||'');b.addEventListener('click',()=>chooseReward(i));list.appendChild(b);});
- document.getElementById('rewardModal').style.display='flex';
+ document.getElementById('rewardModal').style.display='flex';activateModal('rewardModal');
  log('🎁 '+clearedFloor+'階クリア！ 報酬を1つ選ぼう。');
 }
 function closeReward(){inReward=false;rewardItems=[];floorRoute=null;document.getElementById('rewardModal').style.display='none';genFloor();render();}
@@ -1132,7 +1135,7 @@ function openRoute(clearedFloor){
  document.getElementById('routeLead').textContent=clearedFloor+'階クリア。'+floor+'階はどちらのルートにしますか？';
  const list=document.getElementById('routeList');list.innerHTML='';
  routeItems.forEach((it,i)=>{const b=document.createElement('button');b.type='button';b.className='reward-item';b.innerHTML='<strong></strong><span></span>';setIconText(b.querySelector('strong'),it.name);setIconText(b.querySelector('span'),it.desc);b.addEventListener('click',()=>chooseRoute(i));list.appendChild(b);});
- document.getElementById('routeModal').style.display='flex';
+ document.getElementById('routeModal').style.display='flex';activateModal('routeModal');
  log('🧭 次の階のルートを2択から選ぼう。');
 }
 function chooseRoute(i){const it=routeItems[i];if(!inRoute||!it)return;inRoute=false;routeItems=[];floorRoute=it.id==='normal'?null:it;document.getElementById('routeModal').style.display='none';log('🧭 ルート「'+it.name+'」を選んだ。');genFloor();render();}
@@ -1345,7 +1348,7 @@ function openUpgrade(c){
   mkBtn('🎒 初期レリック枠（ピック強化）','好きなレリックを1つ選んで、冒険の開始時に1階から持ち込めるようになります。あとから変更もできます。',()=>openStartRelicList(c,'upgrade'));
  if(!pd.firstReward)
   mkBtn('🎁 1階クリア報酬（ピック強化）','1階をクリアして階段を降りた時にも、報酬3択が出るようになります。',()=>chooseUpgrade('firstReward'));
- document.getElementById('upgradeModal').style.display='flex';
+ document.getElementById('upgradeModal').style.display='flex';activateModal('upgradeModal');
 }
 function openBanList(c){
  const pd=charPickData(c.id);
@@ -1366,7 +1369,7 @@ function openBanList(c){
  back.innerHTML='<strong>← 戻る</strong><span>強化の選択に戻ります。</span>';
  back.addEventListener('click',()=>openUpgrade(c));
  list.appendChild(back);
- document.getElementById('upgradeModal').style.display='flex';
+ document.getElementById('upgradeModal').style.display='flex';activateModal('upgradeModal');
 }
 function openStartRelicList(c,mode){
  const pd=charPickData(c.id);
@@ -1388,7 +1391,7 @@ function openStartRelicList(c,mode){
  back.innerHTML='<strong>← 戻る</strong><span>'+(mode==='change'?'閉じます。':'強化の選択に戻ります。')+'</span>';
  back.addEventListener('click',()=>mode==='change'?closeUpgrade():openUpgrade(c));
  list.appendChild(back);
- document.getElementById('upgradeModal').style.display='flex';
+ document.getElementById('upgradeModal').style.display='flex';activateModal('upgradeModal');
 }
 function setStartRelic(c,name){
  const pd=charPickData(c.id);
@@ -1467,7 +1470,7 @@ function openResetConfirm(c){
  b.innerHTML='<strong>🔄 リセットして選び直す（無料）</strong><span>強化内訳をすべて未選択に戻します。レベルとジェムは減りません。</span>';
  b.addEventListener('click',()=>resetUpgrade(c));
  list.appendChild(b);
- document.getElementById('upgradeModal').style.display='flex';
+ document.getElementById('upgradeModal').style.display='flex';activateModal('upgradeModal');
 }
 function resetUpgrade(c){
  const lv=charLevel(c.id);
@@ -1647,6 +1650,27 @@ document.getElementById('btnStairsNo').addEventListener('click',()=>{
  pendingStairs=null;log('階段には入らなかった。');render();
 });
 function modalOpen(id){const el=document.getElementById(id);return !!el&&el.style.display!=='none'&&el.style.display!=='';}
+/*モーダルのキーボード選択: 開いたら先頭の選択肢を選択状態にし、カーソルキーで移動、Enterで確定する*/
+function modalButtons(id){return [...document.querySelectorAll('#'+id+' button:not([disabled])')];}
+function selectModalBtn(btn){
+ if(!btn)return;
+ const box=btn.closest('.stairs-modal');
+ if(box)box.querySelectorAll('button.kb-sel').forEach(b=>b.classList.remove('kb-sel'));
+ btn.classList.add('kb-sel');
+ if(document.activeElement!==btn)btn.focus({preventScroll:true});
+ btn.scrollIntoView({block:'nearest'});
+}
+function activateModal(id){
+ const btns=modalButtons(id);
+ btns.forEach(b=>{
+  if(b.dataset.kbBound)return;
+  b.dataset.kbBound='1';
+  /*マウスでホバーした選択肢とキーボード選択をずらさない*/
+  b.addEventListener('mouseenter',()=>selectModalBtn(b));
+  b.addEventListener('focus',()=>selectModalBtn(b));
+ });
+ if(btns.length)selectModalBtn(btns[0]);
+}
 function clickBtn(el){if(el&&!el.disabled)el.click();}
 document.addEventListener('keydown',ev=>{
  if(ev.isComposing)return;
@@ -1655,11 +1679,22 @@ document.addEventListener('keydown',ev=>{
  /*開いているダイアログ（優先順）: 階段確認→報酬→ルート→強化→図鑑→称号*/
  const modals=[['stairsModal','btnStairsYes','btnStairsNo'],['rewardModal',null,'btnRewardSkip'],['routeModal',null,null],['upgradeModal',null,'btnUpgradeCancel'],['codexModal','btnCodexClose','btnCodexClose'],['masteryModal','btnMasteryClose','btnMasteryClose']];
  const open=modals.find(m=>modalOpen(m[0]));
+ if(open&&['ArrowUp','ArrowDown','ArrowLeft','ArrowRight'].includes(ev.key)){
+  ev.preventDefault();
+  const btns=modalButtons(open[0]);
+  if(btns.length){
+   const cur=btns.indexOf(document.activeElement);
+   const step=(ev.key==='ArrowDown'||ev.key==='ArrowRight')?1:-1;
+   const next=cur<0?(step>0?0:btns.length-1):(cur+step+btns.length)%btns.length;
+   selectModalBtn(btns[next]);
+  }
+  return;
+ }
  if(open&&(ev.key==='Enter'||ev.key==='Escape')){
   ev.preventDefault();
   if(ev.key==='Enter'){
    /*フォーカス中のボタンがあればそれを、なければ既定のボタン（選択肢は先頭）を確定する*/
-   const focused=(t&&t.tagName==='BUTTON'&&document.getElementById(open[0]).contains(t))?t:null;
+   const focused=(t&&t.tagName==='BUTTON'&&document.getElementById(open[0]).contains(t))?t:document.querySelector('#'+open[0]+' button.kb-sel:not([disabled])');
    const def=open[1]?document.getElementById(open[1]):document.querySelector('#'+open[0]+' .reward-item:not([disabled])');
    clickBtn(focused||def);
   }else if(open[2]){
