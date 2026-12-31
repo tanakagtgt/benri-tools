@@ -156,8 +156,8 @@ html,body{overflow-x:hidden;max-width:100%}
 <p>５×５ダンジョンは、5×5のマス目を1マスずつタップして進む一筆書きパズルローグライクです。盤面は最初から全部見えていて、各マスにはハート、剣、盾、コイン、階段、敵のどれかが置かれています。上下左右の隣のマスをタップすると1マス進み、離れたマスは穴になって二度と通れません。つまり一筆書きとは、通ったマスを再利用できない一本道を、1手ずつ作っていくことです。階段までの道を残しながら、できるだけ多くの強化マスを回収する経路設計が攻略の中心になります。階段マスをタップすると「本当に入りますか？」と確認が出て、「はい、入る」を選ぶと次の階へ進みます。隠れていた階段が現れた直後の押し間違いを防ぐためで、階段は最後に踏むのが基本です。ブラウザで無料で遊べて、アプリのインストールも登録も不要です。</p>
 <h3>操作とルール</h3>
 <ul>
-<li><strong>移動</strong>：白枠で示される上下左右の隣のマスをタップすると1マス進みます。斜めには進めません。離れたマスは穴になり、二度と通れません。</li>
-<li><strong>キーボード（パソコン）</strong>：矢印キーまたはWASDで移動・攻撃できます。確認や選択のダイアログとショップでは、カーソルキー（上下左右）またはWASDで選択肢・商品を選んでEnterで確定・選択し、Escで戻る・閉じます。</li>
+<li><strong>移動</strong>：白枠で示される上下左右の隣のマスをタップすると1マス進みます。斜めには進めません（レリック「斜行の足跡」を持っている間は、斜めのマスへの移動と斜めの敵への攻撃ができます）。離れたマスは穴になり、二度と通れません。</li>
+<li><strong>キーボード（パソコン）</strong>：矢印キーまたはWASDで移動・攻撃できます。「斜行の足跡」を持っている間は、Q・E・Z・Cとテンキー7・9・1・3で斜めに移動・攻撃できます。確認や選択のダイアログとショップでは、カーソルキー（上下左右）またはWASDで選択肢・商品を選んでEnterで確定・選択し、Escで戻る・閉じます。</li>
 <li><strong>攻撃</strong>：敵のマスはそのままでは通れません。赤く光る敵をタップすると、その場から攻撃します。敵は移動しませんが、倒しても倒しきれなくても反撃してきて、敵の攻撃力ぶん体力が減ります。</li>
 <li><strong>盾</strong>：盾を持っていると、反撃ダメージを1回だけ0にして盾を1つ消費します。盾マスを通ると補充されます。敵を殴る前に盾を拾う順序が大切です。</li>
 <li><strong>ドロップ</strong>：敵を倒すと、そのマスにコイン+10〜+30、剣+3前後、ハート+1〜+10のどれかが残ります（節目階は大きめ）。改めてタップして入ると拾えます。階段は基本的に最初から盤面に1つありますが、50階版の25階だけは敵を倒すと階段が現れます。</li>
@@ -175,12 +175,12 @@ html,body{overflow-x:hidden;max-width:100%}
 <p>黄色い◆が付いた敵は特殊な敵です。50階版では26階以降に出ます。タップ（攻撃できない位置では詳細表示）や長押しで能力を確認できます。倒すと体力が回復する敵、体力が多く硬い敵、反撃が強い敵、盾を壊してダメージを通す敵がいます。その分、ドロップは少し良くなります。</p>
 <p>キャラクターは全8種で、初期の旅人以外はジェム400個で解放できます。旅人は最大体力と攻撃+20%、守り手は盾を持っている間ダメージ1.5倍、剣客は25%で会心2倍、踊り手は移動後に左右の敵へ50%ダメージ、荒くれは床再構築で失った体力の50%分攻撃アップ、術師は攻撃した敵の周囲にも50%ダメージ、祈り手は30回行動ごとに最大体力3%回復と盾補充、覇者は敵を倒すたび最大体力と攻撃+1と、進め方が変わります。各キャラクターには専用マスもあり、各階に1つだけ出ます（詳しくは「マスの種類」）。キャラクターを選ぶと次の冒険から反映されます（1階ではその場で切り替わります）。選ぶとキャラ選択欄は自動で閉じてゲーム画面が見やすくなり、「キャラ選択」ボタンでいつでも開き直せます。</p>
 <h3>報酬3択</h3>
-<p>3階、10階、17階、24階、31階、38階をクリアして階段を降りると、報酬画面が開きます（45階クリア後はショップが優先されます。ピック強化「1階クリア報酬」を選んだキャラは、1階クリア時にも開きます）。悪ピック除外で選んだレリックは候補に出ません。全46種のレリック（うちターン発動系16種は、7ターンごと・31ターンごとに発動し、どのキャラクターでも入手できます）からランダムに3つ提示され、1つ選んで無料で取得できます。既に持っているレリックは候補に出ません。候補が足りない場合は回復・コイン・攻撃アップが代わりに並びます。「選ばない（スキップ）」で受け取らずに進むこともできます。</p>
+<p>3階、10階、17階、24階、31階、38階をクリアして階段を降りると、報酬画面が開きます（45階クリア後はショップが優先されます。ピック強化「1階クリア報酬」を選んだキャラは、1階クリア時にも開きます）。悪ピック除外で選んだレリックは候補に出ません。全50種のレリック（うちターン発動系12種は、7ターンごと・31ターンごとに発動し、どのキャラクターでも入手できます）からランダムに3つ提示され、1つ選んで無料で取得できます。既に持っているレリックは候補に出ません。候補が足りない場合は回復・コイン・攻撃アップが代わりに並びます。「選ばない（スキップ）」で受け取らずに進むこともできます。</p>
 <h3>ルート選択とアセンション</h3>
 <p>6階、11階、16階、21階、26階、36階、41階、46階をクリアして階段を降りると、次の階のタイプを2択で選べます（報酬3択と重なる31階クリア後は報酬が優先されます）。「敵多め・報酬多め」は敵が2体増える代わりにコインマスが5マスになり、「回復あり」はハートマスが増えて敵が1体減り、「コイン多め」はコインマスが5マス・盾マスが増えて敵が1体減り、「剣多め」は剣マスが増えます。体力やコインの残り具合で選ぶのがコツです。</p>
 <p>アセンションは、クリアするごとに解放される難易度段階です（最大10段階）。段階を1つ上げるごとに敵の体力が8%、反撃が6%上がります。チュートリアル・さっくり・じっくりのどれとでも組み合わせられ、到達段階はこの端末に保存されます。難易度ボタンの下の「−」「＋」で段階を下げて遊ぶこともできます。クリアすると次の段階が解放され、自動でその段階が選ばれます。</p>
 <h3>ショップと武器・レリック</h3>
-<p>ショップは5階、15階、25階、35階、45階のあとに開きます。商品はポーション、武器2種、レリック6種の計9点で、複数選んでまとめて買えます。ポーションはコイン20枚で、最大体力の50%回復します。武器の価格は5階後のショップでコイン30枚、15階後でコイン50枚と深い階ほど上がります。斧は攻撃ボーナスが高く使用60回、剣は攻撃+4・使用60回、槍は攻撃+5・使用60回・射程2で離れた敵からは反撃を受けず、弓は攻撃+4・使用20回・射程3でダメージ約90%です（数値は5階後のショップ）。使い切ると壊れてボーナスが消えます。レリックは全46種で価格はコイン50・70・100枚、持っているだけで効くお守りです。うちターン発動系16種は、7ターンごと・31ターンごとに発動し、どのキャラクターでも入手できます（例えば7ターンごとにコイン+5の「旅人の方位磁石」、31ターンごとに攻撃+3の「鬼の金棒」）。複数持てば、それぞれ独立にターンが進みます。移動と攻撃が1ターンで、持っているレリックをタップすると次の発動までの残りターンも確認できます。持っているレリックは名前だけが並び、マウスを乗せる／タップすると、UI用語図鑑のツールチップのような吹き出しで効果を確認できます（ピック強化中のレリックは強化後の数値で表示されます）。後半に買ったレリックも同じように確認できます。盾の上限が2増えるものが3種あり（守護の十字架は反撃を防いだ時50%で盾が減らず、騎士の手袋は攻撃力が（1＋盾の数×0.6）倍になり、盾の背負い袋は床再構築のたび盾が2つ補充されます）、二回攻撃、移動後の周囲攻撃、床再構築時の攻撃上昇、撃破時回復、会心、ドロップ強化、反撃を返す棘の鎧・鏡の盾、倒すたび攻撃が上がる連撃の証、コインで最大体力が増える黄金の心臓、1回だけ復活する不死鳥の羽、ショップが安くなる欲張り袋などがあり、買う前に効果が表示されます。ジェム稼ぎレリックも3種あります（いずれもコイン100枚・1個まで、階をクリアするごとにジェム+1個で、冒険終了時にまとめて加算されます）。「ジェムの原石」は所持中、最大体力と攻撃が10%下がります。「破砕のジェム核」は入手時に他のレリックがランダムで2つ破壊され、他のレリックが2つ未満では入手できません（初期レリックでは選べません）。「賭博師のジェム」は、冒険クリアで今回のジェム獲得（到達階・クリア・成果ボーナス・アセンション分とジェム稼ぎレリック分の合計）が2倍になり、失敗すると今回得るはずだったジェムの1.5倍（端数切り上げ）がジェム残高から引かれます（残高0未満にはなりません）。ショップには毎回ランダムに6種並び、上限まで持っているものは出ません。コインが余ったら、ショップの「強化・入れ替え」で攻撃強化・体力強化・盾補充を繰り返し買ったり、レリックの並びを入れ替えたりできます（使うたびに少しずつ値上がりします）。キャラクターはジェムで強化もでき、1レベルごとに「ステータス強化（最大体力+4・攻撃+2）」か「ピック強化」を選べます（最大Lv10、費用はどちらも同じでジェム150個から段階的に上がり、Lv5→6は1000個、Lv9→10は2000個です）。ピック強化は4系統あります。悪ピック除外は、ショップと報酬3択で出なくなるレリックを1種選べるもので、最大8種まで除外できます（そのキャラでのみ有効）。レリック強化はキャラ適性のレリックの効果を強くします（旅人は商人の天秤がコイン+100%、守り手は鏡の盾が反撃の150%返し、剣客は急所突きの針が30%、踊り手は旋風の扇が攻撃力の50%、荒くれは棘の鎧が75%返し、術師は双影の鏡が40%、祈り手は血吸いの短剣が最大体力の5%回復、覇者は連撃の証が倒すたび攻撃+2）。初期レリック枠は、好きなレリックを1つ選んで1階から持ち込めるようになります（キャラ選択欄の「初期レリック変更」から無料で変更できます）。1階クリア報酬は、1階をクリアした時にも報酬3択が出るようになります。旧ピックを選んでいた分は、キャラ選択欄の「強化の選び直し」から無料で選び直せます（ステータス強化の回数はそのまま残ります）。キャラ選択欄の「強化をリセット（無料）」を押すと、レベルとジェムを減らさずに、そのキャラの強化内訳（ステータス強化・悪ピック除外・レリック強化・初期レリック枠・1階クリア報酬）をすべて未選択に戻し、レベル分の回数を無料で選び直せます。冒険中にリセットした場合は今の冒険には影響せず、選び直した内容は次の冒険から反映されます。一度入手したレリックは全46種のレリック図鑑に記録され（キャラ選択欄の「レリック図鑑」ボタンで確認でき、未入手は「？？？」と表示されます）、10種集めるごとにジェム獲得が1%増えます（最大+4%）。キャラクターごとにクリア回数・最高到達階・最高アセンションクリアが熟練度として記録され、初クリアで称号「見習い」、5回クリアで「一人前」、10回クリアで「熟練」、アセンション段階5クリアで「達人」、段階10クリアで「伝説」が付きます。称号と熟練度は、キャラ選択欄の「🏆 称号・熟練度」ボタンからレリック図鑑と同じ一覧で確認できます（未取得の称号は薄く表示されます）。ジェムは冒険が終わるたび、到達階×2個に、クリア時は難易度ボーナス（チュートリアル30個・さっくり100個・じっくり200個）と、成果ボーナスを加えてもらえます。成果ボーナスは、冒険中に稼いだコイン総額（開始時の所持分は含みません）の1%と、冒険終了時点の攻撃力の1%と、最大体力の1%と、冒険中に取得した盾の総数の10%を合算して切り捨てた分です（合計が1未満でも最低1個）。アセンション1段階ごとに+10%の補正は、到達・クリア分と成果ボーナスの合計にかかります（ジェム稼ぎレリック分にはかかりません）。終了時のログに内訳が出ます。コインは冒険が終わると消えるので、ショップで使い切るのがコツです。5階・10階・15階などの節目階は盾マスが多い盾テーマで、強い敵も出ます。攻撃力は伸びやすい一方、体力回復と盾の回し方が生存を決めます。難易度はチュートリアル10階、さっくり30階、じっくり50階から選べます。体力が0になると倒れて最初からです。最高到達階とジェムはこの端末のブラウザに保存されます。</p>
+<p>ショップは5階、15階、25階、35階、45階のあとに開きます。商品はポーション、武器2種、レリック6種の計9点で、複数選んでまとめて買えます。ポーションはコイン20枚で、最大体力の50%回復します。武器の価格は5階後のショップでコイン30枚、15階後でコイン50枚と深い階ほど上がります。斧は攻撃ボーナスが高く使用60回、剣は攻撃+4・使用60回、槍は攻撃+5・使用60回・射程2で離れた敵からは反撃を受けず、弓は攻撃+4・使用20回・射程3でダメージ約90%です（数値は5階後のショップ）。使い切ると壊れてボーナスが消えます。レリックは全50種で価格はコイン50・70・100枚、持っているだけで効くお守りです。うちターン発動系12種は、7ターンごと・31ターンごとに発動し、どのキャラクターでも入手できます（例えば7ターンごとにコイン+5の「旅人の方位磁石」、31ターンごとに盾を上限まで補充する「不落の城壁」）。複数持てば、それぞれ独立にターンが進みます。移動と攻撃が1ターンで、持っているレリックをタップすると次の発動までの残りターンも確認できます。持っているレリックは名前だけが並び、マウスを乗せる／タップすると、UI用語図鑑のツールチップのような吹き出しで効果を確認できます（ピック強化中のレリックは強化後の数値で表示されます）。後半に買ったレリックも同じように確認できます。盾の上限が2増えるものが3種あり（守護の十字架は反撃を防いだ時50%で盾が減らず、騎士の手袋は攻撃力が（1＋盾の数×0.6）倍になり、盾の背負い袋は床再構築のたび盾が2つ補充されます）、二回攻撃、移動後の周囲攻撃、床再構築時の攻撃上昇、撃破時回復、会心、ドロップ強化、反撃を返す棘の鎧・鏡の盾、倒すたび攻撃が上がる連撃の証、コインで最大体力が増える黄金の心臓、1回だけ復活する不死鳥の羽、ショップが安くなる欲張り袋などがあり、買う前に効果が表示されます。階段を降りるたび成長する命の聖杯、所持コイン×0.2の分だけ最大体力が増える黄金の心臓と攻撃が増える黄金の剣、剣・ハートマスの効果を上げる覇王の指輪・帝王の玉璽、レリックのダメージが1.5倍になる星読みの盤、最大体力-10%で攻撃+10%の鬼の金棒、斜め移動・攻撃ができる斜行の足跡、追撃系の双刃の鋏・半月の鏡もあります。ジェム稼ぎレリックも3種あります（いずれもコイン100枚・1個まで、階をクリアするごとにジェム+1個で、冒険終了時にまとめて加算されます）。「ジェムの原石」は所持中、最大体力と攻撃が10%下がります。「破砕のジェム核」は入手時に他のレリックがランダムで2つ破壊され、他のレリックが2つ未満では入手できません（初期レリックでは選べません）。「賭博師のジェム」は、冒険クリアで今回のジェム獲得（到達階・クリア・成果ボーナス・アセンション分とジェム稼ぎレリック分の合計）が2倍になり、失敗すると今回得るはずだったジェムの1.5倍（端数切り上げ）がジェム残高から引かれます（残高0未満にはなりません）。ショップには毎回ランダムに6種並び、上限まで持っているものは出ません。コインが余ったら、ショップの「強化・入れ替え」で攻撃強化・体力強化・盾補充を繰り返し買ったり、レリックの並びを入れ替えたりできます（使うたびに少しずつ値上がりします）。キャラクターはジェムで強化もでき、1レベルごとに「ステータス強化（最大体力+4・攻撃+2）」か「ピック強化」を選べます（最大Lv10、費用はどちらも同じでジェム150個から段階的に上がり、Lv5→6は1000個、Lv9→10は2000個です）。ピック強化は4系統あります。悪ピック除外は、ショップと報酬3択で出なくなるレリックを1種選べるもので、最大8種まで除外できます（そのキャラでのみ有効）。レリック強化はキャラ適性のレリックの効果を強くします（旅人は商人の天秤がコイン+100%、守り手は鏡の盾が反撃の150%返し、剣客は急所突きの針が30%、踊り手は旋風の扇が攻撃力の50%、荒くれは棘の鎧が75%返し、術師は双影の鏡が40%、祈り手は血吸いの短剣が最大体力の5%回復、覇者は連撃の証が倒すたび攻撃+2）。初期レリック枠は、好きなレリックを1つ選んで1階から持ち込めるようになります（キャラ選択欄の「初期レリック変更」から無料で変更できます）。1階クリア報酬は、1階をクリアした時にも報酬3択が出るようになります。旧ピックを選んでいた分は、キャラ選択欄の「強化の選び直し」から無料で選び直せます（ステータス強化の回数はそのまま残ります）。キャラ選択欄の「強化をリセット（無料）」を押すと、レベルとジェムを減らさずに、そのキャラの強化内訳（ステータス強化・悪ピック除外・レリック強化・初期レリック枠・1階クリア報酬）をすべて未選択に戻し、レベル分の回数を無料で選び直せます。冒険中にリセットした場合は今の冒険には影響せず、選び直した内容は次の冒険から反映されます。一度入手したレリックは全50種のレリック図鑑に記録され（キャラ選択欄の「レリック図鑑」ボタンで確認でき、未入手は「？？？」と表示されます）、10種集めるごとにジェム獲得が1%増えます（最大+4%）。キャラクターごとにクリア回数・最高到達階・最高アセンションクリアが熟練度として記録され、初クリアで称号「見習い」、5回クリアで「一人前」、10回クリアで「熟練」、アセンション段階5クリアで「達人」、段階10クリアで「伝説」が付きます。称号と熟練度は、キャラ選択欄の「🏆 称号・熟練度」ボタンからレリック図鑑と同じ一覧で確認できます（未取得の称号は薄く表示されます）。ジェムは冒険が終わるたび、到達階×2個に、クリア時は難易度ボーナス（チュートリアル30個・さっくり100個・じっくり200個）と、成果ボーナスを加えてもらえます。成果ボーナスは、冒険中に稼いだコイン総額（開始時の所持分は含みません）の1%と、冒険終了時点の攻撃力の1%と、最大体力の1%と、冒険中に取得した盾の総数の10%を合算して切り捨てた分です（合計が1未満でも最低1個）。アセンション1段階ごとに+10%の補正は、到達・クリア分と成果ボーナスの合計にかかります（ジェム稼ぎレリック分にはかかりません）。終了時のログに内訳が出ます。コインは冒険が終わると消えるので、ショップで使い切るのがコツです。5階・10階・15階などの節目階は盾マスが多い盾テーマで、強い敵も出ます。攻撃力は伸びやすい一方、体力回復と盾の回し方が生存を決めます。難易度はチュートリアル10階、さっくり30階、じっくり50階から選べます。体力が0になると倒れて最初からです。最高到達階とジェムはこの端末のブラウザに保存されます。</p>
 <h3>よくある質問</h3>
 <p><strong>Q. 敵を倒さずに階段を踏んでもいいですか？</strong><br>踏めます。ただしドロップと成長を逃すので、体力と盾に余裕があるときは倒す方が得です。</p>
 <p><strong>Q. 全部のマスを回収できません。</strong><br>盤面の形によっては全マス回収が不可能な階もあります。どの領域を捨てるか選ぶのもこのゲームの駆け引きです。</p>
@@ -271,7 +271,7 @@ const CHAR_RELIC_UP={
 };
 const BAN_MAX=8;
 /*旧レリック名→新名（保存済みの除外・初期レリックを引き継ぐ）*/
-const RELIC_RENAME={'❤ 命のレリック':'❤ 命の聖杯','💗 回復のレリック':'💗 慈愛の首飾り','🪙 商人のレリック':'🪙 商人の天秤','⚔ 守りのレリック':'⚔ 守りの紋章','🛡 鉄壁のレリック':'🛡 鉄壁の兜','🔄 巻き戻しのレリック':'🔄 時戻しの砂時計','🪞 二撃のレリック':'🪞 双影の鏡','🌀 旋風のレリック':'🌀 旋風の扇','🔥 再起のレリック':'🔥 不屈の火種','🩸 吸命のレリック':'🩸 血吸いの短剣','💥 会心のレリック':'💥 急所突きの針','🗡 研磨のレリック':'🗡 名刀の鞘','🛡 盾鍛冶のレリック':'🛡 盾鍛冶の金床','🎁 幸運のレリック':'🎁 福の小槌','🧪 薬師のレリック':'🧪 薬師の秘薬','🧰 匠のレリック':'🧰 匠の油差し','🌅 初撃のレリック':'🌅 暁の剣','🪜 祝福のレリック':'🪜 巡礼者の鈴','✚ 守護盾のレリック':'✚ 守護の十字架','🧤 盾手袋のレリック':'🧤 騎士の手袋','🛡 盾袋のレリック':'🛡 盾の背負い袋'};
+const RELIC_RENAME={'❤ 命のレリック':'❤ 命の聖杯','💗 回復のレリック':'💗 慈愛の首飾り','🪙 商人のレリック':'🪙 商人の天秤','⚔ 守りのレリック':'⚔ 守りの紋章','🛡 鉄壁のレリック':'🛡 鉄壁の兜','🔄 巻き戻しのレリック':'🔄 時戻しの砂時計','🪞 二撃のレリック':'🪞 双影の鏡','🌀 旋風のレリック':'🌀 旋風の扇','🔥 再起のレリック':'🔥 不屈の火種','🩸 吸命のレリック':'🩸 血吸いの短剣','💥 会心のレリック':'💥 急所突きの針','🗡 研磨のレリック':'🗡 名刀の鞘','🛡 盾鍛冶のレリック':'🛡 盾鍛冶の金床','🎁 幸運のレリック':'🎁 福の小槌','🧪 薬師のレリック':'🧪 薬師の秘薬','🧰 匠のレリック':'🧰 匠の油差し','🌅 初撃のレリック':'🌅 暁の剣','🪜 祝福のレリック':'🪜 巡礼者の鈴','✚ 守護盾のレリック':'✚ 守護の十字架','🧤 盾手袋のレリック':'🧤 騎士の手袋','🛡 盾袋のレリック':'🛡 盾の背負い袋','🥁 怒りの太鼓':'🥁 怒りの雷太鼓'};
 function migrateRelicName(n){return RELIC_RENAME[n]||n;}
 function charPickAll(){try{return JSON.parse(localStorage.getItem(PICK_KEY)||'{}');}catch(e){return {};}}
 /*強化の内訳 v2。旧セーブ（レベルだけ／旧ピック）は、ステータス回数を残し旧ピック分を選び直し(pending)にする*/
@@ -296,24 +296,20 @@ function pickSummary(c,pd){
  return parts.join('　');
 }
 
-/*ターン発動系レリック: 16種すべて独立した共通レリック（どのキャラでも入手可、デメリットなし）*/
+/*ターン発動系レリック: 12種すべて独立した共通レリック（どのキャラでも入手可、デメリットなし）*/
 const TURN_RELICS=[
  {id:'turnCompass',interval:7,price:70,name:'🧭 旅人の方位磁石',desc:'7ターンごとにコイン+5。'},
  {id:'turnBell',interval:7,price:70,name:'🔔 城門の鐘',desc:'7ターンごとに盾1つ補充（満タンなら最大体力+1）。'},
  {id:'turnSheath',interval:7,price:70,name:'🗡 居合の鞘',desc:'7ターンごとに、次の攻撃が会心確定（ダメージ2倍）。'},
  {id:'turnSuzume',interval:7,price:70,name:'🎐 拍子の鈴',desc:'7ターンごとに、上下左右の敵に攻撃力30%ダメージ。'},
- {id:'turnDrum',interval:7,price:70,name:'🥁 怒りの太鼓',desc:'7ターンごとに攻撃+1（その階だけ、最大+3）。'},
- {id:'turnStar',interval:7,price:70,name:'🌟 星読みの盤',desc:'7ターンごとに、周囲8マスの敵に攻撃力25%ダメージ。'},
+ {id:'turnDrum',interval:7,price:70,name:'🥁 怒りの雷太鼓',desc:'7ターンごとに、ランダムな敵1体に攻撃力25%ダメージ。'},
  {id:'turnBeads',interval:7,price:70,name:'📿 祈りの数珠',desc:'7ターンごとに最大体力3%回復。'},
- {id:'turnRing',interval:7,price:70,name:'💍 覇王の指輪',desc:'7ターンごとに最大体力+1。'},
  {id:'turnGoldenCompass',interval:31,price:100,name:'🌐 黄金の羅針盤',desc:'31ターンごとにコイン+30。'},
- {id:'turnCastle',interval:31,price:100,name:'🏯 不落の城壁',desc:'31ターンごとに盾を上限まで補充し、最大体力+2。'},
+ {id:'turnCastle',interval:31,price:100,name:'🏯 不落の城壁',desc:'31ターンごとに盾を上限まで補充します。'},
  {id:'turnFlash',interval:31,price:100,name:'⚡ 一閃の太刀',desc:'31ターンごとに、次の攻撃が3倍。'},
  {id:'turnFan',interval:31,price:100,name:'🪭 千手の舞扇',desc:'31ターンごとに、盤面の敵全員に攻撃力50%ダメージ。'},
- {id:'turnClub',interval:31,price:100,name:'👹 鬼の金棒',desc:'31ターンごとに攻撃+3（その冒険の間）。'},
  {id:'turnOrb',interval:31,price:100,name:'🔭 天文の宝珠',desc:'31ターンごとに、盤面の敵全員に攻撃力40%ダメージとコイン+10。'},
- {id:'turnGrail',interval:31,price:100,name:'🏆 聖者の聖杯',desc:'31ターンごとに最大体力15%回復と盾1つ補充。'},
- {id:'turnSeal',interval:31,price:100,name:'🪙 帝王の玉璽',desc:'31ターンごとに最大体力+3・攻撃+1。'}
+ {id:'turnGrail',interval:31,price:100,name:'🏆 聖者の聖杯',desc:'31ターンごとに最大体力15%回復します。'}
 ];
 function turnRelicById(id){return TURN_RELICS.find(t=>t.id===id)||null;}
 function turnRelicByName(name){return TURN_RELICS.find(t=>t.name===name)||null;}
@@ -326,7 +322,7 @@ const GEM_RELICS=[
 function gemRelicByName(name){return GEM_RELICS.find(t=>t.name===name)||null;}
 function gemRelicEarnedTotal(){if(!player||!player.gemRelicEarned)return 0;return GEM_RELICS.reduce((a,t)=>a+(player.gemRelicEarned[t.id]||0),0);}
 function otherRelicNames(){return player.relicNames.filter(n=>!n.includes('の心得')&&n!=='💠 破砕のジェム核');}
-const RELIC_KEY_BY_NAME={'💗 慈愛の首飾り':'heart','🪙 商人の天秤':'coin','⚔ 守りの紋章':'shieldAtk','🛡 鉄壁の兜':'guard','🔄 時戻しの砂時計':'refresh','🪞 双影の鏡':'double','🌀 旋風の扇':'surround','🔥 不屈の火種':'refreshAtk','🩸 血吸いの短剣':'killHeal','💥 急所突きの針':'crit','🗡 名刀の鞘':'swordBoost','🛡 盾鍛冶の金床':'shieldBoost','🎁 福の小槌':'dropBoost','🧪 薬師の秘薬':'potionBoost','🧰 匠の油差し':'weaponKeep','🌅 暁の剣':'firstStrike','🪜 巡礼者の鈴':'stairsBonus','✚ 守護の十字架':'shieldCross','🧤 騎士の手袋':'shieldGlove','🛡 盾の背負い袋':'shieldBag','🌵 棘の鎧':'thorns','⛓ 連撃の証':'combo','💛 黄金の心臓':'goldenHeart','🪶 不死鳥の羽':'phoenix','🛡 鏡の盾':'mirrorShield','👛 欲張り袋':'greedBag'};
+const RELIC_KEY_BY_NAME={'❤ 命の聖杯':'lifeGrail','💍 覇王の指輪':'turnRing','🌟 星読みの盤':'turnStar','👹 鬼の金棒':'turnClub','🪙 帝王の玉璽':'turnSeal','🗡 黄金の剣':'coinAtk','👣 斜行の足跡':'diagMove','✂ 双刃の鋏':'twinStrike','🌗 半月の鏡':'halfMoon','💗 慈愛の首飾り':'heart','🪙 商人の天秤':'coin','⚔ 守りの紋章':'shieldAtk','🛡 鉄壁の兜':'guard','🔄 時戻しの砂時計':'refresh','🪞 双影の鏡':'double','🌀 旋風の扇':'surround','🔥 不屈の火種':'refreshAtk','🩸 血吸いの短剣':'killHeal','💥 急所突きの針':'crit','🗡 名刀の鞘':'swordBoost','🛡 盾鍛冶の金床':'shieldBoost','🎁 福の小槌':'dropBoost','🧪 薬師の秘薬':'potionBoost','🧰 匠の油差し':'weaponKeep','🌅 暁の剣':'firstStrike','🪜 巡礼者の鈴':'stairsBonus','✚ 守護の十字架':'shieldCross','🧤 騎士の手袋':'shieldGlove','🛡 盾の背負い袋':'shieldBag','🌵 棘の鎧':'thorns','⛓ 連撃の証':'combo','💛 黄金の心臓':'goldenHeart','🪶 不死鳥の羽':'phoenix','🛡 鏡の盾':'mirrorShield','👛 欲張り袋':'greedBag'};
 TURN_RELICS.forEach(t=>{RELIC_KEY_BY_NAME[t.name]=t.id;});
 GEM_RELICS.forEach(t=>{RELIC_KEY_BY_NAME[t.name]=t.id;});
 function destroyRelic(name){
@@ -334,9 +330,10 @@ function destroyRelic(name){
  if(i>=0)player.relicNames.splice(i,1);
  const key=RELIC_KEY_BY_NAME[name];
  if(key&&player.relics[key]>0)player.relics[key]--;
- if(key==='shieldCross'||key==='shieldGlove'||key==='shieldBag'){player.shieldMax=Math.max(1,player.shieldMax-2);if(player.shield>player.shieldMax)player.shield=player.shieldMax;}
+ if(key==='shieldCross'||key==='shieldGlove'||key==='shieldBag'||key==='shieldAtk'){player.shieldMax=Math.max(1,player.shieldMax-2);if(player.shield>player.shieldMax)player.shield=player.shieldMax;}
  if(key==='goldenHeart')syncGolden();
  if(key==='gemOre'&&player.gemOreMaxhpPenalty){player.maxhp+=player.gemOreMaxhpPenalty;player.gemOreMaxhpPenalty=0;}
+ if(key==='turnClub'&&player.clubMaxhpPenalty){player.maxhp+=player.clubMaxhpPenalty;player.clubMaxhpPenalty=0;}
  if(player.turnCounters&&key&&player.turnCounters[key]!=null)delete player.turnCounters[key];
 }
 function acquireGemOre(){
@@ -365,22 +362,30 @@ function acquireGamblerGem(){
  player.relics.gamblerGem++;
  log('🎲 賭博師のジェムを手に入れた。階クリアごとにジェム+1個。クリアで今回のジェム2倍、失敗で1.5倍を失う。');
 }
-/*除外・初期レリック一覧用: 全46種（通常27種＋ターン発動系16種＋ジェム稼ぎ3種）*/
+function acquireClub(){
+ player.relics.turnClub++;
+ const pen=Math.max(1,Math.ceil(player.maxhp*0.1));
+ player.clubMaxhpPenalty=pen;
+ player.maxhp=Math.max(1,player.maxhp-pen);
+ if(player.hp>player.maxhp)player.hp=player.maxhp;
+ log('👹 鬼の金棒を手に入れた。最大体力が'+pen+'下がり、攻撃が10%上がる。（最大体力 '+player.maxhp+'・攻撃 '+effAtk()+'）');
+}
+/*除外・初期レリック一覧用: 全50種（通常35種＋ターン発動系12種＋ジェム稼ぎ3種）*/
 function allRelicEntries(c){
  const up=c?CHAR_RELIC_UP[c.id]:null;
  const boosted=!!(c&&up&&charPickData(c.id).relicUp);
  return Object.entries(RELIC_DESC).map(([name,desc])=>[name,(boosted&&up.relic===name)?up.boostedDesc:desc]);
 }
 const RELIC_DESC={
-'❤ 命の聖杯':'最大体力と体力が、買った時点の最大体力の10%（最低10）増えます。',
+'❤ 命の聖杯':'階段を降りるたび、最大体力と体力が10%（最低10）増えます（重ねがけ可、所持数分）。',
 '💗 慈愛の首飾り':'ハートマスの効果が50%増えます（重ねがけ可）。',
 '🪙 商人の天秤':'コインマスと敵ドロップのコインが50%増えます（重ねがけ可）。',
-'⚔ 守りの紋章':'盾を持っている間、攻撃力が上がります（重ねがけ可）。',
+'⚔ 守りの紋章':'盾の上限が2増えて、盾も2つ補充されます。盾を持っている間、攻撃力が上がります（重ねがけ可、盾上限も所持数分増えます）。',
 '🛡 鉄壁の兜':'盾なしで受ける反撃ダメージが2減ります（最低1、重ねがけ可）。',
 '🔄 時戻しの砂時計':'床再構築の体力コストが半分になります。',
 '🪞 双影の鏡':'攻撃時、25%の確率で60%の追撃をします（重ねがけで最大50%、上限2個）。',
 '🌀 旋風の扇':'移動後、上下左右の敵に攻撃力30%のダメージを与えます（重ねがけ可、上限2個）。',
-'🔥 不屈の火種':'床を再構築するたび、攻撃力が2上がります（重ねがけ可、上限3個）。',
+'🔥 不屈の火種':'床を再構築するたび、攻撃力が永続で1%上がります（複利、重ねがけ可、上限3個で所持数分）。',
 '🩸 血吸いの短剣':'敵を倒すたび、最大体力の3%回復します（重ねがけ可、上限3個）。',
 '💥 急所突きの針':'攻撃時、20%の確率でダメージが1.5倍になります（重ねがけで最大40%、上限2個）。',
 '🗡 名刀の鞘':'剣マスの攻撃上昇が50%増えます（重ねがけ可、上限2個）。',
@@ -395,7 +400,7 @@ const RELIC_DESC={
 '🛡 盾の背負い袋':'盾の上限が2増えて、盾も2つ補充されます。床を再構築するたび、盾が2つ補充されます（上限まで）。',
 '🌵 棘の鎧':'反撃でダメージを受けた時、その50%を敵に返します（重ねがけで最大100%、上限2個）。',
 '⛓ 連撃の証':'同じ階で敵を倒すたび、その階の間だけ攻撃力が1上がります。階が変わると戻ります。',
-'💛 黄金の心臓':'所持コイン100枚ごとに最大体力が5増えます。コインが減るとその分戻ります。',
+'💛 黄金の心臓':'所持コイン×0.2（切り捨て）の数値分、最大体力が増えます。コインが減るとその分戻ります。',
 '🪶 不死鳥の羽':'体力が0になった時、1回だけ最大体力の30%で復活します（使い切り）。',
 '🛡 鏡の盾':'盾で反撃を防いだ時、敵に反撃ダメージ分を返します。',
 '👛 欲張り袋':'ショップの商品価格（コイン）が20%下がります。',
@@ -403,23 +408,27 @@ const RELIC_DESC={
 '🔔 城門の鐘':'7ターンごとに盾1つ補充（満タンなら最大体力+1）。',
 '🗡 居合の鞘':'7ターンごとに、次の攻撃が会心確定（ダメージ2倍）。',
 '🎐 拍子の鈴':'7ターンごとに、上下左右の敵に攻撃力30%ダメージ。',
-'🥁 怒りの太鼓':'7ターンごとに攻撃+1（その階だけ、最大+3）。',
-'🌟 星読みの盤':'7ターンごとに、周囲8マスの敵に攻撃力25%ダメージ。',
+'🥁 怒りの雷太鼓':'7ターンごとに、ランダムな敵1体に攻撃力25%ダメージ。',
+'🌟 星読みの盤':'所持中、レリックで与えるダメージ（周囲・全体攻撃、反射、追撃など）が1.5倍になります。',
 '📿 祈りの数珠':'7ターンごとに最大体力3%回復。',
-'💍 覇王の指輪':'7ターンごとに最大体力+1。',
+'💍 覇王の指輪':'所持中、剣マスの攻撃上昇+1、ハートマスの効果+3。',
 '🌐 黄金の羅針盤':'31ターンごとにコイン+30。',
-'🏯 不落の城壁':'31ターンごとに盾を上限まで補充し、最大体力+2。',
+'🏯 不落の城壁':'31ターンごとに盾を上限まで補充します。',
 '⚡ 一閃の太刀':'31ターンごとに、次の攻撃が3倍。',
 '🪭 千手の舞扇':'31ターンごとに、盤面の敵全員に攻撃力50%ダメージ。',
-'👹 鬼の金棒':'31ターンごとに攻撃+3（その冒険の間）。',
+'👹 鬼の金棒':'所持中、最大体力が10%下がり、攻撃力が10%上がります。',
 '🔭 天文の宝珠':'31ターンごとに、盤面の敵全員に攻撃力40%ダメージとコイン+10。',
-'🏆 聖者の聖杯':'31ターンごとに最大体力15%回復と盾1つ補充。',
-'🪙 帝王の玉璽':'31ターンごとに最大体力+3・攻撃+1。',
+'🏆 聖者の聖杯':'31ターンごとに最大体力15%回復します。',
+'🪙 帝王の玉璽':'所持中、剣マスの攻撃上昇+3、ハートマスの効果+9。',
+'🗡 黄金の剣':'所持コイン×0.2（切り捨て）の数値分、攻撃力が増えます。コインが減るとその分戻ります。',
+'👣 斜行の足跡':'斜めのマスへ移動でき、斜めの敵も攻撃できます（パソコンはQ・E・Z・Cとテンキー7・9・1・3）。敵の反撃や周囲ダメージの範囲は上下左右のままです。',
+'✂ 双刃の鋏':'攻撃時、25%の確率で攻撃力15%の追撃を2回します。',
+'🌗 半月の鏡':'攻撃力が半減しますが、攻撃のたび攻撃力60%の追撃が必ず発生します。',
 '💎 ジェムの原石':'階をクリアするごとにジェム+1個（冒険終了時に加算）。所持中は最大体力と攻撃が10%下がります。',
 '💠 破砕のジェム核':'階をクリアするごとにジェム+1個（冒険終了時に加算）。入手時に他のレリックがランダムで2つ破壊されます（他のレリックが2つ未満では入手できません。初期レリックでは選べません）。',
 '🎲 賭博師のジェム':'階をクリアするごとにジェム+1個（冒険終了時に加算）。冒険クリアで今回のジェム獲得（到達・クリア・成果ボーナス・アセンション分とジェム稼ぎ分）が2倍、失敗すると今回得るはずだったジェムの1.5倍が残高から引かれます（残高0未満にはなりません）。'};
 
-/*レリック図鑑: 一度入手したレリック（全46種）を記録。10種集めるごとにジェム獲得+1%（最大+4%）*/
+/*レリック図鑑: 一度入手したレリック（全50種）を記録。10種集めるごとにジェム獲得+1%（最大+4%）*/
 function codexSet(){
  let arr=[];
  try{arr=JSON.parse(localStorage.getItem(CODEX_KEY)||'[]');}catch(e){arr=[];}
@@ -557,10 +566,11 @@ function log(msg){logs.push(msg);if(logs.length>4)logs.shift();}
 /*冒険中の成果記録: 稼いだコイン総額（開始時所持分は含めない）と取得した盾の総数。冒険終了時のジェム加算に使う*/
 function gainCoins(n){if(n>0){player.coins+=n;player.coinsEarned=(player.coinsEarned||0)+n;}}
 function gainShield(n){const before=player.shield;player.shield=Math.min(player.shieldMax,player.shield+n);const got=player.shield-before;if(got>0)player.shieldsGained=(player.shieldsGained||0)+got;return got;}
-function effAtk(){let a=player.atk+(player.turnAtkBonus||0)+player.weapon.bonus+(player.relics.shieldAtk&&player.shield>0?Math.max(3,Math.round(player.atk*0.1))*player.relics.shieldAtk:0)+(player.relics.combo?killsThisFloor*(upIs('combo')?2:1):0);if(player.relics.shieldGlove)a=Math.round(a*(1+0.6*player.shield));if(player.relics.gemOre)a=Math.max(1,Math.floor(a*0.9));return Math.max(1,a);}
+function relicDmgMult(){return player&&player.relics&&player.relics.turnStar?1.5:1;}
+function effAtk(){let a=player.atk+(player.turnAtkBonus||0)+player.weapon.bonus+(player.relics.coinAtk?Math.floor(player.coins*0.2):0)+(player.relics.shieldAtk&&player.shield>0?Math.max(3,Math.round(player.atk*0.1))*player.relics.shieldAtk:0)+(player.relics.combo?killsThisFloor*(upIs('combo')?2:1):0);if(player.relics.shieldGlove)a=Math.round(a*(1+0.6*player.shield));if(player.relics.turnClub)a=Math.round(a*1.1);if(player.refreshAtkMult&&player.refreshAtkMult!==1)a=Math.round(a*player.refreshAtkMult);if(player.relics.halfMoon)a=Math.max(1,Math.floor(a*0.5));if(player.relics.gemOre)a=Math.max(1,Math.floor(a*0.9));return Math.max(1,a);}
 function syncGolden(){
  if(!player||!player.relics)return;
- const want=player.relics.goldenHeart?Math.floor(player.coins/100)*5:0;
+ const want=player.relics.goldenHeart?Math.floor(player.coins*0.2):0;
  const cur=player.goldenBonus||0;
  if(want===cur)return;
  const d=want-cur;
@@ -573,6 +583,7 @@ function syncGolden(){
 }
 function reflectDamage(c,dmg,icon,label){
  if(!c||c.hp<=0||dmg<=0)return;
+ dmg=Math.max(1,Math.round(dmg*relicDmgMult()));
  c.hp-=dmg;
  log(icon+' '+label+'！ 敵に'+dmg+'のダメージを返した。（残り体力 '+Math.max(0,c.hp)+'）');
 }
@@ -749,10 +760,11 @@ function makeEnemy(theme,swarm,enemyIdx){
  }
  return enemy;
 }
-function adjacent(x,y){return Math.abs(x-player.x)+Math.abs(y-player.y)===1;}
+function adjacent(x,y){const dx=Math.abs(x-player.x),dy=Math.abs(y-player.y);return dx+dy===1||(!!(player.relics&&player.relics.diagMove)&&dx===1&&dy===1);}
 function attackable(x,y){
  const c=cells[idx(x,y)];if(c.type!=='enemy')return false;
  const dx=x-player.x,dy=y-player.y;
+ if(player.relics&&player.relics.diagMove&&Math.abs(dx)===1&&Math.abs(dy)===1)return true;
  return (dx===0||dy===0)&&Math.abs(dx)+Math.abs(dy)<=player.weapon.range&&Math.abs(dx)+Math.abs(dy)>=1;
 }
 function movable(x,y){
@@ -765,7 +777,8 @@ function stairsReachable(){
   const c=cells[idx(x,y)];
   if(c.type==='stairs')return true;
   if(c.type==='enemy'&&c.drop&&c.drop.type==='stairs')return true;
-  for(const [dx,dy] of [[1,0],[-1,0],[0,1],[0,-1]]){
+  const dirs=(player.relics&&player.relics.diagMove)?[[1,0],[-1,0],[0,1],[0,-1],[1,1],[1,-1],[-1,1],[-1,-1]]:[[1,0],[-1,0],[0,1],[0,-1]];
+  for(const [dx,dy] of dirs){
    const nx=x+dx,ny=y+dy;
    if(nx<0||ny<0||nx>=N||ny>=N||seen.has(idx(nx,ny)))continue;
    const t=cells[idx(nx,ny)].type;
@@ -820,7 +833,7 @@ function countAction(){
 }
 
 function turnAreaDamage(rate,icon,label,all){
- const dmg=Math.max(1,Math.round(effAtk()*rate));let hit=0;
+ const dmg=Math.max(1,Math.round(effAtk()*rate*relicDmgMult()));let hit=0;
  const dirs=all?null:[[1,0],[-1,0],[0,1],[0,-1],[1,1],[1,-1],[-1,1],[-1,-1]];
  const targets=all?cells.map((c,i)=>[i%N,Math.floor(i/N)]):dirs.map(([dx,dy])=>[player.x+dx,player.y+dy]);
  for(const [x,y] of targets){
@@ -842,19 +855,15 @@ function triggerTurnRelic(id){
   else{player.maxhp++;player.hp++;log('🔔 盾は満タンなので最大体力+1。');}
  }
  else if(id==='turnSheath'){player.nextCrit=true;log('🗡 次の攻撃は会心確定！');}
- else if(id==='turnSuzume'){const dmg=Math.max(1,Math.round(effAtk()*0.3));let hit=0;for(const [dx,dy] of [[1,0],[-1,0],[0,1],[0,-1]]){const x=player.x+dx,y=player.y+dy;if(x<0||y<0||x>=N||y>=N)continue;const e=cells[idx(x,y)];if(e.type!=='enemy')continue;hit++;e.hp-=dmg;if(e.hp<=0){cells[idx(x,y)]=enemyDrop(e);log('🎐 拍子の鈴で敵を倒した！ ドロップが残った。');}}log(hit?'🎐 上下左右の敵'+hit+'体に'+dmg+'ダメージ。':'🎐 周りに敵はいなかった。');}
- else if(id==='turnDrum'){if((player.turnAtkBonus||0)<3){player.turnAtkBonus=(player.turnAtkBonus||0)+1;log('🥁 この階の攻撃が1上がった。（攻撃 '+effAtk()+'）');}else log('🥁 怒りはもう最大だ。（攻撃 '+effAtk()+'）');}
- else if(id==='turnStar'){turnAreaDamage(0.25,'🌟','星読みの盤',false);}
+ else if(id==='turnSuzume'){const dmg=Math.max(1,Math.round(effAtk()*0.3*relicDmgMult()));let hit=0;for(const [dx,dy] of [[1,0],[-1,0],[0,1],[0,-1]]){const x=player.x+dx,y=player.y+dy;if(x<0||y<0||x>=N||y>=N)continue;const e=cells[idx(x,y)];if(e.type!=='enemy')continue;hit++;e.hp-=dmg;if(e.hp<=0){cells[idx(x,y)]=enemyDrop(e);log('🎐 拍子の鈴で敵を倒した！ ドロップが残った。');}}log(hit?'🎐 上下左右の敵'+hit+'体に'+dmg+'ダメージ。':'🎐 周りに敵はいなかった。');}
+ else if(id==='turnDrum'){const foes=cells.map((c,i)=>[i%N,Math.floor(i/N),c]).filter(v=>v[2].type==='enemy');if(!foes.length)log('🥁 雷が落ちたが、敵はいなかった。');else{const t=foes[rnd(0,foes.length-1)];const dmg=Math.max(1,Math.round(effAtk()*0.25*relicDmgMult()));t[2].hp-=dmg;log('🥁 怒りの雷太鼓！ ランダムな敵に'+dmg+'ダメージ。（残り体力 '+Math.max(0,t[2].hp)+'）');if(t[2].hp<=0){cells[idx(t[0],t[1])]=enemyDrop(t[2]);log('🥁 雷で敵を倒した！ ドロップが残った。');}}}
  else if(id==='turnBeads'){const v=Math.min(player.maxhp-player.hp,Math.max(1,Math.ceil(player.maxhp*0.03)));player.hp+=v;log('📿 体力が'+v+'回復した。');}
- else if(id==='turnRing'){player.maxhp++;player.hp++;log('💍 最大体力が1増えた。（最大体力 '+player.maxhp+'）');}
  else if(id==='turnGoldenCompass'){gainCoins(30);log('🌐 コインを30枚得た。（所持 '+player.coins+'枚）');}
- else if(id==='turnCastle'){gainShield(player.shieldMax);player.maxhp+=2;player.hp+=2;log('🏯 盾が上限まで補充され、最大体力+2。（盾 '+player.shield+'/'+player.shieldMax+'）');}
+ else if(id==='turnCastle'){gainShield(player.shieldMax);log('🏯 盾が上限まで補充された。（盾 '+player.shield+'/'+player.shieldMax+'）');}
  else if(id==='turnFlash'){player.nextTriple=true;log('⚡ 次の攻撃は3倍！');}
  else if(id==='turnFan'){turnAreaDamage(0.5,'🪭','千手の舞扇',true);}
- else if(id==='turnClub'){player.atk+=3;log('👹 攻撃力が3上がった。（攻撃 '+effAtk()+'）');}
  else if(id==='turnOrb'){turnAreaDamage(0.4,'🔭','天文の宝珠',true);gainCoins(10);log('🔭 コインを10枚得た。（所持 '+player.coins+'枚）');}
- else if(id==='turnGrail'){const v=Math.min(player.maxhp-player.hp,Math.max(1,Math.ceil(player.maxhp*0.15)));player.hp+=v;let m='';if(gainShield(1)>0){m='、盾が1つ補充された（'+player.shield+'/'+player.shieldMax+'）';}else{player.maxhp++;player.hp++;m='、盾は満タンなので最大体力+1';}log('🏆 体力が'+v+'回復した'+m+'。');}
- else if(id==='turnSeal'){player.maxhp+=3;player.hp+=3;player.atk+=1;log('🪙 最大体力+3・攻撃+1成長した。（攻撃 '+effAtk()+'）');}
+ else if(id==='turnGrail'){const v=Math.min(player.maxhp-player.hp,Math.max(1,Math.ceil(player.maxhp*0.15)));player.hp+=v;log('🏆 体力が'+v+'回復した。');}
 }
 function processTurnRelics(){
  if(!player||!player.turnPending)return;
@@ -880,7 +889,7 @@ function sideAttack(){
 }
 function surroundAttack(){
  if(!player.relics.surround)return;
- const dmg=Math.max(1,Math.round(effAtk()*(upIs('surround')?0.5:0.3)))*player.relics.surround;
+ const dmg=Math.max(1,Math.round(effAtk()*(upIs('surround')?0.5:0.3)*relicDmgMult()))*player.relics.surround;
  let hit=0;
  for(const [dx,dy] of [[1,0],[-1,0],[0,1],[0,-1]]){
   const x=player.x+dx,y=player.y+dy;
@@ -894,10 +903,10 @@ function surroundAttack(){
 }
 function applyCell(c){
  if(c.type==='heart'){
-  const v=Math.round(c.v*(1+0.5*player.relics.heart));
+  const v=Math.round(c.v*(1+0.5*player.relics.heart))+(player.relics.turnRing?3:0)+(player.relics.turnSeal?9:0);
   player.maxhp+=v;player.hp+=v;log('❤ 最大体力と体力が'+v+'増えた。');
  }else if(c.type==='sword'){
-  const v=Math.round(c.v*(1+0.5*player.relics.swordBoost));player.atk+=v;log('⚔ 攻撃力が'+v+'上がった。（攻撃 '+effAtk()+'）');
+  const v=Math.round(c.v*(1+0.5*player.relics.swordBoost))+(player.relics.turnRing?1:0)+(player.relics.turnSeal?3:0);player.atk+=v;log('⚔ 攻撃力が'+v+'上がった。（攻撃 '+effAtk()+'）');
  }else if(c.type==='shield'){
   if(gainShield(1)>0){log('🛡 盾を補充した。（'+player.shield+'/'+player.shieldMax+'）');}
   else{const v=rnd(1,2)*(1+player.relics.shieldBoost);player.maxhp+=v;player.hp+=v;log('🛡 盾は満タンなので、最大体力と体力が'+v+'増えた。');}
@@ -972,9 +981,11 @@ function attack(x,y){
  c.hp-=dmg;
  log('敵に'+dmg+'のダメージ！（残り体力 '+Math.max(0,c.hp)+'）');
  if(c.hp>0&&player.relics.double&&Math.random()<Math.min(upIs('double')?0.8:0.6,(upIs('double')?0.4:0.25)*player.relics.double)){
-  const dmg2=Math.max(1,Math.round(effAtk()*0.6));c.hp-=dmg2;
+  const dmg2=Math.max(1,Math.round(effAtk()*0.6*relicDmgMult()));c.hp-=dmg2;
   log('🪞 二回攻撃！ さらに'+dmg2+'のダメージ！（残り体力 '+Math.max(0,c.hp)+'）');
  }
+ if(c.hp>0&&player.relics.twinStrike&&Math.random()<0.25){for(let k=0;k<2&&c.hp>0;k++){const td=Math.max(1,Math.round(effAtk()*0.15*relicDmgMult()));c.hp-=td;log('✂ 双刃の鋏！ 追撃'+td+'ダメージ！（残り体力 '+Math.max(0,c.hp)+'）');}}
+ if(c.hp>0&&player.relics.halfMoon){const hd=Math.max(1,Math.round(effAtk()*0.6*relicDmgMult()));c.hp-=hd;log('🌗 半月の鏡！ 確定追撃'+hd+'ダメージ！（残り体力 '+Math.max(0,c.hp)+'）');}
  if(player.charEffect==='splash'){
   const sdmg=Math.max(1,Math.round(effAtk()*0.5));let shit=0;
   const sdirs=[[1,0],[-1,0],[0,1],[0,-1]];
@@ -1014,6 +1025,7 @@ function descend(){
  let gemGain=0;
  GEM_RELICS.forEach(t=>{if(player.relics[t.id]){player.gemRelicEarned[t.id]++;gemGain++;}});
  if(gemGain>0)log('💎 ジェム稼ぎレリックでジェム+'+gemGain+'個。（今回の冒険で合計'+gemRelicEarnedTotal()+'個、冒険終了時に加算）');
+ if(player.relics.lifeGrail&&floor<totalFloors){const v=Math.max(10,Math.round(player.maxhp*0.1))*player.relics.lifeGrail;player.maxhp+=v;player.hp+=v;log('❤ 命の聖杯！ 階段を降りて最大体力と体力が'+v+'増えた。（最大体力 '+player.maxhp+'）');}
  if(player.relics.stairsBonus&&floor<totalFloors){
   const v=Math.min(player.maxhp-player.hp,Math.ceil(player.maxhp*0.1)*player.relics.stairsBonus);
   player.hp+=v;gainCoins(10*player.relics.stairsBonus);
@@ -1058,17 +1070,17 @@ function buyService(i){
 }
 function buildRelicPool(){
  const relicPool=[
-  {name:'❤ 命の聖杯',desc:'最大体力と体力が'+Math.max(10,Math.round(player.maxhp*0.1))+'増えます。',price:50,buy(){const v=Math.max(10,Math.round(player.maxhp*0.1));player.maxhp+=v;player.hp+=v;log('❤ 最大体力と体力が'+v+'増えた。');}},
+  {id:'lifeGrail',max:99,name:'❤ 命の聖杯',desc:'階段を降りるたび、最大体力と体力が10%（最低10）増えます（重ねがけ可、所持数分）。',price:50,buy(){player.relics.lifeGrail++;log('❤ 命の聖杯を手に入れた。階段を降りるたび成長する。');}},
   {name:'💗 慈愛の首飾り',desc:'ハートマスの効果が50%増えます（重ねがけ可）。',price:50,buy(){player.relics.heart++;log('💗 ハートの効果が上がった。');}},
   {name:'🪙 商人の天秤',desc:'コインマスと敵ドロップのコインが50%増えます（重ねがけ可）。',price:50,buy(){player.relics.coin++;log('🪙 コインの入手量が上がった。');}},
-  {name:'⚔ 守りの紋章',desc:'盾を持っている間、攻撃力が上がります（重ねがけ可）。',price:70,buy(){player.relics.shieldAtk++;log('⚔ 盾を持っている間、攻撃が強くなる。');}},
+  {id:'shieldAtk',max:99,name:'⚔ 守りの紋章',desc:'盾の上限が2増えて、盾も2つ補充されます。盾を持っている間、攻撃力が上がります（重ねがけ可、盾上限も所持数分増えます）。',price:70,buy(){player.relics.shieldAtk++;player.shieldMax+=2;gainShield(2);log('⚔ 盾の上限が'+player.shieldMax+'になった。盾を持っている間、攻撃が強くなる。');}},
   {name:'🛡 鉄壁の兜',desc:'盾なしで受ける反撃ダメージが2減ります（最低1、重ねがけ可）。',price:70,buy(){player.relics.guard++;log('🛡 反撃ダメージが減るようになった。');}},
   {name:'🔄 時戻しの砂時計',desc:'床再構築の体力コストが半分になります。',price:50,buy(){player.relics.refresh++;log('🔄 床再構築のコストが半分になった。');}}
  ];
  relicPool.push(
   {id:'double',max:2,name:'🪞 双影の鏡',desc:'攻撃時、25%の確率で60%の追撃をします（重ねがけで最大50%、上限2個）。',price:100,buy(){player.relics.double++;log('🪞 二回攻撃が出るようになった。');}},
   {id:'surround',max:2,name:'🌀 旋風の扇',desc:'移動後、上下左右の敵に攻撃力30%のダメージを与えます（重ねがけ可、上限2個）。',price:100,buy(){player.relics.surround++;log('🌀 移動後に周囲を攻撃するようになった。');}},
-  {id:'refreshAtk',max:3,name:'🔥 不屈の火種',desc:'床を再構築するたび、攻撃力が2上がります（重ねがけ可、上限3個）。',price:70,buy(){player.relics.refreshAtk++;log('🔥 床を再構築するたび攻撃が上がるようになった。');}},
+  {id:'refreshAtk',max:3,name:'🔥 不屈の火種',desc:'床を再構築するたび、攻撃力が永続で1%上がります（複利、重ねがけ可、上限3個で所持数分）。',price:70,buy(){player.relics.refreshAtk++;log('🔥 床を再構築するたび攻撃が1%上がるようになった。');}},
   {id:'killHeal',max:3,name:'🩸 血吸いの短剣',desc:'敵を倒すたび、最大体力の3%回復します（重ねがけ可、上限3個）。',price:70,buy(){player.relics.killHeal++;log('🩸 倒すたび回復するようになった。');}},
   {id:'crit',max:2,name:'💥 急所突きの針',desc:'攻撃時、20%の確率でダメージが1.5倍になります（重ねがけで最大40%、上限2個）。',price:100,buy(){player.relics.crit++;log('💥 会心が出るようになった。');}},
   {id:'swordBoost',max:2,name:'🗡 名刀の鞘',desc:'剣マスの攻撃上昇が50%増えます（重ねがけ可、上限2個）。',price:50,buy(){player.relics.swordBoost++;log('🗡 剣マスの効果が上がった。');}},
@@ -1087,10 +1099,20 @@ function buildRelicPool(){
  relicPool.push(
   {id:'thorns',max:2,name:'🌵 棘の鎧',desc:'反撃でダメージを受けた時、その50%を敵に返します（重ねがけで最大100%、上限2個）。',price:70,buy(){player.relics.thorns++;log('🌵 反撃のダメージを返すようになった。');}},
   {id:'combo',max:1,name:'⛓ 連撃の証',desc:'同じ階で敵を倒すたび、その階の間だけ攻撃力が1上がります。階が変わると戻ります。',price:70,buy(){player.relics.combo++;log('⛓ 倒すたびその階の攻撃が上がるようになった。');}},
-  {id:'goldenHeart',max:1,name:'💛 黄金の心臓',desc:'所持コイン100枚ごとに最大体力が5増えます。コインが減るとその分戻ります。',price:70,buy(){player.relics.goldenHeart++;syncGolden();log('💛 コインの分だけ最大体力が増えるようになった。');}},
+  {id:'goldenHeart',max:1,name:'💛 黄金の心臓',desc:'所持コイン×0.2（切り捨て）の数値分、最大体力が増えます。コインが減るとその分戻ります。',price:70,buy(){player.relics.goldenHeart++;syncGolden();log('💛 コインの分だけ最大体力が増えるようになった。');}},
   {id:'phoenix',max:1,name:'🪶 不死鳥の羽',desc:'体力が0になった時、1回だけ最大体力の30%で復活します（使い切り）。',price:100,buy(){player.relics.phoenix++;log('🪶 倒れても1回だけ復活できるようになった。');}},
   {id:'mirrorShield',max:1,name:'🛡 鏡の盾',desc:'盾で反撃を防いだ時、敵に反撃ダメージ分を返します。',price:70,buy(){player.relics.mirrorShield++;log('🛡 盾で防ぐとダメージを返すようになった。');}},
   {id:'greedBag',max:1,name:'👛 欲張り袋',desc:'ショップの商品価格（コイン）が20%下がります。',price:70,buy(){player.relics.greedBag++;applyGreedDiscount();log('👛 ショップの価格が20%下がった。');}}
+ );
+ relicPool.push(
+  {id:'turnRing',max:1,name:'💍 覇王の指輪',desc:'所持中、剣マスの攻撃上昇+1、ハートマスの効果+3。',price:70,buy(){player.relics.turnRing++;log('💍 覇王の指輪を手に入れた。剣とハートのマスが強くなる。');}},
+  {id:'turnStar',max:1,name:'🌟 星読みの盤',desc:'所持中、レリックで与えるダメージ（周囲・全体攻撃、反射、追撃など）が1.5倍になります。',price:70,buy(){player.relics.turnStar++;log('🌟 星読みの盤を手に入れた。レリックのダメージが1.5倍になる。');}},
+  {id:'turnSeal',max:1,name:'🪙 帝王の玉璽',desc:'所持中、剣マスの攻撃上昇+3、ハートマスの効果+9。',price:100,buy(){player.relics.turnSeal++;log('🪙 帝王の玉璽を手に入れた。剣とハートのマスが大きく強くなる。');}},
+  {id:'turnClub',max:1,name:'👹 鬼の金棒',desc:'所持中、最大体力が10%下がり、攻撃力が10%上がります。',price:100,buy(){acquireClub();}},
+  {id:'coinAtk',max:1,name:'🗡 黄金の剣',desc:'所持コイン×0.2（切り捨て）の数値分、攻撃力が増えます。コインが減るとその分戻ります。',price:100,buy(){player.relics.coinAtk++;log('🗡 黄金の剣を手に入れた。コインの分だけ攻撃が上がる。（攻撃 '+effAtk()+'）');}},
+  {id:'diagMove',max:1,name:'👣 斜行の足跡',desc:'斜めのマスへ移動でき、斜めの敵も攻撃できます（パソコンはQ・E・Z・Cとテンキー7・9・1・3）。敵の反撃や周囲ダメージの範囲は上下左右のままです。',price:70,buy(){player.relics.diagMove++;log('👣 斜行の足跡を手に入れた。斜めに移動・攻撃できるようになった。');}},
+  {id:'twinStrike',max:1,name:'✂ 双刃の鋏',desc:'攻撃時、25%の確率で攻撃力15%の追撃を2回します。',price:70,buy(){player.relics.twinStrike++;log('✂ 双刃の鋏を手に入れた。追撃が出るようになった。');}},
+  {id:'halfMoon',max:1,name:'🌗 半月の鏡',desc:'攻撃力が半減しますが、攻撃のたび攻撃力60%の追撃が必ず発生します。',price:70,buy(){player.relics.halfMoon++;log('🌗 半月の鏡を手に入れた。攻撃は半減するが追撃が必ず出る。（攻撃 '+effAtk()+'）');}}
  );
  TURN_RELICS.forEach(info=>{
   relicPool.push({id:info.id,max:1,name:info.name,desc:info.desc,price:info.price,buy(){player.relics[info.id]++;if(!player.turnCounters)player.turnCounters={};if(player.turnCounters[info.id]==null)player.turnCounters[info.id]=0;log(info.name+'を手に入れた。'+info.interval+'ターンごとに発動する。');}});
@@ -1206,7 +1228,7 @@ function refresh(){
  log('体力を'+cost+'使って床を再構築した（この階'+refreshCountThisFloor+'回目）。25マス全部の穴が埋まり（'+revived+'マス復活）、敵の体力も回復した。次は体力'+refreshCost()+'必要。');
  if(player.relics.shieldBag){const got=gainShield(2);log('🛡 盾の背負い袋で盾が'+got+'つ補充された。（盾 '+player.shield+'/'+player.shieldMax+'）');}
  if(player.charEffect==='refreshPower'){const up=Math.floor(cost*0.5);player.atk+=up;log('🔥 荒くれの力で攻撃力が'+up+'上がった。');}
- if(player.relics.refreshAtk){player.atk+=2*player.relics.refreshAtk;log('🔥 再起の力で攻撃力が'+(2*player.relics.refreshAtk)+'上がった。');}
+ if(player.relics.refreshAtk){player.refreshAtkMult=(player.refreshAtkMult||1)*Math.pow(1.01,player.relics.refreshAtk);log('🔥 不屈の火種で攻撃力が'+player.relics.refreshAtk+'%上がった。（攻撃 '+effAtk()+'）');}
  render();
 }
 function saveRecords(isClear){
@@ -1292,7 +1314,7 @@ function init(total){
  totalFloors=total||totalFloors||10;
  floor=1;logs=[];gameOver=false;cleared=false;goldAwarded=false;inShop=false;shopItems=[];killsThisFloor=0;inReward=false;rewardItems=[];inRoute=false;routeItems=[];floorRoute=null;runAscension=selectedAscension();document.getElementById('rewardModal').style.display='none';document.getElementById('routeModal').style.display='none';document.getElementById('upgradeModal').style.display='none';inUpgrade=false;pendingUpgrade=null;
  player={x:0,y:0,hp:24,maxhp:24,atk:6,coins:50,coinsEarned:0,shield:0,shieldsGained:0,shieldMax:1,relicNames:[],
-  weapon:{name:'素手',bonus:0,range:1,uses:Infinity},charEffect:'',actionCount:0,turnCounters:{},turnPending:[],nextCrit:false,nextTriple:false,turnAtkBonus:0,goldenBonus:0,phoenixUsed:false,gemRelicEarned:{gemOre:0,gemCore:0,gamblerGem:0},gemOreMaxhpPenalty:0,bans:[],relicUpTarget:null,firstReward:false,startRelicGranted:false,upgradeResetRun:false,relics:{heart:0,coin:0,shieldAtk:0,guard:0,refresh:0,double:0,surround:0,refreshAtk:0,killHeal:0,crit:0,swordBoost:0,shieldBoost:0,dropBoost:0,potionBoost:0,weaponKeep:0,firstStrike:0,stairsBonus:0,shieldCross:0,shieldGlove:0,shieldBag:0,thorns:0,combo:0,goldenHeart:0,phoenix:0,mirrorShield:0,greedBag:0,turnCompass:0,turnBell:0,turnSheath:0,turnSuzume:0,turnDrum:0,turnStar:0,turnBeads:0,turnRing:0,turnGoldenCompass:0,turnCastle:0,turnFlash:0,turnFan:0,turnClub:0,turnOrb:0,turnGrail:0,turnSeal:0,gemOre:0,gemCore:0,gamblerGem:0}};
+  weapon:{name:'素手',bonus:0,range:1,uses:Infinity},charEffect:'',actionCount:0,turnCounters:{},turnPending:[],nextCrit:false,nextTriple:false,turnAtkBonus:0,goldenBonus:0,refreshAtkMult:1,clubMaxhpPenalty:0,phoenixUsed:false,gemRelicEarned:{gemOre:0,gemCore:0,gamblerGem:0},gemOreMaxhpPenalty:0,bans:[],relicUpTarget:null,firstReward:false,startRelicGranted:false,upgradeResetRun:false,relics:{lifeGrail:0,coinAtk:0,diagMove:0,twinStrike:0,halfMoon:0,heart:0,coin:0,shieldAtk:0,guard:0,refresh:0,double:0,surround:0,refreshAtk:0,killHeal:0,crit:0,swordBoost:0,shieldBoost:0,dropBoost:0,potionBoost:0,weaponKeep:0,firstStrike:0,stairsBonus:0,shieldCross:0,shieldGlove:0,shieldBag:0,thorns:0,combo:0,goldenHeart:0,phoenix:0,mirrorShield:0,greedBag:0,turnCompass:0,turnBell:0,turnSheath:0,turnSuzume:0,turnDrum:0,turnStar:0,turnBeads:0,turnRing:0,turnGoldenCompass:0,turnCastle:0,turnFlash:0,turnFan:0,turnClub:0,turnOrb:0,turnGrail:0,turnSeal:0,gemOre:0,gemCore:0,gamblerGem:0}};
  const ch=selectedChar();player.char=ch;ch.apply();
  const lv=charLevel(ch.id);
  const pd=charPickData(ch.id);
@@ -1758,8 +1780,9 @@ document.addEventListener('keydown',ev=>{
   }
  }
  if(open||pendingStairs||inReward||inRoute||inUpgrade||inShop)return;
- const dirs={arrowup:[0,-1],w:[0,-1],arrowdown:[0,1],s:[0,1],arrowleft:[-1,0],a:[-1,0],arrowright:[1,0],d:[1,0]};
- const d=dirs[ev.key.toLowerCase()];if(!d)return;
+ const dirs={arrowup:[0,-1],w:[0,-1],arrowdown:[0,1],s:[0,1],arrowleft:[-1,0],a:[-1,0],arrowright:[1,0],d:[1,0],q:[-1,-1],e:[1,-1],z:[-1,1],c:[1,1]};
+ const codeDirs={Numpad7:[-1,-1],Numpad9:[1,-1],Numpad1:[-1,1],Numpad3:[1,1],Numpad8:[0,-1],Numpad2:[0,1],Numpad4:[-1,0],Numpad6:[1,0]};
+ const d=codeDirs[ev.code]||dirs[ev.key.toLowerCase()];if(!d)return;
  ev.preventDefault();
  const x=player.x+d[0],y=player.y+d[1];
  if(x>=0&&y>=0&&x<N&&y<N)tapCell(x,y);
