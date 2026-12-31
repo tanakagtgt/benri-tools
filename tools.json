@@ -484,13 +484,13 @@
   },
   {
     "id": "util-roguelike-dungeon",
-    "name": "ローグライクダンジョン",
+    "name": "５×５ダンジョン",
     "url": "https://arigato-tools.com/util-roguelike-dungeon",
     "file": "util-roguelike-dungeon.html",
     "emoji": "🏰",
     "category": "game",
     "desc": "5×5のマスを1つずつタップして進む一筆書きパズルローグライク。通ったマスは穴になり二度と通れません。階段までの道を残しながらハート・剣・盾・コインを回収し、敵を倒して下の階へ。倒れたら最初から。スマホ・パソコン対応。",
-    "yomi": "ろーぐらいくだんじょん",
+    "yomi": "ごごだんじょん",
     "date": "2026-12-23"
   },
   {
