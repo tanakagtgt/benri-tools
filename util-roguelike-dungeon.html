@@ -1132,7 +1132,7 @@ const ROUTES=[
 function openRoute(clearedFloor){
  inRoute=true;
  routeItems=pickItems(ROUTES,2);
- document.getElementById('routeLead').textContent=clearedFloor+'階クリア。'+floor+'階はどちらのルートにしますか？';
+ document.getElementById('routeLead').textContent=clearedFloor+'階クリア。'+floor+'階はどちらのルートにしますか？（カーソルキー／WASDで選んでEnter）';
  const list=document.getElementById('routeList');list.innerHTML='';
  routeItems.forEach((it,i)=>{const b=document.createElement('button');b.type='button';b.className='reward-item';b.innerHTML='<strong></strong><span></span>';setIconText(b.querySelector('strong'),it.name);setIconText(b.querySelector('span'),it.desc);b.addEventListener('click',()=>chooseRoute(i));list.appendChild(b);});
  document.getElementById('routeModal').style.display='flex';activateModal('routeModal');
@@ -1679,12 +1679,15 @@ document.addEventListener('keydown',ev=>{
  /*開いているダイアログ（優先順）: 階段確認→報酬→ルート→強化→図鑑→称号*/
  const modals=[['stairsModal','btnStairsYes','btnStairsNo'],['rewardModal',null,'btnRewardSkip'],['routeModal',null,null],['upgradeModal',null,'btnUpgradeCancel'],['codexModal','btnCodexClose','btnCodexClose'],['masteryModal','btnMasteryClose','btnMasteryClose']];
  const open=modals.find(m=>modalOpen(m[0]));
- if(open&&['ArrowUp','ArrowDown','ArrowLeft','ArrowRight'].includes(ev.key)){
+ const modalKey=ev.key.length===1?ev.key.toLowerCase():ev.key;
+ if(open&&['ArrowUp','ArrowDown','ArrowLeft','ArrowRight','w','a','s','d'].includes(modalKey)){
   ev.preventDefault();
   const btns=modalButtons(open[0]);
   if(btns.length){
-   const cur=btns.indexOf(document.activeElement);
-   const step=(ev.key==='ArrowDown'||ev.key==='ArrowRight')?1:-1;
+   /*フォーカスが外れていても、ハイライト中の選択肢を現在地として次へ進む*/
+   let cur=btns.indexOf(document.activeElement);
+   if(cur<0)cur=btns.findIndex(b=>b.classList.contains('kb-sel'));
+   const step=(modalKey==='ArrowDown'||modalKey==='ArrowRight'||modalKey==='s'||modalKey==='d')?1:-1;
    const next=cur<0?(step>0?0:btns.length-1):(cur+step+btns.length)%btns.length;
    selectModalBtn(btns[next]);
   }
