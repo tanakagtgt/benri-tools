@@ -1488,7 +1488,7 @@ function renderChars(){
    const summary=pickSummary(c,pd);
    const pickLine=summary?'<br><span>ピック：'+iconify(summary)+'</span>':'';
    return '<div class="char-card"><button type="button" class="char-btn'+(sel.id===c.id?' sel':'')+(open?'':' locked')+'" data-char="'+c.id+'">'+charImg(c)+c.name+(lv>0?' Lv'+lv:'')+'<br>'+c.desc+'<br>専用マス：'+tileIconHtml(CHAR_TILE_ICON[c.id])+' '+CHAR_TILES[c.id].name+pickLine+'<br><strong>'+(open?(sel.id===c.id?'選択中':'選択する'):GEM_IC+'ジェム'+c.cost+'個で解放')+'</strong></button>'+strengthen+startBtn+resetBtn+'</div>';
-  }).join('')+'</div><p style="font-size:var(--fs-s)">強化は1レベルごとに「ステータス強化（最大体力+4・攻撃+2）」か「ピック強化」を選べます（最大Lv10、費用はどちらも同じジェムで、Lv5→6は1000個、Lv9→10は2000個）。ピック強化は4系統で、悪ピック除外（ショップと報酬3択で出なくなるレリックを1種選ぶ、最大8種）・レリック強化（適性レリックの効果アップ）・初期レリック枠（好きなレリックを1つ選んで1階から持ち込み、あとから変更も可能）・1階クリア報酬（1階クリア時にも報酬3択）から選べます。旧ピックを選んでいた分は、無料で選び直せます。「強化をリセット（無料）」を押すと、レベルとジェムを減らさずに強化内訳をすべて未選択に戻して選び直せます（冒険中の場合は今の冒険には影響せず、次の冒険から反映されます）。解放・強化にはジェムを使います。ジェムは到達階とクリアで貯まります。レリック図鑑は10種集めるごとにジェム獲得+1%（最大+4%）。称号と熟練度は上の「🏆 称号・熟練度」ボタンで確認できます。</p>';
+  }).join('')+'</div><p style="font-size:var(--fs-s)">称号と熟練度は上の「🏆 称号・熟練度」ボタンで確認できます。強化の詳しい説明は下の解説文にあります。</p>';
  box.querySelectorAll('[data-char]').forEach(b=>b.addEventListener('click',()=>{
   const c=CHARACTERS.find(v=>v.id===b.dataset.char);const un2=unlockedChars();
   if(!un2.includes(c.id)){
