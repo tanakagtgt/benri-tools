@@ -100,6 +100,9 @@ html,body{overflow-x:hidden;max-width:100%}
 .shop-item span{flex:1;min-width:0;overflow-wrap:anywhere}.shop-item button{min-height:48px;min-width:110px}
 .tool-desc{background:var(--color-card);border:1px solid var(--color-border);border-radius:var(--radius-card);padding:2px 2px;margin-bottom:2px;font-size:var(--fs-s);line-height:1.8;color:var(--color-text-sub);box-shadow:0 1px 4px rgba(0,0,0,.06)}
 .tool-desc h2{font-size:var(--fs-m);color:var(--color-text);margin-bottom:2px}.tool-desc h3{font-size:var(--fs-s);color:var(--color-text);margin:2px 0 2px}.tool-desc p{margin-bottom:2px}.tool-desc ul{padding-left:18px}
+.coin-ic{display:inline-block;width:.95em;height:.95em;border-radius:50%;background:radial-gradient(circle at 35% 30%,#fff3b0,#ffd54f 45%,#f9a825 75%,#c17900);border:.08em solid #a66a00;box-sizing:border-box;position:relative;vertical-align:-.12em;margin-right:.15em}
+.coin-ic:after{content:'';position:absolute;inset:16%;border:.09em solid rgba(166,106,0,.55);border-radius:50%}
+.gem-ic{display:inline-block;width:.9em;height:.9em;background:linear-gradient(135deg,#b3e5fc,#29b6f6 45%,#0277bd);clip-path:polygon(50% 0,100% 32%,50% 100%,0 32%);vertical-align:-.1em;margin-right:.15em}
 </style>
 </head>
 <body>
@@ -151,7 +154,7 @@ html,body{overflow-x:hidden;max-width:100%}
 <h3>マスの種類</h3>
 <ul>
 <li><strong>❤ ハート</strong>：最大体力と現在の体力が増えます。<strong>⚔ 剣</strong>：攻撃力が上がります。踏むマスそのものが強化です。</li>
-<li><strong>🛡 盾</strong>：盾を1つ補充します（上限は最初1、中盤で2）。満タンのときに取ると最大体力が少し増えます。<strong>🪙 コイン</strong>：ショップで使うコインが増えます。冒険が終わると消えます。<strong>💎 ジェム</strong>：冒険の到達階とクリアで貯まり、キャラクター解放・強化に使えます（この端末に保存されます）。</li>
+<li><strong>🛡 盾</strong>：盾を1つ補充します（上限は最初1、中盤で2）。満タンのときに取ると最大体力が少し増えます。<strong><span class="coin-ic" aria-hidden="true"></span>コイン</strong>：ショップで使うコインが増えます。冒険が終わると消えます。<strong><span class="gem-ic" aria-hidden="true"></span>ジェム</strong>：冒険の到達階とクリアで貯まり、キャラクター解放・強化に使えます（この端末に保存されます）。</li>
 <li><strong>🪜 階段</strong>：最初から盤面に1つあり、入ると次の階へ進みます。敵を全部倒さなくても踏めます。</li>
 <li><strong>キャラ専用マス</strong>：各階に1つだけ、今のキャラクター専用のマスが紫色で出ます。踏むと小さなごほうびがもらえます。旅人は🧰 宝箱（コイン10+階数枚、最大30枚）、守り手は🏰 城壁（盾2つ補充、上限を超えた分は最大体力+1）、剣客は🪨 研ぎ石（攻撃+2）、踊り手は🎭 舞台（上下左右の敵に攻撃力50%ダメージ）、荒くれは🧱 瓦礫（攻撃+3）、術師は🔯 魔法陣（周囲8マスの敵に攻撃力40%ダメージ）、祈り手は🕯 祭壇（最大体力10%回復と盾1つ補充、盾が満タンなら最大体力+1）、覇者は♛ 玉座（最大体力+2・攻撃+1）です。</li>
 <li><strong>敵</strong>：体力と攻撃力が数字で表示されます。50階版では1〜2階は体力5・12、3〜5階は体力20〜60、6〜9階は体力70・120、10階は体力300・反撃5の敵が複数出る節目、11〜13階は体力140・200が目安です。14階は体力140〜250・反撃3〜5の敵が7体、15階は盾マスが多い盾テーマで体力200〜300・反撃3〜5、16階は体力320・反撃5、17階は体力250・反撃8と320・反撃5、18〜19階は体力320〜400・反撃5〜8、20階は体力1・反撃1の小さい敵が約14体出る階、21〜22階は体力400〜600・反撃5〜7、23階は体力650・反撃8、24階は体力600・反撃5と小さい敵、25階は体力1000・反撃15の敵7体と盾マス多数の節目で、反撃は盾を貫通します。26階以降も同じ伸び方で強くなります。</li>
@@ -175,7 +178,12 @@ html,body{overflow-x:hidden;max-width:100%}
 </div>
 <script src="/common.js"></script>
 <script>
-const CURRENT_TOOL_ID='util-roguelike-dungeon';const STORAGE_KEY='util_roguelike_best';const COIN_KEY='util_roguelike_coins';/*ジェム保存キー（旧データの残高をそのまま引き継ぐ）*/const CHAR_KEY='util_roguelike_char';const UNLOCK_KEY='util_roguelike_unlocked';const LEVEL_KEY='util_roguelike_char_levels';const PICK_KEY='util_roguelike_char_picks';const ASC_MAX_KEY='util_roguelike_ascension_max';const ASC_SEL_KEY='util_roguelike_ascension_sel';const ASC_CAP=10;const CODEX_KEY='util_roguelike_relic_codex';const MASTERY_KEY='util_roguelike_char_mastery';const LEVEL_CAP=10;
+const CURRENT_TOOL_ID='util-roguelike-dungeon';
+/*コイン・ジェムのアイコン: 絵文字(🪙はWindowsで豆腐になる)を使わずCSSで描く。内部のレリック名はセーブ互換のため絵文字のまま、表示時だけ置き換える*/
+const COIN_IC='<span class="coin-ic" aria-hidden="true"></span>';
+const GEM_IC='<span class="gem-ic" aria-hidden="true"></span>';
+function iconify(t){return String(t).replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;').split('🪙').join(COIN_IC).split('💎').join(GEM_IC);}
+function setIconText(el,t){el.innerHTML=iconify(t);}const STORAGE_KEY='util_roguelike_best';const COIN_KEY='util_roguelike_coins';/*ジェム保存キー（旧データの残高をそのまま引き継ぐ）*/const CHAR_KEY='util_roguelike_char';const UNLOCK_KEY='util_roguelike_unlocked';const LEVEL_KEY='util_roguelike_char_levels';const PICK_KEY='util_roguelike_char_picks';const ASC_MAX_KEY='util_roguelike_ascension_max';const ASC_SEL_KEY='util_roguelike_ascension_sel';const ASC_CAP=10;const CODEX_KEY='util_roguelike_relic_codex';const MASTERY_KEY='util_roguelike_char_mastery';const LEVEL_CAP=10;
 function ascensionMax(){return Math.min(ASC_CAP,Math.max(0,parseInt(localStorage.getItem(ASC_MAX_KEY)||'0',10)||0));}
 function selectedAscension(){return Math.min(ascensionMax(),Math.max(0,parseInt(localStorage.getItem(ASC_SEL_KEY)||'0',10)||0));}
 const CHARACTERS=[
@@ -409,8 +417,8 @@ function openCodex(){
   const got=set.has(name);
   const d=document.createElement('div');d.className='reward-item';d.style.cursor='default';
   d.innerHTML='<strong></strong><span></span>';
-  d.querySelector('strong').textContent=got?name:'？？？';
-  d.querySelector('span').textContent=got?desc:'まだ入手していません。';
+  setIconText(d.querySelector('strong'),got?name:'？？？');
+  setIconText(d.querySelector('span'),got?desc:'まだ入手していません。');
   if(!got)d.style.opacity='.6';
   list.appendChild(d);
  });
@@ -444,8 +452,8 @@ function openMastery(){
  const addItem=(title,desc,dim)=>{
   const d=document.createElement('div');d.className='reward-item';d.style.cursor='default';
   d.innerHTML='<strong></strong><span></span>';
-  d.querySelector('strong').textContent=title;
-  d.querySelector('span').textContent=desc;
+  setIconText(d.querySelector('strong'),title);
+  setIconText(d.querySelector('span'),desc);
   if(dim)d.style.opacity='.6';
   list.appendChild(d);
  };
@@ -1074,7 +1082,7 @@ function openReward(clearedFloor){
  for(const a of alts){if(rewardItems.length>=rewardCount)break;rewardItems.push(a);}
  document.getElementById('rewardLead').textContent=clearedFloor+'階クリアの報酬です。1つ選んでください。';
  const list=document.getElementById('rewardList');list.innerHTML='';
- rewardItems.forEach((it,i)=>{const b=document.createElement('button');b.type='button';b.className='reward-item';b.innerHTML='<strong></strong><span></span>';b.querySelector('strong').textContent=it.name;b.querySelector('span').textContent=it.desc||'';b.addEventListener('click',()=>chooseReward(i));list.appendChild(b);});
+ rewardItems.forEach((it,i)=>{const b=document.createElement('button');b.type='button';b.className='reward-item';b.innerHTML='<strong></strong><span></span>';setIconText(b.querySelector('strong'),it.name);setIconText(b.querySelector('span'),it.desc||'');b.addEventListener('click',()=>chooseReward(i));list.appendChild(b);});
  document.getElementById('rewardModal').style.display='flex';
  log('🎁 '+clearedFloor+'階クリア！ 報酬を1つ選ぼう。');
 }
@@ -1093,7 +1101,7 @@ function openRoute(clearedFloor){
  routeItems=pickItems(ROUTES,2);
  document.getElementById('routeLead').textContent=clearedFloor+'階クリア。'+floor+'階はどちらのルートにしますか？';
  const list=document.getElementById('routeList');list.innerHTML='';
- routeItems.forEach((it,i)=>{const b=document.createElement('button');b.type='button';b.className='reward-item';b.innerHTML='<strong></strong><span></span>';b.querySelector('strong').textContent=it.name;b.querySelector('span').textContent=it.desc;b.addEventListener('click',()=>chooseRoute(i));list.appendChild(b);});
+ routeItems.forEach((it,i)=>{const b=document.createElement('button');b.type='button';b.className='reward-item';b.innerHTML='<strong></strong><span></span>';setIconText(b.querySelector('strong'),it.name);setIconText(b.querySelector('span'),it.desc);b.addEventListener('click',()=>chooseRoute(i));list.appendChild(b);});
  document.getElementById('routeModal').style.display='flex';
  log('🧭 次の階のルートを2択から選ぼう。');
 }
@@ -1263,7 +1271,7 @@ function init(total){
  render();
 }
 const CELL_VIEW={
- heart:['❤',''],sword:['⚔',''],shield:['🛡','盾'],coin:['🪙','コイン'],stairs:['🪜','階段'],
+ heart:['❤',''],sword:['⚔',''],shield:['🛡','盾'],coin:[COIN_IC,'コイン'],stairs:['🪜','階段'],
  empty:['·',''],hole:['🕳',''],missing:['',''],specialTile:['✨','専用']
 };
 let charOpen=true;
@@ -1292,8 +1300,8 @@ function openUpgrade(c){
  const mkBtn=(title,desc,fn,disabled)=>{
   const b=document.createElement('button');b.type='button';b.className='reward-item';
   b.innerHTML='<strong></strong><span></span>';
-  b.querySelector('strong').textContent=title;
-  b.querySelector('span').textContent=desc;
+  setIconText(b.querySelector('strong'),title);
+  setIconText(b.querySelector('span'),desc);
   if(disabled)b.disabled=true;
   b.addEventListener('click',fn);list.appendChild(b);
  };
@@ -1318,8 +1326,8 @@ function openBanList(c){
   const banned=pd.bans.includes(name);
   const b=document.createElement('button');b.type='button';b.className='reward-item';
   b.innerHTML='<strong></strong><span></span>';
-  b.querySelector('strong').textContent=name+(banned?'（除外済み）':'');
-  b.querySelector('span').textContent=desc;
+  setIconText(b.querySelector('strong'),name+(banned?'（除外済み）':''));
+  setIconText(b.querySelector('span'),desc);
   if(banned)b.disabled=true;
   b.addEventListener('click',()=>chooseUpgrade('ban',name));
   list.appendChild(b);
@@ -1340,8 +1348,8 @@ function openStartRelicList(c,mode){
   const isCore=name==='💠 破砕のジェム核';
   const b=document.createElement('button');b.type='button';b.className='reward-item';
   b.innerHTML='<strong></strong><span></span>';
-  b.querySelector('strong').textContent=name+(cur?'（選択中）':isCore?'（初期レリックでは選べません）':'');
-  b.querySelector('span').textContent=desc;
+  setIconText(b.querySelector('strong'),name+(cur?'（選択中）':isCore?'（初期レリックでは選べません）':''));
+  setIconText(b.querySelector('span'),desc);
   if(cur||isCore)b.disabled=true;
   b.addEventListener('click',()=>mode==='change'?setStartRelic(c,name):chooseUpgrade('startRelic',name));
   list.appendChild(b);
@@ -1445,15 +1453,15 @@ function renderChars(){
  const box=document.getElementById('charBox');if(!box)return;
  const un=unlockedChars(),sel=selectedChar();
  const codex=syncCodex();const codexTotal=Object.keys(RELIC_DESC).length;
- box.innerHTML='<h3>キャラクター（💎ジェム '+wallet()+'個）</h3><button type="button" class="strengthen-btn" data-codex="1" style="width:100%;margin-bottom:2px">📖 レリック図鑑 '+codex.size+'/'+codexTotal+'種（'+Math.round(codex.size/codexTotal*100)+'%）・ジェム獲得+'+codexBonusPct()+'%</button><button type="button" class="strengthen-btn" data-mastery="1" style="width:100%;margin-bottom:2px">🏆 称号・熟練度</button><div class="char-grid">'+
+ box.innerHTML='<h3>キャラクター（'+GEM_IC+'ジェム '+wallet()+'個）</h3><button type="button" class="strengthen-btn" data-codex="1" style="width:100%;margin-bottom:2px">📖 レリック図鑑 '+codex.size+'/'+codexTotal+'種（'+Math.round(codex.size/codexTotal*100)+'%）・ジェム獲得+'+codexBonusPct()+'%</button><button type="button" class="strengthen-btn" data-mastery="1" style="width:100%;margin-bottom:2px">🏆 称号・熟練度</button><div class="char-grid">'+
   CHARACTERS.map(c=>{
    const open=un.includes(c.id),lv=charLevel(c.id),pd=charPickData(c.id);
-   const startBtn=open&&pd.startRelic?'<button type="button" class="strengthen-btn" data-startrelic="'+c.id+'">初期レリック変更：'+pd.startRelic+'</button>':'';
-   const strengthen=!open?'':pd.pending>0?'<button type="button" class="strengthen-btn" data-strengthen="'+c.id+'">強化の選び直し（あと'+pd.pending+'回・無料）</button>':lv>=LEVEL_CAP?'<button type="button" class="strengthen-btn" disabled>強化 MAX Lv10</button>':'<button type="button" class="strengthen-btn" data-strengthen="'+c.id+'">強化 Lv'+lv+'→'+(lv+1)+'（ジェム'+strengthenCost(lv)+'個）</button>';
+   const startBtn=open&&pd.startRelic?'<button type="button" class="strengthen-btn" data-startrelic="'+c.id+'">初期レリック変更：'+iconify(pd.startRelic)+'</button>':'';
+   const strengthen=!open?'':pd.pending>0?'<button type="button" class="strengthen-btn" data-strengthen="'+c.id+'">強化の選び直し（あと'+pd.pending+'回・無料）</button>':lv>=LEVEL_CAP?'<button type="button" class="strengthen-btn" disabled>強化 MAX Lv10</button>':'<button type="button" class="strengthen-btn" data-strengthen="'+c.id+'">強化 Lv'+lv+'→'+(lv+1)+'（'+GEM_IC+'ジェム'+strengthenCost(lv)+'個）</button>';
    const resetBtn=open&&lv>0?'<button type="button" class="strengthen-btn" data-resetupgrade="'+c.id+'">強化をリセット（無料）</button>':'';
    const summary=pickSummary(c,pd);
-   const pickLine=summary?'<br><span>ピック：'+summary+'</span>':'';
-   return '<div class="char-card"><button type="button" class="char-btn'+(sel.id===c.id?' sel':'')+(open?'':' locked')+'" data-char="'+c.id+'">'+charImg(c)+c.name+(lv>0?' Lv'+lv:'')+'<br>'+c.desc+'<br>専用マス：'+CHAR_TILES[c.id].icon+' '+CHAR_TILES[c.id].name+pickLine+'<br><strong>'+(open?(sel.id===c.id?'選択中':'選択する'):'ジェム'+c.cost+'個で解放')+'</strong></button>'+strengthen+startBtn+resetBtn+'</div>';
+   const pickLine=summary?'<br><span>ピック：'+iconify(summary)+'</span>':'';
+   return '<div class="char-card"><button type="button" class="char-btn'+(sel.id===c.id?' sel':'')+(open?'':' locked')+'" data-char="'+c.id+'">'+charImg(c)+c.name+(lv>0?' Lv'+lv:'')+'<br>'+c.desc+'<br>専用マス：'+CHAR_TILES[c.id].icon+' '+CHAR_TILES[c.id].name+pickLine+'<br><strong>'+(open?(sel.id===c.id?'選択中':'選択する'):GEM_IC+'ジェム'+c.cost+'個で解放')+'</strong></button>'+strengthen+startBtn+resetBtn+'</div>';
   }).join('')+'</div><p style="font-size:var(--fs-s)">強化は1レベルごとに「ステータス強化（最大体力+4・攻撃+2）」か「ピック強化」を選べます（最大Lv10、費用はどちらも同じジェムで、Lv5→6は1000個、Lv9→10は2000個）。ピック強化は4系統で、悪ピック除外（ショップと報酬3択で出なくなるレリックを1種選ぶ、最大8種）・レリック強化（適性レリックの効果アップ）・初期レリック枠（好きなレリックを1つ選んで1階から持ち込み、あとから変更も可能）・1階クリア報酬（1階クリア時にも報酬3択）から選べます。旧ピックを選んでいた分は、無料で選び直せます。「強化をリセット（無料）」を押すと、レベルとジェムを減らさずに強化内訳をすべて未選択に戻して選び直せます（冒険中の場合は今の冒険には影響せず、次の冒険から反映されます）。解放・強化にはジェムを使います。ジェムは到達階とクリアで貯まります。レリック図鑑は10種集めるごとにジェム獲得+1%（最大+4%）。称号と熟練度は上の「🏆 称号・熟練度」ボタンで確認できます。</p>';
  box.querySelectorAll('[data-char]').forEach(b=>b.addEventListener('click',()=>{
   const c=CHARACTERS.find(v=>v.id===b.dataset.char);const un2=unlockedChars();
@@ -1489,11 +1497,11 @@ function render(){
  syncGolden();
  renderChars();
  const allRelics=[player.char.face+' '+player.char.name+'の心得',...player.relicNames.filter(n=>!n.includes(player.char.name+'の心得'))];
- document.getElementById('relicRow').innerHTML=allRelics.map((n,i)=>'<button type="button" data-relic="'+i+'" aria-label="'+n+'の説明を見る" aria-expanded="'+(selectedRelic===n)+'" class="'+(selectedRelic===n?'sel':'')+'">'+n+'</button>').join('')+(player.relicNames.length?'':'<span>レリックなし</span>');
+ document.getElementById('relicRow').innerHTML=allRelics.map((n,i)=>'<button type="button" data-relic="'+i+'" aria-label="'+n+'の説明を見る" aria-expanded="'+(selectedRelic===n)+'" class="'+(selectedRelic===n?'sel':'')+'">'+iconify(n)+'</button>').join('')+(player.relicNames.length?'':'<span>レリックなし</span>');
  const bubble=document.getElementById('relicBubble');
  function showTip(n,btn){
   if(!n||!btn){bubble.classList.remove('show');bubble.setAttribute('aria-hidden','true');bubble.innerHTML='';return;}
-  bubble.innerHTML='<strong>'+n+'</strong>'+relicDesc(n);
+  bubble.innerHTML='<strong>'+iconify(n)+'</strong>'+iconify(relicDesc(n));
   bubble.classList.add('show');bubble.setAttribute('aria-hidden','false');
   const wrap=bubble.parentElement,wrapW=wrap.clientWidth,bubW=bubble.offsetWidth,bubH=bubble.offsetHeight;
   const center=btn.offsetLeft+btn.offsetWidth/2;
@@ -1525,7 +1533,7 @@ function render(){
  document.getElementById('hud').innerHTML=
    '<div class="hud-line">🏰 '+floor+'/'+totalFloors+'階'+(runAscension>0?' ⛰A'+runAscension:'')+'</div>'+
   '<div class="hud-row"><div class="hud-line">❤ '+player.hp+'/'+player.maxhp+'</div><div class="hud-line">⚔ 攻撃'+effAtk()+'</div></div>'+
-  '<div class="hud-row"><div class="hud-line">🛡 盾'+player.shield+'/'+player.shieldMax+'</div><div class="hud-line">🪙コイン '+player.coins+'　💎ジェム '+wallet()+'</div></div>'+
+  '<div class="hud-row"><div class="hud-line">🛡 盾'+player.shield+'/'+player.shieldMax+'</div><div class="hud-line">'+COIN_IC+'コイン '+player.coins+'　'+GEM_IC+'ジェム '+wallet()+'</div></div>'+
   '<div class="hud-line">武器 '+player.weapon.name+(player.weapon.uses===Infinity?'':'（残り'+player.weapon.uses+'）')+'</div>'+
   '<button type="button" class="hud-refresh" id="btnRefreshHud"'+(canRefresh?'':' disabled')+'>🔄 床再構築 体力'+refreshCost()+'（この階'+(refreshCountThisFloor+1)+'回目）</button>'+
   '';
@@ -1569,18 +1577,18 @@ function render(){
   shop.style.display='block';
   const cats=[...new Set(shopItems.map(it=>it.cat))];
   const selTotal=shopItems.filter(it=>it.selected&&!it.sold).reduce((a,it)=>a+it.price,0);
-  shop.innerHTML='<h3>🛒 ショップ（所持 コイン '+player.coins+'枚）</h3>'+
+  shop.innerHTML='<h3>🛒 ショップ（所持 '+COIN_IC+'コイン '+player.coins+'枚）</h3>'+
    cats.map(cat=>'<div class="shop-cat"><h4>'+cat+'</h4>'+
-    shopItems.map((it,i)=>it.cat!==cat?'':it.service?'<div class="shop-item"><span><strong>'+it.name+'</strong>（コイン'+it.price+'枚）<br>'+(it.desc||'')+'</span><button type="button" class="btn-action" data-service="'+i+'">買う</button></div>':'<div class="shop-item"><label><input type="checkbox" data-sel="'+i+'"'+(it.selected?' checked':'')+(it.sold?' disabled':'')+'><span><strong>'+it.name+'</strong>（コイン'+it.price+'枚）<br>'+(it.desc||'')+'</span></label>'+(it.sold?'<span>売り切れ</span>':'')+'</div>').join('')+
+    shopItems.map((it,i)=>it.cat!==cat?'':it.service?'<div class="shop-item"><span><strong>'+iconify(it.name)+'</strong>（'+COIN_IC+'コイン'+it.price+'枚）<br>'+iconify(it.desc||'')+'</span><button type="button" class="btn-action" data-service="'+i+'">買う</button></div>':'<div class="shop-item"><label><input type="checkbox" data-sel="'+i+'"'+(it.selected?' checked':'')+(it.sold?' disabled':'')+'><span><strong>'+iconify(it.name)+'</strong>（'+COIN_IC+'コイン'+it.price+'枚）<br>'+iconify(it.desc||'')+'</span></label>'+(it.sold?'<span>売り切れ</span>':'')+'</div>').join('')+
     '</div>').join('')+
-   '<div class="shop-total">選択合計 コイン'+selTotal+'枚</div>'+
+   '<div class="shop-total">選択合計 '+COIN_IC+'コイン'+selTotal+'枚</div>'+
    '<div class="ctrl"><button type="button" class="btn-action" id="btnBuySel">選んだ商品をまとめて買う</button><button type="button" class="btn-action" id="btnNext">次の階へ（'+floor+'階）</button></div>';
   shop.querySelectorAll('[data-sel]').forEach(cb=>cb.addEventListener('change',()=>{shopItems[parseInt(cb.dataset.sel,10)].selected=cb.checked;render();}));
   shop.querySelectorAll('[data-service]').forEach(b=>b.addEventListener('click',()=>buyService(parseInt(b.dataset.service,10))));
   document.getElementById('btnBuySel').addEventListener('click',buySelected);
   document.getElementById('btnNext').addEventListener('click',closeShop);
  }else{shop.style.display='none';shop.innerHTML='';}
- document.getElementById('log').innerHTML=logs.map(l=>l.replace(/</g,'&lt;')).join('<br>');
+ document.getElementById('log').innerHTML=logs.map(l=>iconify(l)).join('<br>');
  document.getElementById('btnRefresh').textContent='🔄 床再構築（体力'+refreshCost()+'・この階'+(refreshCountThisFloor+1)+'回目）';
 }
 document.querySelectorAll('#diffCtrl button').forEach(b=>b.addEventListener('click',()=>{init(parseInt(b.dataset.diff,10));setCharOpen(false);}));
