@@ -11,9 +11,9 @@
 <script async src="https://www.googletagmanager.com/gtag/js?id=G-NXJCSR0EX1"></script>
 <script>window.dataLayer=window.dataLayer||[];function gtag(){dataLayer.push(arguments);}gtag('js',new Date());gtag('config','G-NXJCSR0EX1');</script>
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>ローグライクダンジョン｜通ったマスが穴になる一筆書きパズル（ブラウザで無料）</title>
+<title>５×５ダンジョン｜通ったマスが穴になるローグライク（ブラウザで無料）</title>
 <meta name="description" content="5×5のマス目を1マスずつタップして進むパズルローグライク。通ったマスは穴になって二度と通れません。階段までの道を残しながらハート・剣・盾・コインを回収し、敵を倒して下の階へ。スマホ・パソコンのブラウザで無料・登録不要。">
-<meta property="og:title" content="ローグライクダンジョン｜ターン制ダンジョン探索ゲーム">
+<meta property="og:title" content="５×５ダンジョン｜通ったマスが穴になるローグライク">
 <meta property="og:description" content="通ったマスが穴になる一筆書きパズルローグライク。階段までの道を残しながら強化マスを回収して下の階へ。ブラウザで無料・登録不要。">
 <meta property="og:url" content="https://arigato-tools.com/util-roguelike-dungeon">
 <meta property="og:image" content="https://arigato-tools.com/images/ogp-default.png">
@@ -105,7 +105,7 @@ html,body{overflow-x:hidden;max-width:100%}
 <body>
 <div class="container">
 <div id="topNavSlot"></div>
-<header><h1>🏰 ローグライクダンジョン</h1><p class="subtitle">※ 5×5のマスを1つずつタップして進む一筆書きパズル<br>※ 通ったマスは穴になる／階段は最後に踏む／倒れたら最初から</p></header>
+<header><h1>🏰 ５×５ダンジョン</h1><p class="subtitle">※ 5×5のマスを1つずつタップして進む一筆書きパズル<br>※ 通ったマスは穴になる／階段は最後に踏む／倒れたら最初から</p></header>
 <div class="card">
 <button type="button" class="char-toggle" id="charToggle" aria-expanded="true" aria-controls="charBox">👤 キャラ選択 ▲ 閉じる</button>
 <div class="charbox" id="charBox"></div>
@@ -137,9 +137,9 @@ html,body{overflow-x:hidden;max-width:100%}
 <div class="error-msg" id="errorMsg"></div>
 </div>
 <section class="tool-desc">
-<h2>ローグライクダンジョンの遊び方</h2>
+<h2>５×５ダンジョンの遊び方</h2>
 <p>白枠のマスをタップして進もう。階段は最後に踏むのが基本。</p>
-<p>ローグライクダンジョンは、5×5のマス目を1マスずつタップして進む一筆書きパズルローグライクです。盤面は最初から全部見えていて、各マスにはハート、剣、盾、コイン、階段、敵のどれかが置かれています。上下左右の隣のマスをタップすると1マス進み、離れたマスは穴になって二度と通れません。つまり一筆書きとは、通ったマスを再利用できない一本道を、1手ずつ作っていくことです。階段までの道を残しながら、できるだけ多くの強化マスを回収する経路設計が攻略の中心になります。階段マスをタップすると「本当に入りますか？」と確認が出て、「はい、入る」を選ぶと次の階へ進みます。隠れていた階段が現れた直後の押し間違いを防ぐためで、階段は最後に踏むのが基本です。ブラウザで無料で遊べて、アプリのインストールも登録も不要です。</p>
+<p>５×５ダンジョンは、5×5のマス目を1マスずつタップして進む一筆書きパズルローグライクです。盤面は最初から全部見えていて、各マスにはハート、剣、盾、コイン、階段、敵のどれかが置かれています。上下左右の隣のマスをタップすると1マス進み、離れたマスは穴になって二度と通れません。つまり一筆書きとは、通ったマスを再利用できない一本道を、1手ずつ作っていくことです。階段までの道を残しながら、できるだけ多くの強化マスを回収する経路設計が攻略の中心になります。階段マスをタップすると「本当に入りますか？」と確認が出て、「はい、入る」を選ぶと次の階へ進みます。隠れていた階段が現れた直後の押し間違いを防ぐためで、階段は最後に踏むのが基本です。ブラウザで無料で遊べて、アプリのインストールも登録も不要です。</p>
 <h3>操作とルール</h3>
 <ul>
 <li><strong>移動</strong>：白枠で示される上下左右の隣のマスをタップすると1マス進みます。斜めには進めません。離れたマスは穴になり、二度と通れません。</li>
